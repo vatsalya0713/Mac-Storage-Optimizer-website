@@ -1,12 +1,14 @@
 'use server'
 
 import { supabaseAdmin } from '@/lib/supabase'
+import { verifySession, audit } from '@/lib/dal'
 import { revalidatePath } from 'next/cache'
 import { safeSearchTerm } from '@/lib/search'
 
 const PAGE_SIZE = 25
 
 export async function getActivationsPaged(page: number, q?: string) {
+  await verifySession()
   const from = (page - 1) * PAGE_SIZE
   const to = from + PAGE_SIZE - 1
 
@@ -34,12 +36,14 @@ export async function getActivationsPaged(page: number, q?: string) {
 }
 
 export async function deactivateInstance(id: string) {
+  await verifySession()
   const { error } = await supabaseAdmin
     .from('activations')
     .update({ is_active: false })
     .eq('id', id)
 
   if (error) throw new Error(error.message)
+  await audit('activation.deactivate', id)
   revalidatePath('/activations')
   revalidatePath('/')
 }

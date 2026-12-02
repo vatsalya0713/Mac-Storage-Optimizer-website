@@ -1,9 +1,11 @@
 'use server'
 
 import { supabaseAdmin } from '@/lib/supabase'
+import { verifySession, audit } from '@/lib/dal'
 import { revalidatePath } from 'next/cache'
 
 export async function getReleases() {
+  await verifySession()
   const { data, error } = await supabaseAdmin
     .from('app_releases')
     .select('*')
@@ -13,8 +15,10 @@ export async function getReleases() {
 }
 
 export async function updateReleaseNotes(id: string, notes: string[]) {
+  await verifySession()
   const { error } = await supabaseAdmin.from('app_releases').update({ notes }).eq('id', id)
   if (error) throw new Error(error.message)
+  await audit('release.edit_notes', id, { notes })
   revalidatePath('/releases')
 }
 
@@ -31,6 +35,7 @@ const objectPathFor = (version: string) => `MacDiskCleaner-${version}.dmg`
 
 // Step 1: validate and hand the browser a one-off upload URL.
 export async function prepareReleaseUpload(version: string, sizeBytes: number) {
+  await verifySession()
   const v = version?.trim()
   if (!v || !VERSION_PATTERN.test(v)) throw new Error('Version must look like 1.2.3')
   if (!Number.isFinite(sizeBytes) || sizeBytes <= 0) throw new Error('Choose a .dmg file to upload')
@@ -52,6 +57,7 @@ export async function prepareReleaseUpload(version: string, sizeBytes: number) {
 // Step 2: the file is in storage — hash it server-side, record the release,
 // and make it current.
 export async function finalizeRelease(input: { version: string; notes: string; minMacOS: string }) {
+  await verifySession()
   const version = input.version?.trim()
   if (!version || !VERSION_PATTERN.test(version)) throw new Error('Version must look like 1.2.3')
   const minMacOS = input.minMacOS?.trim() || '14'
@@ -92,6 +98,7 @@ export async function finalizeRelease(input: { version: string; notes: string; m
     throw new Error(insertError?.message ?? 'Could not save the release')
   }
 
+  await audit('release.publish', version, { sha256, sizeBytes: bytes.byteLength })
   await setCurrentRelease(row.id)
 }
 
@@ -99,6 +106,7 @@ export async function finalizeRelease(input: { version: string; notes: string; m
 // version — no new binary needed, since every row already has its own
 // verified .dmg on the website. Only one row can be "current" at a time.
 export async function setCurrentRelease(id: string) {
+  await verifySession()
   // Refuse to point every Mac at a file that no longer exists (e.g. an old
   // CLI-released DMG that has since been pruned from the website).
   const { data: target, error: lookupError } = await supabaseAdmin
@@ -117,5 +125,6 @@ export async function setCurrentRelease(id: string) {
   if (clearError) throw new Error(clearError.message)
   const { error } = await supabaseAdmin.from('app_releases').update({ is_current: true }).eq('id', id)
   if (error) throw new Error(error.message)
+  await audit('release.make_current', target.version)
   revalidatePath('/releases')
 }

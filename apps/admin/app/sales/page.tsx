@@ -1,4 +1,5 @@
 import { supabaseAdmin } from '@/lib/supabase'
+import { verifySession } from '@/lib/dal'
 import { revenueForKey } from '@/lib/pricing'
 import { safeSearchTerm } from '@/lib/search'
 import SalesClient from './SalesClient'
@@ -12,6 +13,7 @@ export default async function SalesPage({
 }: {
   searchParams: Promise<{ page?: string; q?: string }>
 }) {
+  await verifySession()
   const { page: pageParam, q } = await searchParams
   const page = Math.max(1, parseInt(pageParam || '1', 10) || 1)
   const from = (page - 1) * PAGE_SIZE

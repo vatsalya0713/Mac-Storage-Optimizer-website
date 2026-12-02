@@ -1,6 +1,7 @@
 'use server'
 
 import { supabaseAdmin } from '@/lib/supabase'
+import { verifySession, audit } from '@/lib/dal'
 import { revalidatePath } from 'next/cache'
 import { randomInt } from 'node:crypto'
 import { safeSearchTerm } from '@/lib/search'
@@ -8,6 +9,7 @@ import { safeSearchTerm } from '@/lib/search'
 const PAGE_SIZE = 25
 
 export async function getKeysPaged(page: number, q?: string) {
+  await verifySession()
   const from = (page - 1) * PAGE_SIZE
   const to = from + PAGE_SIZE - 1
 
@@ -25,12 +27,14 @@ export async function getKeysPaged(page: number, q?: string) {
 }
 
 export async function revokeKey(id: string) {
+  await verifySession()
   const { error } = await supabaseAdmin
     .from('license_keys')
     .update({ is_revoked: true })
     .eq('id', id)
 
   if (error) throw new Error(error.message)
+  await audit('key.revoke', id)
   revalidatePath('/keys')
   revalidatePath('/')
 }
@@ -38,17 +42,20 @@ export async function revokeKey(id: string) {
 // Frees every seat on a key (e.g. the customer replaced their Mac). The old Mac
 // loses Pro at its next license check; the customer can activate on the new one.
 export async function resetActivations(licenseKey: string) {
+  await verifySession()
   const { error } = await supabaseAdmin
     .from('activations')
     .update({ is_active: false })
     .eq('license_key', licenseKey)
 
   if (error) throw new Error(error.message)
+  await audit('key.reset_devices', licenseKey)
   revalidatePath('/keys')
   revalidatePath('/activations')
 }
 
 export async function generateKey(tier: string, maxActivations: number) {
+  await verifySession()
   // MSO-XXXX-XXXX-XXXX from a cryptographic RNG, same alphabet as the website.
   const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
   const segment = () => Array.from({ length: 4 }, () => alphabet[randomInt(alphabet.length)]).join('')
@@ -69,6 +76,7 @@ export async function generateKey(tier: string, maxActivations: number) {
     .single()
 
   if (error) throw new Error(error.message)
+  await audit('key.generate', data.key, { tier, maxActivations })
   revalidatePath('/keys')
   revalidatePath('/')
   return data

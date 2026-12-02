@@ -1,4 +1,5 @@
 import { supabaseAdmin } from '@/lib/supabase'
+import { verifySession } from '@/lib/dal'
 import { revenueForKey } from '@/lib/pricing'
 import { formatDate, formatShortDate } from '@/lib/formatDate'
 import { KeyRound, MonitorCheck, Activity, ArrowUpRight, DollarSign, Clock, Webhook, CheckCircle2, AlertTriangle } from 'lucide-react'
@@ -36,6 +37,7 @@ function shortLabel(isoDate: string): string {
 }
 
 export default async function AdminDashboard() {
+  await verifySession()
   const days = lastNDays(TREND_DAYS)
   const windowStart = `${days[0]}T00:00:00.000Z`
   const soonCutoff = new Date()

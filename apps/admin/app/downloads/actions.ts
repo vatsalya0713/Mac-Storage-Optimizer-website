@@ -1,8 +1,10 @@
 'use server'
 
 import { supabaseAdmin } from '@/lib/supabase'
+import { verifySession } from '@/lib/dal'
 
 export async function getDownloadStats() {
+  await verifySession()
   const now = new Date()
   const since7 = new Date(now.getTime() - 7 * 86400_000).toISOString()
   const since30 = new Date(now.getTime() - 30 * 86400_000).toISOString()

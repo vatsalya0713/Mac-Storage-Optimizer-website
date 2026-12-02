@@ -1,6 +1,7 @@
 'use server'
 
 import { supabaseAdmin } from '@/lib/supabase'
+import { verifySession, audit } from '@/lib/dal'
 import { revalidatePath } from 'next/cache'
 import { safeSearchTerm } from '@/lib/search'
 
@@ -10,6 +11,7 @@ export async function getSubmissionsPaged(
   page: number,
   q?: string
 ): Promise<{ submissions: any[]; count: number; unreadCount: number; tableMissing: boolean }> {
+  await verifySession()
   const from = (page - 1) * PAGE_SIZE
   const to = from + PAGE_SIZE - 1
 
@@ -47,11 +49,13 @@ export async function getSubmissionsPaged(
 }
 
 export async function markRead(id: string, isRead: boolean) {
+  await verifySession()
   const { error } = await supabaseAdmin
     .from('contact_submissions')
     .update({ is_read: isRead })
     .eq('id', id)
 
   if (error) throw new Error(error.message)
+  await audit(isRead ? 'support.mark_read' : 'support.mark_unread', id)
   revalidatePath('/support')
 }

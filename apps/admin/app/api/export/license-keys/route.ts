@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
+import { verifySession, audit } from '@/lib/dal'
 import { revenueForKey } from '@/lib/pricing'
 import { toCsv } from '@/lib/csv'
 
@@ -8,6 +9,7 @@ export const dynamic = 'force-dynamic'
 // Protected the same way every other admin page is — proxy.ts's matcher
 // covers /api/export/* too, so this requires a valid admin session cookie.
 export async function GET() {
+  await verifySession()
   const { data, error } = await supabaseAdmin
     .from('license_keys')
     // '*' so the export keeps working whether or not the revenue migration
@@ -30,6 +32,7 @@ export async function GET() {
     r.created_at, r.expires_at,
   ])
 
+  await audit('export.license_keys', null, { rows: rows.length })
   const csv = toCsv(headers, rows)
   const filename = `license-keys-${new Date().toISOString().slice(0, 10)}.csv`
   return new NextResponse(csv, {
