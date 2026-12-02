@@ -1,5 +1,5 @@
 import { supabaseAdmin } from '@/lib/supabase'
-import { priceForTier } from '@/lib/pricing'
+import { revenueForKey } from '@/lib/pricing'
 import { formatDate, formatShortDate } from '@/lib/formatDate'
 import { KeyRound, MonitorCheck, Activity, ArrowUpRight, DollarSign, Clock, Webhook, CheckCircle2, AlertTriangle } from 'lucide-react'
 import Link from 'next/link'
@@ -53,7 +53,9 @@ export default async function AdminDashboard() {
     supabaseAdmin.from('license_keys').select('*', { count: 'exact', head: true }),
     supabaseAdmin.from('license_keys').select('*', { count: 'exact', head: true }).eq('is_revoked', false),
     supabaseAdmin.from('activations').select('*', { count: 'exact', head: true }).eq('is_active', true),
-    supabaseAdmin.from('license_keys').select('tier, payment_provider, created_at'),
+    // '*' rather than named columns: the revenue columns may not exist yet if
+    // the migration hasn't run, and naming a missing column fails the query.
+    supabaseAdmin.from('license_keys').select('*'),
     supabaseAdmin.from('license_keys').select('*').order('created_at', { ascending: false }).limit(5),
     supabaseAdmin.from('activations').select('activated_at').gte('activated_at', windowStart),
     supabaseAdmin
@@ -81,10 +83,7 @@ export default async function AdminDashboard() {
     lastWebhook = null
   }
 
-  const totalRevenue = allKeys?.reduce((acc, key) => {
-    if (key.payment_provider === 'manual_admin') return acc
-    return acc + priceForTier(key.tier)
-  }, 0) || 0
+  const totalRevenue = allKeys?.reduce((acc, key) => acc + revenueForKey(key), 0) || 0
 
   // Trend data for the last 14 days.
   const keysInWindow = (allKeys || []).filter((k) => k.created_at >= windowStart)
@@ -92,7 +91,7 @@ export default async function AdminDashboard() {
   const revenueData = days.map((d) => ({
     date: shortLabel(d),
     value: (revenueBuckets.get(d) || []).reduce(
-      (acc, k: any) => (k.payment_provider === 'manual_admin' ? acc : acc + priceForTier(k.tier)),
+      (acc, k: any) => acc + revenueForKey(k),
       0
     ),
   }))

@@ -31,6 +31,7 @@ export async function createLicenseKey({
   paymentProvider,
   orderId,
   claimMachineId,
+  payment,
 }: {
   tier: 'basic' | 'pro' | 'lifetime'
   maxActivations?: number
@@ -40,6 +41,13 @@ export async function createLicenseKey({
   orderId?: string | null
   /** Machine that started checkout in the app; lets the app auto-claim the key. */
   claimMachineId?: string | null
+  /** What the customer paid / what settled, in the currency's smallest unit. */
+  payment?: {
+    amountMinor?: number | null
+    currency?: string | null
+    settlementAmountMinor?: number | null
+    settlementCurrency?: string | null
+  } | null
 }): Promise<{ key: string; created: boolean }> {
   const key = generateLicenseKeyString()
 
@@ -54,15 +62,28 @@ export async function createLicenseKey({
     order_id: orderId ?? null,
   }
   if (claimMachineId) row.claim_machine_id = claimMachineId
+  const paymentColumns: Record<string, unknown> = {}
+  if (payment) {
+    if (Number.isFinite(payment.amountMinor)) paymentColumns.amount_minor = payment.amountMinor
+    if (payment.currency) paymentColumns.currency = payment.currency
+    if (Number.isFinite(payment.settlementAmountMinor)) paymentColumns.settlement_amount_minor = payment.settlementAmountMinor
+    if (payment.settlementCurrency) paymentColumns.settlement_currency = payment.settlementCurrency
+  }
+  Object.assign(row, paymentColumns)
 
   let { error } = await supabaseAdmin.from('license_keys').insert([row])
 
-  // The claim columns come from a SQL migration. If it hasn't been applied
-  // yet, never lose a paid customer's key over it — store without the claim
-  // tag (the emailed key still works) and log so it gets fixed.
+  // The claim and payment-amount columns come from SQL migrations. If one
+  // hasn't been applied yet, never lose a paid customer's key over it — store
+  // without those extras (the emailed key still works) and log so it gets fixed.
   if (error && claimMachineId && /claim_machine_id/.test(error.message)) {
     console.error('claim_machine_id column missing — run the license_keys migration. Saving key without it.')
     delete row.claim_machine_id
+    ;({ error } = await supabaseAdmin.from('license_keys').insert([row]))
+  }
+  if (error && /amount_minor|currency/.test(error.message)) {
+    console.error('payment amount columns missing — run supabase/migrations/2026-12-revenue-tracking.sql. Saving key without them.')
+    for (const column of Object.keys(paymentColumns)) delete row[column]
     ;({ error } = await supabaseAdmin.from('license_keys').insert([row]))
   }
 

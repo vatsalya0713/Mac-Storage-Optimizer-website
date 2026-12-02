@@ -274,3 +274,13 @@ create index if not exists login_attempts_created_at_idx on login_attempts (crea
 alter table login_attempts enable row level security;
 drop policy if exists "no public access to login_attempts" on login_attempts;
 create policy "no public access to login_attempts" on login_attempts for all using (false) with check (false);
+
+
+-- Real payment amounts per key (see supabase/migrations/2026-12-revenue-tracking.sql).
+-- Smallest currency unit; null for keys created before the migration and for
+-- manual admin keys (the admin panel falls back to the list price).
+alter table license_keys
+  add column if not exists amount_minor bigint,
+  add column if not exists currency text,
+  add column if not exists settlement_amount_minor bigint,
+  add column if not exists settlement_currency text;

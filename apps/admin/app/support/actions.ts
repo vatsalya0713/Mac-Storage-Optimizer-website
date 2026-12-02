@@ -2,6 +2,7 @@
 
 import { supabaseAdmin } from '@/lib/supabase'
 import { revalidatePath } from 'next/cache'
+import { safeSearchTerm } from '@/lib/search'
 
 const PAGE_SIZE = 20
 
@@ -17,8 +18,9 @@ export async function getSubmissionsPaged(
     .select('*', { count: 'exact' })
     .order('created_at', { ascending: false })
 
-  if (q) {
-    query = query.or(`name.ilike.%${q}%,email.ilike.%${q}%,message.ilike.%${q}%`)
+  const safe = safeSearchTerm(q)
+  if (safe) {
+    query = query.or(`name.ilike.%${safe}%,email.ilike.%${safe}%,message.ilike.%${safe}%`)
   }
 
   const [{ data, error, count }, unreadResult] = await Promise.all([

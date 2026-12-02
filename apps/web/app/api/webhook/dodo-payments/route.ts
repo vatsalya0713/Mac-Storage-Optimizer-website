@@ -47,6 +47,12 @@ const handler = webhookKey
           console.log(`Payment ${orderId} is not for the Pro product — ignoring`)
           return
         }
+        // Every checkout this site creates sends a product_cart, so an empty
+        // one is unexpected. Still mint (never risk a paying customer going
+        // without a key), but make it visible in the logs so it gets checked.
+        if (proProduct && cart.length === 0) {
+          console.warn(`Payment ${orderId} has no product_cart — minting a Pro key anyway; verify it in Dodo`)
+        }
 
         // Idempotency: providers retry deliveries, and a captured payload could
         // be replayed. A retry never mints a second key — but it does re-send the
@@ -70,6 +76,15 @@ const handler = webhookKey
           paymentProvider: 'dodo',
           orderId,
           claimMachineId,
+          // Real amounts for the admin panel's revenue figures (smallest
+          // currency unit, e.g. cents/paise). settlement_* is what actually
+          // lands in the Dodo balance, so INR and USD sales add up correctly.
+          payment: {
+            amountMinor: data.total_amount,
+            currency: data.currency,
+            settlementAmountMinor: data.settlement_amount,
+            settlementCurrency: data.settlement_currency,
+          },
         })
 
         // If this throws, the delivery fails and is retried; the retry above

@@ -1,5 +1,6 @@
 import { supabaseAdmin } from '@/lib/supabase'
-import { priceForTier } from '@/lib/pricing'
+import { revenueForKey } from '@/lib/pricing'
+import { safeSearchTerm } from '@/lib/search'
 import SalesClient from './SalesClient'
 
 export const dynamic = 'force-dynamic'
@@ -21,14 +22,14 @@ export default async function SalesPage({
     .select('*', { count: 'exact' })
     .order('created_at', { ascending: false })
 
-  // Lightweight query (2 columns only) across the FULL filtered set, used
-  // just to compute total revenue — there's no `amount` column in the DB,
-  // so revenue is derived from tier, but we don't want to pull every full
-  // row (with customer PII) just to sum it.
-  let revenueQuery = supabaseAdmin.from('license_keys').select('tier, payment_provider')
+  // Revenue across the FULL filtered set (not just this page). Selects '*'
+  // because the payment-amount columns may not exist yet if the revenue
+  // migration hasn't run — naming a missing column would fail the query.
+  let revenueQuery = supabaseAdmin.from('license_keys').select('*')
 
-  if (q) {
-    const filter = `customer_email.ilike.%${q}%,customer_name.ilike.%${q}%,order_id.ilike.%${q}%`
+  const safe = safeSearchTerm(q)
+  if (safe) {
+    const filter = `customer_email.ilike.%${safe}%,customer_name.ilike.%${safe}%,order_id.ilike.%${safe}%`
     pageQuery = pageQuery.or(filter)
     revenueQuery = revenueQuery.or(filter)
   }
@@ -38,15 +39,13 @@ export default async function SalesPage({
     revenueQuery,
   ])
 
+  // Revoked (refunded/charged back) keys show 0 and don't count as revenue.
   const formattedSales = (sales || []).map((sale) => ({
     ...sale,
-    amount: sale.payment_provider === 'manual_admin' ? 0 : priceForTier(sale.tier),
+    amount: revenueForKey(sale),
   }))
 
-  const totalRevenue = (revenueRows || []).reduce((acc, row) => {
-    if (row.payment_provider === 'manual_admin') return acc
-    return acc + priceForTier(row.tier)
-  }, 0)
+  const totalRevenue = (revenueRows || []).reduce((acc, row) => acc + revenueForKey(row), 0)
 
   return (
     <div className="space-y-6">

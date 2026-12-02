@@ -15,6 +15,9 @@ export default function SuccessPage() {
   );
 }
 
+// 15 polls at 2s + 20 at 5s ≈ 2 minutes (well under the endpoint's 60/min rate limit).
+const MAX_POLL_ATTEMPTS = 35
+
 function SuccessContent() {
   const t = useTranslations("success");
   const locale = useLocale();
@@ -28,7 +31,10 @@ function SuccessContent() {
 
   useEffect(() => {
     if (!paymentId || key) return;
-    if (attempts > 15) return; // ~30s of polling, then fall back to "check your email"
+    // The Dodo webhook usually lands within seconds but can lag (provider
+    // retries, a cold function). Poll fast for ~30s, then slower up to ~2 min
+    // before falling back to "check your email".
+    if (attempts > MAX_POLL_ATTEMPTS) return;
 
     const timer = setTimeout(async () => {
       try {
@@ -42,7 +48,7 @@ function SuccessContent() {
       } catch {
         setAttempts((n) => n + 1);
       }
-    }, attempts === 0 ? 500 : 2000);
+    }, attempts === 0 ? 500 : attempts < 15 ? 2000 : 5000);
 
     return () => clearTimeout(timer);
   }, [paymentId, key, attempts]);
@@ -54,7 +60,7 @@ function SuccessContent() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const timedOut = attempts > 15 && !key;
+  const timedOut = attempts > MAX_POLL_ATTEMPTS && !key;
 
   return (
     <main className="min-h-screen bg-white flex items-center justify-center px-6 py-20">

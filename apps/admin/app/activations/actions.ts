@@ -2,6 +2,7 @@
 
 import { supabaseAdmin } from '@/lib/supabase'
 import { revalidatePath } from 'next/cache'
+import { safeSearchTerm } from '@/lib/search'
 
 const PAGE_SIZE = 25
 
@@ -20,9 +21,10 @@ export async function getActivationsPaged(page: number, q?: string) {
     )
     .order('activated_at', { ascending: false })
 
-  if (q) {
+  const safe = safeSearchTerm(q)
+  if (safe) {
     query = query.or(
-      `machine_name.ilike.%${q}%,license_key.ilike.%${q}%,license_keys.customer_email.ilike.%${q}%`
+      `machine_name.ilike.%${safe}%,license_key.ilike.%${safe}%,license_keys.customer_email.ilike.%${safe}%`
     )
   }
 

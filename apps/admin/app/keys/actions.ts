@@ -3,6 +3,7 @@
 import { supabaseAdmin } from '@/lib/supabase'
 import { revalidatePath } from 'next/cache'
 import { randomInt } from 'node:crypto'
+import { safeSearchTerm } from '@/lib/search'
 
 const PAGE_SIZE = 25
 
@@ -15,10 +16,8 @@ export async function getKeysPaged(page: number, q?: string) {
     .select('*', { count: 'exact' })
     .order('created_at', { ascending: false })
 
-  if (q) {
-    const safe = q.replace(/[,()%*\\]/g, ' ').trim()
-    if (safe) query = query.or(`key.ilike.%${safe}%,customer_email.ilike.%${safe}%`)
-  }
+  const safe = safeSearchTerm(q)
+  if (safe) query = query.or(`key.ilike.%${safe}%,customer_email.ilike.%${safe}%`)
 
   const { data, error, count } = await query.range(from, to)
   if (error) throw new Error(error.message)

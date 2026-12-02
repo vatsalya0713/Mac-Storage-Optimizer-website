@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
-import { priceForTier } from '@/lib/pricing'
+import { revenueForKey } from '@/lib/pricing'
 import { toCsv } from '@/lib/csv'
 
 export const dynamic = 'force-dynamic'
@@ -10,19 +10,23 @@ export const dynamic = 'force-dynamic'
 export async function GET() {
   const { data, error } = await supabaseAdmin
     .from('license_keys')
-    .select('key, tier, max_activations, is_revoked, customer_email, customer_name, payment_provider, order_id, created_at, expires_at')
+    // '*' so the export keeps working whether or not the revenue migration
+    // (amount/currency columns) has been applied yet.
+    .select('*')
     .order('created_at', { ascending: false })
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
   const headers = [
     'key', 'tier', 'max_activations', 'is_revoked', 'customer_email', 'customer_name',
-    'payment_provider', 'order_id', 'amount_usd', 'created_at', 'expires_at',
+    'payment_provider', 'order_id', 'amount_usd', 'paid_amount', 'paid_currency', 'created_at', 'expires_at',
   ]
   const rows = (data ?? []).map((r) => [
     r.key, r.tier, r.max_activations, r.is_revoked, r.customer_email, r.customer_name,
     r.payment_provider, r.order_id,
-    r.payment_provider === 'manual_admin' ? 0 : priceForTier(r.tier),
+    revenueForKey(r),
+    r.amount_minor != null ? r.amount_minor / 100 : '',
+    r.currency ?? '',
     r.created_at, r.expires_at,
   ])
 

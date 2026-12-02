@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { setCurrentRelease, updateReleaseNotes, publishRelease } from './actions'
+import { setCurrentRelease, updateReleaseNotes, prepareReleaseUpload, finalizeRelease } from './actions'
 import { CheckCircle2, Pencil, Save, X, UploadCloud, Loader2 } from 'lucide-react'
 
 type Release = {
@@ -29,7 +29,28 @@ export default function ReleasesClient({ releases: initial }: { releases: Releas
     setUploadError(null)
     setIsUploading(true)
     try {
-      await publishRelease(form)
+      const file = form.get('file') as File | null
+      const version = String(form.get('version') ?? '').trim()
+      if (!file || file.size === 0) throw new Error('Choose a .dmg file to upload')
+
+      // The file goes browser → Supabase Storage directly (signed URL); it's
+      // too big to pass through a Server Action or a Vercel function.
+      const { signedUrl } = await prepareReleaseUpload(version, file.size)
+      const upload = await fetch(signedUrl, {
+        method: 'PUT',
+        headers: { 'content-type': 'application/x-apple-diskimage', 'x-upsert': 'true' },
+        body: file,
+      })
+      if (!upload.ok) {
+        const detail = await upload.text().catch(() => '')
+        throw new Error(`Upload to storage failed (${upload.status})${detail ? `: ${detail.slice(0, 200)}` : ''}`)
+      }
+
+      await finalizeRelease({
+        version,
+        notes: String(form.get('notes') ?? ''),
+        minMacOS: String(form.get('minMacOS') ?? ''),
+      })
       window.location.reload()
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : 'Upload failed')
@@ -40,8 +61,12 @@ export default function ReleasesClient({ releases: initial }: { releases: Releas
   const makeCurrent = (id: string) => {
     if (!confirm('Point the app updater at this version? Every Mac that checks for updates will be offered this build next.')) return
     startTransition(async () => {
-      await setCurrentRelease(id)
-      setReleases((prev) => prev.map((r) => ({ ...r, is_current: r.id === id })))
+      try {
+        await setCurrentRelease(id)
+        setReleases((prev) => prev.map((r) => ({ ...r, is_current: r.id === id })))
+      } catch (error) {
+        alert(error instanceof Error ? error.message : 'Could not change the current release')
+      }
     })
   }
 
