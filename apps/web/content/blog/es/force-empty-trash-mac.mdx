@@ -1,0 +1,68 @@
+---
+title: "¿No puedes vaciar la Papelera del Mac? Cómo forzar el vaciado (7 soluciones)"
+description: "¿La Papelera del Mac no se vacía? Fuerza el vaciado: desbloquea ítems, cierra la app que usa el archivo, vacía la de un disco externo o usa Terminal."
+date: "2026-12-09"
+keywords: ["forzar vaciado papelera mac", "forzar vaciar papelera mac", "no puedo vaciar papelera mac", "papelera no se vacía mac", "el ítem está en uso papelera mac", "vaciar papelera mac terminal", "cómo forzar vaciar la papelera en mac"]
+tldr: "Para forzar el vaciado de la Papelera en un Mac, mantén pulsada Opción al elegir Vaciar la Papelera (o pulsa Opción-Mayúsculas-Comando-Eliminar). Si sigue fallando, desbloquea el ítem (Comando-I, desmarca Bloqueado), cierra la app que lo usa, reinicia, vuelve a conectar el disco externo del que venía el archivo o ejecuta Primera ayuda en Utilidad de Discos. El comando rm de Terminal es el último recurso."
+related: ["empty-trash-mac-shortcut", "how-to-delete-files-mac-wont-delete", "mac-delete-keyboard-shortcuts"]
+faq:
+  - q: "¿Cómo fuerzo el vaciado de la Papelera en Mac?"
+    a: "Haz clic en el escritorio para activar el Finder, mantén pulsada Opción y elige Finder → Vaciar la Papelera, o pulsa Opción-Mayúsculas-Comando-Eliminar. Así se omite la confirmación y la mayoría de avisos sobre ítems bloqueados."
+  - q: "¿Por qué el Mac dice que un ítem de la Papelera está en uso?"
+    a: "Alguna app todavía tiene el archivo abierto. Cierra esa app (o el proceso que muestre lsof en Terminal) y vuelve a vaciar la Papelera. Reiniciar cierra todo."
+  - q: "¿Por qué la Papelera sigue llena después de vaciarla?"
+    a: "Los archivos borrados de un disco externo o una memoria USB se guardan en una Papelera oculta de ese disco. Conéctalo y vacía la Papelera mientras está montado."
+  - q: "¿Es seguro vaciar la Papelera con Terminal?"
+    a: "Solo si estás seguro de que todo lo que hay en la Papelera puede irse: rm borra al instante, sin confirmación y sin deshacer. No añadas sudo ni cambies la ruta si no sabes exactamente lo que hace."
+  - q: "¿Puedo recuperar archivos después de vaciar la Papelera?"
+    a: "Desde la Papelera, no. Recupéralos de una copia de Time Machine u otra copia de seguridad si la tienes."
+---
+
+Normalmente <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> vacía la Papelera en un segundo. Cuando no lo hace, macOS muestra mensajes como «No se puede completar la operación porque el ítem está en uso» o «está bloqueado», o la Papelera simplemente sigue llena. Prueba estas soluciones en orden: las primeras resuelven la mayoría de los casos.
+
+## 1. Mantén pulsada Opción al vaciar
+
+Haz clic en el escritorio para que el **Finder** esté activo, mantén pulsada <Kbd>⌥</Kbd> y elige **Finder → Vaciar la Papelera**, o pulsa <Kbd>⌥</Kbd> <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>. Se omite la confirmación y se saltan los avisos sobre ítems bloqueados.
+
+## 2. Desbloquea el ítem
+
+Abre la Papelera, selecciona el ítem rebelde y pulsa <Kbd>⌘</Kbd> <Kbd>I</Kbd>. Desmarca **Bloqueado**, cierra la ventana y vuelve a vaciar la Papelera. Si en **Compartir y permisos**, abajo del todo, solo tienes acceso de «Solo lectura», haz clic en el candado, introduce tu contraseña y date permiso de **Lectura y escritura**.
+
+## 3. Cierra la app que usa el archivo
+
+«El ítem está en uso» significa que una app aún tiene el archivo abierto: a menudo un reproductor de vídeo, un visor de PDF o una app de sincronización en la nube. Ciérrala con <Kbd>⌘</Kbd> <Kbd>Q</Kbd>. ¿No sabes cuál es? Abre Terminal y ejecuta `lsof` seguido de la ruta del archivo para ver qué proceso lo retiene.
+
+## 4. Reinicia (o arranca en modo seguro)
+
+Al reiniciar se cierran todas las apps y procesos en segundo plano. Vacía la Papelera nada más iniciar sesión. Si aun así falla, arranca en modo seguro, que solo carga el software esencial, vacía la Papelera allí y reinicia con normalidad.
+
+## 5. Vacía la Papelera de un disco externo
+
+Los archivos que borras de una memoria USB, una tarjeta SD o un disco externo van a una carpeta de Papelera oculta en ese disco, no en tu Mac. Conecta el disco y vacía la Papelera mientras está montado. Si lo expulsas antes, los archivos (y el espacio que ocupan) se quedan en el disco.
+
+## 6. Ejecuta Primera ayuda en Utilidad de Discos
+
+Los errores del sistema de archivos pueden bloquear el borrado. Abre **Utilidad de Discos**, selecciona el volumen de arranque y haz clic en **Primera ayuda**; después vuelve a intentarlo. Haz lo mismo con el disco externo si los archivos atascados venían de él.
+
+<DownloadCTA />
+
+## 7. Último recurso: vaciar la Papelera con Terminal
+
+<Callout type="warning">
+Esto borra todo lo que hay en la Papelera al instante, sin confirmación y sin deshacer. Revisa antes lo que contiene y escribe el comando exactamente como aparece.
+</Callout>
+
+```bash
+rm -rf ~/.Trash/*
+```
+
+Si Terminal responde «Operation not permitted», dale acceso en **Ajustes del Sistema → Privacidad y seguridad → Acceso total al disco** y quítaselo al terminar. Evita `sudo` aquí: no lo necesitas para tu propia Papelera, y una errata con él puede dañar macOS.
+
+## Archivos que no puedes (ni debes) borrar
+
+- **Archivos del sistema** protegidos por la Protección de la Integridad del Sistema: no se pueden borrar, y no se deben. Si alguno acabó en la Papelera, usa **Devolver**.
+- **Copias de Time Machine:** no se eliminan desde la Papelera. Borra las copias antiguas desde el disco de Time Machine en el Finder o con `tmutil delete`.
+
+## Libera espacio sin llenar la Papelera
+
+La Papelera suele llenarse porque la limpieza se hace a mano, carpeta a carpeta. Un análisis gratuito con [MacDiskCleaner](/free-mac-cleaner) encuentra cachés, instaladores viejos, duplicados y archivos grandes con su tamaño, mueve lo que elijas a la Papelera y la vacías una sola vez. Para los atajos de cada día y el vaciado automático, mira [cómo vaciar la Papelera en Mac](/blog/empty-trash-mac-shortcut).

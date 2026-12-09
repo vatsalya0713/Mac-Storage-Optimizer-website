@@ -1,0 +1,68 @@
+---
+title: "Papierkorb lässt sich auf dem Mac nicht leeren? So erzwingst du es (7 Lösungen)"
+description: "Mac-Papierkorb lässt sich nicht leeren? Leeren erzwingen: Schutz entfernen, App beenden, Papierkorb externer Laufwerke leeren oder Terminal nutzen."
+date: "2026-12-09"
+keywords: ["papierkorb lässt sich nicht leeren mac", "papierkorb leeren erzwingen mac", "mac papierkorb leeren geht nicht", "objekt wird verwendet papierkorb mac", "papierkorb leeren terminal mac", "papierkorb voll nach leeren mac"]
+tldr: "Um das Leeren des Papierkorbs auf dem Mac zu erzwingen, halte beim Befehl „Papierkorb entleeren“ die Wahltaste gedrückt (oder drücke Wahl-Umschalt-Befehl-Rückschritt). Klappt es dann nicht, entferne den Schutz (Befehl-I, „Geschützt“ deaktivieren), beende die App, die die Datei nutzt, starte neu, schließe das externe Laufwerk wieder an oder führe im Festplattendienstprogramm „Erste Hilfe“ aus. Der Terminal-Befehl rm ist der letzte Ausweg."
+related: ["empty-trash-mac-shortcut", "how-to-delete-files-mac-wont-delete", "mac-delete-keyboard-shortcuts"]
+faq:
+  - q: "Wie erzwinge ich das Leeren des Papierkorbs auf dem Mac?"
+    a: "Auf den Schreibtisch klicken, damit der Finder aktiv ist, die Wahltaste halten und Finder → Papierkorb entleeren wählen – oder Wahl-Umschalt-Befehl-Rückschritt drücken. Das überspringt die Rückfrage und die meisten Warnungen zu geschützten Objekten."
+  - q: "Warum meldet der Mac, dass ein Objekt im Papierkorb verwendet wird?"
+    a: "Eine App hat die Datei noch geöffnet. Beende die App (oder den Prozess, den lsof im Terminal anzeigt) und leere den Papierkorb erneut. Ein Neustart schließt alles."
+  - q: "Warum ist der Papierkorb nach dem Leeren noch voll?"
+    a: "Von einem externen Laufwerk oder USB-Stick gelöschte Dateien liegen in einem versteckten Papierkorb auf diesem Laufwerk. Schließe es an und leere den Papierkorb, solange es verbunden ist."
+  - q: "Ist das Leeren per Terminal sicher?"
+    a: "Nur wenn alles im Papierkorb wirklich weg darf: rm löscht sofort, ohne Rückfrage und ohne Rückgängig. Füge kein sudo hinzu und ändere den Pfad nicht, wenn du nicht genau weißt, was das bewirkt."
+  - q: "Kann ich Dateien nach dem Leeren wiederherstellen?"
+    a: "Nicht aus dem Papierkorb. Stelle sie aus einem Time-Machine- oder anderen Backup wieder her, falls vorhanden."
+---
+
+Normalerweise leert <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> den Papierkorb in einer Sekunde. Klappt das nicht, zeigt macOS Meldungen wie „Der Vorgang kann nicht abgeschlossen werden, da das Objekt verwendet wird“ oder „geschützt ist“ – oder der Papierkorb bleibt einfach voll. Geh diese Lösungen der Reihe nach durch: Die ersten helfen in den meisten Fällen.
+
+## 1. Beim Leeren die Wahltaste halten
+
+Klicke auf den Schreibtisch, damit der **Finder** aktiv ist, halte <Kbd>⌥</Kbd> gedrückt und wähle **Finder → Papierkorb entleeren** – oder drücke <Kbd>⌥</Kbd> <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>. Das überspringt die Rückfrage und Warnungen zu geschützten Objekten.
+
+## 2. Schutz entfernen
+
+Öffne den Papierkorb, wähle das hartnäckige Objekt aus und drücke <Kbd>⌘</Kbd> <Kbd>I</Kbd>. Deaktiviere **Geschützt**, schließe das Fenster und leere den Papierkorb erneut. Zeigt **Teilen & Zugriffsrechte** unten nur „Nur Lesen“ für dich, klicke auf das Schloss, gib dein Passwort ein und gib dir **Lesen & Schreiben**.
+
+## 3. Die App beenden, die die Datei nutzt
+
+„Objekt wird verwendet“ heißt: Eine App hat die Datei noch geöffnet – oft ein Videoplayer, ein PDF-Viewer oder eine Cloud-Sync-App. Beende sie mit <Kbd>⌘</Kbd> <Kbd>Q</Kbd>. Du weißt nicht, welche? Öffne das Terminal und führe `lsof` mit dem Pfad der Datei aus, um den Prozess zu sehen, der sie festhält.
+
+## 4. Neu starten (oder im sicheren Modus starten)
+
+Ein Neustart beendet alle Apps und Hintergrundprozesse. Leere den Papierkorb direkt nach der Anmeldung. Klappt es immer noch nicht, starte im sicheren Modus, der nur die nötigste Software lädt, leere dort den Papierkorb und starte danach normal neu.
+
+## 5. Papierkorb eines externen Laufwerks leeren
+
+Dateien, die du von einem USB-Stick, einer SD-Karte oder einer externen Festplatte löschst, landen in einem versteckten Papierkorb-Ordner auf diesem Laufwerk, nicht auf dem Mac. Schließe das Laufwerk an und leere den Papierkorb, solange es verbunden ist. Wirfst du es vorher aus, bleiben die Dateien (und der belegte Platz) auf dem Laufwerk.
+
+## 6. Erste Hilfe im Festplattendienstprogramm
+
+Fehler im Dateisystem können das Löschen blockieren. Öffne das **Festplattendienstprogramm**, wähle dein Startvolume und klicke auf **Erste Hilfe**; versuche es danach erneut. Mach dasselbe mit dem externen Laufwerk, falls die hängenden Dateien von dort stammen.
+
+<DownloadCTA />
+
+## 7. Letzter Ausweg: Papierkorb per Terminal leeren
+
+<Callout type="warning">
+Das löscht alles im Papierkorb sofort, ohne Rückfrage und ohne Rückgängig. Prüfe vorher, was im Papierkorb liegt, und tippe den Befehl genau so ein.
+</Callout>
+
+```bash
+rm -rf ~/.Trash/*
+```
+
+Meldet das Terminal „Operation not permitted“, gib ihm unter **Systemeinstellungen → Datenschutz & Sicherheit → Festplattenvollzugriff** den Zugriff und entziehe ihn danach wieder. Verzichte hier auf `sudo`: Für deinen eigenen Papierkorb brauchst du es nicht, und ein Tippfehler damit kann macOS beschädigen.
+
+## Dateien, die du nicht löschen kannst (und solltest)
+
+- **Systemdateien**, die der Systemintegritätsschutz (SIP) schützt, lassen sich nicht löschen – und sollten es auch nicht. Ist eine im Papierkorb gelandet, nutze **Zurücklegen**.
+- **Time-Machine-Backups** lassen sich nicht über den Papierkorb entfernen. Lösche alte Backups auf dem Time-Machine-Laufwerk im Finder oder mit `tmutil delete`.
+
+## Speicher freigeben, ohne den Papierkorb zu füllen
+
+Der Papierkorb füllt sich oft, weil man von Hand aufräumt, Ordner für Ordner. Ein kostenloser Scan mit [MacDiskCleaner](/free-mac-cleaner) findet Caches, alte Installer, Duplikate und große Dateien samt Größe, verschiebt deine Auswahl in den Papierkorb, und du leerst ihn einmal. Für die alltäglichen Kürzel und das automatische Leeren siehe [Papierkorb leeren auf dem Mac](/blog/empty-trash-mac-shortcut).

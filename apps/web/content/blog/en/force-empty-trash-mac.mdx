@@ -1,0 +1,68 @@
+---
+title: "Can’t Empty Trash on Mac? How to Force Empty It (7 Fixes)"
+description: "Trash won’t empty on your Mac? Force empty it: unlock items, quit the app using a file, empty an external drive’s Trash or use Terminal safely."
+date: "2026-12-09"
+keywords: ["force empty trash mac", "can't empty trash mac", "trash won't empty mac", "item is in use trash mac", "how to force empty trash on mac", "empty trash terminal mac", "trash not emptying mac"]
+tldr: "To force empty the Trash on a Mac, hold Option while choosing Empty Trash (or press Option-Shift-Command-Delete). If it still fails, unlock the item (Command-I, untick Locked), quit the app that is using it, restart, reconnect the external drive the file came from, or run First Aid in Disk Utility. Terminal’s rm command is the last resort."
+related: ["empty-trash-mac-shortcut", "how-to-delete-files-mac-wont-delete", "mac-delete-keyboard-shortcuts"]
+faq:
+  - q: "How do I force empty the Trash on a Mac?"
+    a: "Click the desktop so Finder is active, hold Option and choose Finder → Empty Trash, or press Option-Shift-Command-Delete. This skips the confirmation and most warnings about locked items."
+  - q: "Why does my Mac say an item in the Trash is in use?"
+    a: "An app still has the file open. Quit the app (or the process shown by lsof in Terminal) and empty the Trash again. A restart closes everything."
+  - q: "Why is the Trash still full after emptying it?"
+    a: "Files deleted from an external drive or USB stick live in a hidden Trash on that drive. Connect the drive and empty the Trash again while it is mounted."
+  - q: "Is it safe to empty the Trash with Terminal?"
+    a: "Only if you are sure everything in the Trash can go: rm deletes instantly, with no confirmation and no undo. Never add sudo or change the path unless you know exactly what it does."
+  - q: "Can I recover files after emptying the Trash?"
+    a: "Not from the Trash itself. Restore them from a Time Machine or other backup if you have one."
+---
+
+Normally <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> empties the Trash in a second. When it doesn’t, macOS shows a message such as “The operation can’t be completed because the item is in use” or “is locked”, or the Trash simply stays full. Work through these fixes in order: the first ones solve most cases.
+
+## 1. Hold Option while emptying
+
+Click the desktop so **Finder** is active, then hold <Kbd>⌥</Kbd> and choose **Finder → Empty Trash**, or press <Kbd>⌥</Kbd> <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>. This skips the confirmation and pushes past warnings about locked items.
+
+## 2. Unlock the item
+
+Open the Trash, select the stubborn item and press <Kbd>⌘</Kbd> <Kbd>I</Kbd>. Untick **Locked**, close the window and empty the Trash again. If **Sharing & Permissions** at the bottom shows you only have “Read only” access, click the lock, enter your password and give yourself **Read & Write**.
+
+## 3. Quit the app that uses the file
+
+“Item is in use” means an app still has the file open, often a video player, a PDF viewer or a cloud sync app. Quit it with <Kbd>⌘</Kbd> <Kbd>Q</Kbd>. Not sure which app? Open Terminal and run `lsof` with the file’s path to see the process that holds it.
+
+## 4. Restart (or start in Safe Mode)
+
+A restart closes every app and background process. Empty the Trash right after you log back in. If that fails, start up in Safe Mode, which loads only essential software, empty the Trash there and restart normally.
+
+## 5. Empty an external drive’s Trash
+
+Files you delete from a USB stick, SD card or external drive go to a hidden Trash folder on that drive, not on your Mac. Connect the drive, then empty the Trash while it is mounted. Ejecting it first leaves the files (and the used space) on the drive.
+
+## 6. Run First Aid in Disk Utility
+
+Directory errors can block deletion. Open **Disk Utility**, select your startup volume and click **First Aid**, then try again. Do the same for an external drive if the stuck files came from it.
+
+<DownloadCTA />
+
+## 7. Last resort: empty the Trash with Terminal
+
+<Callout type="warning">
+This deletes everything in your Trash instantly, with no confirmation and no undo. Check what is in the Trash first, and type the command exactly as shown.
+</Callout>
+
+```bash
+rm -rf ~/.Trash/*
+```
+
+If Terminal says “Operation not permitted”, give it Full Disk Access in **System Settings → Privacy & Security → Full Disk Access**, then remove it again when you are done. Avoid `sudo` here: you do not need it for your own Trash, and a typo with it can damage macOS.
+
+## Files you can’t (and shouldn’t) delete
+
+- **System files** protected by System Integrity Protection cannot be deleted, and should not be. If one ended up in the Trash, use **Put Back**.
+- **Time Machine backups** can’t be removed through the Trash. Delete old backups from the Time Machine drive in Finder or with `tmutil delete`.
+
+## Free space without filling the Trash
+
+The Trash often fills up because cleanup is done by hand, one folder at a time. A free [MacDiskCleaner](/free-mac-cleaner) scan finds caches, old installers, duplicates and large files with their sizes, moves what you pick to the Trash, and you empty it once. For the everyday shortcuts and auto-empty setting, see [how to empty the Trash on Mac](/blog/empty-trash-mac-shortcut).

@@ -223,7 +223,7 @@ export const vsCleanMyMac: Localized<ComparisonCopy> = {
 
 export const vsOnyx: Localized<ComparisonCopy> = {
   en: {
-    metaTitle: 'MacDiskCleaner vs OnyX (2026): Which Free Mac Cleaner Is Right for You?',
+    metaTitle: 'OnyX Mac Cleaner vs MacDiskCleaner (2026): Which Free Tool Is Right for You?',
     metaDescription:
       'OnyX vs MacDiskCleaner: a free maintenance toolbox for advanced users vs a guided cleaner with duplicate and large-file finders and a free tier.',
     breadcrumb: 'vs. OnyX',

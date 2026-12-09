@@ -1,0 +1,68 @@
+---
+title: "Impossible de vider la Corbeille sur Mac ? Comment forcer le vidage (7 solutions)"
+description: "La Corbeille du Mac ne se vide pas ? Forcez-la : déverrouillez, quittez l’app qui utilise le fichier, videz celle d’un disque externe ou passez par Terminal."
+date: "2026-12-09"
+keywords: ["forcer vider corbeille mac", "impossible de vider la corbeille mac", "corbeille ne se vide pas mac", "élément en cours d’utilisation corbeille mac", "vider corbeille mac terminal", "comment forcer la corbeille à se vider mac"]
+tldr: "Pour forcer le vidage de la Corbeille sur Mac, maintenez Option en choisissant Vider la Corbeille (ou appuyez sur Option-Maj-Commande-Supprimer). Si cela échoue encore, déverrouillez l’élément (Commande-I, décochez Verrouillé), quittez l’app qui l’utilise, redémarrez, rebranchez le disque externe d’où venait le fichier ou lancez S.O.S. dans Utilitaire de disque. La commande rm du Terminal est le dernier recours."
+related: ["empty-trash-mac-shortcut", "how-to-delete-files-mac-wont-delete", "mac-delete-keyboard-shortcuts"]
+faq:
+  - q: "Comment forcer le vidage de la Corbeille sur Mac ?"
+    a: "Cliquez sur le bureau pour activer le Finder, maintenez Option et choisissez Finder → Vider la Corbeille, ou appuyez sur Option-Maj-Commande-Supprimer. La confirmation et la plupart des alertes sur les éléments verrouillés sont ignorées."
+  - q: "Pourquoi le Mac dit-il qu’un élément de la Corbeille est en cours d’utilisation ?"
+    a: "Une app a encore le fichier ouvert. Quittez cette app (ou le processus indiqué par lsof dans Terminal) et videz à nouveau la Corbeille. Un redémarrage ferme tout."
+  - q: "Pourquoi la Corbeille est-elle encore pleine après l’avoir vidée ?"
+    a: "Les fichiers supprimés d’un disque externe ou d’une clé USB restent dans une Corbeille cachée sur ce disque. Branchez-le et videz la Corbeille pendant qu’il est connecté."
+  - q: "Vider la Corbeille avec Terminal, est-ce sans risque ?"
+    a: "Seulement si tout ce qui est dans la Corbeille peut partir : rm supprime immédiatement, sans confirmation et sans annulation. N’ajoutez pas sudo et ne modifiez pas le chemin si vous ne savez pas exactement ce que cela fait."
+  - q: "Peut-on récupérer des fichiers après avoir vidé la Corbeille ?"
+    a: "Pas depuis la Corbeille. Restaurez-les depuis une sauvegarde Time Machine ou autre si vous en avez une."
+---
+
+D’habitude, <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> vide la Corbeille en une seconde. Quand ce n’est pas le cas, macOS affiche un message du type « L’opération ne peut pas être effectuée car l’élément est en cours d’utilisation » ou « est verrouillé », ou la Corbeille reste simplement pleine. Essayez ces solutions dans l’ordre : les premières règlent la plupart des cas.
+
+## 1. Maintenez Option en vidant
+
+Cliquez sur le bureau pour que le **Finder** soit actif, maintenez <Kbd>⌥</Kbd> et choisissez **Finder → Vider la Corbeille**, ou appuyez sur <Kbd>⌥</Kbd> <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>. La confirmation et les alertes sur les éléments verrouillés sont ignorées.
+
+## 2. Déverrouillez l’élément
+
+Ouvrez la Corbeille, sélectionnez l’élément récalcitrant et appuyez sur <Kbd>⌘</Kbd> <Kbd>I</Kbd>. Décochez **Verrouillé**, fermez la fenêtre et videz à nouveau la Corbeille. Si **Partage et permissions**, tout en bas, indique que vous n’avez que « Lecture seule », cliquez sur le cadenas, saisissez votre mot de passe et accordez-vous **Lecture et écriture**.
+
+## 3. Quittez l’app qui utilise le fichier
+
+« En cours d’utilisation » signifie qu’une app a encore le fichier ouvert : souvent un lecteur vidéo, une visionneuse PDF ou une app de synchronisation cloud. Quittez-la avec <Kbd>⌘</Kbd> <Kbd>Q</Kbd>. Vous ne savez pas laquelle ? Ouvrez Terminal et lancez `lsof` suivi du chemin du fichier pour voir le processus qui le retient.
+
+## 4. Redémarrez (ou démarrez en mode sans échec)
+
+Un redémarrage ferme toutes les apps et tous les processus en arrière-plan. Videz la Corbeille juste après vous être reconnecté. Si cela échoue encore, démarrez en mode sans échec, qui ne charge que l’essentiel, videz la Corbeille et redémarrez normalement.
+
+## 5. Videz la Corbeille d’un disque externe
+
+Les fichiers supprimés d’une clé USB, d’une carte SD ou d’un disque externe vont dans un dossier Corbeille caché sur ce disque, pas sur votre Mac. Branchez le disque et videz la Corbeille pendant qu’il est connecté. Si vous l’éjectez avant, les fichiers (et l’espace qu’ils occupent) restent sur le disque.
+
+## 6. Lancez S.O.S. dans Utilitaire de disque
+
+Des erreurs du système de fichiers peuvent bloquer la suppression. Ouvrez **Utilitaire de disque**, sélectionnez le volume de démarrage et cliquez sur **S.O.S.**, puis réessayez. Faites de même pour le disque externe si les fichiers bloqués en viennent.
+
+<DownloadCTA />
+
+## 7. Dernier recours : vider la Corbeille avec Terminal
+
+<Callout type="warning">
+Cette commande supprime immédiatement tout le contenu de la Corbeille, sans confirmation et sans annulation. Vérifiez d’abord ce qu’elle contient et tapez la commande exactement comme indiqué.
+</Callout>
+
+```bash
+rm -rf ~/.Trash/*
+```
+
+Si Terminal répond « Operation not permitted », donnez-lui l’accès dans **Réglages Système → Confidentialité et sécurité → Accès complet au disque**, puis retirez-le une fois terminé. Évitez `sudo` ici : il n’est pas nécessaire pour votre propre Corbeille, et une faute de frappe avec lui peut endommager macOS.
+
+## Les fichiers qu’on ne peut (ni ne doit) pas supprimer
+
+- **Les fichiers système** protégés par la protection de l’intégrité du système (SIP) ne peuvent pas être supprimés, et ne doivent pas l’être. Si l’un d’eux s’est retrouvé dans la Corbeille, utilisez **Remettre**.
+- **Les sauvegardes Time Machine** ne se suppriment pas via la Corbeille. Effacez les anciennes sauvegardes sur le disque Time Machine depuis le Finder ou avec `tmutil delete`.
+
+## Libérer de l’espace sans remplir la Corbeille
+
+La Corbeille se remplit souvent parce qu’on nettoie à la main, dossier par dossier. Une analyse gratuite avec [MacDiskCleaner](/free-mac-cleaner) trouve les caches, anciens installeurs, doublons et gros fichiers avec leur taille, place votre sélection dans la Corbeille, et vous la videz une seule fois. Pour les raccourcis du quotidien et le vidage automatique, voyez [comment vider la Corbeille sur Mac](/blog/empty-trash-mac-shortcut).

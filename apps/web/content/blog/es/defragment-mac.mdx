@@ -1,0 +1,54 @@
+---
+title: "¿Hay que desfragmentar el disco duro del Mac? (No, y te explicamos por qué)"
+description: "¿Desfragmentar un Mac? No con SSD ni APFS. Por qué macOS no tiene desfragmentador y qué acelera de verdad un disco lento o lleno."
+date: "2026-12-09"
+keywords: ["desfragmentar disco duro mac", "desfragmentar mac", "cómo desfragmentar un mac", "el mac necesita desfragmentar", "desfragmentar ssd mac", "acelerar disco mac", "optimizar disco mac"]
+tldr: "No, no hace falta desfragmentar un Mac. Todos los Mac con SSD usan APFS y nunca deben desfragmentarse, y en los discos duros HFS+ antiguos macOS ya desfragmenta automáticamente los archivos pequeños. Por eso Utilidad de Discos no tiene desfragmentador. Para acelerar un Mac lento, deja libre al menos un 10–15 % del disco, ejecuta Primera ayuda y quita ítems de inicio y archivos grandes que no uses."
+related: ["mac-running-out-of-storage-fix-guide", "how-to-clean-up-mac-hard-drive", "disk-cleanup-mac"]
+faq:
+  - q: "¿Hay que desfragmentar un Mac?"
+    a: "No. Los Mac con SSD nunca deben desfragmentarse, y en los discos duros antiguos macOS desfragmenta los archivos pequeños automáticamente. Por eso Apple no incluye ninguna herramienta de desfragmentación."
+  - q: "¿Utilidad de Discos tiene un desfragmentador?"
+    a: "No. Primera ayuda comprueba y repara el sistema de archivos, pero no desfragmenta. La opción Reparar permisos del disco también desapareció con OS X El Capitan."
+  - q: "¿Desfragmentar puede dañar un SSD?"
+    a: "Lo desgasta con escrituras innecesarias y no aporta velocidad, porque un SSD lee todos sus bloques igual de rápido."
+  - q: "Entonces, ¿por qué va lento el disco de mi Mac?"
+    a: "Normalmente porque el disco está casi lleno, demasiadas apps se abren al iniciar sesión o Spotlight o Time Machine están trabajando en segundo plano. Liberar espacio soluciona la causa más habitual."
+  - q: "¿Cuánto espacio libre debe tener un Mac?"
+    a: "Al menos un 10–15 % del disco, y a ser posible 20 GB o más, para que macOS tenga sitio para la memoria virtual, las actualizaciones y las instantáneas."
+---
+
+En los PC con Windows y disco duro mecánico, desfragmentar era una tarea habitual. En un Mac no lo es, y no hay ningún botón de desfragmentar en macOS. Te contamos por qué y qué hacer en su lugar cuando tu Mac va lento.
+
+## Respuesta corta: no desfragmentes un Mac
+
+| Tu Mac tiene… | ¿Desfragmentar? | Por qué |
+|---|---|---|
+| Un SSD (todos los Mac con Apple silicon y la mayoría de los Mac Intel desde 2016) | **Nunca** | Un SSD lee todos los bloques igual de rápido; desfragmentar solo lo desgasta |
+| Un Fusion Drive | No | macOS decide por sí mismo qué datos van en la parte rápida |
+| Un disco duro antiguo (HFS+) | Casi nunca | macOS desfragmenta los archivos pequeños automáticamente al abrirlos |
+
+Para comprobarlo, abre **menú Apple → Acerca de este Mac → Más información → Almacenamiento**, o **Información del Sistema → Almacenamiento**, donde aparece el tipo de unidad.
+
+## Por qué un SSD no lo necesita
+
+La fragmentación importa en los discos mecánicos porque el cabezal tiene que desplazarse entre los trozos dispersos de un archivo. Un SSD no tiene piezas móviles: un archivo fragmentado se abre igual de rápido que uno contiguo. Desfragmentar reescribe gigas de datos para nada y consume parte de los ciclos de escritura limitados del SSD. APFS, el sistema de archivos de todos los Mac modernos, está diseñado teniendo esto en cuenta.
+
+## Lo que ya hacen los Mac antiguos
+
+Desde Mac OS X 10.3, macOS desfragmenta automáticamente los archivos pequeños (de menos de 20 MB) en los discos HFS+ al abrirlos, y guarda los archivos más usados en una zona rápida del disco. Existen apps de desfragmentación de terceros para HFS+, pero la mejora rara vez se nota.
+
+<DownloadCTA />
+
+## Lo que de verdad acelera un disco lento
+
+1. **Libera espacio.** Un disco casi lleno es la causa más común de que un Mac vaya lento: macOS necesita sitio para la memoria virtual, las cachés y las actualizaciones. Intenta mantener libre al menos un 10–15 %.
+2. **Ejecuta Primera ayuda.** Abre **Utilidad de Discos**, selecciona el volumen de arranque y haz clic en **Primera ayuda** para reparar errores del sistema de archivos.
+3. **Reduce los ítems de inicio.** En **Ajustes del Sistema → General → Ítems de inicio y extensiones**, desactiva las apps que no necesitas al arrancar.
+4. **Revisa el Monitor de Actividad.** Ordena por **% CPU** y **Memoria** para ver qué apps trabajan sin parar en segundo plano.
+5. **Deja que termine la indexación.** Tras una actualización grande, Spotlight y Fotos pueden mantener ocupado el disco unas horas.
+6. **Reinicia de vez en cuando.** Se liberan archivos temporales y memoria acumulados tras semanas encendido.
+
+## Descubre qué llena el disco
+
+Lo más rápido suele ser recuperar espacio. [MacDiskCleaner](/free-mac-cleaner) es un limpiador de disco gratuito para Mac que busca cachés, instaladores viejos, duplicados y archivos grandes, y muestra su tamaño antes de borrar nada; todo lo que limpias va primero a la Papelera. Si prefieres hacerlo a mano, sigue la [lista de 10 pasos para limpiar el disco del Mac](/blog/how-to-clean-up-mac-hard-drive) o aprende a [encontrar archivos grandes en Mac](/blog/find-delete-large-files-mac).

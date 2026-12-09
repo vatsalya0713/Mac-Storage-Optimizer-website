@@ -1,6 +1,6 @@
 {
   "meta": {
-    "homeTitle": "MacDiskCleaner — Speicherplatz freigeben & Junk-Dateien auf dem Mac entfernen",
+    "homeTitle": "MacDiskCleaner — Mac bereinigen & Speicherplatz freigeben",
     "homeDescription": "Der Speicher-Cleaner für macOS: Datenmüll entfernen, Duplikate finden, Apps rückstandslos löschen und Gigabytes freigeben. Kostenlos laden.",
     "siteName": "MacDiskCleaner"
   },
@@ -68,7 +68,7 @@
     "label": "So funktioniert's",
     "title": "Drei Schritte. Echte Ergebnisse.",
     "steps": [
-      { "num": "01", "title": "Herunterladen & installieren", "desc": "Ein schlanker 12-MB-Download. In den Programme-Ordner ziehen und in Sekunden startklar." },
+      { "num": "01", "title": "Herunterladen & installieren", "desc": "Ein schlanker 5-MB-Download. In den Programme-Ordner ziehen und in Sekunden startklar." },
       { "num": "02", "title": "Intelligenten Scan starten", "desc": "Ein Klick startet einen tiefgehenden, intelligenten Scan deines gesamten Macs – Datenmüll, Duplikate, große Dateien und mehr." },
       { "num": "03", "title": "Mit Vertrauen bereinigen", "desc": "Prüfe die Ergebnisse, wähle aus, was entfernt werden soll, und gewinne deinen Speicherplatz sicher zurück. Keine Überraschungen." }
     ]

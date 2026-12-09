@@ -1,0 +1,54 @@
+---
+title: "Faut-il défragmenter le disque dur d’un Mac ? (Non, et voici pourquoi)"
+description: "Défragmenter un Mac ? Pas avec un SSD ou APFS. Pourquoi macOS n’a pas de défragmenteur et ce qui accélère vraiment un disque lent ou plein."
+date: "2026-12-09"
+keywords: ["défragmenter mac", "défragmenter disque dur mac", "faut-il défragmenter un mac", "défragmenter ssd mac", "optimiser disque mac", "accélérer disque dur mac"]
+tldr: "Non, inutile de défragmenter un Mac. Tous les Mac équipés d’un SSD utilisent APFS et ne doivent jamais être défragmentés, et sur les anciens disques durs HFS+, macOS défragmente déjà automatiquement les petits fichiers. C’est pourquoi Utilitaire de disque n’a pas de défragmenteur. Pour accélérer un Mac lent, gardez au moins 10 à 15 % du disque libre, lancez S.O.S. et retirez les éléments d’ouverture et les gros fichiers inutiles."
+related: ["mac-running-out-of-storage-fix-guide", "how-to-clean-up-mac-hard-drive", "disk-cleanup-mac"]
+faq:
+  - q: "Faut-il défragmenter un Mac ?"
+    a: "Non. Les Mac avec SSD ne doivent jamais être défragmentés, et sur les anciens disques durs, macOS défragmente automatiquement les petits fichiers. Apple ne fournit donc aucun outil de défragmentation."
+  - q: "Utilitaire de disque a-t-il un défragmenteur ?"
+    a: "Non. S.O.S. vérifie et répare le système de fichiers, mais ne défragmente pas. L’option Réparer les autorisations a aussi disparu avec OS X El Capitan."
+  - q: "La défragmentation peut-elle abîmer un SSD ?"
+    a: "Elle l’use par des écritures inutiles sans apporter de vitesse, car un SSD lit tous ses blocs à la même vitesse."
+  - q: "Alors pourquoi le disque de mon Mac est-il lent ?"
+    a: "Le plus souvent parce qu’il est presque plein, que trop d’apps s’ouvrent à la connexion ou que Spotlight ou Time Machine travaillent en arrière-plan. Libérer de l’espace règle la cause la plus fréquente."
+  - q: "Combien d’espace libre faut-il garder sur un Mac ?"
+    a: "Au moins 10 à 15 % du disque, idéalement 20 Go ou plus, pour que macOS ait de la place pour la mémoire virtuelle, les mises à jour et les instantanés."
+---
+
+Sur les PC Windows à disque dur mécanique, la défragmentation était une corvée régulière. Sur Mac, non, et il n’existe aucun bouton de défragmentation dans macOS. Voici pourquoi, et quoi faire à la place quand votre Mac rame.
+
+## En bref : ne défragmentez pas un Mac
+
+| Votre Mac a… | Défragmenter ? | Pourquoi |
+|---|---|---|
+| Un SSD (tous les Mac Apple silicon et la plupart des Mac Intel depuis 2016) | **Jamais** | Un SSD lit tous les blocs à la même vitesse ; défragmenter ne fait que l’user |
+| Un Fusion Drive | Non | macOS gère lui-même les données placées sur la partie rapide |
+| Un ancien disque dur (HFS+) | Presque jamais | macOS défragmente automatiquement les petits fichiers à leur ouverture |
+
+Pour vérifier, ouvrez **menu Pomme → À propos de ce Mac → Plus d’infos → Stockage**, ou **Informations système → Stockage**, qui indique le type de disque.
+
+## Pourquoi un SSD n’en a pas besoin
+
+La fragmentation compte sur les disques mécaniques, car la tête de lecture doit se déplacer entre les morceaux dispersés d’un fichier. Un SSD n’a aucune pièce mobile : un fichier fragmenté s’ouvre aussi vite qu’un fichier contigu. Défragmenter réécrit des gigaoctets de données pour rien et consomme une partie des cycles d’écriture limités du SSD. APFS, le système de fichiers de tous les Mac récents, est conçu en conséquence.
+
+## Ce que font déjà les anciens Mac
+
+Depuis Mac OS X 10.3, macOS défragmente automatiquement les petits fichiers (moins de 20 Mo) sur les disques HFS+ à leur ouverture, et place les fichiers les plus utilisés dans une zone rapide du disque. Il existe des apps de défragmentation tierces pour HFS+, mais le gain est rarement perceptible.
+
+<DownloadCTA />
+
+## Ce qui accélère vraiment un disque lent
+
+1. **Libérez de l’espace.** Un disque presque plein est la cause la plus fréquente d’un Mac lent : macOS a besoin de place pour la mémoire virtuelle, les caches et les mises à jour. Gardez au moins 10 à 15 % libre.
+2. **Lancez S.O.S.** Ouvrez **Utilitaire de disque**, sélectionnez le volume de démarrage et cliquez sur **S.O.S.** pour réparer les erreurs du système de fichiers.
+3. **Réduisez les éléments d’ouverture.** Dans **Réglages Système → Général → Ouverture et extensions**, désactivez les apps inutiles au démarrage.
+4. **Consultez le Moniteur d’activité.** Triez par **% CPU** et **Mémoire** pour repérer les apps qui tournent à plein en arrière-plan.
+5. **Laissez l’indexation se terminer.** Après une grosse mise à jour, Spotlight et Photos peuvent occuper le disque quelques heures.
+6. **Redémarrez de temps en temps.** Cela libère les fichiers temporaires et la mémoire accumulés après des semaines d’allumage.
+
+## Trouver ce qui remplit le disque
+
+Le gain le plus rapide vient en général de l’espace libéré. [MacDiskCleaner](/free-mac-cleaner) est un nettoyeur Mac gratuit qui repère caches, anciens installeurs, doublons et gros fichiers, et affiche leur taille avant toute suppression ; tout ce que vous nettoyez passe d’abord par la Corbeille. Pour la méthode manuelle, suivez le [nettoyage du disque dur du Mac en 10 étapes](/blog/how-to-clean-up-mac-hard-drive) ou apprenez à [trouver les gros fichiers sur Mac](/blog/find-delete-large-files-mac).
