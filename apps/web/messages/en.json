@@ -176,7 +176,8 @@
     "contact": "Contact",
     "download": "Download",
     "guides": "Guides",
-    "systemData": "System Data"
+    "systemData": "System Data",
+    "macCleaner": "Mac Cleaner"
   },
   "downloadStarter": {
     "started": "Your download has started",

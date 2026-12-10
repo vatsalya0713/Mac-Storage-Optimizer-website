@@ -14,6 +14,7 @@ function languageAlternates(pathname: string, available: readonly string[] = rou
 // hreflang alternates pointing at its siblings.
 const TRANSLATED_PAGES: { path: string; priority: number; changeFrequency: 'weekly' | 'monthly' | 'yearly' }[] = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },
+  { path: '/mac-cleaner', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/free-mac-cleaner', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/downloads', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/pricing', priority: 0.9, changeFrequency: 'monthly' },

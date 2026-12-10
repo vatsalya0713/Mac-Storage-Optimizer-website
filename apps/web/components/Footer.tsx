@@ -19,6 +19,7 @@ export function Footer() {
             <Link href={{ pathname: "/", hash: "features" }} className="hover:text-[#1D1D1F] transition-colors">{tNav("features")}</Link>
             <Link href="/pricing" className="hover:text-[#1D1D1F] transition-colors">{tNav("pricing")}</Link>
             <Link href="/downloads" className="hover:text-[#1D1D1F] transition-colors">{tLinks("download")}</Link>
+            <Link href="/mac-cleaner" className="hover:text-[#1D1D1F] transition-colors">{tLinks("macCleaner")}</Link>
             <Link href="/free-mac-cleaner" className="hover:text-[#1D1D1F] transition-colors">{tNav("freeMacCleaner")}</Link>
             <Link href="/blog" className="hover:text-[#1D1D1F] transition-colors">{tLinks("guides")}</Link>
             <Link href="/developers" className="hover:text-[#1D1D1F] transition-colors">{tLinks("developers")}</Link>

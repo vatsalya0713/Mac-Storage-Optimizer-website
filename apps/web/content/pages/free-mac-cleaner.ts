@@ -57,6 +57,7 @@ export const freeMacCleanerCopy: Localized<FreeMacCleanerCopy> = {
     compareTitle: 'Comparing free Mac cleaners?',
     compareLead: 'Honest, side-by-side comparisons with the tools people usually consider:',
     compareLinks: [
+      { href: '/mac-cleaner', label: 'How to choose the best Mac cleaner' },
       { href: '/blog/best-free-mac-cleaner-apps-2026', label: 'The best free Mac cleaners in 2026' },
       { href: '/vs/onyx', label: 'MacDiskCleaner vs OnyX' },
       { href: '/vs/cleanmymac', label: 'MacDiskCleaner vs CleanMyMac' },
@@ -105,6 +106,7 @@ export const freeMacCleanerCopy: Localized<FreeMacCleanerCopy> = {
     compareTitle: '¿Comparando limpiadores de Mac gratis?',
     compareLead: 'Comparativas honestas con las herramientas que la gente suele considerar:',
     compareLinks: [
+      { href: '/mac-cleaner', label: 'Cómo elegir el mejor limpiador para Mac' },
       { href: '/blog/best-free-mac-cleaner-apps-2026', label: 'Los mejores limpiadores de Mac gratis en 2026' },
       { href: '/vs/onyx', label: 'MacDiskCleaner vs OnyX' },
       { href: '/vs/cleanmymac', label: 'MacDiskCleaner vs CleanMyMac' },
@@ -153,6 +155,7 @@ export const freeMacCleanerCopy: Localized<FreeMacCleanerCopy> = {
     compareTitle: 'Kostenlose Mac Cleaner im Vergleich?',
     compareLead: 'Ehrliche Vergleiche mit den Tools, die meist in Frage kommen:',
     compareLinks: [
+      { href: '/mac-cleaner', label: 'So findest du den besten Mac Cleaner' },
       { href: '/blog/best-free-mac-cleaner-apps-2026', label: 'Die besten kostenlosen Mac Cleaner 2026' },
       { href: '/vs/onyx', label: 'MacDiskCleaner vs OnyX' },
       { href: '/vs/cleanmymac', label: 'MacDiskCleaner vs CleanMyMac' },
@@ -201,6 +204,7 @@ export const freeMacCleanerCopy: Localized<FreeMacCleanerCopy> = {
     compareTitle: 'Vous comparez les nettoyeurs Mac gratuits ?',
     compareLead: 'Des comparatifs honnêtes avec les outils que l’on envisage le plus souvent :',
     compareLinks: [
+      { href: '/mac-cleaner', label: 'Comment choisir le meilleur nettoyeur Mac' },
       { href: '/blog/best-free-mac-cleaner-apps-2026', label: 'Les meilleurs nettoyeurs Mac gratuits en 2026' },
       { href: '/vs/onyx', label: 'MacDiskCleaner vs OnyX' },
       { href: '/vs/cleanmymac', label: 'MacDiskCleaner vs CleanMyMac' },

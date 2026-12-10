@@ -8,7 +8,7 @@ import { PageHero } from './PageHero'
 import { FaqSection } from './FaqSection'
 import { DownloadCTA } from './DownloadCTA'
 
-function CellView({ value }: { value: Cell }) {
+export function CellView({ value }: { value: Cell }) {
   if (value === true) return <Check size={18} className="text-[#34C759] mx-auto" strokeWidth={2.5} aria-label="Yes" />
   if (value === false) return <X size={18} className="text-[#D1D1D6] mx-auto" strokeWidth={2.5} aria-label="No" />
   return <span className="text-[13px] text-[#1D1D1F] font-medium">{value}</span>

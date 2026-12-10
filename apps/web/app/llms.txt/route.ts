@@ -39,6 +39,7 @@ export async function GET() {
     `- [For developers](${SITE_URL}/developers): the Developer tab — safely clears Xcode DerivedData, node_modules, CocoaPods, Cargo, Gradle, Python environments and package caches, with project-aware safe/review labels.`,
     `- [Changelog](${SITE_URL}/changelog): release notes and version history; the app updates itself.`,
     `- [Safety & privacy](${SITE_URL}/security): Trash-first cleanup, protected paths, local-only scanning, published SHA-256 checksums.`,
+    `- [Mac Cleaner](${SITE_URL}/mac-cleaner): what a Mac cleaner does, how to choose a safe one, and how MacDiskCleaner compares with CleanMyMac, OnyX and DaisyDisk.`,
     `- [Free Mac Cleaner](${SITE_URL}/free-mac-cleaner): full detail on what's included in the free tier vs. Pro.`,
     `- [vs. CleanMyMac](${SITE_URL}/vs/cleanmymac): price model and feature comparison (CleanMyMac is mainly a yearly subscription; MacDiskCleaner is $12.99 once).`,
     `- [vs. OnyX](${SITE_URL}/vs/onyx): guided storage cleaner vs. free maintenance toolbox.`,
