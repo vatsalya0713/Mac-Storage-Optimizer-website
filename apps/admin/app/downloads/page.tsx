@@ -1,17 +1,27 @@
+import { Suspense } from 'react'
 import { getDownloadStats } from './actions'
+import { PaginatedSearch } from '@/components/PaginatedSearch'
 import { Download, Globe2 } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
+
+const PAGE_SIZE = 50 // keep in sync with DOWNLOADS_PAGE_SIZE in actions.ts
 
 function formatWhen(iso: string) {
   return new Date(iso).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })
 }
 
-export default async function DownloadsPage() {
+export default async function DownloadsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string; q?: string }>
+}) {
+  const { page: pageParam, q } = await searchParams
+  const page = Math.max(1, parseInt(pageParam || '1', 10) || 1)
   let stats: Awaited<ReturnType<typeof getDownloadStats>> | null = null
   let migrationMissing = false
   try {
-    stats = await getDownloadStats()
+    stats = await getDownloadStats(page, q)
   } catch (error) {
     migrationMissing = error instanceof Error && /download_logs|PGRST205|does not exist/i.test(error.message)
     if (!migrationMissing) throw error
@@ -56,14 +66,14 @@ export default async function DownloadsPage() {
         </div>
       </div>
 
-      {stats.topCountries.length > 0 && (
+      {stats.countries.length > 0 && (
         <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-6">
           <div className="flex items-center gap-2 mb-4">
             <Globe2 className="w-4 h-4 text-purple-400" />
-            <p className="text-sm font-medium text-gray-300">Top countries (last 5,000 logged)</p>
+            <p className="text-sm font-medium text-gray-300">Countries (all time · {stats.countries.length})</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {stats.topCountries.map(([country, count]) => (
+            {stats.countries.map(([country, count]) => (
               <span key={country} className="text-xs font-medium text-gray-300 bg-white/5 border border-white/10 rounded-full px-3 py-1.5">
                 {country} · {count}
               </span>
@@ -73,9 +83,19 @@ export default async function DownloadsPage() {
       )}
 
       <div className="bg-white/[0.03] border border-white/5 rounded-2xl overflow-hidden">
-        <div className="flex items-center gap-2 px-6 py-4 border-b border-white/5">
-          <Download className="w-4 h-4 text-purple-400" />
-          <p className="text-sm font-medium text-gray-300">Recent (last 100)</p>
+        <div className="px-6 py-4 border-b border-white/5 space-y-4">
+          <div className="flex items-center gap-2">
+            <Download className="w-4 h-4 text-purple-400" />
+            <p className="text-sm font-medium text-gray-300">All downloads</p>
+          </div>
+          <Suspense>
+            <PaginatedSearch
+              placeholder="Search source, version, country, city…"
+              total={stats.rowsTotal}
+              page={page}
+              pageSize={PAGE_SIZE}
+            />
+          </Suspense>
         </div>
         <table className="w-full text-sm">
           <thead>
@@ -87,7 +107,7 @@ export default async function DownloadsPage() {
             </tr>
           </thead>
           <tbody>
-            {stats.recent.map((row, i) => (
+            {stats.rows.map((row, i) => (
               <tr key={i} className="border-b border-white/5 last:border-0">
                 <td className="px-6 py-3 text-gray-300">{formatWhen(row.created_at)}</td>
                 <td className="px-6 py-3">
@@ -99,9 +119,9 @@ export default async function DownloadsPage() {
                 </td>
               </tr>
             ))}
-            {stats.recent.length === 0 && (
+            {stats.rows.length === 0 && (
               <tr>
-                <td colSpan={4} className="px-6 py-12 text-center text-gray-500">No downloads logged yet.</td>
+                <td colSpan={4} className="px-6 py-12 text-center text-gray-500">{q ? 'No downloads match this search.' : 'No downloads logged yet.'}</td>
               </tr>
             )}
           </tbody>
