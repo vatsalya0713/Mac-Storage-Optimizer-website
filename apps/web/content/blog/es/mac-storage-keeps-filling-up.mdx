@@ -1,0 +1,41 @@
+---
+title: "¿El almacenamiento del Mac se llena solo? 9 causas y cómo evitarlo"
+description: "Si el espacio libre del Mac no para de bajar, algo escribe archivos en segundo plano. Las causas habituales —instantáneas, iCloud, cachés, copias— y cómo solucionarlas."
+date: "2026-12-13"
+keywords: ["almacenamiento mac se llena solo", "espacio mac desaparece", "por qué mi mac está lleno", "datos del sistema crece mac", "mac se queda sin espacio sin motivo"]
+tldr: "Que el almacenamiento se llene solo suele deberse a instantáneas locales de Time Machine, Fotos o iCloud Drive descargando originales, cachés y registros que crecen, copias del iPhone, adjuntos de Mensajes y Mail, datos de Docker o Xcode o una descarga atascada. Compara la vista de Almacenamiento hoy y mañana para ver qué categoría crece y corrige esa fuente."
+related: ["startup-disk-almost-full-mac", "time-machine-local-snapshots", "how-to-clear-system-data-mac"]
+faq:
+  - q: "¿Por qué el almacenamiento del Mac se llena solo?"
+    a: "Algo crea archivos en segundo plano: casi siempre instantáneas locales de Time Machine, iCloud sincronizando originales, cachés, copias de dispositivos o herramientas como Docker."
+  - q: "¿Por qué crece Datos del sistema?"
+    a: "Incluye instantáneas, cachés, registros y copias. Crece cuando crecen ellos y baja cuando macOS los limpia o tú los quitas."
+  - q: "¿El intercambio o el archivo de reposo llenan el disco?"
+    a: "Un poco. macOS crea archivos de intercambio cuando falta memoria y una imagen de reposo del tamaño de la RAM. Los gestiona macOS y no se deben borrar."
+---
+
+Si el espacio libre baja aunque no guardes nada, algo está escribiendo archivos en segundo plano. Estos son los sospechosos habituales.
+
+## Averigua qué crece
+
+Anota los tamaños de **Ajustes del Sistema → General → Almacenamiento** y vuelve a mirar al día siguiente. La categoría que creció te dice dónde buscar. Un [analizador de disco](/disk-space-analyzer-mac) facilita comparar carpetas.
+
+## Las 9 causas habituales
+
+1. **Instantáneas locales de Time Machine**. Mira [instantáneas locales](/blog/time-machine-local-snapshots).
+2. **Fotos de iCloud** con **Descargar originales**: cada foto completa se guarda en el Mac. Cambia a **Optimizar almacenamiento del Mac** en los ajustes de Fotos.
+3. **iCloud Drive** descargando archivos: activa **Optimizar almacenamiento del Mac**.
+4. **Cachés y registros** de navegadores y apps. Mira [borrar la caché del Mac](/blog/clear-cache-mac).
+5. **Copias del iPhone y el iPad**. Mira [dónde se guardan las copias del iPhone](/blog/iphone-backups-location-mac).
+6. **Adjuntos de Mensajes y Mail**. Mira [adjuntos de Mensajes](/blog/delete-messages-attachments-mac).
+7. **Herramientas de desarrollo**: Docker, Xcode, node_modules. Mira [espacio de Docker](/blog/docker-disk-space-mac) y [caché de Xcode](/blog/clear-xcode-cache).
+8. **Descargas**: instaladores y vídeos olvidados.
+9. **Una descarga o sincronización atascada**: revisa apps con carpetas sincronizadas (nubes, editores de vídeo, juegos).
+
+<DownloadCTA />
+
+## Que no vuelva a pasar
+
+- Activa **Vaciar la Papelera automáticamente** en Almacenamiento.
+- Deja libres 20 GB o más para instantáneas y actualizaciones.
+- Haz un análisis al mes: [MacDiskCleaner](/mac-cleaner) muestra basura, archivos grandes, duplicados y restos de desarrollo en un lugar y envía a la Papelera lo que quites.

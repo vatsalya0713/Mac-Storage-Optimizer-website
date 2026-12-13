@@ -1,0 +1,44 @@
+---
+title: "Peut-on supprimer Library/Caches sur Mac sans risque ?"
+description: "La plupart des fichiers de ~/Library/Caches peuvent être supprimés car les apps les reconstruisent. Ce qui est sûr, ce qu’il faut éviter et comment vider les caches correctement."
+date: "2026-12-13"
+keywords: ["supprimer library caches mac sans risque", "supprimer library caches mac", "supprimer dossier caches mac", "vider caches mac", "~/library/caches"]
+tldr: "Oui, le contenu de votre dossier de caches (~/Library/Caches) peut en général être supprimé : les apps le reconstruisent au besoin. Quittez les apps d’abord, supprimez le contenu et non le dossier Caches, et ne touchez pas à /System/Library/Caches. Les apps peuvent démarrer un peu plus lentement la première fois."
+related: ["clear-cache-mac", "hidden-files-mac", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "Que se passe-t-il si je supprime ~/Library/Caches ?"
+    a: "Les apps recréent les caches nécessaires. Le premier lancement peut être plus lent et certaines apps retéléchargent vignettes ou aperçus."
+  - q: "Faut-il supprimer le dossier Caches lui-même ?"
+    a: "Non. Supprimez seulement son contenu. Certaines apps s’attendent à ce que le dossier existe."
+  - q: "Peut-on supprimer /Library/Caches et /System/Library/Caches ?"
+    a: "Ne touchez pas à /System/Library/Caches : macOS le protège. /Library/Caches est partagé entre utilisateurs ; ne supprimez que ce que vous reconnaissez, apps fermées."
+---
+
+`~/Library/Caches` est l’endroit où les apps gardent des données temporaires pour aller plus vite. Il peut atteindre plusieurs gigaoctets, c’est donc un dossier souvent nettoyé.
+
+## Réponse courte : généralement oui
+
+Les caches sont faits pour être reconstruits. Les supprimer n’efface ni documents, ni réglages, ni mots de passe.
+
+## Le vider en toute sécurité
+
+1. Quittez toutes les apps ouvertes.
+2. Dans le Finder, appuyez sur <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> et tapez `~/Library/Caches`.
+3. Sélectionnez **le contenu** (pas le dossier Caches), en commençant par le plus gros.
+4. Placez-le dans la Corbeille, redémarrez et videz la Corbeille quand tout fonctionne.
+
+## Ce qu’il faut éviter
+
+| Emplacement | Supprimer ? |
+|---|---|
+| Contenu de `~/Library/Caches` | Oui, apps fermées |
+| Le dossier `~/Library/Caches` lui-même | Non |
+| `/Library/Caches` | Seulement ce que vous reconnaissez |
+| `/System/Library/Caches` | Non — protégé par macOS |
+| `~/Library/Application Support` | Non — ce sont des données d’apps, pas du cache |
+
+<DownloadCTA />
+
+## Vider les caches avec des étiquettes
+
+[MacDiskCleaner](/mac-cleaner) liste les dossiers de cache par taille, indique ceux qui se reconstruisent, ignore les emplacements système protégés et place tout dans la Corbeille pour pouvoir annuler. Pour les caches du navigateur et plus, voir [vider le cache sur Mac](/blog/clear-cache-mac).

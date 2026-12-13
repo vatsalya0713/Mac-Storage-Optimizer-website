@@ -1,0 +1,53 @@
+---
+title: "Qu’est-ce que l’espace purgeable sur Mac et comment le libérer ?"
+description: "L’espace purgeable est du stockage que macOS peut libérer seul quand il en a besoin. Ce qu’il contient, pourquoi il ne disparaît pas tout de suite et comment le vider."
+date: "2026-12-13"
+keywords: ["espace purgeable mac", "qu’est-ce que l’espace purgeable mac", "supprimer espace purgeable mac", "stockage purgeable mac", "libérer espace purgeable mac"]
+tldr: "L’espace purgeable regroupe des données que macOS peut supprimer seul quand l’espace manque : fichiers iCloud également présents dans le nuage, instantanés locaux Time Machine et certains caches. En général, inutile d’y toucher : macOS le libère au besoin. Pour le vider maintenant, supprimez les instantanés avec tmutil, videz la Corbeille et activez Optimiser le stockage du Mac pour iCloud Drive."
+related: ["time-machine-local-snapshots", "how-to-clear-system-data-mac", "startup-disk-almost-full-mac"]
+faq:
+  - q: "L’espace purgeable est-il de l’espace libre ?"
+    a: "Presque. macOS le compte comme disponible car il peut le supprimer quand une app a besoin de place, mais il occupe le disque d’ici là."
+  - q: "Pourquoi l’espace purgeable ne disparaît-il pas ?"
+    a: "macOS ne purge que lorsqu’il a vraiment besoin d’espace. Si un installeur vérifie l’espace libre sans demander à macOS de purger, il peut indiquer un disque plein."
+  - q: "Peut-on supprimer les fichiers purgeables à la main ?"
+    a: "Pas directement : il n’existe pas de dossier purgeable. Supprimez ce qui le compose : instantanés locaux Time Machine, fichiers iCloud gardés sur le Mac et caches."
+---
+
+Dans **Réglages Système → Général → Stockage** (ou l’Utilitaire de disque), vous voyez peut-être une grande quantité **purgeable**. C’est de l’espace que macOS peut récupérer seul — mais pas forcément tout de suite.
+
+## Ce que contient l’espace purgeable
+
+- **Fichiers iCloud Drive** déjà dans le nuage, qui peuvent être retirés du Mac puis retéléchargés.
+- **Instantanés locaux Time Machine**, gardés environ 24 heures ou jusqu’à ce que l’espace manque.
+- **Caches** et autres données temporaires que macOS sait reconstruire.
+
+## Pourquoi il ne se libère pas tout de suite
+
+macOS ne purge que lorsqu’une app réclame de l’espace. La plupart du temps, c’est suffisant. Les soucis apparaissent quand un installeur vérifie l’espace sans déclencher de purge, ou quand vous copiez un gros fichier et que l’espace ne se libère pas assez vite.
+
+## Libérer l’espace purgeable maintenant
+
+**1. Supprimez les instantanés locaux Time Machine.** Dans Terminal :
+
+```
+tmutil listlocalsnapshots /
+```
+
+Puis supprimez-en un par sa date, par exemple :
+
+```
+sudo tmutil deletelocalsnapshots 2026-12-12-101530
+```
+
+Plus de détails dans [les instantanés locaux Time Machine](/blog/time-machine-local-snapshots).
+
+**2. Laissez iCloud retirer les copies locales.** Activez **Réglages Système → [votre nom] → iCloud → iCloud Drive → Optimiser le stockage du Mac**, ou faites un clic droit sur un gros fichier iCloud dans le Finder et choisissez **Supprimer le téléchargement**.
+
+**3. Videz la Corbeille.** Ce qui est dans la Corbeille n’est pas purgeable : il faut la vider.
+
+<DownloadCTA />
+
+## Libérez de l’espace réel, pas seulement purgeable
+
+L’espace purgeable revient de lui-même, mais pas les caches, anciens téléchargements, doublons et gros fichiers oubliés. Un [analyseur de disque](/disk-space-analyzer-mac) montre où part l’espace, et [MacDiskCleaner](/mac-cleaner) le libère en toute sécurité via la Corbeille.

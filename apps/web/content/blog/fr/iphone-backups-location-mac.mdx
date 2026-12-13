@@ -1,0 +1,51 @@
+---
+title: "Où sont stockées les sauvegardes d’iPhone sur Mac ? Trouver et supprimer les anciennes"
+description: "Les sauvegardes d’iPhone et d’iPad sur Mac sont dans ~/Library/Application Support/MobileSync/Backup. Voici comment les trouver, voir leur taille et supprimer les anciennes."
+date: "2026-12-13"
+keywords: ["emplacement sauvegarde iphone mac", "où sont les sauvegardes iphone sur mac", "supprimer sauvegarde iphone mac", "mobilesync backup mac", "anciennes sauvegardes iphone mac"]
+tldr: "Sur Mac, les sauvegardes d’iPhone et d’iPad se trouvent dans ~/Library/Application Support/MobileSync/Backup. Pour en supprimer une sans risque, passez par le Finder : sélectionnez l’appareil dans la barre latérale, cliquez sur Gérer les sauvegardes, choisissez l’ancienne et cliquez sur Supprimer la sauvegarde. Chacune peut peser plusieurs gigaoctets."
+related: ["startup-disk-almost-full-mac", "how-to-clear-system-data-mac", "mac-running-out-of-storage-fix-guide"]
+faq:
+  - q: "Où sont stockées les sauvegardes d’iPhone sur Mac ?"
+    a: "Dans ~/Library/Application Support/MobileSync/Backup. Chaque sauvegarde est un dossier dont le nom est un long identifiant."
+  - q: "Peut-on supprimer les anciennes sauvegardes d’iPhone ?"
+    a: "Oui, si elles ne servent plus : par exemple celles d’un téléphone vendu ou les anciennes d’un appareil qui sauvegarde désormais sur iCloud. Gardez au moins une sauvegarde récente de chaque appareil utilisé."
+  - q: "Pourquoi je ne peux pas ouvrir le dossier Backup ?"
+    a: "macOS le protège. Passez simplement par Finder → votre appareil → Gérer les sauvegardes, qui ne demande aucune autorisation supplémentaire."
+  - q: "Les sauvegardes d’iPhone comptent-elles dans les Données système ?"
+    a: "Souvent, oui. Les sauvegardes locales sont l’une des causes les plus fréquentes de Données système trop volumineuses."
+---
+
+Chaque sauvegarde d’un iPhone ou d’un iPad sur votre Mac enregistre une copie complète de l’appareil. Les anciennes s’oublient facilement et peuvent occuper des dizaines de gigaoctets.
+
+## Où sont stockées les sauvegardes
+
+```
+~/Library/Application Support/MobileSync/Backup/
+```
+
+Pour l’ouvrir, choisissez **Aller → Aller au dossier** dans le Finder (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) et collez le chemin. Chaque sauvegarde est un dossier au nom illisible : il est difficile de savoir à quel appareil il correspond, d’où l’intérêt de supprimer depuis la vue de l’appareil dans le Finder.
+
+## Supprimer les anciennes sauvegardes sans risque
+
+1. Branchez un iPhone ou un iPad (ou ouvrez le Finder si l’un est déjà configuré).
+2. Sélectionnez l’appareil dans la barre latérale du Finder.
+3. Cliquez sur **Gérer les sauvegardes**.
+4. Choisissez l’ancienne sauvegarde — la liste affiche le nom et la date — puis **Supprimer la sauvegarde**.
+
+Les sauvegardes chiffrées portent un cadenas. En supprimer une efface aussi les données Santé et Trousseau qu’elle contient : gardez donc la plus récente de chaque appareil utilisé.
+
+<DownloadCTA />
+
+## Combien de place prennent les sauvegardes ?
+
+Ouvrez **Réglages Système → Général → Stockage**. Les sauvegardes apparaissent sous **Fichiers iOS** (ou dans les **Données système** selon la version). Un [analyseur de disque](/disk-space-analyzer-mac) montre la taille exacte du dossier MobileSync.
+
+## Passer les sauvegardes sur iCloud
+
+Sur l’iPhone, ouvrez **Réglages → [votre nom] → iCloud → Sauvegarde iCloud** et activez-la. Une fois le téléphone sauvegardé sur iCloud, vous pouvez supprimer les copies locales du Mac.
+
+## À lire aussi
+
+- [Disque de démarrage presque plein ? 8 solutions](/blog/startup-disk-almost-full-mac)
+- [Supprimer les Données système sur Mac](/blog/how-to-clear-system-data-mac)

@@ -1,0 +1,44 @@
+---
+title: "Is It Safe to Delete Library/Caches on Mac?"
+description: "Most files in ~/Library/Caches are safe to delete because apps rebuild them. Here’s what is safe, what to avoid and how to clear caches properly."
+date: "2026-12-13"
+keywords: ["is it safe to delete library caches mac", "delete library caches mac", "~/library/caches safe to delete", "clear caches folder mac", "can i delete caches folder mac"]
+tldr: "Yes, the contents of your user cache folder (~/Library/Caches) are generally safe to delete: apps rebuild them as needed. Quit apps first, delete the contents rather than the Caches folder itself, and don’t touch /System/Library/Caches. Expect apps to start a little slower the first time and some sites to ask you to sign in again if you also clear browser data."
+related: ["clear-cache-mac", "hidden-files-mac", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "What happens if I delete ~/Library/Caches?"
+    a: "Apps recreate the caches they need. The first launch may be slower, and some apps redownload data such as thumbnails or previews."
+  - q: "Should I delete the Caches folder itself?"
+    a: "No. Delete the items inside it. Some apps expect the folder to exist."
+  - q: "Is it safe to delete /Library/Caches and /System/Library/Caches?"
+    a: "Leave /System/Library/Caches alone — it’s protected by macOS. /Library/Caches is shared by all users; clear only items you recognise, and only with apps quit."
+---
+
+`~/Library/Caches` is where apps keep temporary data to work faster. It can grow to several gigabytes, so it is a common thing to clean.
+
+## Short answer: usually yes
+
+Caches are designed to be rebuilt. Deleting them doesn’t remove your documents, settings or passwords.
+
+## How to clear it safely
+
+1. Quit all open apps.
+2. In Finder press <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> and type `~/Library/Caches`.
+3. Select the **items inside** (not the Caches folder itself) — start with the biggest.
+4. Move them to the Trash, restart your Mac, and empty the Trash once everything works.
+
+## What to avoid
+
+| Location | Delete? |
+|---|---|
+| Items inside `~/Library/Caches` | Yes, with apps quit |
+| The `~/Library/Caches` folder itself | No |
+| `/Library/Caches` | Only items you recognise |
+| `/System/Library/Caches` | No — protected by macOS |
+| `~/Library/Application Support` | No — that’s app data, not cache |
+
+<DownloadCTA />
+
+## Clear caches with labels
+
+[MacDiskCleaner](/mac-cleaner) lists cache folders by size, labels which are safe to rebuild, skips protected system locations and moves everything to the Trash so you can undo. For browser caches and other details, see [how to clear cache on a Mac](/blog/clear-cache-mac).

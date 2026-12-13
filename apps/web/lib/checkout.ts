@@ -1,5 +1,6 @@
 // Shared Dodo Payments checkout-session creation, used by the pricing-page
 // form (POST) and the desktop app's direct link (GET ?mid=...).
+import { familyPlanEnabled, type PlanId } from './plans'
 
 export const MACHINE_ID_PATTERN = /^[A-Za-z0-9-]{8,64}$/
 
@@ -10,11 +11,16 @@ export type CheckoutResult =
 export async function createCheckoutSession({
   origin,
   machineId,
+  plan = 'pro',
 }: {
   origin: string
   machineId?: string | null
+  plan?: PlanId
 }): Promise<CheckoutResult> {
-  const productId = process.env.DODO_PRODUCT_ID_PRO
+  if (plan === 'family' && !familyPlanEnabled()) {
+    return { ok: false, status: 400, error: 'Family plan is not available yet' }
+  }
+  const productId = plan === 'family' ? process.env.DODO_PRODUCT_ID_FAMILY : process.env.DODO_PRODUCT_ID_PRO
   const apiKey = process.env.DODO_PAYMENTS_API_KEY
   const environment = process.env.DODO_PAYMENTS_ENVIRONMENT === 'live_mode' ? 'live' : 'test'
   const baseUrl = environment === 'live' ? 'https://live.dodopayments.com' : 'https://test.dodopayments.com'
@@ -41,7 +47,9 @@ export async function createCheckoutSession({
   }
   // Rides along to the payment.succeeded webhook so the purchase can be
   // matched back to the Mac that started it (auto-activation).
-  if (validMachineId) body.metadata = { machine_id: validMachineId }
+  const metadata: Record<string, string> = { plan }
+  if (validMachineId) metadata.machine_id = validMachineId
+  body.metadata = metadata
 
   const response = await fetch(`${baseUrl}/checkouts`, {
     method: 'POST',

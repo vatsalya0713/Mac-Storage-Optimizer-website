@@ -1,0 +1,41 @@
+---
+title: "Ítems de inicio del Mac: cómo quitar apps que se abren al arrancar"
+description: "Demasiadas apps al arrancar ralentizan el Mac. Así ves y quitas los ítems de inicio, los elementos en segundo plano y los launch agents en macOS."
+date: "2026-12-13"
+keywords: ["ítems de inicio mac", "quitar apps al iniciar mac", "evitar que se abran apps al arrancar mac", "elementos de inicio mac", "launch agents mac"]
+tldr: "Abre Ajustes del Sistema → General → Ítems de inicio (Ítems de inicio y extensiones en versiones recientes). Quita apps de «Abrir al iniciar sesión» con el botón menos y desactiva las que no necesites en «Permitir en segundo plano». Los ayudantes sobrantes también pueden estar en ~/Library/LaunchAgents, /Library/LaunchAgents y /Library/LaunchDaemons."
+related: ["speed-up-mac", "uninstall-apps-completely-mac", "mac-storage-keeps-filling-up"]
+faq:
+  - q: "¿Cómo evito que se abran apps al arrancar el Mac?"
+    a: "Abre Ajustes del Sistema → General → Ítems de inicio, elige la app en «Abrir al iniciar sesión» y pulsa el botón menos. También puedes hacer clic derecho en su icono del Dock → Opciones y desmarcar «Abrir al iniciar sesión»."
+  - q: "¿Qué son los elementos en segundo plano?"
+    a: "Ayudantes que instalan las apps para funcionar en segundo plano, como actualizadores y herramientas de sincronización. Aparecen en «Permitir en segundo plano»."
+  - q: "¿Es seguro quitar ítems de inicio?"
+    a: "Sí. Solo deja de abrirse sola; la app sigue funcionando cuando la abres."
+---
+
+Cada app que arranca con el Mac usa memoria y CPU desde que inicias sesión. Recortar la lista es de lo más fácil para que el Mac vaya más ágil.
+
+## Quita ítems de inicio
+
+1. Abre **menú Apple → Ajustes del Sistema → General → Ítems de inicio** (**Ítems de inicio y extensiones** en macOS reciente).
+2. En **Abrir al iniciar sesión**, elige una app y pulsa **–**.
+3. En **Permitir en segundo plano**, desactiva los ayudantes que no necesites, por ejemplo actualizadores de apps que casi no usas.
+
+También puedes hacer clic derecho en una app del Dock y elegir **Opciones → Abrir al iniciar sesión**.
+
+## Revisa los launch agents
+
+Algunos ayudantes se instalan como launch agents. Mira en:
+
+- `~/Library/LaunchAgents`: tu cuenta
+- `/Library/LaunchAgents`: todos los usuarios
+- `/Library/LaunchDaemons`: servicios del sistema
+
+Quita un `.plist` solo si sabes que es de una app que ya borraste. Si dudas, déjalo.
+
+<DownloadCTA />
+
+## Todo en una lista
+
+El **Gestor de inicio** de MacDiskCleaner muestra las apps que se abren al iniciar sesión y quita las que elijas con un clic; los elementos en segundo plano siguen en Ajustes del Sistema. Para más formas de acelerar el Mac, lee [cómo acelerar un Mac](/blog/speed-up-mac).

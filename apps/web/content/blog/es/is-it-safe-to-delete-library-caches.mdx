@@ -1,0 +1,44 @@
+---
+title: "¿Es seguro borrar Library/Caches en el Mac?"
+description: "Casi todo lo que hay en ~/Library/Caches se puede borrar porque las apps lo regeneran. Qué es seguro, qué evitar y cómo limpiar las cachés bien."
+date: "2026-12-13"
+keywords: ["es seguro borrar library caches mac", "borrar library caches mac", "borrar carpeta caches mac", "limpiar caches mac", "~/library/caches"]
+tldr: "Sí, el contenido de tu carpeta de caché (~/Library/Caches) se puede borrar en general: las apps lo regeneran. Cierra las apps antes, borra el contenido y no la carpeta Caches, y no toques /System/Library/Caches. Las apps pueden tardar algo más la primera vez."
+related: ["clear-cache-mac", "hidden-files-mac", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "¿Qué pasa si borro ~/Library/Caches?"
+    a: "Las apps vuelven a crear lo que necesitan. La primera apertura puede ser más lenta y algunas apps vuelven a descargar miniaturas o vistas previas."
+  - q: "¿Debo borrar la carpeta Caches?"
+    a: "No. Borra lo que hay dentro. Algunas apps esperan que la carpeta exista."
+  - q: "¿Puedo borrar /Library/Caches y /System/Library/Caches?"
+    a: "No toques /System/Library/Caches: lo protege macOS. /Library/Caches es de todos los usuarios; quita solo lo que reconozcas y con las apps cerradas."
+---
+
+`~/Library/Caches` es donde las apps guardan datos temporales para ir más rápido. Puede llegar a varios gigas, así que es algo habitual de limpiar.
+
+## Respuesta corta: normalmente sí
+
+Las cachés están pensadas para regenerarse. Borrarlas no quita tus documentos, ajustes ni contraseñas.
+
+## Cómo limpiarla con seguridad
+
+1. Cierra todas las apps.
+2. En Finder pulsa <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> y escribe `~/Library/Caches`.
+3. Selecciona **lo que hay dentro** (no la carpeta Caches), empezando por lo más grande.
+4. Envíalo a la Papelera, reinicia y vacía la Papelera cuando todo funcione.
+
+## Qué evitar
+
+| Ubicación | ¿Borrar? |
+|---|---|
+| Contenido de `~/Library/Caches` | Sí, con las apps cerradas |
+| La carpeta `~/Library/Caches` | No |
+| `/Library/Caches` | Solo lo que reconozcas |
+| `/System/Library/Caches` | No, la protege macOS |
+| `~/Library/Application Support` | No, son datos de apps, no caché |
+
+<DownloadCTA />
+
+## Limpia las cachés con etiquetas
+
+[MacDiskCleaner](/mac-cleaner) lista las carpetas de caché por tamaño, marca cuáles se regeneran, se salta las ubicaciones protegidas y lo envía todo a la Papelera para que puedas deshacer. Para cachés del navegador y más, mira [cómo borrar la caché en el Mac](/blog/clear-cache-mac).

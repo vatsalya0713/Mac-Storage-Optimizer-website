@@ -1,0 +1,57 @@
+---
+title: "Xcode-Cache und DerivedData auf dem Mac löschen"
+description: "Xcode kann 50 GB und mehr belegen. Welche Xcode-Ordner du löschen kannst – DerivedData, alte Simulatoren, DeviceSupport und Archive – und wie es geht."
+date: "2026-12-13"
+keywords: ["xcode cache löschen", "deriveddata löschen", "xcode belegt viel speicher", "xcode simulatoren löschen", "ios devicesupport löschen", "clear xcode cache"]
+tldr: "Sicher leeren lassen sich DerivedData (~/Library/Developer/Xcode/DerivedData), ungenutzte Simulatoren (xcrun simctl delete unavailable), alte iOS-DeviceSupport-Ordner und Archive, die du nicht mehr brauchst. DerivedData wird beim nächsten Build neu erstellt. Lösche keine Archive, die du zum Lesen von Absturzberichten veröffentlichter Apps brauchst."
+related: ["how-to-clear-system-data-mac", "docker-disk-space-mac", "homebrew-cache-cleanup"]
+faq:
+  - q: "Kann ich DerivedData gefahrlos löschen?"
+    a: "Ja. Darin liegen Build-Produkte und Indizes. Xcode baut sie beim nächsten Build neu auf, der dann einmal länger dauert."
+  - q: "Wo liegt der Xcode-Cache?"
+    a: "Vor allem in ~/Library/Developer/Xcode (DerivedData, iOS DeviceSupport, Archives) und ~/Library/Developer/CoreSimulator (Simulatoren)."
+  - q: "Kann ich iOS DeviceSupport löschen?"
+    a: "Ja, für iOS-Versionen, auf denen du nicht mehr debuggst. Xcode lädt die Dateien neu, wenn du ein Gerät mit dieser Version anschließt."
+  - q: "Soll ich Xcode-Archive löschen?"
+    a: "Nur Archive von Builds, die du nicht mehr unterstützt. Archive enthalten die dSYM-Dateien zum Lesen von Absturzberichten veröffentlichter Apps."
+---
+
+Xcode gehört zu den größten Speicherfressern auf einem Entwickler-Mac. Das meiste davon ist Cache, der sich neu aufbauen lässt.
+
+## Die Ordner und ihr Inhalt
+
+| Ordner | Was es ist | Löschen? |
+|---|---|---|
+| `~/Library/Developer/Xcode/DerivedData` | Build-Produkte und Indizes | Ja – wird neu erstellt |
+| `~/Library/Developer/CoreSimulator/Devices` | Simulatoren und ihre Daten | Ungenutzte |
+| `~/Library/Developer/Xcode/iOS DeviceSupport` | Debug-Symbole je iOS-Version | Alte Versionen |
+| `~/Library/Developer/Xcode/Archives` | Archivierte Builds mit dSYMs | Nur nicht mehr unterstützte |
+| `~/Library/Caches/com.apple.dt.Xcode` | Xcodes eigener Cache | Ja |
+
+## DerivedData löschen
+
+Beende Xcode und gib im Terminal ein:
+
+```
+rm -rf ~/Library/Developer/Xcode/DerivedData/*
+```
+
+Oder in Xcode: **Einstellungen → Locations**, auf den Pfeil neben DerivedData klicken und den Ordner in den Papierkorb legen.
+
+## Ungenutzte Simulatoren entfernen
+
+```
+xcrun simctl delete unavailable
+```
+
+Das entfernt Simulatoren für nicht mehr installierte Laufzeiten. Ganze Laufzeiten entfernst du unter **Xcode → Einstellungen → Platforms**.
+
+<DownloadCTA />
+
+## Alte DeviceSupport-Ordner und Archive
+
+Öffne `~/Library/Developer/Xcode/iOS DeviceSupport` und lösche Ordner für iOS-Versionen, die du nicht mehr testest. Unter **Window → Organizer → Archives** löschst du Archive nicht mehr unterstützter Builds.
+
+## Mit Hinweisen aufräumen
+
+Der [Entwickler-Tab von MacDiskCleaner](/developers) findet DerivedData, Simulatoren, node_modules, Paket-Caches und mehr, markiert alles als **Sicher neu erstellbar** oder **Erst prüfen** und legt es in den Papierkorb. Siehe auch [Docker-Speicherplatz](/blog/docker-disk-space-mac) und [Homebrew-Cache aufräumen](/blog/homebrew-cache-cleanup).

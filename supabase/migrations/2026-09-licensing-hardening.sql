@@ -9,7 +9,8 @@ create index if not exists license_keys_claim_machine_idx on license_keys (claim
 create unique index if not exists license_keys_order_id_unique on license_keys (order_id) where order_id is not null;
 
 -- 3) one key = one Mac
-update license_keys set max_activations = 1 where max_activations > 1;
+-- (The one-time 2026-09 reset of old keys to 1 Mac is no longer run here:
+-- Family keys rightly allow 5 Macs, and re-running it would cut them to 1.)
 alter table license_keys alter column max_activations set default 1;
 
 -- 4) free-tier usage per Mac (stops resetting the 2 GB allowance by wiping local data)

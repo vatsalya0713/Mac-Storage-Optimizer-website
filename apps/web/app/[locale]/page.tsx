@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import { JsonLd } from '@/components/site/JsonLd'
 import HomeContent from './HomeContent'
+import { familyPlanEnabled } from '@/lib/plans'
 
 // Server wrapper so the home FAQ's structured data is emitted only here,
 // alongside the FAQ visitors actually see (it used to be injected site-wide
@@ -24,7 +25,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           })),
         }}
       />
-      <HomeContent />
+      <HomeContent familyEnabled={familyPlanEnabled()} />
     </>
   )
 }

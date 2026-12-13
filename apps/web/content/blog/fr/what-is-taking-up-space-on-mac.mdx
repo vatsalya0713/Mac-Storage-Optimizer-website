@@ -1,0 +1,63 @@
+---
+title: "Qu’est-ce qui prend de la place sur mon Mac ? La réponse en 2 minutes"
+description: "Voyez exactement ce qui remplit le stockage de votre Mac — apps, documents, Données système, caches, téléchargements, sauvegardes — et quels dossiers nettoyer d’abord, sans risque."
+date: "2026-12-14"
+keywords: ["qu'est-ce qui prend de la place sur mon mac", "stockage mac plein", "analyseur de stockage mac", "analyser disque mac", "voir ce qui prend de la place mac", "analyse stockage mac"]
+tldr: "Pour un aperçu, ouvrez Réglages Système ▸ Général ▸ Stockage. Pour la vraie réponse, utilisez un analyseur : l’écran Stockage de MacDiskCleaner montre l’espace par catégorie, et Space Lens dessine chaque dossier comme un bloc de la taille qu’il occupe. Suspects habituels : anciens téléchargements et installeurs, sauvegardes d’iPhone, données Xcode et de développement, caches d’apps, pièces jointes de Mail et Messages, et instantanés locaux Time Machine."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Comment voir ce qui prend de la place sur mon Mac ?"
+    a: "Réglages Système ▸ Général ▸ Stockage montre les catégories. Pour le détail par dossier, utilisez un analyseur comme Space Lens de MacDiskCleaner."
+  - q: "Pourquoi les Données système sont-elles si volumineuses ?"
+    a: "Elles incluent caches, journaux, instantanés locaux Time Machine, sauvegardes d’iPhone, machines virtuelles et fichiers de développement. Voir notre guide sur les Données système."
+  - q: "Quel analyseur de stockage gratuit pour Mac ?"
+    a: "Stockage et Space Lens de MacDiskCleaner sont gratuits ; DaisyDisk est une carte payante connue."
+  - q: "Est-il sûr de supprimer ce que trouve un analyseur ?"
+    a: "Supprimez seulement ce que vous reconnaissez. MacDiskCleaner indique ce qui est sûr, place tout dans la Corbeille d’abord et permet de récupérer depuis Supprimés récemment."
+---
+
+« Votre disque est presque plein. » Vous ouvrez les Réglages, voyez une grande barre *Données système* ou *Documents*… et ne savez toujours pas quoi supprimer. Voici comment savoir exactement ce qui prend de la place et ce qui peut partir sans risque.
+
+## Étape 1 : l’aperçu rapide de macOS
+
+Ouvrez **Réglages Système ▸ Général ▸ Stockage**. Une barre par catégorie et des recommandations. Mais elle ne dit pas *quel dossier* pose problème, et « Données système » reste une boîte noire.
+
+## Étape 2 : voir chaque dossier avec un analyseur
+
+![Écran Stockage de MacDiskCleaner avec l’espace par catégorie](/real-app-storage.png)
+
+
+Dans [MacDiskCleaner](/disk-space-analyzer-mac) :
+
+- **Stockage** montre le disque par catégorie — Applications, Documents, Téléchargements, Développeur, Mail, Photos et plus — avec leur taille ; un clic montre le contenu.
+- **Space Lens** dessine votre dossier de départ ou tout le disque en blocs de couleur. Le plus gros bloc est votre plus gros problème. Cliquez pour entrer, voir les dates de création et de dernière ouverture, et ouvrir dans le Finder.
+
+Les deux sont gratuits et ne touchent à rien tant que vous ne décidez pas.
+
+## Étape 3 : vérifier les suspects habituels
+
+| Quoi | Où | Taille typique |
+|---|---|---|
+| Anciens téléchargements et installeurs | ~/Downloads | 2–30 Go |
+| Sauvegardes iPhone et iPad | ~/Library/Application Support/MobileSync | 5–100 Go |
+| Données de développement (Xcode, node_modules) | ~/Library/Developer, projets | 10–100 Go |
+| Caches d’apps | ~/Library/Caches | 2–20 Go |
+| Pièces jointes Mail et Messages | ~/Library/Mail, ~/Library/Messages | 1–50 Go |
+| Instantanés locaux Time Machine | Données système | 5–100 Go |
+| Photos et fichiers en double | partout | variable |
+
+Guides : [sauvegardes iPhone](/blog/iphone-backups-location-mac), [cache Xcode](/blog/clear-xcode-cache), [pièces jointes Mail](/blog/mail-attachments-storage-mac), [instantanés locaux](/blog/time-machine-local-snapshots), [photos en double](/blog/duplicate-photos-mac).
+
+## Étape 4 : nettoyer d’abord ce qui est sûr
+
+Commencez par ce qui ne vous manquera jamais : caches, journaux, anciens installeurs et restes d’apps supprimées. L’écran **Nettoyage** de MacDiskCleaner les liste avec une raison pour chacun, et tout passe d’abord par la Corbeille. Ensuite, les [gros fichiers](/blog/find-delete-large-files-mac) et les doublons.
+
+## Étape 5 : éviter que ça se remplisse à nouveau
+
+- Activez le **Nettoyage auto** tous les 7 jours ou chaque mois : voir [nettoyer son Mac automatiquement](/blog/auto-clean-mac-automatically).
+- Activez l’alerte **disque de démarrage presque plein**.
+- Si l’espace continue de disparaître, lisez [pourquoi le stockage du Mac se remplit sans cesse](/blog/mac-storage-keeps-filling-up).
+
+## En bref
+
+macOS donne la catégorie, un analyseur donne le dossier. [Téléchargez MacDiskCleaner gratuitement](/downloads), ouvrez **Space Lens** et commencez par le plus gros bloc.

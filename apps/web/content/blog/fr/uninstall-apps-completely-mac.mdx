@@ -1,0 +1,47 @@
+---
+title: "Désinstaller complètement une app sur Mac (restes compris)"
+description: "Glisser une app dans la Corbeille laisse caches et réglages. Voici comment désinstaller complètement les apps Mac et supprimer les restes laissés dans la Bibliothèque."
+date: "2026-12-13"
+keywords: ["désinstaller complètement app mac", "comment désinstaller une app sur mac", "supprimer restes application mac", "supprimer fichiers de support mac", "désinstaller application mac bibliothèque"]
+tldr: "Quittez l’app, glissez-la d’Applications vers la Corbeille (ou utilisez son désinstalleur s’il existe), puis supprimez ses restes dans ~/Library : Application Support, Caches, Preferences, Containers, Group Containers, Logs et Saved Application State. Videz la Corbeille quand vous êtes sûr. Un désinstalleur pour Mac trouve ces restes pour vous."
+related: ["how-to-delete-files-mac-wont-delete", "mac-startup-items", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "Supprimer une app sur Mac efface-t-il tous ses fichiers ?"
+    a: "Non. Glisser l’app dans la Corbeille supprime le paquet, mais les fichiers créés dans votre dossier Bibliothèque restent jusqu’à ce que vous les supprimiez."
+  - q: "Où les apps Mac stockent-elles leurs fichiers ?"
+    a: "Surtout dans ~/Library/Application Support, Caches, Preferences, Containers, Group Containers, Logs et LaunchAgents, souvent dans un dossier au nom de l’app ou de son identifiant (par exemple com.societe.app)."
+  - q: "Pourquoi je ne peux pas supprimer une app ?"
+    a: "Elle est peut-être encore ouverte : quittez-la, y compris son icône de barre des menus. Les apps intégrées à macOS, comme Safari, ne peuvent pas être supprimées."
+---
+
+Glisser une app dans la Corbeille supprime l’app, mais pas les fichiers qu’elle a créés ailleurs. Avec le temps, ces restes s’accumulent.
+
+## Étape 1 : supprimer l’app
+
+1. Quittez l’app (vérifiez aussi la barre des menus).
+2. Ouvrez **Finder → Applications** et glissez l’app dans la Corbeille.
+3. Si l’app fournit son propre **désinstalleur** (fréquent pour les logiciels de sécurité et pilotes), utilisez-le : il retire aussi les composants système.
+
+Les apps de l’App Store se suppriment aussi depuis **Launchpad** : maintenez une icône jusqu’à ce qu’elle bouge et cliquez sur ✕.
+
+## Étape 2 : supprimer les restes
+
+Dans le Finder, choisissez **Aller → Aller au dossier** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) et cherchez dans ces dossiers des éléments au nom de l’app ou de son éditeur :
+
+| Dossier | Contenu |
+|---|---|
+| `~/Library/Application Support` | Données et réglages de l’app |
+| `~/Library/Caches` | Fichiers en cache |
+| `~/Library/Preferences` | Réglages `.plist` |
+| `~/Library/Containers` et `Group Containers` | Données des apps isolées |
+| `~/Library/Logs` | Journaux |
+| `~/Library/LaunchAgents` | Assistants lancés à la connexion |
+| `~/Library/Saved Application State` | État des fenêtres |
+
+Placez les éléments correspondants dans la Corbeille et videz-la quand vous êtes sûr.
+
+<DownloadCTA />
+
+## En une seule étape
+
+Le [Désinstalleur de MacDiskCleaner](/mac-uninstaller) affiche chaque app avec sa taille réelle, trouve les restes dans tous ces dossiers, vous laisse décocher ce que vous gardez et place tout dans la Corbeille. Si une app s’ouvre encore à la connexion après suppression, voir [les éléments de démarrage du Mac](/blog/mac-startup-items).

@@ -1,0 +1,57 @@
+---
+title: "Nettoyer le cache Homebrew : libérer de l’espace avec brew cleanup"
+description: "Homebrew garde d’anciennes versions et des téléchargements qui peuvent atteindre plusieurs gigaoctets. Utilisez brew cleanup et brew autoremove pour les supprimer."
+date: "2026-12-13"
+keywords: ["nettoyer cache homebrew", "brew cleanup", "vider cache homebrew", "homebrew prend de la place mac", "brew autoremove"]
+tldr: "Lancez brew cleanup pour supprimer les anciennes versions et les vieux téléchargements ; brew cleanup --prune=all vide aussi tous les téléchargements en cache. brew autoremove retire les dépendances devenues inutiles. Le cache se trouve au chemin indiqué par brew --cache (en général ~/Library/Caches/Homebrew)."
+related: ["clear-xcode-cache", "docker-disk-space-mac", "clear-cache-mac"]
+faq:
+  - q: "brew cleanup est-il sans risque ?"
+    a: "Oui. Il supprime les versions obsolètes et vieux téléchargements, jamais la version actuelle d’un paquet utilisé."
+  - q: "Où se trouve le cache Homebrew ?"
+    a: "Lancez brew --cache pour le voir. C’est en général ~/Library/Caches/Homebrew."
+  - q: "Homebrew se nettoie-t-il tout seul ?"
+    a: "Oui, régulièrement après installations et mises à jour, mais les anciens téléchargements peuvent s’accumuler. Un brew cleanup de temps en temps le garde léger."
+---
+
+Homebrew conserve les versions précédentes des paquets et les fichiers téléchargés : le cache ne cesse de grossir.
+
+## Voir ce qui peut être libéré
+
+```
+brew cleanup -n
+```
+
+L’option `-n` montre ce qui serait supprimé sans rien effacer.
+
+## Nettoyer
+
+```
+brew cleanup
+```
+
+Supprime les anciennes versions et les téléchargements de plus de 120 jours. Pour vider tous les téléchargements en cache :
+
+```
+brew cleanup --prune=all
+```
+
+Retirer les dépendances inutiles :
+
+```
+brew autoremove
+```
+
+<DownloadCTA />
+
+## Trouver le dossier de cache
+
+```
+brew --cache
+```
+
+En général `~/Library/Caches/Homebrew`. Supprimer son contenu est sans risque : Homebrew retélécharge au besoin.
+
+## Plus de nettoyage pour développeurs
+
+Voir [vider le cache de Xcode](/blog/clear-xcode-cache) et [l’espace disque de Docker](/blog/docker-disk-space-mac), ou analysez avec [l’onglet Développeur de MacDiskCleaner](/developers), qui couvre Homebrew, npm, pip, Cargo, Gradle et plus.

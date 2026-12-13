@@ -1,0 +1,51 @@
+---
+title: "Where Are iPhone Backups Stored on Mac? Find and Delete Old Ones"
+description: "iPhone and iPad backups on a Mac live in ~/Library/Application Support/MobileSync/Backup. Here’s how to find them, see their size and delete old ones safely."
+date: "2026-12-13"
+keywords: ["iphone backup location mac", "where are iphone backups stored on mac", "delete iphone backup mac", "mobilesync backup mac", "old iphone backups mac", "ios backups taking up space mac"]
+tldr: "On a Mac, iPhone and iPad backups are stored in ~/Library/Application Support/MobileSync/Backup. The safe way to delete one is in Finder: select your device in the sidebar, click Manage Backups, choose the old backup and click Delete Backup. Each backup can be several gigabytes."
+related: ["startup-disk-almost-full-mac", "how-to-clear-system-data-mac", "mac-running-out-of-storage-fix-guide"]
+faq:
+  - q: "Where are iPhone backups stored on a Mac?"
+    a: "In ~/Library/Application Support/MobileSync/Backup. Each backup is a folder with a long ID as its name."
+  - q: "Is it safe to delete old iPhone backups?"
+    a: "Yes, if you no longer need them — for example backups of a phone you sold, or older backups of a device that now backs up to iCloud. Keep at least one recent backup of each device you still use."
+  - q: "Why can’t I open the Backup folder?"
+    a: "macOS protects it. Use Finder → your device → Manage Backups instead, which needs no extra permission."
+  - q: "Do iPhone backups count as System Data?"
+    a: "Often, yes. Local device backups are one of the most common reasons System Data looks unexpectedly large."
+---
+
+Every time you back up an iPhone or iPad to your Mac, a full copy of the device is saved locally. Old backups are easy to forget and can take tens of gigabytes.
+
+## Where iPhone backups are stored
+
+```
+~/Library/Application Support/MobileSync/Backup/
+```
+
+To open it, choose **Go → Go to Folder** in Finder (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) and paste the path. Each backup is a folder with a long ID name, so it is hard to tell which device it belongs to — that is why deleting from Finder’s device view is safer.
+
+## Delete old backups the safe way
+
+1. Connect any iPhone or iPad (or open Finder if one is already set up).
+2. Select the device in the Finder sidebar.
+3. Click **Manage Backups**.
+4. Pick the old backup — the list shows device name and date — and click **Delete Backup**.
+
+Encrypted backups show a lock icon. Deleting one also deletes the saved Health and Keychain data inside it, so keep the latest backup of any device you still use.
+
+<DownloadCTA />
+
+## How much space are backups using?
+
+Open **System Settings → General → Storage**. Device backups appear under **iOS Files** (or inside **System Data** on some macOS versions). A [disk space analyzer](/disk-space-analyzer-mac) shows the exact size of the MobileSync folder.
+
+## Move backups to iCloud instead
+
+On the iPhone, open **Settings → [your name] → iCloud → iCloud Backup** and turn it on. Once the phone backs up to iCloud, you can remove the local copies on your Mac.
+
+## Related
+
+- [Startup disk almost full? 8 fixes](/blog/startup-disk-almost-full-mac)
+- [How to clear System Data on a Mac](/blog/how-to-clear-system-data-mac)

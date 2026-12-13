@@ -1,0 +1,57 @@
+---
+title: "Homebrew-Cache aufräumen: Platz schaffen mit brew cleanup"
+description: "Homebrew behält alte Versionen und Downloads, die mehrere Gigabyte erreichen können. Mit brew cleanup und brew autoremove räumst du sicher auf."
+date: "2026-12-13"
+keywords: ["homebrew cache löschen", "brew cleanup", "homebrew aufräumen", "homebrew belegt speicher mac", "brew autoremove"]
+tldr: "brew cleanup entfernt alte Paketversionen und veraltete Downloads; brew cleanup --prune=all löscht zusätzlich alle zwischengespeicherten Downloads. brew autoremove entfernt nicht mehr benötigte Abhängigkeiten. Der Download-Cache liegt unter dem Pfad, den brew --cache zeigt (meist ~/Library/Caches/Homebrew)."
+related: ["clear-xcode-cache", "docker-disk-space-mac", "clear-cache-mac"]
+faq:
+  - q: "Ist brew cleanup sicher?"
+    a: "Ja. Es entfernt veraltete Versionen und alte Downloads, nie die aktuelle Version eines genutzten Pakets."
+  - q: "Wo liegt der Homebrew-Cache?"
+    a: "brew --cache zeigt ihn an. Meist ist es ~/Library/Caches/Homebrew."
+  - q: "Räumt Homebrew selbst auf?"
+    a: "Ja, nach Installationen und Upgrades regelmäßig, alte Downloads können sich aber trotzdem sammeln. Ab und zu brew cleanup hält den Cache klein."
+---
+
+Homebrew behält frühere Paketversionen und heruntergeladene Dateien – der Cache wächst stetig.
+
+## Prüfen, wie viel frei werden kann
+
+```
+brew cleanup -n
+```
+
+Mit `-n` siehst du, was entfernt würde, ohne etwas zu löschen.
+
+## Aufräumen
+
+```
+brew cleanup
+```
+
+Entfernt alte Versionen und Downloads, die älter als 120 Tage sind. Alle zwischengespeicherten Downloads löschen:
+
+```
+brew cleanup --prune=all
+```
+
+Nicht mehr benötigte Abhängigkeiten entfernen:
+
+```
+brew autoremove
+```
+
+<DownloadCTA />
+
+## Den Cache-Ordner finden
+
+```
+brew --cache
+```
+
+Meist `~/Library/Caches/Homebrew`. Den Inhalt zu löschen ist sicher – Homebrew lädt bei Bedarf neu.
+
+## Mehr Aufräumen für Entwickler
+
+Siehe [Xcode-Cache löschen](/blog/clear-xcode-cache) und [Docker-Speicherplatz](/blog/docker-disk-space-mac), oder scanne mit dem [Entwickler-Tab von MacDiskCleaner](/developers), der Homebrew, npm, pip, Cargo, Gradle und mehr abdeckt.

@@ -1,0 +1,45 @@
+---
+title: "Mail belegt viel Speicher auf dem Mac? Anhänge und Downloads löschen"
+description: "Apple Mail speichert Kopien von Nachrichten und Anhängen auf dem Mac. So siehst du, wie viel Platz Mail belegt, und entfernst Anhänge und Downloads sicher."
+date: "2026-12-13"
+keywords: ["mail anhänge speicher mac", "mail belegt speicher mac", "mail anhänge löschen mac", "mail downloads ordner mac", "apple mail speicher mac"]
+tldr: "Mail speichert Nachrichten in ~/Library/Mail und geöffnete Anhänge im Ordner Mail Downloads. Lösche alte Nachrichten mit großen Anhängen (oder nutze E-Mail → Anhänge entfernen), leere Papierkorb und Werbung in Mail und räume Mail Downloads auf. Bei IMAP-Konten löscht das Entfernen lokaler Daten nichts auf dem Server, solange du nicht die Nachrichten selbst löschst."
+related: ["delete-messages-attachments-mac", "full-disk-access-mac", "startup-disk-almost-full-mac"]
+faq:
+  - q: "Wo speichert Apple Mail Anhänge?"
+    a: "Nachrichtendaten liegen in ~/Library/Mail. Geöffnete Anhänge werden zusätzlich nach ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads kopiert."
+  - q: "Kann ich den Ordner Mail Downloads löschen?"
+    a: "Ja. Er enthält Kopien geöffneter Anhänge; die Originale bleiben in den Nachrichten."
+  - q: "Wie finde ich E-Mails mit großen Anhängen?"
+    a: "Sortiere in Mail ein Postfach nach Größe (Darstellung → Sortieren nach → Größe) oder suche nach Nachrichten mit Anhängen und lösche, was du nicht brauchst."
+---
+
+Apple Mail hält eine lokale Kopie deiner E-Mails, damit sie offline funktioniert. Mit großen Anhängen wächst diese Kopie auf viele Gigabyte.
+
+## Sieh nach, wie viel Mail belegt
+
+Öffne **Systemeinstellungen → Allgemein → Speicher** und sieh bei **Mail** nach. Eine [Speicherplatz-Analyse](/disk-space-analyzer-mac) zeigt die genaue Größe von `~/Library/Mail` (mit Festplattenvollzugriff).
+
+## Große Anhänge entfernen
+
+1. Wähle in Mail in einem Postfach **Darstellung → Sortieren nach → Größe**.
+2. Lösche unnötige Nachrichten, oder wähle eine und **E-Mail → Anhänge entfernen**, um nur den Text zu behalten.
+3. Wähle **Postfach → Gelöschte Objekte löschen** und **Postfach → Werbung löschen**.
+
+Bei IMAP-Konten (iCloud, Gmail und die meisten anderen) löscht das Löschen einer Nachricht sie auch auf dem Server.
+
+<DownloadCTA />
+
+## Mail Downloads leeren
+
+Jeder geöffnete Anhang wird kopiert nach:
+
+```
+~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads
+```
+
+Diese Kopien kannst du löschen – der Anhang bleibt in der E-Mail.
+
+## Auch Nachrichten prüfen
+
+Chats belegen oft noch mehr als E-Mail. Siehe [Nachrichten-Anhänge löschen](/blog/delete-messages-attachments-mac).

@@ -1,0 +1,41 @@
+---
+title: "Autostart auf dem Mac: Anmeldeobjekte und Hintergrund-Apps entfernen"
+description: "Zu viele Apps beim Start bremsen den Mac. So siehst und entfernst du Anmeldeobjekte, Hintergrundobjekte und Launch Agents unter macOS."
+date: "2026-12-13"
+keywords: ["autostart mac", "anmeldeobjekte entfernen mac", "apps beim start öffnen verhindern mac", "anmeldeobjekte mac", "launch agents mac"]
+tldr: "Öffne Systemeinstellungen → Allgemein → Anmeldeobjekte (in neueren Versionen „Anmeldeobjekte & Erweiterungen“). Entferne Apps unter „Beim Anmelden öffnen“ mit der Minustaste und schalte unter „Im Hintergrund erlauben“ ab, was du nicht brauchst. Übrig gebliebene Helfer liegen auch in ~/Library/LaunchAgents, /Library/LaunchAgents und /Library/LaunchDaemons."
+related: ["speed-up-mac", "uninstall-apps-completely-mac", "mac-storage-keeps-filling-up"]
+faq:
+  - q: "Wie verhindere ich, dass Apps beim Start öffnen?"
+    a: "Öffne Systemeinstellungen → Allgemein → Anmeldeobjekte, wähle die App unter „Beim Anmelden öffnen“ und klicke auf die Minustaste. Oder Rechtsklick auf das Dock-Symbol → Optionen und „Bei Anmeldung öffnen“ abwählen."
+  - q: "Was sind Hintergrundobjekte?"
+    a: "Helfer, die Apps für den Hintergrundbetrieb installieren, etwa Updater und Sync-Werkzeuge. Sie stehen unter „Im Hintergrund erlauben“."
+  - q: "Kann ich Anmeldeobjekte gefahrlos entfernen?"
+    a: "Ja. Die App startet dann nur nicht mehr automatisch; öffnest du sie, funktioniert sie wie gewohnt."
+---
+
+Jede App, die mit dem Mac startet, nutzt ab der Anmeldung Speicher und CPU. Die Liste zu kürzen ist einer der einfachsten Wege zu einem flotteren Mac.
+
+## Anmeldeobjekte entfernen
+
+1. Öffne **Apple-Menü → Systemeinstellungen → Allgemein → Anmeldeobjekte** (**Anmeldeobjekte & Erweiterungen** in neuerem macOS).
+2. Wähle unter **Beim Anmelden öffnen** eine App und klicke auf **–**.
+3. Schalte unter **Im Hintergrund erlauben** Helfer ab, die du nicht brauchst – etwa Updater selten genutzter Apps.
+
+Alternativ: Rechtsklick auf eine App im Dock → **Optionen → Bei Anmeldung öffnen**.
+
+## Launch Agents prüfen
+
+Manche Helfer sind als Launch Agents installiert. Sieh nach in:
+
+- `~/Library/LaunchAgents` – dein Benutzerkonto
+- `/Library/LaunchAgents` – alle Benutzer
+- `/Library/LaunchDaemons` – systemweite Dienste
+
+Entferne eine `.plist` dort nur, wenn sie erkennbar zu einer gelöschten App gehört. Im Zweifel: liegen lassen.
+
+<DownloadCTA />
+
+## Alles in einer Liste
+
+Die **Autostart-Verwaltung** von MacDiskCleaner listet die Apps, die beim Anmelden öffnen, und entfernt die gewählten mit einem Klick; Hintergrundobjekte bleiben in den Systemeinstellungen. Mehr Tipps unter [den Mac schneller machen](/blog/speed-up-mac).

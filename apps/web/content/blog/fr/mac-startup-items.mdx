@@ -1,0 +1,41 @@
+---
+title: "Éléments de démarrage du Mac : retirer les apps ouvertes à la connexion"
+description: "Trop d’apps au démarrage ralentissent le Mac. Voici comment voir et retirer les éléments de connexion, éléments en arrière-plan et launch agents sous macOS."
+date: "2026-12-13"
+keywords: ["éléments de démarrage mac", "supprimer éléments de connexion mac", "empêcher apps de s’ouvrir au démarrage mac", "éléments de connexion mac", "launch agents mac"]
+tldr: "Ouvrez Réglages Système → Général → Ouverture (Éléments de connexion et extensions sur les versions récentes). Retirez les apps de « Ouvrir à la connexion » avec le bouton moins et désactivez celles dont vous n’avez pas besoin sous « Autoriser en arrière-plan ». Des assistants restants peuvent aussi se trouver dans ~/Library/LaunchAgents, /Library/LaunchAgents et /Library/LaunchDaemons."
+related: ["speed-up-mac", "uninstall-apps-completely-mac", "mac-storage-keeps-filling-up"]
+faq:
+  - q: "Comment empêcher des apps de s’ouvrir au démarrage du Mac ?"
+    a: "Ouvrez Réglages Système → Général → Ouverture, sélectionnez l’app sous « Ouvrir à la connexion » et cliquez sur le bouton moins. Ou faites un clic droit sur son icône du Dock → Options et décochez « Ouvrir à la connexion »."
+  - q: "Que sont les éléments en arrière-plan ?"
+    a: "Des assistants installés par les apps pour fonctionner en arrière-plan, comme les outils de mise à jour ou de synchronisation. Ils figurent sous « Autoriser en arrière-plan »."
+  - q: "Retirer des éléments de connexion est-il sans risque ?"
+    a: "Oui. L’app ne se lance simplement plus seule ; elle fonctionne normalement quand vous l’ouvrez."
+---
+
+Chaque app lancée avec le Mac consomme mémoire et CPU dès la connexion. Réduire la liste est l’un des moyens les plus simples de rendre un Mac plus réactif.
+
+## Retirer les éléments de connexion
+
+1. Ouvrez **menu Pomme → Réglages Système → Général → Ouverture** (**Éléments de connexion et extensions** sur les macOS récents).
+2. Sous **Ouvrir à la connexion**, sélectionnez une app et cliquez sur **–**.
+3. Sous **Autoriser en arrière-plan**, désactivez les assistants inutiles, par exemple les outils de mise à jour d’apps rarement utilisées.
+
+Vous pouvez aussi faire un clic droit sur une app du Dock et choisir **Options → Ouvrir à la connexion**.
+
+## Vérifier les launch agents
+
+Certains assistants sont installés comme launch agents. Regardez dans :
+
+- `~/Library/LaunchAgents` — votre compte
+- `/Library/LaunchAgents` — tous les utilisateurs
+- `/Library/LaunchDaemons` — services système
+
+Ne supprimez un `.plist` que si vous le reconnaissez comme appartenant à une app supprimée. Dans le doute, laissez-le.
+
+<DownloadCTA />
+
+## Tout dans une liste
+
+Le **Gestionnaire de démarrage** de MacDiskCleaner liste les apps ouvertes à la connexion et retire celles que vous choisissez en un clic ; les éléments en arrière-plan restent dans Réglages Système. Pour d’autres astuces, lisez [comment accélérer un Mac](/blog/speed-up-mac).

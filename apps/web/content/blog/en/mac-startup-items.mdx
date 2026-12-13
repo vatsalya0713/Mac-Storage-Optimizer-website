@@ -1,0 +1,41 @@
+---
+title: "Mac Startup Items: How to Remove Login Items and Background Apps"
+description: "Too many apps starting with your Mac slow it down. Here’s how to see and remove login items, background items and launch agents on macOS."
+date: "2026-12-13"
+keywords: ["mac startup items", "remove login items mac", "stop apps opening at startup mac", "login items mac", "launch agents mac", "background items mac"]
+tldr: "Open System Settings → General → Login Items (Login Items & Extensions on newer macOS). Remove apps from Open at Login with the minus button and turn off any you don’t need under Allow in the Background. Leftover helpers can also live in ~/Library/LaunchAgents, /Library/LaunchAgents and /Library/LaunchDaemons."
+related: ["speed-up-mac", "uninstall-apps-completely-mac", "mac-storage-keeps-filling-up"]
+faq:
+  - q: "How do I stop apps from opening when my Mac starts?"
+    a: "Open System Settings → General → Login Items, select the app under Open at Login and click the minus button. You can also right-click its Dock icon → Options and untick Open at Login."
+  - q: "What are background items on Mac?"
+    a: "Helpers that apps install to run in the background, such as updaters and sync tools. They appear under Allow in the Background in Login Items."
+  - q: "Is it safe to remove login items?"
+    a: "Yes. Removing a login item only stops it from starting automatically. The app still works when you open it."
+---
+
+Every app that starts with your Mac uses memory and CPU from the moment you log in. Cutting the list is one of the easiest ways to make a Mac feel faster.
+
+## Remove login items
+
+1. Open **Apple menu → System Settings → General → Login Items** (called **Login Items & Extensions** on newer macOS).
+2. Under **Open at Login**, select an app and click **–**.
+3. Under **Allow in the Background**, turn off helpers you don’t need — for example updaters of apps you rarely use.
+
+You can also right-click an app in the Dock and choose **Options → Open at Login** to toggle it.
+
+## Check launch agents
+
+Some helpers are installed as launch agents. Look in:
+
+- `~/Library/LaunchAgents` — your user account
+- `/Library/LaunchAgents` — all users
+- `/Library/LaunchDaemons` — system-wide services
+
+Only remove a `.plist` file there if you recognise it as belonging to an app you’ve deleted. When in doubt, leave it.
+
+<DownloadCTA />
+
+## See them all in one list
+
+MacDiskCleaner’s **Startup Manager** lists the apps that open at login and removes the ones you choose in one click; background items stay in System Settings. For more ways to make your Mac faster, read [how to speed up a Mac](/blog/speed-up-mac).

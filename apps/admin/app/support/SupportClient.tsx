@@ -60,6 +60,13 @@ export default function SupportClient({
                   </div>
                 </div>
                 <div className="flex items-center gap-3 flex-shrink-0">
+                  {s.licenses?.length > 0 ? (
+                    <span className="px-2.5 py-1 rounded-full text-xs font-medium border bg-emerald-500/10 text-emerald-400 border-emerald-500/20">
+                      {s.licenses.some((l: any) => l.macs > 1) ? 'Family customer' : 'Pro customer'}
+                    </span>
+                  ) : (
+                    <span className="px-2.5 py-1 rounded-full text-xs font-medium border bg-white/5 text-gray-400 border-white/10">No purchase</span>
+                  )}
                   <span className={`px-2.5 py-1 rounded-full text-xs font-medium border capitalize ${CATEGORY_STYLE[s.category] || ''}`}>
                     {s.category}
                   </span>
@@ -70,6 +77,23 @@ export default function SupportClient({
               {isOpen && (
                 <div className="px-5 pb-5">
                   <p className="text-sm text-gray-300 whitespace-pre-wrap bg-black/20 rounded-xl p-4 border border-white/5">{s.message}</p>
+                  {s.licenses?.length > 0 && (
+                    <div className="mt-3 space-y-1.5">
+                      {s.licenses.map((l: any) => (
+                        <a
+                          key={l.key}
+                          href={`/keys?q=${encodeURIComponent(l.key)}`}
+                          className="flex items-center justify-between gap-3 text-xs rounded-lg px-3 py-2 bg-white/5 border border-white/10 hover:border-purple-500/30"
+                        >
+                          <span className="font-mono text-gray-300">{l.key}</span>
+                          <span className="text-gray-500">
+                            {l.macs > 1 ? `Family · ${l.macs} Macs` : 'Pro · 1 Mac'} · bought {formatDateTime(l.created_at)}
+                            {l.revoked ? ' · revoked' : ''}
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
                   <div className="flex items-center gap-3 mt-4">
                     <a href={`mailto:${s.email}`} className="text-xs font-medium text-purple-400 hover:text-purple-300">
                       Reply by email

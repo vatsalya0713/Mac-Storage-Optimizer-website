@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Check } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
 import { pick } from '@/lib/localized'
 import { pageMetadata } from '@/lib/seo'
 import { pricingCopy } from '@/content/pages/pricing'
@@ -10,6 +9,7 @@ import { Footer } from '@/components/Footer'
 import { PageHero } from '@/components/site/PageHero'
 import { FaqSection } from '@/components/site/FaqSection'
 import { DownloadButton } from '@/components/site/DownloadButton'
+import { familyPlanEnabled } from '@/lib/plans'
 
 const PATH = '/pricing'
 type Params = { locale: string }
@@ -25,6 +25,10 @@ export default async function PricingPage({ params }: { params: Promise<Params> 
   setRequestLocale(locale)
   const t = await getTranslations('common')
   const c = pick(pricingCopy, locale)
+  const tp = await getTranslations('pricing')
+  const family = familyPlanEnabled()
+  const familyFeatures = family ? (tp.raw('family.features') as string[]) : []
+  const faq = family ? [...c.faq, c.familyFaq] : c.faq
 
   return (
     <>
@@ -42,7 +46,7 @@ export default async function PricingPage({ params }: { params: Promise<Params> 
         />
 
         <section className="pb-20 px-6">
-          <div className="max-w-[900px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className={`${family ? 'max-w-[1180px] lg:grid-cols-3' : 'max-w-[900px] md:grid-cols-2'} mx-auto grid grid-cols-1 gap-6`}>
             <div className="bento-card p-8 flex flex-col">
               <h2 className="text-[14px] font-semibold text-[#6E6E73] mb-1">{c.freeName}</h2>
               <p className="text-[40px] font-extrabold text-[#1D1D1F] mb-1">$0</p>
@@ -61,7 +65,7 @@ export default async function PricingPage({ params }: { params: Promise<Params> 
               <span className="absolute -top-3 left-8 bg-[#007AFF] text-white text-[11px] font-bold px-3 py-1 rounded-full">{c.proBadge}</span>
               <h2 className="text-[14px] font-semibold text-[#007AFF] mb-1">{c.proName}</h2>
               <p className="text-[40px] font-extrabold text-[#1D1D1F] mb-1">$12.99</p>
-              <p className="text-[13px] text-[#6E6E73] mb-6">{c.proSub}</p>
+              <p className="text-[13px] text-[#6E6E73] mb-6">{family ? `${c.macsPro} · ${c.proSub}` : c.proSub}</p>
               <ul className="space-y-3 mb-8 flex-1">
                 {c.proFeatures.map((f) => (
                   <li key={f} className="flex items-start gap-3 text-[14px] text-[#1D1D1F]">
@@ -69,10 +73,35 @@ export default async function PricingPage({ params }: { params: Promise<Params> 
                   </li>
                 ))}
               </ul>
-              <Link href={{ pathname: '/', hash: 'pricing' }} className="btn-primary text-[14px] py-3 px-6 w-full justify-center inline-flex">
-                {c.proCta}
-              </Link>
+              <form action="/api/checkout" method="POST">
+                <input type="hidden" name="plan" value="pro" />
+                <button type="submit" className="btn-primary text-[14px] py-3 px-6 w-full justify-center inline-flex cursor-pointer">
+                  {c.proCta}
+                </button>
+              </form>
             </div>
+
+            {family && (
+              <div className="bento-card p-8 border-2 border-[#5856D6] relative flex flex-col">
+                <span className="absolute -top-3 left-8 bg-[#5856D6] text-white text-[11px] font-bold px-3 py-1 rounded-full">{tp('family.badge')}</span>
+                <h2 className="text-[14px] font-semibold text-[#5856D6] mb-1">{tp('family.name')}</h2>
+                <p className="text-[40px] font-extrabold text-[#1D1D1F] mb-1">{tp('family.price')}</p>
+                <p className="text-[13px] text-[#6E6E73] mb-6">{tp('family.sub')}</p>
+                <ul className="space-y-3 mb-8 flex-1">
+                  {familyFeatures.map((f) => (
+                    <li key={f} className="flex items-start gap-3 text-[14px] text-[#1D1D1F]">
+                      <Check size={16} className="text-[#5856D6] flex-shrink-0 mt-0.5" strokeWidth={2.5} /> {f}
+                    </li>
+                  ))}
+                </ul>
+                <form action="/api/checkout" method="POST">
+                  <input type="hidden" name="plan" value="family" />
+                  <button type="submit" className="text-[14px] font-semibold py-3 px-6 w-full rounded-full bg-[#5856D6] text-white hover:bg-[#4B49C4] transition-colors cursor-pointer">
+                    {tp('family.cta')}
+                  </button>
+                </form>
+              </div>
+            )}
           </div>
         </section>
 
@@ -86,6 +115,7 @@ export default async function PricingPage({ params }: { params: Promise<Params> 
                     <th className="text-left p-4 font-semibold text-[#6E6E73]">&nbsp;</th>
                     <th className="p-4 font-bold text-[#1D1D1F]">{c.freeName}</th>
                     <th className="p-4 font-bold text-[#007AFF]">{c.proName}</th>
+                    {family && <th className="p-4 font-bold text-[#5856D6]">{tp('family.name')}</th>}
                   </tr>
                 </thead>
                 <tbody>
@@ -94,8 +124,21 @@ export default async function PricingPage({ params }: { params: Promise<Params> 
                       <td className="p-4 text-[#1D1D1F] font-medium">{r.label}</td>
                       <td className="p-4 text-center text-[#6E6E73]">{r.free}</td>
                       <td className="p-4 text-center text-[#1D1D1F] font-semibold">{r.pro}</td>
+                      {family && (
+                        <td className="p-4 text-center text-[#1D1D1F] font-semibold">
+                          {r === c.compareRows[c.compareRows.length - 1] ? tp('family.price') : r.pro}
+                        </td>
+                      )}
                     </tr>
                   ))}
+                  {family && (
+                    <tr className="border-t border-[rgba(0,0,0,0.06)]">
+                      <td className="p-4 text-[#1D1D1F] font-medium">{c.macsLabel}</td>
+                      <td className="p-4 text-center text-[#6E6E73]">1 Mac</td>
+                      <td className="p-4 text-center text-[#1D1D1F] font-semibold">{c.macsPro}</td>
+                      <td className="p-4 text-center text-[#1D1D1F] font-semibold">{c.macsFamily}</td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
             </div>
@@ -104,7 +147,7 @@ export default async function PricingPage({ params }: { params: Promise<Params> 
 
         <section className="py-20 bg-[#F5F5F7] px-6">
           <div className="max-w-[720px] mx-auto">
-            <FaqSection items={c.faq} title={c.faqTitle} />
+            <FaqSection items={faq} title={c.faqTitle} />
           </div>
         </section>
       </main>

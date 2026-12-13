@@ -1,0 +1,51 @@
+---
+title: "How to Delete Ollama and Local AI Models on Mac"
+description: "Local AI models take 4–40 GB each. Here’s where Ollama, LM Studio and Hugging Face store models on a Mac, and how to delete the ones you don’t use."
+date: "2026-12-13"
+keywords: ["delete ollama models mac", "ollama models location mac", "ollama rm", "lm studio models location mac", "hugging face cache mac", "local ai models taking up space mac"]
+tldr: "Run ollama list to see your models and ollama rm followed by a model name to delete one; Ollama stores models in ~/.ollama/models. LM Studio models sit in its models folder (shown in the app’s My Models tab), and Hugging Face downloads live in ~/.cache/huggingface/hub. Deleted models can always be downloaded again."
+related: ["clear-xcode-cache", "docker-disk-space-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Where does Ollama store models on a Mac?"
+    a: "In ~/.ollama/models, unless you set the OLLAMA_MODELS environment variable to another folder."
+  - q: "Is it safe to delete Ollama models?"
+    a: "Yes. Removing a model only frees space; you can pull it again later with ollama pull."
+  - q: "How do I clear the Hugging Face cache?"
+    a: "Run huggingface-cli delete-cache to pick models to remove, or delete folders inside ~/.cache/huggingface/hub."
+---
+
+Local AI models are some of the largest files on a Mac today — a single model can be 4 GB, and bigger ones 40 GB or more.
+
+## Ollama
+
+List installed models and their sizes:
+
+```
+ollama list
+```
+
+Delete one:
+
+```
+ollama rm llama3:70b
+```
+
+Models live in `~/.ollama/models`. Don’t delete files inside it by hand — `ollama rm` keeps the shared layers consistent.
+
+## LM Studio
+
+Open **LM Studio → My Models**, find the model and delete it. The folder path is shown there too; you can also delete models from that folder in Finder while LM Studio is closed.
+
+## Hugging Face cache
+
+Python tools such as `transformers` download models to `~/.cache/huggingface/hub`. To choose what to remove:
+
+```
+huggingface-cli delete-cache
+```
+
+<DownloadCTA />
+
+## Find every model at once
+
+[MacDiskCleaner’s Developer tab](/developers) finds Ollama, LM Studio and Hugging Face models alongside Xcode data and package caches, notes that they download again, and moves what you pick to the Trash.

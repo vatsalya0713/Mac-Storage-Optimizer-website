@@ -1,0 +1,45 @@
+---
+title: "Mail Taking Up Space on Mac? Clear Mail Attachments and Downloads"
+description: "Apple Mail keeps copies of messages and attachments on your Mac. Here’s how to see how much space Mail uses and remove attachments and downloads safely."
+date: "2026-12-13"
+keywords: ["mail attachments storage mac", "mail taking up space mac", "delete mail attachments mac", "mail downloads folder mac", "apple mail storage mac"]
+tldr: "Mail stores messages in ~/Library/Mail and opened attachments in its Mail Downloads folder. Delete old messages with large attachments (or use Message → Remove Attachments), empty Mail’s Trash and Junk, and clear the Mail Downloads folder. For IMAP accounts, removing data from the Mac doesn’t delete the mail on the server unless you delete the messages themselves."
+related: ["delete-messages-attachments-mac", "full-disk-access-mac", "startup-disk-almost-full-mac"]
+faq:
+  - q: "Where does Apple Mail store attachments?"
+    a: "Message data is in ~/Library/Mail. Attachments you open are also copied to ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads."
+  - q: "Is it safe to delete the Mail Downloads folder?"
+    a: "Yes. It holds copies of attachments you opened; the originals stay in the messages."
+  - q: "How do I find emails with large attachments?"
+    a: "In Mail, sort a mailbox by size (View → Sort By → Size) or search for messages with attachments, then delete the ones you don’t need."
+---
+
+Apple Mail keeps a local copy of your email so it works offline. With large attachments, that copy can grow to many gigabytes.
+
+## See how much Mail uses
+
+Open **System Settings → General → Storage** and look at **Mail**. A [disk space analyzer](/disk-space-analyzer-mac) shows the exact size of `~/Library/Mail` (with Full Disk Access allowed).
+
+## Remove large attachments
+
+1. In Mail, choose **View → Sort By → Size** in a mailbox.
+2. Delete messages you don’t need, or select a message and choose **Message → Remove Attachments** to keep the text only.
+3. Choose **Mailbox → Erase Deleted Items** and **Mailbox → Erase Junk Mail**.
+
+For IMAP accounts (iCloud, Gmail and most others), deleting a message deletes it on the server too.
+
+<DownloadCTA />
+
+## Clear Mail Downloads
+
+Every attachment you open is copied to:
+
+```
+~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads
+```
+
+These copies are safe to delete — the attachment is still in the email.
+
+## Messages, too
+
+Chats can take even more space than email. See [how to delete Messages attachments](/blog/delete-messages-attachments-mac).

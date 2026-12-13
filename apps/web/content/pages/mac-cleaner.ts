@@ -64,6 +64,7 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
       'mac cleaner',
       'mac cleaner app',
       'best mac cleaner',
+      'best cleaner for mac',
       'mac cleaner software',
       'cleaner for mac',
       'mac cleaner download',

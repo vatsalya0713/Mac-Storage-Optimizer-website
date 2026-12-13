@@ -1,0 +1,51 @@
+---
+title: "Supprimer les modèles Ollama et d’IA locale sur Mac"
+description: "Les modèles d’IA locaux pèsent 4 à 40 Go chacun. Où Ollama, LM Studio et Hugging Face stockent les modèles sur Mac, et comment supprimer ceux inutilisés."
+date: "2026-12-13"
+keywords: ["supprimer modèles ollama mac", "emplacement modèles ollama mac", "ollama rm", "modèles lm studio mac", "cache hugging face mac", "modèles ia prennent de la place mac"]
+tldr: "Lancez ollama list pour voir vos modèles et ollama rm suivi du nom pour en supprimer un ; Ollama les stocke dans ~/.ollama/models. Les modèles LM Studio sont dans son dossier de modèles (visible dans l’onglet My Models), et les téléchargements Hugging Face dans ~/.cache/huggingface/hub. Un modèle supprimé peut toujours être retéléchargé."
+related: ["clear-xcode-cache", "docker-disk-space-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Où Ollama stocke-t-il les modèles sur Mac ?"
+    a: "Dans ~/.ollama/models, sauf si la variable d’environnement OLLAMA_MODELS pointe vers un autre dossier."
+  - q: "Peut-on supprimer les modèles Ollama sans risque ?"
+    a: "Oui. Supprimer un modèle libère juste de l’espace ; vous pouvez le retélécharger avec ollama pull."
+  - q: "Comment vider le cache Hugging Face ?"
+    a: "Lancez huggingface-cli delete-cache pour choisir les modèles à supprimer, ou supprimez des dossiers dans ~/.cache/huggingface/hub."
+---
+
+Les modèles d’IA locaux comptent parmi les plus gros fichiers d’un Mac : un seul peut peser 4 Go, et les plus gros 40 Go ou plus.
+
+## Ollama
+
+Lister les modèles installés et leur taille :
+
+```
+ollama list
+```
+
+En supprimer un :
+
+```
+ollama rm llama3:70b
+```
+
+Les modèles sont dans `~/.ollama/models`. N’y supprimez rien à la main : `ollama rm` garde les couches partagées cohérentes.
+
+## LM Studio
+
+Ouvrez **LM Studio → My Models**, trouvez le modèle et supprimez-le. Le chemin du dossier y est aussi indiqué ; LM Studio fermé, vous pouvez supprimer des modèles depuis le Finder.
+
+## Cache Hugging Face
+
+Les outils Python comme `transformers` téléchargent les modèles dans `~/.cache/huggingface/hub`. Pour choisir quoi supprimer :
+
+```
+huggingface-cli delete-cache
+```
+
+<DownloadCTA />
+
+## Trouver tous les modèles d’un coup
+
+[L’onglet Développeur de MacDiskCleaner](/developers) trouve les modèles Ollama, LM Studio et Hugging Face avec les données Xcode et les caches de paquets, précise qu’ils se retéléchargent et place ce que vous choisissez dans la Corbeille.

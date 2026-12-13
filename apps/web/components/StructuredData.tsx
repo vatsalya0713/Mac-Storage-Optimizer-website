@@ -1,4 +1,5 @@
 import latest from '@/public/downloads/latest.json'
+import { familyPlanEnabled } from '@/lib/plans'
 
 // Site-wide entities only (organization, website, the app itself). Page-level
 // markup such as FAQPage and BreadcrumbList is emitted by the page that
@@ -41,6 +42,7 @@ export function StructuredData({ locale }: { locale: string }) {
     offers: [
       { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' },
       { '@type': 'Offer', name: 'Pro', price: '12.99', priceCurrency: 'USD' },
+      ...(familyPlanEnabled() ? [{ '@type': 'Offer', name: 'Family', price: '24.99', priceCurrency: 'USD' }] : []),
     ],
   }
 

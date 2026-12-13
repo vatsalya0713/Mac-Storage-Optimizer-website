@@ -1,0 +1,47 @@
+---
+title: "Cómo desinstalar apps del Mac por completo (con sus restos)"
+description: "Arrastrar una app a la Papelera deja cachés y ajustes. Así desinstalas apps del Mac por completo y quitas los restos que dejan en la Biblioteca."
+date: "2026-12-13"
+keywords: ["desinstalar apps mac por completo", "cómo desinstalar apps en mac", "borrar restos de apps mac", "borrar archivos de soporte mac", "desinstalar aplicación mac library"]
+tldr: "Cierra la app, arrástrala de Aplicaciones a la Papelera (o usa su desinstalador si tiene) y borra sus restos de ~/Library: Application Support, Caches, Preferences, Containers, Group Containers, Logs y Saved Application State. Vacía la Papelera cuando estés seguro. Un desinstalador para Mac encuentra esos restos por ti."
+related: ["how-to-delete-files-mac-wont-delete", "mac-startup-items", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "¿Borrar una app en Mac elimina todos sus archivos?"
+    a: "No. Arrastrarla a la Papelera quita la app, pero los archivos que creó en tu carpeta Library siguen ahí hasta que los borres."
+  - q: "¿Dónde guardan sus archivos las apps del Mac?"
+    a: "Sobre todo en ~/Library/Application Support, Caches, Preferences, Containers, Group Containers, Logs y LaunchAgents, normalmente en una carpeta con el nombre de la app o su identificador (por ejemplo com.empresa.app)."
+  - q: "¿Por qué no puedo borrar una app?"
+    a: "Puede que siga abierta: ciérrala, también su icono de la barra de menús. Las apps que forman parte de macOS, como Safari, no se pueden quitar."
+---
+
+Arrastrar una app a la Papelera quita la app, pero no los archivos que creó en otros sitios. Con el tiempo, esos restos se acumulan.
+
+## Paso 1: quita la app
+
+1. Cierra la app (mira también la barra de menús).
+2. Abre **Finder → Aplicaciones** y arrastra la app a la Papelera.
+3. Si la app trae su propio **desinstalador** (habitual en software de seguridad y controladores), úsalo: también quita partes del sistema.
+
+Las apps del App Store también se quitan desde **Launchpad**: mantén pulsado un icono hasta que se mueva y haz clic en la ✕.
+
+## Paso 2: quita los restos
+
+En Finder elige **Ir → Ir a la carpeta** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) y revisa estas carpetas buscando elementos con el nombre de la app o su desarrollador:
+
+| Carpeta | Qué contiene |
+|---|---|
+| `~/Library/Application Support` | Datos y ajustes de la app |
+| `~/Library/Caches` | Archivos en caché |
+| `~/Library/Preferences` | Ajustes `.plist` |
+| `~/Library/Containers` y `Group Containers` | Datos de apps aisladas |
+| `~/Library/Logs` | Registros |
+| `~/Library/LaunchAgents` | Ayudantes que arrancan al iniciar sesión |
+| `~/Library/Saved Application State` | Estado de las ventanas |
+
+Envía lo que coincida a la Papelera y vacíala cuando estés seguro.
+
+<DownloadCTA />
+
+## Hazlo en un paso
+
+El [Desinstalador de MacDiskCleaner](/mac-uninstaller) muestra cada app con su tamaño real, encuentra los restos en todas estas carpetas, te deja desmarcar lo que quieras conservar y lo envía todo a la Papelera. Si una app sigue abriéndose al iniciar sesión tras quitarla, mira [ítems de inicio del Mac](/blog/mac-startup-items).

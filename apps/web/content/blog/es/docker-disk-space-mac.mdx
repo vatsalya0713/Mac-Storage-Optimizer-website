@@ -1,0 +1,46 @@
+---
+title: "¿Docker ocupa mucho espacio en el Mac? Cómo recuperarlo"
+description: "Docker Desktop guarda imágenes, contenedores, volúmenes y caché de compilación en un gran archivo de disco. Mira qué ocupa espacio y límpialo con seguridad."
+date: "2026-12-13"
+keywords: ["docker ocupa espacio mac", "espacio docker mac", "docker.raw mac", "docker system prune", "liberar espacio docker mac"]
+tldr: "Ejecuta docker system df para ver cuánto ocupan imágenes, contenedores, volúmenes y caché de compilación. docker system prune quita contenedores detenidos, redes sin usar, imágenes colgantes y caché; con -a quita también todas las imágenes sin usar. Los volúmenes solo se borran con --volumes, revísalos antes. Docker Desktop lo guarda todo en un único archivo Docker.raw cuyo límite puedes bajar en Settings → Resources."
+related: ["clear-xcode-cache", "homebrew-cache-cleanup", "how-to-clear-system-data-mac"]
+faq:
+  - q: "¿Dónde guarda Docker los datos en el Mac?"
+    a: "Docker Desktop guarda imágenes, contenedores y volúmenes dentro de un disco virtual, Docker.raw, en ~/Library/Containers/com.docker.docker/Data/vms/0/data/."
+  - q: "¿Es seguro docker system prune?"
+    a: "Solo quita contenedores detenidos, redes sin usar, imágenes colgantes y caché de compilación. Las imágenes en uso y los volúmenes se conservan salvo que añadas -a o --volumes."
+  - q: "¿Por qué Docker.raw parece tan grande en Finder?"
+    a: "Es un archivo disperso: Finder puede mostrar su tamaño máximo, aunque lo usado de verdad sea menos. Ejecuta du -h sobre el archivo para ver el uso real."
+---
+
+Docker es uno de los motivos más habituales de que un Mac de desarrollo se quede sin espacio, y lo esconde todo en un solo archivo.
+
+## Mira qué usa Docker
+
+```
+docker system df
+```
+
+Muestra el espacio de **Images**, **Containers**, **Local Volumes** y **Build Cache**, y cuánto se puede recuperar. Añade `-v` para verlo elemento a elemento.
+
+## Limpia paso a paso
+
+| Comando | Quita |
+|---|---|
+| `docker builder prune` | Solo la caché de compilación |
+| `docker system prune` | Contenedores detenidos, redes sin usar, imágenes colgantes, caché |
+| `docker system prune -a` | Además, todas las imágenes que no usa ningún contenedor |
+| `docker volume prune` | Volúmenes sin usar: **aquí viven bases de datos y datos, revisa antes** |
+
+Empieza con `docker system prune`, vuelve a mirar `docker system df` y solo ve más allá si lo necesitas.
+
+<DownloadCTA />
+
+## Reduce el disco de Docker Desktop
+
+Abre **Docker Desktop → Settings → Resources → Advanced** y baja el **límite del disco virtual**. Como último recurso, **Troubleshoot → Clean / Purge data** borra todas las imágenes, contenedores y volúmenes.
+
+## Otros devoradores de espacio
+
+Xcode, node_modules y las cachés de paquetes también suman. Mira [cómo borrar la caché de Xcode](/blog/clear-xcode-cache), [limpiar la caché de Homebrew](/blog/homebrew-cache-cleanup) o deja que la [pestaña Desarrollo de MacDiskCleaner](/developers) los encuentre con etiquetas claras.

@@ -1,0 +1,55 @@
+---
+title: "Time Machine Local Snapshots on Mac: Find and Delete Them"
+description: "Local Time Machine snapshots can take tens of gigabytes on your Mac. Learn what they are, how to list them and how to delete them safely with tmutil."
+date: "2026-12-13"
+keywords: ["time machine local snapshots", "delete local snapshots mac", "tmutil deletelocalsnapshots", "time machine snapshots taking up space", "list local snapshots mac", "apfs snapshots mac"]
+tldr: "Local snapshots are hourly copies Time Machine keeps on your startup disk when the backup drive isn’t connected. macOS removes them after about 24 hours or when space is needed. To delete them now, run tmutil listlocalsnapshots / in Terminal, then sudo tmutil deletelocalsnapshots followed by each date."
+related: ["purgeable-space-mac", "how-to-clear-system-data-mac", "startup-disk-almost-full-mac"]
+faq:
+  - q: "Are Time Machine local snapshots safe to delete?"
+    a: "Yes. They are extra restore points on your Mac. Your real backups on the Time Machine drive are not affected."
+  - q: "Why do local snapshots take so much space?"
+    a: "A snapshot keeps files that have changed or been deleted since it was taken. If you delete lots of large files, the snapshot still holds them until it expires."
+  - q: "How do I stop local snapshots?"
+    a: "They are created only when Time Machine is on. Turning off automatic backups stops them, but also stops your backups — usually it is better to let macOS manage them."
+---
+
+If **System Data** or **purgeable** space looks huge, local Time Machine snapshots are a common cause.
+
+## What local snapshots are
+
+When Time Machine is on, macOS saves a snapshot of your startup disk about once an hour, even if the backup drive isn’t connected. Snapshots are kept for around 24 hours, and macOS deletes them early when it needs space.
+
+## List your local snapshots
+
+Open **Terminal** (Applications → Utilities) and run:
+
+```
+tmutil listlocalsnapshots /
+```
+
+You’ll see lines such as `com.apple.TimeMachine.2026-12-12-101530.local`.
+
+## Delete a snapshot
+
+Use the date part of the name:
+
+```
+sudo tmutil deletelocalsnapshots 2026-12-12-101530
+```
+
+Enter your Mac password when asked (nothing appears as you type). Repeat for each snapshot.
+
+## Ask macOS to free space from snapshots
+
+To make macOS thin snapshots until a given amount is free (here about 20 GB):
+
+```
+sudo tmutil thinlocalsnapshots / 20000000000 4
+```
+
+<DownloadCTA />
+
+## After deleting
+
+Open **System Settings → General → Storage** and give it a minute to update. If System Data is still large, follow [how to clear System Data](/blog/how-to-clear-system-data-mac) or read about [purgeable space](/blog/purgeable-space-mac).

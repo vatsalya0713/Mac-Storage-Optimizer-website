@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { downloadHref } from "@/components/site/DownloadButton";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Trash2, Copy, HardDrive, Shield, Zap, Star, ChevronRight, Download, Check, Search, Globe, Lock, BarChart2, Clock, ArrowRight } from "lucide-react";
+import { Trash2, Copy, HardDrive, Shield, Zap, Cpu, Activity, Undo2, Star, ChevronRight, Download, Check, Search, Globe, Lock, BarChart2, Clock, ArrowRight } from "lucide-react";
 import { AppleLogo } from "@/components/AppleLogo"
 
 const FEATURE_ICONS = [
@@ -15,8 +15,11 @@ const FEATURE_ICONS = [
   { icon: Copy, color: "#007AFF", bg: "#EBF4FF" },
   { icon: HardDrive, color: "#34C759", bg: "#EDFAF0" },
   { icon: Shield, color: "#5856D6", bg: "#F0EFFF" },
-  { icon: Zap, color: "#FF9500", bg: "#FFF5E6" },
+  { icon: Cpu, color: "#FF9500", bg: "#FFF5E6" },
   { icon: Search, color: "#30B0C7", bg: "#EDF9FB" },
+  { icon: Search, color: "#AF52DE", bg: "#F7EEFC" },
+  { icon: Activity, color: "#34C759", bg: "#EDFAF0" },
+  { icon: Undo2, color: "#FF2D55", bg: "#FFEEF2" },
 ];
 
 const LIFESTYLE_ICONS = [AppleLogo, Zap, Lock, Clock];
@@ -24,11 +27,11 @@ const LIFESTYLE_ICONS = [AppleLogo, Zap, Lock, Clock];
 const HOWIT_ICONS = [Download, Search, Zap];
 
 const SCREENSHOT_META = [
-  { emoji: "🏠", color: "#007AFF", bg: "#EBF4FF", image: "/real-app-dashboard.png", width: 1500, height: 1049 },
+  { emoji: "🏠", color: "#007AFF", bg: "#EBF4FF", image: "/real-app-dashboard-v2.png", width: 1360, height: 800 },
   { emoji: "📋", color: "#FF9500", bg: "#FFF5E6", image: "/real-app-duplicates-new.png", width: 1498, height: 1050 },
   { emoji: "📦", color: "#AF52DE", bg: "#F5EEFF", image: "/real-app-largefiles-new.png", width: 1514, height: 1039 },
   { emoji: "🕰️", color: "#8E8E93", bg: "#F2F2F7", image: "/real-app-oldfiles-new.png", width: 1583, height: 993 },
-  { emoji: "⚡", color: "#FF3B30", bg: "#FFF1F0", image: "/real-app-cleanup-new.png", width: 1531, height: 1027 },
+  { emoji: "⚡", color: "#FF3B30", bg: "#FFF1F0", image: "/real-app-cleanup-v2.png", width: 1414, height: 840 },
   { emoji: "🗑️", color: "#34C759", bg: "#EDFAF0", image: "/real-app-uninstaller-new.png", width: 1920, height: 1198 },
   { emoji: "🔒", color: "#00C7BE", bg: "#E5FBFA", image: "/real-app-privacy.png", width: 1920, height: 1344 },
   { emoji: "🔌", color: "#A2845E", bg: "#F7F1EA", image: "/real-app-startup.png", width: 1920, height: 1344 },
@@ -191,7 +194,7 @@ function Features() {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
         >
           {items.map((f, i) => {
-            const meta = FEATURE_ICONS[i];
+            const meta = FEATURE_ICONS[i % FEATURE_ICONS.length];
             return (
               <motion.div key={f.title} variants={fadeUp} className="bento-card p-7">
                 <div className="icon-wrap mb-5" style={{ background: meta.bg }}>
@@ -293,14 +296,15 @@ function HowItWorks() {
   );
 }
 
-function Pricing() {
+function Pricing({ familyEnabled }: { familyEnabled: boolean }) {
   const t = useTranslations("pricing");
   const locale = useLocale();
   const freeFeatures = t.raw("free.features") as string[];
   const proFeatures = t.raw("pro.features") as string[];
+  const familyFeatures = familyEnabled ? (t.raw("family.features") as string[]) : [];
   return (
     <section id="pricing" className="py-32 bg-[#F5F5F7]">
-      <div className="max-w-[900px] mx-auto px-6">
+      <div className={`${familyEnabled ? "max-w-[1180px]" : "max-w-[900px]"} mx-auto px-6`}>
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
           <motion.span variants={fadeUp} className="section-label">{t("label")}</motion.span>
           <motion.h2 variants={fadeUp} className="text-[44px] md:text-[52px] font-extrabold tracking-[-0.03em] text-[#1D1D1F]">
@@ -309,7 +313,7 @@ function Pricing() {
           <motion.p variants={fadeUp} className="text-[18px] text-[#6E6E73] mt-4">{t("subtitle")}</motion.p>
         </motion.div>
 
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className={`grid grid-cols-1 gap-5 ${familyEnabled ? "lg:grid-cols-3" : "md:grid-cols-2"}`}>
           <motion.div variants={fadeUp} className="bento-card p-8">
             <p className="text-[14px] font-semibold text-[#6E6E73] mb-2">{t("free.name")}</p>
             <p className="text-[52px] font-black tracking-tight text-[#1D1D1F] mb-1">{t("free.price")}</p>
@@ -331,7 +335,7 @@ function Pricing() {
             <div className="absolute top-6 right-6 bg-white/20 text-white text-[11px] font-bold px-3 py-1 rounded-full">{t("pro.badge")}</div>
             <p className="text-[14px] font-semibold text-white/70 mb-2">{t("pro.name")}</p>
             <p className="text-[52px] font-black tracking-tight text-white mb-1">{t("pro.price")}</p>
-            <p className="text-[14px] text-white/70 mb-6">{t("pro.sub")}</p>
+            <p className="text-[14px] text-white/70 mb-6">{familyEnabled ? `${t("pro.macs")} · ${t("pro.sub")}` : t("pro.sub")}</p>
             <hr className="border-white/20 mb-6" />
             <ul className="space-y-3 mb-8">
               {proFeatures.map((f) => (
@@ -341,11 +345,35 @@ function Pricing() {
               ))}
             </ul>
             <form action="/api/checkout" method="POST">
+              <input type="hidden" name="plan" value="pro" />
               <button type="submit" className="block w-full text-center py-3 rounded-full bg-white text-[#007AFF] font-bold text-[15px] hover:bg-blue-50 transition-colors cursor-pointer">
                 {t("pro.cta")}
               </button>
             </form>
           </motion.div>
+
+          {familyEnabled && (
+            <motion.div variants={fadeUp} className="relative bento-card p-8 border-2 border-[#5856D6]">
+              <div className="absolute top-6 right-6 bg-[#F0EFFF] text-[#5856D6] text-[11px] font-bold px-3 py-1 rounded-full">{t("family.badge")}</div>
+              <p className="text-[14px] font-semibold text-[#5856D6] mb-2">{t("family.name")}</p>
+              <p className="text-[52px] font-black tracking-tight text-[#1D1D1F] mb-1">{t("family.price")}</p>
+              <p className="text-[14px] text-[#6E6E73] mb-6">{t("family.sub")}</p>
+              <hr className="divider mb-6" />
+              <ul className="space-y-3 mb-8">
+                {familyFeatures.map((f) => (
+                  <li key={f} className="flex items-center gap-3 text-[15px] text-[#1D1D1F]">
+                    <Check size={15} className="text-[#5856D6]" strokeWidth={2.5} /> {f}
+                  </li>
+                ))}
+              </ul>
+              <form action="/api/checkout" method="POST">
+                <input type="hidden" name="plan" value="family" />
+                <button type="submit" className="block w-full text-center py-3 rounded-full bg-[#5856D6] text-white font-bold text-[15px] hover:bg-[#4B49C4] transition-colors cursor-pointer">
+                  {t("family.cta")}
+                </button>
+              </form>
+            </motion.div>
+          )}
         </motion.div>
       </div>
     </section>
@@ -593,7 +621,7 @@ function AppScreenshots() {
   );
 }
 
-export default function HomeContent() {
+export default function HomeContent({ familyEnabled = false }: { familyEnabled?: boolean }) {
   return (
     <>
       <Navbar />
@@ -604,7 +632,7 @@ export default function HomeContent() {
         <LifestyleSection />
         <HowItWorks />
         <AppScreenshots />
-        <Pricing />
+        <Pricing familyEnabled={familyEnabled} />
         <FAQ />
       </main>
       <Footer />

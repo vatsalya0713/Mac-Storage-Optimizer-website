@@ -1,0 +1,47 @@
+---
+title: "How to Show Hidden Files on Mac (and the Library Folder)"
+description: "Show hidden files on a Mac with one shortcut, open the hidden Library folder, and learn which hidden files are safe to delete."
+date: "2026-12-13"
+keywords: ["show hidden files mac", "hidden files mac", "command shift period mac", "show library folder mac", "mac hidden folders", "view hidden files finder"]
+tldr: "In Finder, press Command-Shift-Period (⌘⇧.) to show or hide hidden files. To open your Library folder, hold Option and choose Go → Library in Finder. Hidden files are mostly settings and caches — look, but delete only things you understand."
+related: ["is-it-safe-to-delete-library-caches", "uninstall-apps-completely-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "What is the shortcut to show hidden files on Mac?"
+    a: "Command-Shift-Period (⌘⇧.) in any Finder window or Open/Save dialog. Press it again to hide them."
+  - q: "How do I open the Library folder on Mac?"
+    a: "Hold Option and open the Go menu in Finder, then choose Library. Or press ⇧⌘G and type ~/Library."
+  - q: "Can I delete hidden files to free up space?"
+    a: "Some, such as large caches and leftovers of removed apps. Don’t delete .DS_Store-type system files in bulk or anything in /System — it won’t free meaningful space and can break things."
+---
+
+macOS hides files that most people never need to touch — settings, caches and system data. Sometimes, though, you need to see them.
+
+## Show hidden files in Finder
+
+Press <Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>.</Kbd> in a Finder window. Hidden items appear dimmed. Press it again to hide them.
+
+To keep them visible permanently, run in Terminal:
+
+```
+defaults write com.apple.finder AppleShowAllFiles -bool true
+killall Finder
+```
+
+Use `false` instead of `true` to switch back.
+
+## Open the Library folder
+
+Your user Library holds app data and caches. In Finder, hold <Kbd>⌥</Kbd> and click **Go → Library**, or press <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> and type `~/Library`.
+
+<DownloadCTA />
+
+## What’s safe to delete?
+
+| Item | Safe? |
+|---|---|
+| `~/Library/Caches` contents | Usually — see [is it safe to delete Library caches](/blog/is-it-safe-to-delete-library-caches) |
+| Leftovers of apps you removed | Yes — see [uninstall apps completely](/blog/uninstall-apps-completely-mac) |
+| `.DS_Store` files | Harmless but tiny; no real space gain |
+| Anything in `/System` or `/usr` | No |
+
+To see which hidden folders are actually big, a [disk space analyzer](/disk-space-analyzer-mac) shows hidden folders by size too.

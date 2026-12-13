@@ -1,0 +1,55 @@
+---
+title: "Instantanés locaux Time Machine sur Mac : les trouver et les supprimer"
+description: "Les instantanés locaux Time Machine peuvent occuper des dizaines de gigaoctets. Ce qu’ils sont, comment les lister et les supprimer en sécurité avec tmutil."
+date: "2026-12-13"
+keywords: ["instantanés locaux time machine", "supprimer instantanés locaux mac", "tmutil deletelocalsnapshots", "instantanés time machine espace", "time machine local snapshots"]
+tldr: "Les instantanés locaux sont des copies horaires que Time Machine conserve sur le disque de démarrage quand le disque de sauvegarde n’est pas branché. macOS les supprime après environ 24 heures ou quand l’espace manque. Pour les supprimer maintenant, lancez tmutil listlocalsnapshots / dans Terminal, puis sudo tmutil deletelocalsnapshots suivi de chaque date."
+related: ["purgeable-space-mac", "how-to-clear-system-data-mac", "startup-disk-almost-full-mac"]
+faq:
+  - q: "Peut-on supprimer les instantanés locaux sans risque ?"
+    a: "Oui. Ce sont des points de restauration supplémentaires sur le Mac. Vos vraies sauvegardes sur le disque Time Machine ne sont pas touchées."
+  - q: "Pourquoi prennent-ils autant de place ?"
+    a: "Un instantané conserve les fichiers modifiés ou supprimés depuis sa création. Si vous supprimez beaucoup de gros fichiers, l’instantané les garde jusqu’à son expiration."
+  - q: "Comment arrêter les instantanés locaux ?"
+    a: "Ils ne sont créés que si Time Machine est activé. Désactiver les sauvegardes automatiques les arrête, mais aussi vos sauvegardes : mieux vaut en général laisser macOS les gérer."
+---
+
+Si les **Données système** ou l’espace **purgeable** semblent énormes, les instantanés locaux Time Machine en sont souvent la cause.
+
+## Ce que sont les instantanés locaux
+
+Quand Time Machine est activé, macOS enregistre environ toutes les heures un instantané du disque de démarrage, même sans disque de sauvegarde branché. Ils sont conservés environ 24 heures, et macOS les supprime plus tôt s’il a besoin d’espace.
+
+## Lister les instantanés
+
+Ouvrez **Terminal** (Applications → Utilitaires) et tapez :
+
+```
+tmutil listlocalsnapshots /
+```
+
+Vous verrez des lignes comme `com.apple.TimeMachine.2026-12-12-101530.local`.
+
+## Supprimer un instantané
+
+Utilisez la partie date du nom :
+
+```
+sudo tmutil deletelocalsnapshots 2026-12-12-101530
+```
+
+Saisissez le mot de passe du Mac si demandé (rien ne s’affiche pendant la saisie). Répétez pour chaque instantané.
+
+## Demander à macOS de libérer de l’espace
+
+Pour que macOS allège les instantanés jusqu’à libérer une quantité donnée (ici environ 20 Go) :
+
+```
+sudo tmutil thinlocalsnapshots / 20000000000 4
+```
+
+<DownloadCTA />
+
+## Après la suppression
+
+Ouvrez **Réglages Système → Général → Stockage** et laissez une minute pour la mise à jour. Si les Données système restent volumineuses, suivez [supprimer les Données système](/blog/how-to-clear-system-data-mac) ou lisez l’article sur [l’espace purgeable](/blog/purgeable-space-mac).

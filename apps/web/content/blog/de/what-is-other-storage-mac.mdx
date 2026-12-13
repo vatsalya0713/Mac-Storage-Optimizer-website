@@ -1,0 +1,40 @@
+---
+title: "Was ist „Andere“ im Mac-Speicher? (Heute: Systemdaten)"
+description: "„Andere“ heißt in neueren macOS-Versionen Systemdaten. Was darin steckt – Caches, Snapshots, Backups, Protokolle – und wie du es verkleinerst."
+date: "2026-12-13"
+keywords: ["was ist andere speicher mac", "andere speicher mac", "andere belegt viel mac", "andere löschen mac", "systemdaten vs andere mac"]
+tldr: "In älteren macOS-Versionen war „Andere“ die Sammelkategorie der Speicheranzeige. Seit macOS Monterey heißt sie Systemdaten. Sie umfasst Caches, Protokolle, lokale Time-Machine-Snapshots, iPhone-Backups, App-Supportdateien, virtuelle Maschinen und Entwicklerdaten. Löschen lässt sie sich nicht als Ganzes, wohl aber ihre großen Teile."
+related: ["how-to-clear-system-data-mac", "time-machine-local-snapshots", "purgeable-space-mac"]
+faq:
+  - q: "Ist „Andere“ dasselbe wie Systemdaten?"
+    a: "Weitgehend. Ab macOS Monterey heißt die Sammelkategorie Systemdaten, einige Objekte haben eigene Kategorien bekommen."
+  - q: "Warum ist „Andere“ so groß?"
+    a: "Meist wegen lokaler Time-Machine-Snapshots, Geräte-Backups, großer Caches, virtueller Maschinen oder Entwicklerwerkzeuge wie Docker und Xcode."
+  - q: "Kann ich „Andere“ löschen?"
+    a: "Nicht als Ganzes, und das solltest du auch nicht versuchen. Entferne die großen Teile – Snapshots, alte Backups, Caches und Reste –, dann schrumpft es."
+---
+
+Auf älteren Macs zeigt die Speicheranzeige vielleicht einen großen grauen Bereich **Andere**. In aktuellem macOS heißt er **Systemdaten**.
+
+## Was darin steckt
+
+- Caches und Protokolle von Apps und System
+- Lokale Time-Machine-Snapshots
+- iPhone- und iPad-Backups (je nach Version)
+- App-Supportdateien und Reste gelöschter Apps
+- Virtuelle Maschinen, Docker-Festplatten und Xcode-Daten
+- Schriften, Plug-ins und Erweiterungen
+
+## So verkleinerst du es
+
+1. **Lokale Snapshots löschen** – [Time-Machine-Snapshots](/blog/time-machine-local-snapshots).
+2. **Alte Geräte-Backups entfernen** – [iPhone-Backups](/blog/iphone-backups-location-mac).
+3. **Große Caches leeren** – [Cache auf dem Mac leeren](/blog/clear-cache-mac).
+4. **Entwicklerdaten aufräumen** – [Xcode](/blog/clear-xcode-cache) und [Docker](/blog/docker-disk-space-mac).
+5. **Ungenutzte Apps samt Resten deinstallieren** – [Apps vollständig deinstallieren](/blog/uninstall-apps-completely-mac).
+
+<DownloadCTA />
+
+## Die ausführliche Anleitung
+
+Schritt für Schritt für aktuelles macOS: [Systemdaten auf dem Mac löschen](/blog/how-to-clear-system-data-mac). Eine [Speicherplatz-Analyse](/disk-space-analyzer-mac) zeigt, welche dieser Ordner auf deinem Mac groß sind.

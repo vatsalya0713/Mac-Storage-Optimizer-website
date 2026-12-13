@@ -16,13 +16,15 @@ import {
   DollarSign,
   MessageCircle,
   Rocket,
-  Download
+  Download,
+  Users
 } from 'lucide-react'
 
 const navItems = [
   { name: 'Dashboard', href: '/', icon: LayoutDashboard },
   { name: 'License Keys', href: '/keys', icon: KeyRound },
   { name: 'Activations', href: '/activations', icon: MonitorCheck },
+  { name: 'App Users', href: '/users', icon: Users },
   { name: 'Sales & Customers', href: '/sales', icon: DollarSign },
   { name: 'Support Messages', href: '/support', icon: MessageCircle },
   { name: 'App Releases', href: '/releases', icon: Rocket },

@@ -24,9 +24,9 @@ export type FreeMacCleanerCopy = {
 
 export const freeMacCleanerCopy: Localized<FreeMacCleanerCopy> = {
   en: {
-    metaTitle: 'Free Mac Cleaner — Clean Junk, Duplicates & Large Files (No Trial)',
+    metaTitle: 'Free Mac Cleaner — Clean Junk & Duplicates, No Trial',
     metaDescription:
-      'A genuinely free Mac cleaner: scan everything free forever and clean up to 2 GB — junk, duplicates, large files. No trial, no account, no card.',
+      'A genuinely free Mac cleaner: scan everything free forever and clean up to 2 GB of junk, duplicates and old downloads. No trial, no account, no card.',
     breadcrumb: 'Free Mac Cleaner',
     h1: "A free Mac cleaner that's",
     h1Accent: 'actually free.',
@@ -69,13 +69,13 @@ export const freeMacCleanerCopy: Localized<FreeMacCleanerCopy> = {
       { q: 'Does it work on my MacBook or iMac?', a: 'Yes. It supports macOS 14 Sonoma and later on Apple Silicon (M1 and newer) and Intel Macs — MacBook Air, MacBook Pro, iMac, Mac mini, Mac Studio and Mac Pro.' },
       { q: 'Is it safe to use a free Mac cleaner?', a: 'It is, as long as the cleaner shows you what it will remove and moves files to the Trash instead of erasing them. MacDiskCleaner does both on the free and Pro tiers, and never touches system folders, your Keychains or Preferences.' },
       { q: 'Does the free version upload any of my data?', a: 'No. Scanning and analysis run entirely on your Mac — file names, paths and contents are never sent to a server, free or Pro.' },
-      { q: 'If I upgrade later, do I lose anything?', a: 'No. Pro is strictly additive: space you already cleaned stays cleaned and your scan results are kept. Pro removes the 2 GB cap and unlocks four extra tools.' },
+      { q: 'If I upgrade later, do I lose anything?', a: 'No. Pro is strictly additive: space you already cleaned stays cleaned and your scan results are kept. Pro removes the 2 GB cap and unlocks every tool: large file and developer cleanup, the App Uninstaller, Privacy Cleaner, Startup Manager and Scheduled Scans.' },
     ],
   },
   es: {
-    metaTitle: 'Limpiador de Mac gratis: archivos basura, duplicados y archivos grandes (sin prueba)',
+    metaTitle: 'Limpiador de Mac gratis: basura y duplicados, sin prueba',
     metaDescription:
-      'Un limpiador de Mac gratis de verdad: analiza todo gratis y limpia hasta 2 GB de basura, duplicados y archivos grandes. Sin prueba ni tarjeta.',
+      'Un limpiador de Mac gratis de verdad: analiza todo gratis y limpia hasta 2 GB de basura, duplicados y descargas. Sin prueba ni tarjeta.',
     breadcrumb: 'Limpiador de Mac gratis',
     h1: 'Un limpiador de Mac gratis que',
     h1Accent: 'es gratis de verdad.',
@@ -118,13 +118,13 @@ export const freeMacCleanerCopy: Localized<FreeMacCleanerCopy> = {
       { q: '¿Funciona en mi MacBook o iMac?', a: 'Sí. Es compatible con macOS 14 Sonoma y posteriores en Mac con Apple Silicon (M1 y posteriores) e Intel: MacBook Air, MacBook Pro, iMac, Mac mini, Mac Studio y Mac Pro.' },
       { q: '¿Es seguro usar un limpiador de Mac gratis?', a: 'Sí, siempre que el limpiador te muestre lo que va a eliminar y mueva los archivos a la Papelera en lugar de borrarlos directamente. MacDiskCleaner hace ambas cosas, en el plan gratuito y en Pro, y nunca toca carpetas del sistema, tus llaveros ni tus preferencias.' },
       { q: '¿La versión gratuita sube mis datos?', a: 'No. El análisis se realiza íntegramente en tu Mac: los nombres, rutas y contenidos de tus archivos nunca se envían a ningún servidor, ni en el plan gratuito ni en Pro.' },
-      { q: 'Si me paso a Pro más tarde, ¿pierdo algo?', a: 'No. Pro solo añade: el espacio que ya liberaste sigue libre y tus resultados de análisis se conservan. Pro elimina el límite de 2 GB y desbloquea cuatro herramientas más.' },
+      { q: 'Si me paso a Pro más tarde, ¿pierdo algo?', a: 'No. Pro solo añade: el espacio que ya liberaste sigue libre y tus resultados de análisis se conservan. Pro elimina el límite de 2 GB y desbloquea todas las herramientas: limpieza de archivos grandes y de desarrollo, Desinstalador, Limpiador de privacidad, Gestor de inicio y Análisis programados.' },
     ],
   },
   de: {
-    metaTitle: 'Mac Cleaner kostenlos: Datenmüll, Duplikate & große Dateien entfernen (ohne Testphase)',
+    metaTitle: 'Mac Cleaner kostenlos: Datenmüll & Duplikate, ohne Testphase',
     metaDescription:
-      'Ein wirklich kostenloser Mac Cleaner: alles gratis scannen und bis zu 2 GB Datenmüll, Duplikate und große Dateien entfernen. Ohne Test, ohne Karte.',
+      'Ein wirklich kostenloser Mac Cleaner: alles gratis scannen und bis zu 2 GB Datenmüll, Duplikate und Downloads entfernen. Ohne Test, ohne Karte.',
     breadcrumb: 'Mac Cleaner kostenlos',
     h1: 'Ein kostenloser Mac Cleaner, der',
     h1Accent: 'wirklich gratis ist.',
@@ -167,13 +167,13 @@ export const freeMacCleanerCopy: Localized<FreeMacCleanerCopy> = {
       { q: 'Läuft es auf meinem MacBook oder iMac?', a: 'Ja. Unterstützt werden macOS 14 Sonoma und neuer auf Macs mit Apple Silicon (ab M1) und Intel – MacBook Air, MacBook Pro, iMac, Mac mini, Mac Studio und Mac Pro.' },
       { q: 'Ist ein kostenloser Mac Cleaner sicher?', a: 'Ja, solange der Cleaner dir zeigt, was er entfernt, und Dateien in den Papierkorb verschiebt, statt sie sofort zu löschen. MacDiskCleaner macht beides – gratis und in Pro – und rührt Systemordner, Schlüsselbunde und Einstellungen nie an.' },
       { q: 'Lädt die Gratis-Version meine Daten hoch?', a: 'Nein. Scan und Analyse laufen komplett auf deinem Mac – Dateinamen, Pfade und Inhalte werden nie an einen Server gesendet, weder gratis noch mit Pro.' },
-      { q: 'Verliere ich etwas, wenn ich später upgrade?', a: 'Nein. Pro ergänzt nur: Bereits freigegebener Speicher bleibt frei und deine Scan-Ergebnisse bleiben erhalten. Pro hebt die 2-GB-Grenze auf und schaltet vier zusätzliche Werkzeuge frei.' },
+      { q: 'Verliere ich etwas, wenn ich später upgrade?', a: 'Nein. Pro ergänzt nur: Bereits freigegebener Speicher bleibt frei und deine Scan-Ergebnisse bleiben erhalten. Pro hebt die 2-GB-Grenze auf und schaltet alle Werkzeuge frei: große Dateien und Entwicklerdateien entfernen, Deinstallation, Datenschutz-Reiniger, Startobjekte und geplante Scans.' },
     ],
   },
   fr: {
-    metaTitle: 'Nettoyeur Mac gratuit : fichiers inutiles, doublons et gros fichiers (sans essai)',
+    metaTitle: 'Nettoyeur Mac gratuit : fichiers inutiles et doublons, sans essai',
     metaDescription:
-      'Un nettoyeur Mac vraiment gratuit : analyse illimitée et jusqu’à 2 Go nettoyés — fichiers inutiles, doublons, gros fichiers. Sans essai ni carte.',
+      'Un nettoyeur Mac vraiment gratuit : analyse illimitée et jusqu’à 2 Go nettoyés — fichiers inutiles, doublons, téléchargements. Sans essai ni carte.',
     breadcrumb: 'Nettoyeur Mac gratuit',
     h1: 'Un nettoyeur Mac gratuit',
     h1Accent: 'vraiment gratuit.',
@@ -216,7 +216,7 @@ export const freeMacCleanerCopy: Localized<FreeMacCleanerCopy> = {
       { q: 'Est-ce compatible avec mon MacBook ou mon iMac ?', a: 'Oui. MacDiskCleaner fonctionne sur macOS 14 Sonoma et ultérieur, sur les Mac Apple Silicon (M1 et suivants) et Intel : MacBook Air, MacBook Pro, iMac, Mac mini, Mac Studio et Mac Pro.' },
       { q: 'Un nettoyeur Mac gratuit est-il sûr ?', a: 'Oui, à condition qu’il vous montre ce qu’il va supprimer et qu’il place les fichiers dans la Corbeille au lieu de les effacer directement. MacDiskCleaner fait les deux, en gratuit comme en Pro, et ne touche jamais aux dossiers système, à vos trousseaux ni à vos préférences.' },
       { q: 'La version gratuite envoie-t-elle mes données ?', a: 'Non. L’analyse se fait entièrement sur votre Mac : les noms, chemins et contenus de vos fichiers ne sont jamais envoyés à un serveur, en gratuit comme en Pro.' },
-      { q: 'Si je passe à Pro plus tard, est-ce que je perds quelque chose ?', a: 'Non. Pro ne fait qu’ajouter : l’espace déjà libéré le reste et vos résultats d’analyse sont conservés. Pro supprime la limite de 2 Go et débloque quatre outils supplémentaires.' },
+      { q: 'Si je passe à Pro plus tard, est-ce que je perds quelque chose ?', a: 'Non. Pro ne fait qu’ajouter : l’espace déjà libéré le reste et vos résultats d’analyse sont conservés. Pro supprime la limite de 2 Go et débloque tous les outils : suppression des gros fichiers et des fichiers de dev, désinstalleur, nettoyeur de confidentialité, gestionnaire de démarrage et analyses programmées.' },
     ],
   },
 }

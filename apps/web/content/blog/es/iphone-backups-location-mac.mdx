@@ -1,0 +1,51 @@
+---
+title: "¿Dónde se guardan las copias del iPhone en el Mac? Encuentra y borra las antiguas"
+description: "Las copias de iPhone y iPad en el Mac están en ~/Library/Application Support/MobileSync/Backup. Así las encuentras, ves su tamaño y borras las antiguas con seguridad."
+date: "2026-12-13"
+keywords: ["ubicación copia iphone mac", "dónde se guardan las copias del iphone en mac", "borrar copia iphone mac", "mobilesync backup mac", "copias antiguas iphone mac"]
+tldr: "En el Mac, las copias de iPhone y iPad se guardan en ~/Library/Application Support/MobileSync/Backup. Lo seguro para borrar una es hacerlo desde Finder: elige tu dispositivo en la barra lateral, haz clic en Gestionar copias de seguridad, elige la antigua y pulsa Eliminar copia. Cada copia puede ocupar varios gigas."
+related: ["startup-disk-almost-full-mac", "how-to-clear-system-data-mac", "mac-running-out-of-storage-fix-guide"]
+faq:
+  - q: "¿Dónde se guardan las copias del iPhone en el Mac?"
+    a: "En ~/Library/Application Support/MobileSync/Backup. Cada copia es una carpeta con un identificador largo como nombre."
+  - q: "¿Es seguro borrar copias antiguas del iPhone?"
+    a: "Sí, si ya no las necesitas: por ejemplo copias de un móvil que vendiste o copias antiguas de un dispositivo que ahora usa iCloud. Conserva al menos una copia reciente de cada dispositivo que sigas usando."
+  - q: "¿Por qué no puedo abrir la carpeta Backup?"
+    a: "macOS la protege. Usa Finder → tu dispositivo → Gestionar copias de seguridad, que no necesita permisos extra."
+  - q: "¿Las copias del iPhone cuentan como Datos del sistema?"
+    a: "A menudo sí. Las copias locales son uno de los motivos más habituales de que Datos del sistema ocupe tanto."
+---
+
+Cada vez que haces una copia del iPhone o el iPad en el Mac, se guarda una copia completa del dispositivo. Las antiguas se olvidan fácilmente y pueden ocupar decenas de gigas.
+
+## Dónde se guardan las copias del iPhone
+
+```
+~/Library/Application Support/MobileSync/Backup/
+```
+
+Para abrirla, elige **Ir → Ir a la carpeta** en Finder (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) y pega la ruta. Cada copia es una carpeta con un nombre largo, así que cuesta saber de qué dispositivo es; por eso es más seguro borrar desde la vista del dispositivo en Finder.
+
+## Borra las copias antiguas de forma segura
+
+1. Conecta un iPhone o iPad (o abre Finder si ya está configurado).
+2. Elige el dispositivo en la barra lateral de Finder.
+3. Haz clic en **Gestionar copias de seguridad**.
+4. Elige la copia antigua —la lista muestra el nombre y la fecha— y pulsa **Eliminar copia**.
+
+Las copias cifradas muestran un candado. Al borrar una también se borran los datos de Salud y del llavero que contiene, así que conserva la última copia de cada dispositivo que uses.
+
+<DownloadCTA />
+
+## ¿Cuánto ocupan las copias?
+
+Abre **Ajustes del Sistema → General → Almacenamiento**. Las copias aparecen en **Archivos de iOS** (o dentro de **Datos del sistema** en algunas versiones). Un [analizador de disco](/disk-space-analyzer-mac) muestra el tamaño exacto de la carpeta MobileSync.
+
+## Pasa las copias a iCloud
+
+En el iPhone, abre **Ajustes → [tu nombre] → iCloud → Copia en iCloud** y actívala. Cuando el móvil se copie en iCloud, puedes quitar las copias locales del Mac.
+
+## Relacionado
+
+- [¿Disco de arranque casi lleno? 8 soluciones](/blog/startup-disk-almost-full-mac)
+- [Cómo borrar Datos del sistema en el Mac](/blog/how-to-clear-system-data-mac)

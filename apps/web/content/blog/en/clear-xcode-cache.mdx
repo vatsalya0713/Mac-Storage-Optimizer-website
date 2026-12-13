@@ -1,0 +1,57 @@
+---
+title: "How to Clear Xcode Cache and DerivedData on Mac"
+description: "Xcode can use 50 GB or more. Learn which Xcode folders are safe to delete — DerivedData, old simulators, device support and archives — and how to clear them."
+date: "2026-12-13"
+keywords: ["clear xcode cache", "delete deriveddata", "xcode taking up space", "delete xcode simulators", "ios devicesupport delete", "xcode storage mac", "xcrun simctl delete unavailable"]
+tldr: "The safe Xcode folders to clear are DerivedData (~/Library/Developer/Xcode/DerivedData), unused simulators (xcrun simctl delete unavailable), old iOS DeviceSupport folders and archives you no longer need. DerivedData rebuilds on the next build. Don’t delete archives you may need to symbolicate crash reports for apps you shipped."
+related: ["how-to-clear-system-data-mac", "docker-disk-space-mac", "homebrew-cache-cleanup"]
+faq:
+  - q: "Is it safe to delete DerivedData?"
+    a: "Yes. It holds build products and indexes. Xcode rebuilds it on the next build, which takes longer the first time."
+  - q: "Where is Xcode’s cache on a Mac?"
+    a: "Mainly in ~/Library/Developer/Xcode (DerivedData, iOS DeviceSupport, Archives) and ~/Library/Developer/CoreSimulator (simulators)."
+  - q: "Can I delete iOS DeviceSupport?"
+    a: "Yes for iOS versions you no longer debug on. Xcode downloads the files again when you connect a device with that version."
+  - q: "Should I delete Xcode archives?"
+    a: "Only archives of builds you no longer support. Archives contain the dSYM files needed to read crash reports for apps you shipped."
+---
+
+Xcode is one of the biggest storage users on a developer’s Mac. Most of it is rebuildable cache.
+
+## The folders and what they hold
+
+| Folder | What it is | Safe to delete? |
+|---|---|---|
+| `~/Library/Developer/Xcode/DerivedData` | Build products and indexes | Yes — rebuilds |
+| `~/Library/Developer/CoreSimulator/Devices` | Simulator devices and their data | Unused ones |
+| `~/Library/Developer/Xcode/iOS DeviceSupport` | Debug symbols per iOS version | Old versions |
+| `~/Library/Developer/Xcode/Archives` | Archived builds with dSYMs | Only unsupported builds |
+| `~/Library/Caches/com.apple.dt.Xcode` | Xcode’s own cache | Yes |
+
+## Clear DerivedData
+
+Quit Xcode, then in Terminal:
+
+```
+rm -rf ~/Library/Developer/Xcode/DerivedData/*
+```
+
+Or in Xcode: **Settings → Locations**, click the arrow next to DerivedData and move the folder to the Trash.
+
+## Remove unused simulators
+
+```
+xcrun simctl delete unavailable
+```
+
+This removes simulators for runtimes that are no longer installed. Remove whole simulator runtimes you don’t use in **Xcode → Settings → Platforms**.
+
+<DownloadCTA />
+
+## Clear old device support and archives
+
+Open `~/Library/Developer/Xcode/iOS DeviceSupport` and delete folders for iOS versions you no longer test on. In **Window → Organizer → Archives**, delete archives of builds you no longer support.
+
+## Do it with labels
+
+[MacDiskCleaner’s Developer tab](/developers) finds DerivedData, simulators, node_modules, package caches and more, labels each item **Safe to rebuild** or **Review first**, and moves everything to the Trash. See also [Docker disk space](/blog/docker-disk-space-mac) and [Homebrew cache cleanup](/blog/homebrew-cache-cleanup).

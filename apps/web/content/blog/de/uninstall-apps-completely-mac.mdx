@@ -1,0 +1,47 @@
+---
+title: "Apps auf dem Mac vollständig deinstallieren (samt Resten)"
+description: "Wer eine App in den Papierkorb zieht, lässt Caches und Einstellungen zurück. So deinstallierst du Mac-Apps vollständig und entfernst die Reste in der Library."
+date: "2026-12-13"
+keywords: ["apps vollständig deinstallieren mac", "app deinstallieren mac", "app reste entfernen mac", "supportdateien löschen mac", "programme deinstallieren mac library"]
+tldr: "Beende die App, ziehe sie aus „Programme“ in den Papierkorb (oder nutze ihr eigenes Deinstallationsprogramm) und lösche ihre Reste aus ~/Library: Application Support, Caches, Preferences, Containers, Group Containers, Logs und Saved Application State. Leere den Papierkorb, wenn du sicher bist. Ein Mac-Deinstaller findet diese Reste für dich."
+related: ["how-to-delete-files-mac-wont-delete", "mac-startup-items", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "Entfernt das Löschen einer App alle ihre Dateien?"
+    a: "Nein. Das Ziehen in den Papierkorb entfernt das App-Paket, aber die Dateien in deinem Library-Ordner bleiben, bis du sie löschst."
+  - q: "Wo speichern Mac-Apps ihre Dateien?"
+    a: "Meist in ~/Library/Application Support, Caches, Preferences, Containers, Group Containers, Logs und LaunchAgents, in einem Ordner mit dem App-Namen oder ihrer Bundle-ID (etwa com.firma.app)."
+  - q: "Warum lässt sich eine App nicht löschen?"
+    a: "Sie läuft vielleicht noch – beende sie, auch ihr Menüleistensymbol. Apps, die zu macOS gehören, etwa Safari, lassen sich nicht entfernen."
+---
+
+Wer eine App in den Papierkorb zieht, entfernt die App selbst, aber nicht die Dateien, die sie anderswo angelegt hat. Mit der Zeit summieren sich diese Reste.
+
+## Schritt 1: App entfernen
+
+1. Beende die App (prüfe auch die Menüleiste).
+2. Öffne **Finder → Programme** und ziehe die App in den Papierkorb.
+3. Bringt die App ein eigenes **Deinstallationsprogramm** mit (typisch für Sicherheitssoftware und Treiber), nutze es – es entfernt auch Systemteile.
+
+App-Store-Apps lassen sich auch über **Launchpad** entfernen: Symbol gedrückt halten, bis es wackelt, dann auf ✕ klicken.
+
+## Schritt 2: Reste entfernen
+
+Wähle im Finder **Gehe zu → Gehe zum Ordner** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) und suche in diesen Ordnern nach Objekten mit dem Namen der App oder des Herstellers:
+
+| Ordner | Inhalt |
+|---|---|
+| `~/Library/Application Support` | App-Daten und Einstellungen |
+| `~/Library/Caches` | Zwischengespeicherte Dateien |
+| `~/Library/Preferences` | `.plist`-Einstellungen |
+| `~/Library/Containers` und `Group Containers` | Daten von Sandbox-Apps |
+| `~/Library/Logs` | Protokolle |
+| `~/Library/LaunchAgents` | Helfer, die beim Anmelden starten |
+| `~/Library/Saved Application State` | Fensterzustand |
+
+Lege passende Objekte in den Papierkorb und leere ihn, wenn du sicher bist.
+
+<DownloadCTA />
+
+## In einem Schritt
+
+Der [Deinstaller von MacDiskCleaner](/mac-uninstaller) zeigt jede App mit ihrer echten Größe, findet die Reste in all diesen Ordnern, lässt dich abwählen, was bleiben soll, und legt alles in den Papierkorb. Startet eine App nach dem Entfernen weiter beim Anmelden, siehe [Autostart-Objekte auf dem Mac](/blog/mac-startup-items).

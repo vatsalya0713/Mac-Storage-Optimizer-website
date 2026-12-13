@@ -1,0 +1,47 @@
+---
+title: "Afficher les fichiers cachés sur Mac (et le dossier Bibliothèque)"
+description: "Affichez les fichiers cachés du Mac avec un raccourci, ouvrez le dossier Bibliothèque caché et découvrez quels fichiers cachés peuvent être supprimés."
+date: "2026-12-13"
+keywords: ["afficher fichiers cachés mac", "fichiers cachés mac", "commande majuscule point mac", "afficher dossier bibliothèque mac", "dossiers cachés mac"]
+tldr: "Dans le Finder, appuyez sur Commande-Majuscule-Point (⌘⇧.) pour afficher ou masquer les fichiers cachés. Pour ouvrir votre Bibliothèque, maintenez Option et choisissez Aller → Bibliothèque dans le Finder. Les fichiers cachés sont surtout des réglages et des caches : regardez, mais ne supprimez que ce que vous comprenez."
+related: ["is-it-safe-to-delete-library-caches", "uninstall-apps-completely-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "Quel est le raccourci pour afficher les fichiers cachés sur Mac ?"
+    a: "Commande-Majuscule-Point (⌘⇧.) dans toute fenêtre du Finder ou dialogue Ouvrir/Enregistrer. Appuyez à nouveau pour les masquer."
+  - q: "Comment ouvrir le dossier Bibliothèque ?"
+    a: "Maintenez Option, ouvrez le menu Aller du Finder et choisissez Bibliothèque. Ou appuyez sur ⇧⌘G et tapez ~/Library."
+  - q: "Puis-je supprimer des fichiers cachés pour gagner de la place ?"
+    a: "Certains, comme les gros caches et les restes d’apps supprimées. Ne supprimez pas en masse les fichiers système type .DS_Store ni rien dans /System : vous ne gagnerez rien et risquez des problèmes."
+---
+
+macOS masque les fichiers que presque personne n’a besoin de toucher : réglages, caches et données système. Parfois, il faut pourtant les voir.
+
+## Afficher les fichiers cachés dans le Finder
+
+Appuyez sur <Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>.</Kbd> dans une fenêtre du Finder. Les éléments cachés apparaissent grisés. Appuyez à nouveau pour les masquer.
+
+Pour les garder visibles en permanence, dans Terminal :
+
+```
+defaults write com.apple.finder AppleShowAllFiles -bool true
+killall Finder
+```
+
+Remplacez `true` par `false` pour revenir en arrière.
+
+## Ouvrir le dossier Bibliothèque
+
+Votre Bibliothèque contient les données et caches des apps. Dans le Finder, maintenez <Kbd>⌥</Kbd> et cliquez sur **Aller → Bibliothèque**, ou appuyez sur <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> et tapez `~/Library`.
+
+<DownloadCTA />
+
+## Que peut-on supprimer ?
+
+| Élément | Sans risque ? |
+|---|---|
+| Contenu de `~/Library/Caches` | En général — voir [supprimer Library/Caches ?](/blog/is-it-safe-to-delete-library-caches) |
+| Restes d’apps supprimées | Oui — voir [désinstaller complètement une app](/blog/uninstall-apps-completely-mac) |
+| Fichiers `.DS_Store` | Inoffensifs mais minuscules ; aucun gain réel |
+| Tout ce qui est dans `/System` ou `/usr` | Non |
+
+Pour voir quels dossiers cachés sont vraiment volumineux, un [analyseur de disque](/disk-space-analyzer-mac) les affiche aussi par taille.

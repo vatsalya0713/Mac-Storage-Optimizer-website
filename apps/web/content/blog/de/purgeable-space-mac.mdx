@@ -1,0 +1,53 @@
+---
+title: "Was ist löschbarer Speicher auf dem Mac und wie gibt man ihn frei?"
+description: "Löschbarer Speicher ist Platz, den macOS bei Bedarf selbst freigibt. Was darin steckt, warum er nicht sofort frei wird und wie du ihn leerst."
+date: "2026-12-13"
+keywords: ["löschbarer speicher mac", "was ist löschbarer speicher mac", "löschbaren speicher entfernen mac", "purgeable space mac", "löschbar speicher freigeben mac"]
+tldr: "Löschbarer Speicher sind Daten, die macOS selbst entfernen kann, wenn Platz knapp wird – iCloud-Dateien, die auch in der Cloud liegen, lokale Time-Machine-Snapshots und manche Caches. Normalerweise musst du nichts tun: macOS gibt ihn bei Bedarf frei. Für sofort lösche lokale Snapshots mit tmutil, leere den Papierkorb und schalte für iCloud Drive „Mac-Speicher optimieren“ ein."
+related: ["time-machine-local-snapshots", "how-to-clear-system-data-mac", "startup-disk-almost-full-mac"]
+faq:
+  - q: "Ist löschbarer Speicher freier Speicher?"
+    a: "Fast. macOS zählt ihn als verfügbar, weil es ihn entfernen kann, wenn eine App Platz braucht – bis dahin belegt er aber die Festplatte."
+  - q: "Warum verschwindet löschbarer Speicher nicht?"
+    a: "macOS gibt ihn erst frei, wenn wirklich Platz gebraucht wird. Prüft ein Installer den freien Platz, ohne macOS vorher freigeben zu lassen, meldet er womöglich eine volle Festplatte."
+  - q: "Kann ich löschbare Dateien manuell löschen?"
+    a: "Nicht direkt – es gibt keinen Ordner dafür. Entferne, woraus er besteht: lokale Time-Machine-Snapshots, auf dem Mac gehaltene iCloud-Dateien und Caches."
+---
+
+Unter **Systemeinstellungen → Allgemein → Speicher** (oder im Festplattendienstprogramm) siehst du vielleicht viel **löschbaren** Speicher. Diesen Platz kann macOS selbst zurückholen – aber nicht unbedingt sofort.
+
+## Was im löschbaren Speicher steckt
+
+- **iCloud-Drive-Dateien**, die schon in der Cloud liegen und vom Mac entfernt und später neu geladen werden können.
+- **Lokale Time-Machine-Snapshots**, die etwa 24 Stunden oder bis zum Platzbedarf bleiben.
+- **Caches** und andere temporäre Daten, die macOS neu aufbauen kann.
+
+## Warum er nicht sofort frei wird
+
+macOS gibt nur frei, wenn eine App Platz anfordert. Meist passt das. Probleme gibt es, wenn ein Installer den Platz prüft, ohne das Freigeben auszulösen, oder wenn du eine große Datei kopierst und der Platz nicht schnell genug frei wird.
+
+## Löschbaren Speicher jetzt freigeben
+
+**1. Lokale Time-Machine-Snapshots löschen.** Im Terminal:
+
+```
+tmutil listlocalsnapshots /
+```
+
+Dann einen nach Datum löschen, zum Beispiel:
+
+```
+sudo tmutil deletelocalsnapshots 2026-12-12-101530
+```
+
+Details unter [lokale Time-Machine-Snapshots](/blog/time-machine-local-snapshots).
+
+**2. iCloud lokale Kopien entfernen lassen.** Schalte **Systemeinstellungen → [dein Name] → iCloud → iCloud Drive → Mac-Speicher optimieren** ein, oder klicke im Finder rechts auf eine große iCloud-Datei und wähle **Download entfernen**.
+
+**3. Papierkorb leeren.** Dateien im Papierkorb sind nicht löschbar im Sinne von macOS – er muss geleert werden.
+
+<DownloadCTA />
+
+## Echten Platz freigeben, nicht nur löschbaren
+
+Löschbarer Speicher kommt von selbst zurück, Caches, alte Downloads, Duplikate und vergessene große Dateien aber nicht. Eine [Speicherplatz-Analyse](/disk-space-analyzer-mac) zeigt, wohin der Platz geht, und [MacDiskCleaner](/mac-cleaner) räumt ihn sicher über den Papierkorb auf.

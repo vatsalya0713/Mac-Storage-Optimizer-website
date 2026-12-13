@@ -1,0 +1,55 @@
+---
+title: "Instantáneas locales de Time Machine en Mac: encuéntralas y bórralas"
+description: "Las instantáneas locales de Time Machine pueden ocupar decenas de gigas en el Mac. Qué son, cómo listarlas y cómo borrarlas con seguridad con tmutil."
+date: "2026-12-13"
+keywords: ["instantáneas locales time machine", "borrar instantáneas locales mac", "tmutil deletelocalsnapshots", "instantáneas time machine ocupan espacio", "time machine local snapshots"]
+tldr: "Las instantáneas locales son copias horarias que Time Machine guarda en el disco de arranque cuando el disco de copia no está conectado. macOS las quita tras unas 24 horas o cuando falta espacio. Para borrarlas ya, ejecuta tmutil listlocalsnapshots / en Terminal y luego sudo tmutil deletelocalsnapshots seguido de cada fecha."
+related: ["purgeable-space-mac", "how-to-clear-system-data-mac", "startup-disk-almost-full-mac"]
+faq:
+  - q: "¿Es seguro borrar las instantáneas locales?"
+    a: "Sí. Son puntos de restauración extra en el Mac. Tus copias reales en el disco de Time Machine no se tocan."
+  - q: "¿Por qué ocupan tanto?"
+    a: "Una instantánea conserva los archivos cambiados o borrados desde que se hizo. Si borras muchos archivos grandes, la instantánea los mantiene hasta que caduca."
+  - q: "¿Cómo dejo de crear instantáneas locales?"
+    a: "Solo se crean con Time Machine activado. Desactivar las copias automáticas las detiene, pero también tus copias; normalmente es mejor dejar que macOS las gestione."
+---
+
+Si **Datos del sistema** o el espacio **purgable** parecen enormes, las instantáneas locales de Time Machine son una causa habitual.
+
+## Qué son las instantáneas locales
+
+Con Time Machine activado, macOS guarda aproximadamente cada hora una instantánea del disco de arranque, aunque el disco de copia no esté conectado. Se conservan unas 24 horas, y macOS las borra antes si necesita espacio.
+
+## Lista tus instantáneas
+
+Abre **Terminal** (Aplicaciones → Utilidades) y ejecuta:
+
+```
+tmutil listlocalsnapshots /
+```
+
+Verás líneas como `com.apple.TimeMachine.2026-12-12-101530.local`.
+
+## Borra una instantánea
+
+Usa la parte de la fecha:
+
+```
+sudo tmutil deletelocalsnapshots 2026-12-12-101530
+```
+
+Escribe la contraseña del Mac cuando te la pida (no se ve al escribir). Repite con cada instantánea.
+
+## Pide a macOS que libere espacio
+
+Para que macOS reduzca instantáneas hasta liberar una cantidad (aquí unos 20 GB):
+
+```
+sudo tmutil thinlocalsnapshots / 20000000000 4
+```
+
+<DownloadCTA />
+
+## Después de borrar
+
+Abre **Ajustes del Sistema → General → Almacenamiento** y espera un minuto. Si Datos del sistema sigue grande, sigue [cómo borrar Datos del sistema](/blog/how-to-clear-system-data-mac) o lee sobre el [espacio purgable](/blog/purgeable-space-mac).

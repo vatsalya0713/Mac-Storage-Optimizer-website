@@ -1,0 +1,41 @@
+---
+title: "Le stockage du Mac se remplit tout seul ? 9 causes et solutions"
+description: "Si l’espace libre de votre Mac ne cesse de baisser, quelque chose écrit des fichiers en arrière-plan. Les causes habituelles — instantanés, iCloud, caches, sauvegardes — et comment y remédier."
+date: "2026-12-13"
+keywords: ["stockage mac se remplit tout seul", "espace disque mac disparaît", "pourquoi mon mac est plein", "données système augmentent mac", "mac plein sans raison"]
+tldr: "Un stockage qui se remplit seul vient généralement des instantanés locaux Time Machine, de Photos iCloud ou iCloud Drive qui téléchargent les originaux, de caches et journaux qui grossissent, de sauvegardes d’iPhone, de pièces jointes Messages et Mail, de données Docker ou Xcode, ou d’un téléchargement bloqué. Comparez la vue Stockage aujourd’hui et demain pour voir quelle catégorie grossit."
+related: ["startup-disk-almost-full-mac", "time-machine-local-snapshots", "how-to-clear-system-data-mac"]
+faq:
+  - q: "Pourquoi le stockage du Mac se remplit-il tout seul ?"
+    a: "Quelque chose crée des fichiers en arrière-plan : le plus souvent les instantanés locaux Time Machine, iCloud qui synchronise les originaux, des caches, des sauvegardes d’appareils ou des outils comme Docker."
+  - q: "Pourquoi les Données système augmentent-elles ?"
+    a: "Elles regroupent instantanés, caches, journaux et sauvegardes. Elles grossissent avec eux et diminuent quand macOS les nettoie ou que vous les supprimez."
+  - q: "Les fichiers d’échange ou de veille remplissent-ils le disque ?"
+    a: "Un peu. macOS crée des fichiers d’échange quand la mémoire manque et une image de veille de la taille de la RAM. macOS les gère : ne les supprimez pas."
+---
+
+Si l’espace libre diminue alors que vous n’enregistrez rien, quelque chose écrit des fichiers en arrière-plan. Voici les suspects habituels.
+
+## Trouvez ce qui grossit
+
+Notez les tailles dans **Réglages Système → Général → Stockage**, puis vérifiez le lendemain. La catégorie qui a grossi indique où chercher. Un [analyseur de disque](/disk-space-analyzer-mac) facilite la comparaison des dossiers.
+
+## Les 9 causes habituelles
+
+1. **Instantanés locaux Time Machine**. Voir [les instantanés locaux](/blog/time-machine-local-snapshots).
+2. **Photos iCloud** avec **Télécharger les originaux** : chaque photo est stockée en entier sur le Mac. Passez à **Optimiser le stockage du Mac** dans les réglages de Photos.
+3. **iCloud Drive** qui télécharge des fichiers : activez **Optimiser le stockage du Mac**.
+4. **Caches et journaux** des navigateurs et apps. Voir [vider le cache sur Mac](/blog/clear-cache-mac).
+5. **Sauvegardes d’iPhone et d’iPad**. Voir [l’emplacement des sauvegardes d’iPhone](/blog/iphone-backups-location-mac).
+6. **Pièces jointes de Messages et Mail**. Voir [les pièces jointes de Messages](/blog/delete-messages-attachments-mac).
+7. **Outils de développement** : Docker, Xcode, node_modules. Voir [l’espace de Docker](/blog/docker-disk-space-mac) et [le cache de Xcode](/blog/clear-xcode-cache).
+8. **Téléchargements** : installeurs et vidéos oubliés.
+9. **Un téléchargement ou une synchronisation bloqués** : vérifiez les apps avec dossiers synchronisés (stockage cloud, montage vidéo, jeux).
+
+<DownloadCTA />
+
+## Éviter que ça recommence
+
+- Activez **Vider la Corbeille automatiquement** dans Stockage.
+- Gardez 20 Go ou plus de libre pour les instantanés et mises à jour.
+- Lancez une analyse chaque mois : [MacDiskCleaner](/mac-cleaner) montre fichiers inutiles, gros fichiers, doublons et restes de développement au même endroit et place ce que vous supprimez dans la Corbeille.

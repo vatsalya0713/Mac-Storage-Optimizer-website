@@ -17,7 +17,7 @@ export function generateLicenseKeyString() {
 export async function findKeyByOrder(orderId: string) {
   const { data } = await supabaseAdmin
     .from('license_keys')
-    .select('key, customer_email, is_revoked')
+    .select('key, customer_email, is_revoked, max_activations')
     .eq('order_id', orderId)
     .maybeSingle()
   return data
@@ -110,7 +110,9 @@ export async function revokeByOrder(orderId: string, reason: string) {
 
 const SUPPORT_EMAIL = 'support@macdiskcleaner.com'
 
-export async function sendLicenseEmail({ to, licenseKey }: { to: string; licenseKey: string }) {
+export async function sendLicenseEmail({ to, licenseKey, macs = 1 }: { to: string; licenseKey: string; macs?: number }) {
+  const macsText = macs > 1 ? `up to ${macs} Macs` : 'one Mac'
+  const moveText = macs > 1 ? 'To free a slot for another Mac' : 'To move it to a new Mac'
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
     // Loud on purpose: the webhook fails, the payment provider retries, and the
@@ -134,7 +136,7 @@ export async function sendLicenseEmail({ to, licenseKey }: { to: string; license
     '',
     'If you bought from inside the app it unlocks by itself. Otherwise: open MacDiskCleaner, click "Unlock Pro" > "I already have a license key", paste the key and press Activate.',
     '',
-    'This key works on one Mac. To move it to a new Mac, choose Deactivate License in the old app first (or reply to this email and we will help).',
+    `This key works on ${macsText}. ${moveText}, choose Deactivate License in the old app first (or reply to this email and we will help).`,
     '',
     `30-day refund, no questions asked: just reply. Support: ${SUPPORT_EMAIL}`,
   ].join('\n')
@@ -154,7 +156,7 @@ export async function sendLicenseEmail({ to, licenseKey }: { to: string; license
         </div>
         <p style="font-size: 14px; color: #1D1D1F; line-height: 1.6;"><strong>Bought from inside the app?</strong> It unlocks by itself &mdash; nothing to paste.</p>
         <p style="font-size: 14px; color: #1D1D1F; line-height: 1.6;"><strong>Otherwise:</strong> open MacDiskCleaner, click <em>Unlock Pro</em> &rarr; <em>I already have a license key</em>, paste the key and press Activate.</p>
-        <p style="font-size: 13px; color: #6E6E73; line-height: 1.6;">This key works on <strong>one Mac</strong>. To move it to a new Mac, choose <em>Deactivate License</em> in the old app first &mdash; or just reply to this email and we&rsquo;ll help.</p>
+        <p style="font-size: 13px; color: #6E6E73; line-height: 1.6;">This key works on <strong>${macsText}</strong>. ${moveText}, choose <em>Deactivate License</em> in the old app first &mdash; or just reply to this email and we&rsquo;ll help.</p>
         <p style="font-size: 13px; color: #9A9A9E;">30-day refund, no questions asked. Support: ${SUPPORT_EMAIL}</p>
       </div>
     `,

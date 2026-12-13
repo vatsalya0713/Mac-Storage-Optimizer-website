@@ -1,0 +1,45 @@
+---
+title: "¿Mail ocupa mucho en el Mac? Borra adjuntos y descargas de Mail"
+description: "Apple Mail guarda copias de mensajes y adjuntos en el Mac. Mira cuánto ocupa Mail y quita adjuntos y descargas con seguridad."
+date: "2026-12-13"
+keywords: ["almacenamiento adjuntos mail mac", "mail ocupa espacio mac", "borrar adjuntos mail mac", "carpeta mail downloads mac", "apple mail almacenamiento mac"]
+tldr: "Mail guarda los mensajes en ~/Library/Mail y los adjuntos abiertos en su carpeta Mail Downloads. Borra mensajes antiguos con adjuntos grandes (o usa Mensaje → Eliminar adjuntos), vacía la Papelera y el Correo no deseado de Mail y limpia Mail Downloads. En cuentas IMAP, quitar datos del Mac no borra el correo del servidor salvo que borres los mensajes."
+related: ["delete-messages-attachments-mac", "full-disk-access-mac", "startup-disk-almost-full-mac"]
+faq:
+  - q: "¿Dónde guarda Apple Mail los adjuntos?"
+    a: "Los mensajes están en ~/Library/Mail. Los adjuntos que abres también se copian en ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads."
+  - q: "¿Es seguro borrar la carpeta Mail Downloads?"
+    a: "Sí. Tiene copias de adjuntos que abriste; los originales siguen en los mensajes."
+  - q: "¿Cómo encuentro correos con adjuntos grandes?"
+    a: "En Mail, ordena un buzón por tamaño (Visualización → Ordenar por → Tamaño) o busca mensajes con adjuntos, y borra los que no necesites."
+---
+
+Apple Mail guarda una copia local del correo para funcionar sin conexión. Con adjuntos grandes, esa copia puede ocupar muchos gigas.
+
+## Mira cuánto usa Mail
+
+Abre **Ajustes del Sistema → General → Almacenamiento** y mira **Mail**. Un [analizador de disco](/disk-space-analyzer-mac) muestra el tamaño exacto de `~/Library/Mail` (con acceso total al disco).
+
+## Quita adjuntos grandes
+
+1. En Mail, elige **Visualización → Ordenar por → Tamaño** en un buzón.
+2. Borra los mensajes que no necesites, o selecciona uno y elige **Mensaje → Eliminar adjuntos** para quedarte solo con el texto.
+3. Elige **Buzón → Borrar elementos eliminados** y **Buzón → Borrar correo no deseado**.
+
+En cuentas IMAP (iCloud, Gmail y la mayoría), borrar un mensaje también lo borra del servidor.
+
+<DownloadCTA />
+
+## Limpia Mail Downloads
+
+Cada adjunto que abres se copia en:
+
+```
+~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads
+```
+
+Estas copias se pueden borrar: el adjunto sigue en el correo.
+
+## Mensajes también
+
+Los chats pueden ocupar aún más que el correo. Mira [cómo borrar adjuntos de Mensajes](/blog/delete-messages-attachments-mac).

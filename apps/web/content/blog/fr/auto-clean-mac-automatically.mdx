@@ -1,0 +1,64 @@
+---
+title: "Nettoyer son Mac automatiquement (chaque semaine ou chaque mois)"
+description: "Laissez votre Mac vider caches, logs et vieux fichiers temporaires tout seul tous les 7 jours ou chaque mois — en sécurité, vers la Corbeille, avec possibilité de tout récupérer."
+date: "2026-12-14"
+keywords: ["nettoyer mac automatiquement", "nettoyage automatique mac", "programmer nettoyage mac", "nettoyeur mac automatique", "vider cache mac automatiquement", "entretien mac"]
+tldr: "macOS ne nettoie pas les caches et logs selon un calendrier. Le Nettoyage auto de MacDiskCleaner supprime caches, logs et vieux fichiers temporaires de votre dossier personnel tous les 7 jours ou chaque mois, les place dans la Corbeille (jamais d’effacement direct) et vous laisse tout récupérer depuis Supprimés récemment. Gratuit dans la limite des 2 Go, illimité avec Pro, qui ajoute les Analyses programmées."
+related: ["clear-cache-mac", "how-to-clean-junk-files-mac", "mac-storage-keeps-filling-up"]
+faq:
+  - q: "macOS nettoie-t-il les caches automatiquement ?"
+    a: "En partie. macOS retire certains caches quand l’espace manque, mais les caches et logs des apps dans votre dossier personnel peuvent grossir pendant des mois. Un nettoyage programmé les garde sous contrôle."
+  - q: "Est-il sûr de nettoyer les caches automatiquement ?"
+    a: "Oui, s’il ne touche que les caches, logs et vieux fichiers temporaires et les met à la Corbeille. Les apps recréent leurs caches. MacDiskCleaner laisse de côté les données de développement, les documents et tout ce qui est hors de votre dossier personnel."
+  - q: "À quelle fréquence nettoyer son Mac ?"
+    a: "Une fois par mois suffit pour la plupart des gens. Avec de grosses apps, des navigateurs à plusieurs profils ou du montage vidéo, tous les 7 jours garde les caches plus petits."
+  - q: "Le Nettoyage auto est-il gratuit ?"
+    a: "Oui. Il fonctionne en version gratuite et compte dans les 2 Go de nettoyage gratuit. Pro (12,99 $ une fois) le rend illimité et ajoute les Analyses programmées."
+---
+
+Les caches et les logs sont le tiroir fourre-tout du Mac : chaque app y ajoute quelque chose, personne ne le vide, et un jour le disque de démarrage est presque plein. Vous pouvez les supprimer à la main (voir [comment vider le cache d’un Mac](/blog/clear-cache-mac)), mais on oublie vite. Mieux vaut laisser le Mac s’en charger.
+
+## Ce qui est nettoyé automatiquement
+
+Le **Nettoyage auto** de MacDiskCleaner ne regarde que des fichiers sûrs et recréables de votre dossier personnel :
+
+- **Caches d’apps** — dossiers de cache que les apps recréent au besoin.
+- **Logs** — anciens journaux d’apps et du système dans votre Bibliothèque.
+- **Vieux fichiers temporaires** — restes oubliés par les apps.
+
+Il ne touche **pas** à vos documents, photos, téléchargements, données de développement (Xcode, node_modules) ni à rien hors de votre dossier personnel.
+
+## Activer le Nettoyage auto
+
+1. [Téléchargez MacDiskCleaner](/downloads) et ouvrez-le.
+2. Allez dans **Réglages ▸ Nettoyage**.
+3. Activez **Nettoyage auto** et choisissez **Tous les 7 jours** ou **Chaque mois**.
+
+Après chaque passage, une notification indique l’espace libéré.
+
+## Sûr par conception
+
+- **Tout passe d’abord par la Corbeille.** Rien n’est effacé sur-le-champ.
+- **Récupérez ce que vous voulez** depuis **Supprimés récemment** dans la barre latérale.
+- **Vous gardez la main.** Désactivez-le quand vous voulez ; la section **Ne jamais toucher à ces dossiers** protège les dossiers de votre choix.
+
+## Analyses programmées (Pro)
+
+Les **Analyses programmées** examinent tout le Mac en arrière-plan selon un calendrier, pour que doublons, gros fichiers et vieux téléchargements vous attendent à la prochaine ouverture. Rien n’est supprimé sans vous.
+
+## Gratuit ou Pro
+
+| | Gratuit | Pro (12,99 $ une fois) |
+|---|---|---|
+| Nettoyage auto tous les 7 jours ou chaque mois | Oui, dans la limite de 2 Go au total | Illimité |
+| Notification après chaque nettoyage | Oui | Oui |
+| Récupération depuis Supprimés récemment | Oui | Oui |
+| Analyses programmées | — | Oui |
+
+## Autres bonnes habitudes
+
+- Videz la Corbeille de temps en temps : l’espace n’est libéré qu’à ce moment-là.
+- Passez **Téléchargements** en revue tous les quelques mois.
+- Si le stockage continue de se remplir, lisez [pourquoi le stockage du Mac se remplit sans cesse](/blog/mac-storage-keeps-filling-up).
+
+Réglez-le une fois et oubliez-le : [téléchargez MacDiskCleaner gratuitement](/downloads) et activez le Nettoyage auto.

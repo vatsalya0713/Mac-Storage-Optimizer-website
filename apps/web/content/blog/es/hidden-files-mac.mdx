@@ -1,0 +1,47 @@
+---
+title: "Cómo ver archivos ocultos en Mac (y la carpeta Biblioteca)"
+description: "Muestra los archivos ocultos del Mac con un atajo, abre la carpeta Biblioteca oculta y descubre qué archivos ocultos se pueden borrar."
+date: "2026-12-13"
+keywords: ["ver archivos ocultos mac", "archivos ocultos mac", "comando shift punto mac", "mostrar carpeta biblioteca mac", "carpetas ocultas mac"]
+tldr: "En Finder, pulsa Comando-Mayúsculas-Punto (⌘⇧.) para mostrar u ocultar los archivos ocultos. Para abrir tu Biblioteca, mantén Opción y elige Ir → Biblioteca en Finder. Los archivos ocultos son sobre todo ajustes y cachés: mira, pero borra solo lo que entiendas."
+related: ["is-it-safe-to-delete-library-caches", "uninstall-apps-completely-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "¿Cuál es el atajo para ver archivos ocultos en Mac?"
+    a: "Comando-Mayúsculas-Punto (⌘⇧.) en cualquier ventana de Finder o diálogo de Abrir/Guardar. Púlsalo otra vez para ocultarlos."
+  - q: "¿Cómo abro la carpeta Biblioteca?"
+    a: "Mantén Opción y abre el menú Ir de Finder, luego elige Biblioteca. O pulsa ⇧⌘G y escribe ~/Library."
+  - q: "¿Puedo borrar archivos ocultos para liberar espacio?"
+    a: "Algunos, como cachés grandes y restos de apps borradas. No borres en bloque archivos tipo .DS_Store ni nada de /System: no liberarás espacio y puedes romper cosas."
+---
+
+macOS oculta archivos que casi nadie necesita tocar: ajustes, cachés y datos del sistema. A veces, sin embargo, necesitas verlos.
+
+## Muestra los archivos ocultos en Finder
+
+Pulsa <Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>.</Kbd> en una ventana de Finder. Los ocultos aparecen atenuados. Vuelve a pulsarlo para ocultarlos.
+
+Para dejarlos siempre visibles, en Terminal:
+
+```
+defaults write com.apple.finder AppleShowAllFiles -bool true
+killall Finder
+```
+
+Usa `false` en vez de `true` para volver atrás.
+
+## Abre la carpeta Biblioteca
+
+Tu Biblioteca guarda datos y cachés de las apps. En Finder, mantén <Kbd>⌥</Kbd> y haz clic en **Ir → Biblioteca**, o pulsa <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> y escribe `~/Library`.
+
+<DownloadCTA />
+
+## ¿Qué se puede borrar?
+
+| Elemento | ¿Seguro? |
+|---|---|
+| Contenido de `~/Library/Caches` | Normalmente; mira [si es seguro borrar Library/Caches](/blog/is-it-safe-to-delete-library-caches) |
+| Restos de apps que quitaste | Sí; mira [desinstalar apps por completo](/blog/uninstall-apps-completely-mac) |
+| Archivos `.DS_Store` | Inofensivos pero diminutos; no ganas espacio |
+| Cualquier cosa en `/System` o `/usr` | No |
+
+Para ver qué carpetas ocultas son grandes de verdad, un [analizador de disco](/disk-space-analyzer-mac) también las muestra por tamaño.

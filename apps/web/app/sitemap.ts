@@ -16,6 +16,13 @@ const TRANSLATED_PAGES: { path: string; priority: number; changeFrequency: 'week
   { path: '/', priority: 1, changeFrequency: 'weekly' },
   { path: '/mac-cleaner', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/free-mac-cleaner', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/disk-space-analyzer-mac', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/mac-optimizer', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/mac-memory-cleaner', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/mac-uninstaller', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/duplicate-file-finder-mac', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/large-file-finder-mac', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/mac-cleaner-no-subscription', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/downloads', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/pricing', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/clear-system-data-mac', priority: 0.8, changeFrequency: 'monthly' },
@@ -25,6 +32,7 @@ const TRANSLATED_PAGES: { path: string; priority: number; changeFrequency: 'week
   { path: '/vs/daisydisk', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/security', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/blog', priority: 0.7, changeFrequency: 'weekly' },
+  { path: '/help', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.3, changeFrequency: 'yearly' },
 ]
 

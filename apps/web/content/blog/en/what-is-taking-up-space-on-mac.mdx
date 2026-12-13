@@ -1,0 +1,67 @@
+---
+title: "What's Taking Up Space on My Mac? Find Out in 2 Minutes"
+description: "See exactly what is filling your Mac's storage — apps, documents, System Data, caches, downloads, backups — and which folders to clean first, safely."
+date: "2026-12-14"
+keywords: ["what is taking up space on my mac", "what is using storage on mac", "mac storage full what is it", "mac storage breakdown", "mac storage analyzer", "mac disk analyzer", "see what takes space mac", "mac storage map"]
+tldr: "To see what's taking up space on a Mac, open System Settings ▸ General ▸ Storage for a rough breakdown by category. For the real answer, use a disk analyzer: MacDiskCleaner's Storage screen shows space by category, and Space Lens maps every folder as a block sized by the space it uses, so the biggest culprits are obvious. Usual suspects: old downloads and installers, iPhone backups, Xcode and developer data, app caches, Mail and Messages attachments, and Time Machine local snapshots."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "How do I see what is taking up space on my Mac?"
+    a: "Open System Settings ▸ General ▸ Storage for categories. For folder-level detail, use a disk analyzer such as MacDiskCleaner's Space Lens, which shows every folder sized by the space it takes."
+  - q: "Why is System Data so big on my Mac?"
+    a: "System Data includes caches, logs, Time Machine local snapshots, iPhone backups, virtual machine and developer files. See our guide to clearing System Data for what's safe to remove."
+  - q: "What is the best free Mac storage analyzer?"
+    a: "Look for one that shows real folders and lets you act safely. MacDiskCleaner's Storage screen and Space Lens are free; DaisyDisk is a well-known paid map."
+  - q: "Is it safe to delete what a storage analyzer finds?"
+    a: "Only delete what you recognize. MacDiskCleaner marks what's safe (caches, old installers), moves everything to the Trash first and lets you put things back from Recently Deleted."
+---
+
+"Your disk is almost full." You open System Settings, see a big bar labeled *System Data* or *Documents*, and still have no idea what to delete. Here's how to find out exactly what's taking up space on your Mac — and what's safe to clean.
+
+## Step 1: The quick overview in macOS
+
+Open **System Settings ▸ General ▸ Storage**. You'll see a colored bar by category (Applications, Documents, Photos, Messages, System Data…) and, below it, recommendations. It's a start, but categories don't tell you *which folder* is the problem, and "System Data" is a black box.
+
+## Step 2: See every folder with a storage analyzer
+
+![MacDiskCleaner Storage screen showing space by category](/real-app-storage.png)
+
+
+A storage analyzer (or disk analyzer) reads the disk and shows where the space actually goes.
+
+In [MacDiskCleaner](/disk-space-analyzer-mac):
+
+- **Storage** shows your disk by category — Applications, Documents, Downloads, Developer, Mail, Photos and more — with the size of each, and you can click a category to see what's in it.
+- **Space Lens** draws your Home folder or your whole disk as colored blocks sized by the space they use. The biggest block is your biggest problem. Click a block to go inside, see when it was created and last opened, and open it in Finder.
+
+Both are free and read-only until you choose to remove something.
+
+## Step 3: Check the usual suspects
+
+On most Macs the space goes to the same handful of places:
+
+| What | Where | Typical size |
+|---|---|---|
+| Old downloads, installers (.dmg, .zip) | ~/Downloads | 2–30 GB |
+| iPhone and iPad backups | ~/Library/Application Support/MobileSync | 5–100 GB |
+| Developer data (Xcode, node_modules, caches) | ~/Library/Developer, projects | 10–100 GB |
+| App caches | ~/Library/Caches | 2–20 GB |
+| Mail and Messages attachments | ~/Library/Mail, ~/Library/Messages | 1–50 GB |
+| Time Machine local snapshots | System Data | 5–100 GB |
+| Duplicate photos and files | everywhere | varies |
+
+Guides for each: [iPhone backups](/blog/iphone-backups-location-mac), [Xcode cache](/blog/clear-xcode-cache), [Mail attachments](/blog/mail-attachments-storage-mac), [local snapshots](/blog/time-machine-local-snapshots), [duplicate photos](/blog/duplicate-photos-mac).
+
+## Step 4: Clean the safe things first
+
+Start with space you'll never miss: caches, logs, old installers and leftovers from apps you deleted. MacDiskCleaner's **Cleanup** screen lists them with a reason for each, and everything goes to the Trash first. Then look at [large files](/blog/find-delete-large-files-mac) and duplicates, where you decide file by file.
+
+## Step 5: Stop it filling up again
+
+- Turn on **Auto-Clean** to clear caches and logs every 7 days or every month — see [how to clean your Mac automatically](/blog/auto-clean-mac-automatically).
+- Turn on the **startup disk almost full** alert so you hear about it before macOS does.
+- If space keeps vanishing, read [why Mac storage keeps filling up](/blog/mac-storage-keeps-filling-up).
+
+## The short version
+
+macOS tells you the category; a storage analyzer tells you the folder. [Download MacDiskCleaner free](/downloads), open **Space Lens**, and the biggest block is where to start.

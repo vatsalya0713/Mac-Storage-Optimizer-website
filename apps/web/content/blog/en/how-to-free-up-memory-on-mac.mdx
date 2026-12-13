@@ -1,0 +1,81 @@
+---
+title: "How to Free Up Memory (RAM) on a Mac: 9 Fixes That Actually Work"
+description: "Mac running slow with memory full? Learn how to read memory pressure, find the apps using the most RAM and free up memory on your Mac safely."
+date: "2026-12-14"
+keywords: ["how to free up memory on mac", "free up ram mac", "mac memory full", "mac memory cleaner", "mac memory pressure", "clear ram on mac", "macbook ram full"]
+tldr: "To free up memory on a Mac, check memory pressure in Activity Monitor (green is fine), quit the apps and browser tabs using the most memory, restart apps that have run for days, remove login items you don’t need and restart your Mac now and then. Keep 10–15% of your disk free so macOS can swap. “RAM cleaner” apps that purge memory don’t make a Mac faster."
+related: ["speed-up-mac", "mac-startup-items", "startup-disk-almost-full-mac"]
+faq:
+  - q: "Why is my Mac memory always full?"
+    a: "macOS fills spare RAM with cached files on purpose, so it looks full even when nothing is wrong. Look at memory pressure instead of free memory: if it is green, your Mac has enough."
+  - q: "How do I clear RAM on a Mac without restarting?"
+    a: "Quit the apps using the most memory. Open Activity Monitor, click the Memory tab, sort by Memory and quit the top apps you are not using. Closing browser tabs often frees the most."
+  - q: "Is 8 GB of RAM enough for a Mac?"
+    a: "For browsing, email and office work, usually yes. For many browser tabs at once, photo or video editing, virtual machines or local AI models, 16 GB or more helps a lot."
+  - q: "Do memory cleaner apps for Mac work?"
+    a: "Apps that “purge” RAM only throw away cache that macOS loads again. A useful memory cleaner shows memory pressure and which app causes it, so you can quit that app."
+  - q: "Does freeing disk space help memory?"
+    a: "Yes, when memory runs short. macOS swaps memory to the startup disk, and a nearly full disk makes swapping slow."
+---
+
+When a Mac starts to stutter, beach-ball or take ages to switch apps, memory is often the reason. The good news: freeing up memory on a Mac takes a few minutes once you know what to look at. Here is how, starting with the check most guides skip.
+
+## 1. Check memory pressure, not “free memory”
+
+Open **Activity Monitor** (Applications → Utilities) and click the **Memory** tab. At the bottom you’ll see a **Memory Pressure** graph:
+
+- **Green** — your Mac has enough memory. Nothing to fix.
+- **Yellow** — macOS is compressing memory to keep up.
+- **Red** — apps need more memory than there is, and macOS is swapping to disk. This is when a Mac feels slow.
+
+A Mac with almost no “free” memory is normal. macOS keeps spare RAM full of cached files because unused memory is wasted memory. Only the pressure graph tells you whether there is a problem.
+
+[MacDiskCleaner](/mac-memory-cleaner) shows the same pressure level live in its Monitor and in the menu bar, so you can see it without opening Activity Monitor.
+
+## 2. Quit the apps using the most memory
+
+In Activity Monitor’s Memory tab, click the **Memory** column to sort. The apps at the top are holding the most RAM. Quit the ones you are not using right now — choose the app, then click the ✕ button in the toolbar. Unsaved work prompts you first.
+
+Browsers are usually the biggest. Every tab is its own process, and a dozen tabs with video or web apps can take several gigabytes.
+
+## 3. Close browser tabs you don’t need
+
+Bookmark or save tabs you want to keep, and close the rest. In Safari, Chrome and Firefox, extensions also use memory — remove the ones you no longer use.
+
+## 4. Restart apps that have been open for days
+
+Some apps slowly use more memory the longer they run. Quitting and reopening them returns that memory. Chat apps, browsers and design tools are common examples.
+
+## 5. Remove login items you don’t need
+
+Apps that open at login sit in memory all day. Go to **System Settings → General → Login Items & Extensions** and remove the ones you don’t need. Our guide to [Mac startup items](/blog/mac-startup-items) covers the hidden background helpers too.
+
+## 6. Restart your Mac now and then
+
+A restart clears memory used by apps and background processes in one go. Once a week is plenty for most people.
+
+## 7. Keep enough free disk space for swap
+
+When memory runs out, macOS moves memory to the startup disk (swap). With little free space, swapping gets slow and the whole Mac drags. Keep at least **10–15% of your disk free**. If your disk is nearly full, see [how to fix “startup disk almost full”](/blog/startup-disk-almost-full-mac).
+
+## 8. Get a warning before memory runs out
+
+Instead of noticing when your Mac already stalls, let it tell you. MacDiskCleaner sends a short **low-memory alert** and shows memory use in the menu bar, with the apps using the most one click away. On Pro you can quit a heavy app right from the menu bar panel.
+
+## 9. Decide whether you need more RAM
+
+If memory pressure is yellow or red every day while you do your normal work, no app can fix that — your work simply needs more memory. On Apple silicon Macs the memory can’t be upgraded later, so choose 16 GB or more if you run many tabs, edit photos or video, use virtual machines or run local AI models.
+
+## What about “RAM cleaner” apps?
+
+Many apps promise to “clean” or “purge” RAM with one click. They empty the cache macOS keeps in memory, so the “free memory” number jumps up — and macOS fills it again within minutes, often making the Mac briefly slower while it reloads. A real fix is finding the app that causes memory pressure and closing it.
+
+## The quick version
+
+1. Check memory pressure in Activity Monitor.
+2. Quit the apps and tabs using the most memory.
+3. Remove login items you don’t need.
+4. Keep 10–15% of the disk free.
+5. Restart once in a while.
+
+Want to see memory pressure and the apps behind it at a glance? [Download MacDiskCleaner free](/downloads) and click its menu bar icon.

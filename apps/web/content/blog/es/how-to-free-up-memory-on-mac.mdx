@@ -1,0 +1,81 @@
+---
+title: "Cómo liberar memoria (RAM) en un Mac: 9 soluciones que funcionan"
+description: "¿Tu Mac va lento y la memoria está llena? Aprende a leer la presión de memoria, encontrar las apps que más RAM usan y liberar memoria de forma segura."
+date: "2026-12-14"
+keywords: ["liberar memoria mac", "liberar ram mac", "memoria llena mac", "limpiador de memoria mac", "presión de memoria mac", "limpiar ram mac", "macbook ram llena"]
+tldr: "Para liberar memoria en un Mac, mira la presión de memoria en el Monitor de Actividad (verde está bien), cierra las apps y pestañas que más memoria usan, reinicia las apps abiertas desde hace días, quita los ítems de inicio que no necesitas y reinicia el Mac de vez en cuando. Deja libre un 10–15 % del disco para que macOS pueda usar el intercambio. Las apps que “purgan” la RAM no hacen el Mac más rápido."
+related: ["speed-up-mac", "mac-startup-items", "startup-disk-almost-full-mac"]
+faq:
+  - q: "¿Por qué la memoria de mi Mac siempre está llena?"
+    a: "macOS llena la RAM libre con caché a propósito, así que parece llena aunque todo vaya bien. Fíjate en la presión de memoria: si está en verde, tu Mac tiene suficiente."
+  - q: "¿Cómo libero RAM en un Mac sin reiniciar?"
+    a: "Cierra las apps que más memoria usan. Abre el Monitor de Actividad, pestaña Memoria, ordena por Memoria y cierra las que no estés usando. Cerrar pestañas del navegador suele liberar más."
+  - q: "¿8 GB de RAM son suficientes para un Mac?"
+    a: "Para navegar, correo y ofimática, normalmente sí. Para muchas pestañas a la vez, edición de fotos o vídeo, máquinas virtuales o modelos de IA locales, 16 GB o más ayudan mucho."
+  - q: "¿Funcionan las apps limpiadoras de memoria para Mac?"
+    a: "Las que “purgan” la RAM solo tiran caché que macOS vuelve a cargar. Un limpiador útil muestra la presión de memoria y qué app la causa, para que puedas cerrarla."
+  - q: "¿Liberar espacio en disco ayuda a la memoria?"
+    a: "Sí, cuando falta memoria. macOS usa el disco de arranque como intercambio y, con el disco casi lleno, ese intercambio es lento."
+---
+
+Cuando un Mac empieza a trabarse, a mostrar la ruedecita de colores o a tardar en cambiar de app, la memoria suele ser la causa. La buena noticia: liberar memoria en un Mac lleva unos minutos si sabes qué mirar. Así se hace, empezando por la comprobación que casi todas las guías se saltan.
+
+## 1. Mira la presión de memoria, no la “memoria libre”
+
+Abre el **Monitor de Actividad** (Aplicaciones → Utilidades) y haz clic en la pestaña **Memoria**. Abajo verás el gráfico **Presión de memoria**:
+
+- **Verde**: tu Mac tiene memoria suficiente. No hay nada que arreglar.
+- **Amarillo**: macOS está comprimiendo memoria para dar abasto.
+- **Rojo**: las apps necesitan más memoria de la que hay y macOS usa el disco como intercambio. Es cuando el Mac va lento.
+
+Que un Mac casi no tenga memoria “libre” es normal. macOS mantiene la RAM llena de caché porque la memoria sin usar se desperdicia. Solo el gráfico de presión te dice si hay un problema.
+
+[MacDiskCleaner](/mac-memory-cleaner) muestra ese mismo nivel en vivo en su Monitor y en la barra de menús, sin abrir el Monitor de Actividad.
+
+## 2. Cierra las apps que más memoria usan
+
+En la pestaña Memoria, haz clic en la columna **Memoria** para ordenar. Las apps de arriba son las que más RAM ocupan. Cierra las que no uses ahora: selecciona la app y pulsa el botón ✕ de la barra de herramientas. Si hay trabajo sin guardar, se te pregunta antes.
+
+Los navegadores suelen ser los que más gastan. Cada pestaña es un proceso, y una docena de pestañas con vídeo o apps web puede ocupar varios gigas.
+
+## 3. Cierra las pestañas que no necesites
+
+Guarda en favoritos las que quieras conservar y cierra el resto. En Safari, Chrome y Firefox las extensiones también usan memoria: quita las que ya no uses.
+
+## 4. Reinicia las apps abiertas desde hace días
+
+Algunas apps usan cada vez más memoria cuanto más tiempo llevan abiertas. Cerrarlas y volver a abrirlas devuelve esa memoria. Las apps de chat, los navegadores y las de diseño son ejemplos habituales.
+
+## 5. Quita los ítems de inicio que no necesites
+
+Las apps que se abren al iniciar sesión ocupan memoria todo el día. Ve a **Ajustes del Sistema → General → Ítems de inicio y extensiones** y quita las que sobren. Nuestra guía de [ítems de inicio del Mac](/blog/mac-startup-items) también explica los procesos ocultos en segundo plano.
+
+## 6. Reinicia el Mac de vez en cuando
+
+Un reinicio libera de una vez la memoria usada por apps y procesos en segundo plano. Una vez por semana basta para la mayoría.
+
+## 7. Deja espacio libre en el disco para el intercambio
+
+Cuando se acaba la memoria, macOS pasa memoria al disco de arranque. Con poco espacio libre, ese intercambio es lento y todo el Mac se arrastra. Deja libre al menos **un 10–15 % del disco**. Si está casi lleno, mira [cómo arreglar “el disco de arranque está casi lleno”](/blog/startup-disk-almost-full-mac).
+
+## 8. Recibe un aviso antes de quedarte sin memoria
+
+En lugar de darte cuenta cuando el Mac ya se atasca, deja que te avise. MacDiskCleaner envía un breve **aviso de poca memoria** y muestra el uso de memoria en la barra de menús, con las apps que más usan a un clic. Con Pro puedes cerrar una app pesada directamente desde el panel.
+
+## 9. Valora si necesitas más RAM
+
+Si la presión de memoria está en amarillo o rojo todos los días con tu trabajo normal, ninguna app lo arregla: tu trabajo necesita más memoria. En los Mac con Apple silicon la memoria no se puede ampliar después, así que elige 16 GB o más si usas muchas pestañas, editas fotos o vídeo, usas máquinas virtuales o modelos de IA locales.
+
+## ¿Y las apps “limpiadoras de RAM”?
+
+Muchas apps prometen “limpiar” o “purgar” la RAM con un clic. Vacían la caché que macOS guarda en memoria, así que la cifra de “memoria libre” sube, y macOS la vuelve a llenar en minutos, a menudo con el Mac algo más lento mientras recarga. La solución real es encontrar la app que causa la presión y cerrarla.
+
+## En resumen
+
+1. Mira la presión de memoria en el Monitor de Actividad.
+2. Cierra las apps y pestañas que más memoria usan.
+3. Quita los ítems de inicio que no necesitas.
+4. Deja libre un 10–15 % del disco.
+5. Reinicia de vez en cuando.
+
+¿Quieres ver la presión de memoria y las apps que la causan de un vistazo? [Descarga MacDiskCleaner gratis](/downloads) y pulsa su icono en la barra de menús.

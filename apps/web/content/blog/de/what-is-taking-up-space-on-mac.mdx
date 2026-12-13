@@ -1,0 +1,63 @@
+---
+title: "Was belegt Speicher auf meinem Mac? In 2 Minuten herausfinden"
+description: "Sieh genau, was den Speicher deines Macs füllt – Apps, Dokumente, Systemdaten, Caches, Downloads, Backups – und welche Ordner du zuerst sicher aufräumst."
+date: "2026-12-14"
+keywords: ["was belegt speicher mac", "mac speicher voll was ist das", "mac speicher analysieren", "mac speicheranalyse", "festplatte analysieren mac", "mac speicherplatz anzeigen"]
+tldr: "Einen groben Überblick gibt Systemeinstellungen ▸ Allgemein ▸ Speicher. Die echte Antwort liefert ein Speicher-Analyzer: Der Bildschirm Speicher in MacDiskCleaner zeigt den Platz nach Kategorien, und Space Lens zeichnet jeden Ordner als Block in der Größe seines Platzbedarfs. Übliche Verdächtige: alte Downloads und Installer, iPhone-Backups, Xcode- und Entwicklerdaten, App-Caches, Anhänge in Mail und Nachrichten sowie lokale Time-Machine-Snapshots."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Wie sehe ich, was auf meinem Mac Speicher belegt?"
+    a: "Systemeinstellungen ▸ Allgemein ▸ Speicher zeigt Kategorien. Für Details pro Ordner nutze einen Analyzer wie Space Lens in MacDiskCleaner."
+  - q: "Warum sind die Systemdaten so groß?"
+    a: "Dazu gehören Caches, Protokolle, lokale Time-Machine-Snapshots, iPhone-Backups, virtuelle Maschinen und Entwicklerdateien. Siehe unsere Anleitung zu Systemdaten."
+  - q: "Welcher Speicher-Analyzer für den Mac ist gratis?"
+    a: "Speicher und Space Lens in MacDiskCleaner sind kostenlos; DaisyDisk ist eine bekannte kostenpflichtige Speicherkarte."
+  - q: "Ist es sicher zu löschen, was ein Analyzer findet?"
+    a: "Lösche nur, was du erkennst. MacDiskCleaner zeigt, was sicher ist, legt alles zuerst in den Papierkorb und erlaubt das Zurückholen unter Zuletzt gelöscht."
+---
+
+„Dein Startvolume ist fast voll.“ Du öffnest die Systemeinstellungen, siehst einen großen Balken *Systemdaten* oder *Dokumente* – und weißt immer noch nicht, was weg kann. So findest du genau heraus, was Speicher belegt und was sicher entfernt werden kann.
+
+## Schritt 1: der schnelle Überblick in macOS
+
+Öffne **Systemeinstellungen ▸ Allgemein ▸ Speicher**. Du siehst einen Balken nach Kategorien und Empfehlungen. Welcher *Ordner* das Problem ist, verrät er nicht, und „Systemdaten“ bleibt eine Blackbox.
+
+## Schritt 2: jeden Ordner mit einem Analyzer sehen
+
+![Speicher-Bildschirm von MacDiskCleaner mit Platz nach Kategorien](/real-app-storage.png)
+
+
+In [MacDiskCleaner](/disk-space-analyzer-mac):
+
+- **Speicher** zeigt das Volume nach Kategorien – Programme, Dokumente, Downloads, Entwickler, Mail, Fotos und mehr – mit Größe; ein Klick zeigt den Inhalt.
+- **Space Lens** zeichnet deinen Benutzerordner oder das ganze Volume als farbige Blöcke. Der größte Block ist dein größtes Problem. Klicke hinein, sieh Erstellungs- und letztes Öffnungsdatum und öffne ihn im Finder.
+
+Beides ist kostenlos und ändert nichts, bis du dich entscheidest.
+
+## Schritt 3: die üblichen Verdächtigen prüfen
+
+| Was | Wo | Typische Größe |
+|---|---|---|
+| Alte Downloads und Installer | ~/Downloads | 2–30 GB |
+| iPhone- und iPad-Backups | ~/Library/Application Support/MobileSync | 5–100 GB |
+| Entwicklerdaten (Xcode, node_modules) | ~/Library/Developer, Projekte | 10–100 GB |
+| App-Caches | ~/Library/Caches | 2–20 GB |
+| Anhänge in Mail und Nachrichten | ~/Library/Mail, ~/Library/Messages | 1–50 GB |
+| Lokale Time-Machine-Snapshots | Systemdaten | 5–100 GB |
+| Doppelte Fotos und Dateien | überall | unterschiedlich |
+
+Anleitungen: [iPhone-Backups](/blog/iphone-backups-location-mac), [Xcode-Cache](/blog/clear-xcode-cache), [Mail-Anhänge](/blog/mail-attachments-storage-mac), [lokale Snapshots](/blog/time-machine-local-snapshots), [doppelte Fotos](/blog/duplicate-photos-mac).
+
+## Schritt 4: zuerst das Sichere aufräumen
+
+Starte mit dem, was du nie vermissen wirst: Caches, Protokolle, alte Installer und Reste gelöschter Apps. **Bereinigen** in MacDiskCleaner listet sie mit Begründung, alles geht zuerst in den Papierkorb. Danach [große Dateien](/blog/find-delete-large-files-mac) und Duplikate.
+
+## Schritt 5: damit es nicht wieder voll wird
+
+- **Automatische Bereinigung** alle 7 Tage oder monatlich: siehe [Mac automatisch bereinigen](/blog/auto-clean-mac-automatically).
+- Hinweis **Startvolume fast voll** einschalten.
+- Verschwindet weiter Speicher, lies [warum der Mac-Speicher sich immer wieder füllt](/blog/mac-storage-keeps-filling-up).
+
+## Kurz gesagt
+
+macOS nennt die Kategorie, ein Analyzer den Ordner. [MacDiskCleaner kostenlos laden](/downloads), **Space Lens** öffnen und beim größten Block anfangen.

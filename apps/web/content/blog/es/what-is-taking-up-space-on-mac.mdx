@@ -1,0 +1,63 @@
+---
+title: "¿Qué ocupa espacio en mi Mac? Descúbrelo en 2 minutos"
+description: "Mira exactamente qué llena el almacenamiento de tu Mac —apps, documentos, Datos del sistema, cachés, descargas, copias— y qué carpetas limpiar primero, con seguridad."
+date: "2026-12-14"
+keywords: ["qué ocupa espacio en mi mac", "qué usa el almacenamiento mac", "almacenamiento mac lleno", "analizador de almacenamiento mac", "analizador de disco mac", "ver qué ocupa espacio mac"]
+tldr: "Para ver qué ocupa espacio en un Mac, abre Ajustes del Sistema ▸ General ▸ Almacenamiento para un resumen por categorías. Para el detalle real usa un analizador de disco: la pantalla Almacenamiento de MacDiskCleaner muestra el espacio por categoría y Space Lens dibuja cada carpeta como un bloque del tamaño que ocupa. Sospechosos habituales: descargas e instaladores antiguos, copias del iPhone, datos de Xcode y desarrollo, cachés, adjuntos de Mail y Mensajes e instantáneas locales de Time Machine."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "¿Cómo veo qué ocupa espacio en mi Mac?"
+    a: "Abre Ajustes del Sistema ▸ General ▸ Almacenamiento para ver categorías. Para el detalle por carpetas usa un analizador como Space Lens de MacDiskCleaner."
+  - q: "¿Por qué Datos del sistema ocupa tanto?"
+    a: "Incluye cachés, logs, instantáneas locales de Time Machine, copias del iPhone, máquinas virtuales y archivos de desarrollo. Consulta nuestra guía para limpiar Datos del sistema."
+  - q: "¿Cuál es el mejor analizador de almacenamiento gratis para Mac?"
+    a: "Uno que muestre carpetas reales y deje actuar con seguridad. Almacenamiento y Space Lens de MacDiskCleaner son gratis; DaisyDisk es un mapa de pago conocido."
+  - q: "¿Es seguro borrar lo que encuentra un analizador?"
+    a: "Borra solo lo que reconozcas. MacDiskCleaner indica lo que es seguro, mueve todo a la Papelera primero y deja recuperarlo desde Eliminados recientemente."
+---
+
+«Tu disco está casi lleno.» Abres Ajustes del Sistema, ves una barra enorme llamada *Datos del sistema* o *Documentos* y sigues sin saber qué borrar. Así descubres exactamente qué ocupa espacio en tu Mac y qué es seguro limpiar.
+
+## Paso 1: el resumen rápido de macOS
+
+Abre **Ajustes del Sistema ▸ General ▸ Almacenamiento**. Verás una barra por categorías y recomendaciones. Es un comienzo, pero no dice *qué carpeta* es el problema, y «Datos del sistema» es una caja negra.
+
+## Paso 2: mira cada carpeta con un analizador
+
+![Pantalla Almacenamiento de MacDiskCleaner con el espacio por categoría](/real-app-storage.png)
+
+
+En [MacDiskCleaner](/disk-space-analyzer-mac):
+
+- **Almacenamiento** muestra el disco por categorías —Aplicaciones, Documentos, Descargas, Desarrollo, Mail, Fotos y más— con su tamaño; haz clic en una para ver qué contiene.
+- **Space Lens** dibuja tu carpeta de inicio o todo el disco como bloques de colores del tamaño que ocupan. El bloque más grande es tu mayor problema. Haz clic para entrar, ver cuándo se creó y se abrió por última vez, y abrirlo en el Finder.
+
+Ambos son gratis y no tocan nada hasta que decidas.
+
+## Paso 3: revisa los sospechosos habituales
+
+| Qué | Dónde | Tamaño típico |
+|---|---|---|
+| Descargas e instaladores antiguos | ~/Downloads | 2–30 GB |
+| Copias de iPhone y iPad | ~/Library/Application Support/MobileSync | 5–100 GB |
+| Datos de desarrollo (Xcode, node_modules) | ~/Library/Developer, proyectos | 10–100 GB |
+| Cachés de apps | ~/Library/Caches | 2–20 GB |
+| Adjuntos de Mail y Mensajes | ~/Library/Mail, ~/Library/Messages | 1–50 GB |
+| Instantáneas locales de Time Machine | Datos del sistema | 5–100 GB |
+| Fotos y archivos duplicados | en todas partes | variable |
+
+Guías: [copias del iPhone](/blog/iphone-backups-location-mac), [caché de Xcode](/blog/clear-xcode-cache), [adjuntos de Mail](/blog/mail-attachments-storage-mac), [instantáneas locales](/blog/time-machine-local-snapshots), [fotos duplicadas](/blog/duplicate-photos-mac).
+
+## Paso 4: limpia primero lo seguro
+
+Empieza por lo que nunca echarás de menos: cachés, logs, instaladores antiguos y restos de apps borradas. La pantalla **Limpieza** de MacDiskCleaner los lista con el motivo de cada uno, y todo va a la Papelera primero. Después revisa [archivos grandes](/blog/find-delete-large-files-mac) y duplicados.
+
+## Paso 5: evita que se vuelva a llenar
+
+- Activa la **Limpieza automática** cada 7 días o cada mes: ver [cómo limpiar el Mac automáticamente](/blog/auto-clean-mac-automatically).
+- Activa la alerta de **disco de arranque casi lleno**.
+- Si el espacio sigue desapareciendo, lee [por qué el almacenamiento del Mac se sigue llenando](/blog/mac-storage-keeps-filling-up).
+
+## En resumen
+
+macOS te dice la categoría; un analizador te dice la carpeta. [Descarga MacDiskCleaner gratis](/downloads), abre **Space Lens** y empieza por el bloque más grande.

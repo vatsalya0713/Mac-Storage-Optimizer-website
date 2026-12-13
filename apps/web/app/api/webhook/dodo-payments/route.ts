@@ -2,6 +2,7 @@ import { Webhooks } from '@dodopayments/nextjs'
 import { NextRequest, NextResponse } from 'next/server'
 import { createLicenseKey, findKeyByOrder, revokeByOrder, sendLicenseEmail } from '@/lib/license'
 import { MACHINE_ID_PATTERN } from '@/lib/checkout'
+import { PLANS, planForProduct, type PlanId } from '@/lib/plans'
 import { supabaseAdmin } from '@/lib/supabase'
 
 const webhookKey = process.env.DODO_PAYMENTS_WEBHOOK_KEY
@@ -39,14 +40,16 @@ const handler = webhookKey
         const email = data.customer?.email
         if (!email) throw new Error(`Payment ${orderId} has no customer email`)
 
-        // Only our Pro product mints a key (guards against other products on
-        // the same Dodo account).
+        // Only our own products mint a key (guards against other products on
+        // the same Dodo account). Family keys activate on up to 5 Macs.
         const proProduct = process.env.DODO_PRODUCT_ID_PRO
         const cart = data.product_cart ?? []
-        if (proProduct && cart.length > 0 && !cart.some((item) => item.product_id === proProduct)) {
-          console.log(`Payment ${orderId} is not for the Pro product — ignoring`)
+        const plans = cart.map((item) => planForProduct(item.product_id)).filter((p): p is PlanId => p !== null)
+        if (proProduct && cart.length > 0 && plans.length === 0) {
+          console.log(`Payment ${orderId} is not for a MacDiskCleaner product — ignoring`)
           return
         }
+        const plan: PlanId = plans.includes('family') ? 'family' : 'pro'
         // Every checkout this site creates sends a product_cart, so an empty
         // one is unexpected. Still mint (never risk a paying customer going
         // without a key), but make it visible in the logs so it gets checked.
@@ -61,7 +64,7 @@ const handler = webhookKey
         const existing = await findKeyByOrder(orderId)
         if (existing) {
           console.log(`Order ${orderId} already has a key — re-sending email only`)
-          if (!existing.is_revoked) await sendLicenseEmail({ to: existing.customer_email ?? email, licenseKey: existing.key })
+          if (!existing.is_revoked) await sendLicenseEmail({ to: existing.customer_email ?? email, licenseKey: existing.key, macs: existing.max_activations ?? 1 })
           return
         }
 
@@ -71,6 +74,7 @@ const handler = webhookKey
 
         const { key, created } = await createLicenseKey({
           tier: 'pro',
+          maxActivations: PLANS[plan].macs,
           customerEmail: email,
           customerName: data.customer?.name,
           paymentProvider: 'dodo',
@@ -89,7 +93,7 @@ const handler = webhookKey
 
         // If this throws, the delivery fails and is retried; the retry above
         // finds the key and sends only the email.
-        if (created) await sendLicenseEmail({ to: email, licenseKey: key })
+        if (created) await sendLicenseEmail({ to: email, licenseKey: key, macs: PLANS[plan].macs })
       },
 
       // A refunded or charged-back payment must stop unlocking Pro.

@@ -21,6 +21,13 @@ export function Footer() {
             <Link href="/downloads" className="hover:text-[#1D1D1F] transition-colors">{tLinks("download")}</Link>
             <Link href="/mac-cleaner" className="hover:text-[#1D1D1F] transition-colors">{tLinks("macCleaner")}</Link>
             <Link href="/free-mac-cleaner" className="hover:text-[#1D1D1F] transition-colors">{tNav("freeMacCleaner")}</Link>
+            <Link href="/disk-space-analyzer-mac" className="hover:text-[#1D1D1F] transition-colors">{tLinks("diskAnalyzer")}</Link>
+            <Link href="/mac-optimizer" className="hover:text-[#1D1D1F] transition-colors">{tLinks("macOptimizer")}</Link>
+            <Link href="/mac-memory-cleaner" className="hover:text-[#1D1D1F] transition-colors">{tLinks("macMemoryCleaner")}</Link>
+            <Link href="/mac-uninstaller" className="hover:text-[#1D1D1F] transition-colors">{tLinks("uninstaller")}</Link>
+            <Link href="/duplicate-file-finder-mac" className="hover:text-[#1D1D1F] transition-colors">{tLinks("duplicates")}</Link>
+            <Link href="/large-file-finder-mac" className="hover:text-[#1D1D1F] transition-colors">{tLinks("largeFiles")}</Link>
+            <Link href="/mac-cleaner-no-subscription" className="hover:text-[#1D1D1F] transition-colors">{tLinks("noSubscription")}</Link>
             <Link href="/blog" className="hover:text-[#1D1D1F] transition-colors">{tLinks("guides")}</Link>
             <Link href="/developers" className="hover:text-[#1D1D1F] transition-colors">{tLinks("developers")}</Link>
             <Link href="/clear-system-data-mac" className="hover:text-[#1D1D1F] transition-colors">{tLinks("systemData")}</Link>
@@ -29,6 +36,7 @@ export function Footer() {
             <Link href="/vs/daisydisk" className="hover:text-[#1D1D1F] transition-colors">vs. DaisyDisk</Link>
             <Link href="/security" className="hover:text-[#1D1D1F] transition-colors">{tLinks("safety")}</Link>
             <Link href="/changelog" className="hover:text-[#1D1D1F] transition-colors">{tLinks("changelog")}</Link>
+            <Link href="/help" className="hover:text-[#1D1D1F] transition-colors">{tLinks("help")}</Link>
             <Link href="/contact" className="hover:text-[#1D1D1F] transition-colors">{tLinks("contact")}</Link>
             <Link href="/privacy" className="hover:text-[#1D1D1F] transition-colors">{t("privacy")}</Link>
             <Link href="/terms" className="hover:text-[#1D1D1F] transition-colors">{t("terms")}</Link>

@@ -40,8 +40,29 @@ export async function getSubmissionsPaged(
     throw new Error(error.message)
   }
 
+  // Match each sender to their purchases by email, so a message shows at a
+  // glance whether it comes from a paying customer and which key they hold.
+  const emails = [...new Set((data ?? []).map((s: any) => String(s.email ?? '').toLowerCase()).filter(Boolean))]
+  const customers: Record<string, { key: string; tier: string; macs: number; revoked: boolean; created_at: string }[]> = {}
+  if (emails.length > 0) {
+    const { data: keys } = await supabaseAdmin
+      .from('license_keys')
+      .select('key, tier, max_activations, is_revoked, customer_email, created_at')
+      .in('customer_email', emails)
+    for (const k of keys ?? []) {
+      const email = String(k.customer_email ?? '').toLowerCase()
+      ;(customers[email] ??= []).push({
+        key: k.key,
+        tier: k.tier,
+        macs: k.max_activations ?? 1,
+        revoked: !!k.is_revoked,
+        created_at: k.created_at,
+      })
+    }
+  }
+
   return {
-    submissions: data ?? [],
+    submissions: (data ?? []).map((s: any) => ({ ...s, licenses: customers[String(s.email ?? '').toLowerCase()] ?? [] })),
     count: count ?? 0,
     unreadCount: unreadResult.count ?? 0,
     tableMissing: false,

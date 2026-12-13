@@ -1,0 +1,64 @@
+---
+title: "How to Clean Your Mac Automatically (Every Week or Every Month)"
+description: "Set your Mac to clear caches, logs and old temporary files on its own every 7 days or every month — safely, to the Trash, and with a way to put anything back."
+date: "2026-12-14"
+keywords: ["auto clean mac", "clean mac automatically", "schedule mac cleanup", "automatic mac cleaner", "mac cleaner schedule", "clear cache mac automatically", "mac maintenance schedule"]
+tldr: "macOS doesn't clean caches and logs on a schedule for you. MacDiskCleaner's Auto-Clean clears caches, logs and old temporary files in your home folder every 7 days or every month, moves them to the Trash (never deletes them outright) and lets you put anything back from Recently Deleted. It's free within the 2 GB allowance and unlimited with Pro. Pro also adds Scheduled Scans that check your whole Mac in the background."
+related: ["clear-cache-mac", "how-to-clean-junk-files-mac", "mac-storage-keeps-filling-up"]
+faq:
+  - q: "Does macOS clean caches automatically?"
+    a: "Partly. macOS removes some caches when space runs low, but app caches and logs in your home folder can grow for months. A scheduled cleanup keeps them in check before the disk fills up."
+  - q: "Is it safe to clean caches automatically?"
+    a: "Yes, if it only touches caches, logs and old temporary files and moves them to the Trash. Apps rebuild caches when needed. MacDiskCleaner skips developer data, documents and anything outside your home folder."
+  - q: "How often should I clean my Mac?"
+    a: "For most people once a month is plenty. If you work with large apps, browsers with many profiles or video tools, every 7 days keeps caches smaller."
+  - q: "Is Auto-Clean free?"
+    a: "Yes. Auto-Clean runs on the free plan and counts toward the 2 GB free cleanup. Pro ($12.99 one-time) makes it unlimited and adds Scheduled Scans."
+---
+
+Caches and logs are the junk drawer of a Mac: every app adds to them, nothing empties them, and one day the startup disk is almost full. You can clear them by hand (see [how to clear cache on a Mac](/blog/clear-cache-mac)), but it is easy to forget. The better answer is to let your Mac do it on a schedule.
+
+## What gets cleaned automatically
+
+MacDiskCleaner's **Auto-Clean** looks only at safe, rebuildable files in your home folder:
+
+- **App caches** — browser and app cache folders that apps recreate when needed.
+- **Logs** — old app and system logs in your user Library.
+- **Old temporary files** — leftovers apps forgot to remove.
+
+It does **not** touch your documents, photos, downloads, developer data (Xcode, node_modules) or anything outside your home folder.
+
+## Turn on Auto-Clean
+
+1. [Download MacDiskCleaner](/downloads) and open it.
+2. Go to **Settings ▸ Cleaning**.
+3. Turn on **Auto-Clean** and choose **Every 7 days** or **Every month**.
+
+That's it. When a cleanup runs, you get a short notification with how much space it freed.
+
+## Safe by design
+
+- **Everything goes to the Trash first.** Nothing is erased on the spot.
+- **Put anything back.** Open **Recently Deleted** in the sidebar to restore any item to where it was.
+- **You stay in control.** Turn Auto-Clean off at any time; Settings also has a **Never touch these folders** list for folders you want left alone.
+
+## Scheduled Scans (Pro)
+
+Auto-Clean handles the routine junk. **Scheduled Scans** go further: MacDiskCleaner scans your whole Mac in the background on a schedule, so duplicates, large files and old downloads are waiting for you to review the next time you open it. Nothing is removed without you.
+
+## Free vs Pro
+
+| | Free | Pro ($12.99 once) |
+|---|---|---|
+| Auto-Clean every 7 days or monthly | Yes, within 2 GB total | Unlimited |
+| Notification after each cleanup | Yes | Yes |
+| Restore from Recently Deleted | Yes | Yes |
+| Scheduled Scans | — | Yes |
+
+## Other habits that keep a Mac clean
+
+- Empty the Trash now and then — space isn't freed until you do.
+- Review **Downloads** every few months; old installers and zips add up fast.
+- If storage still keeps filling up, read [why Mac storage keeps filling up](/blog/mac-storage-keeps-filling-up).
+
+Set it once and forget it: [download MacDiskCleaner free](/downloads) and turn on Auto-Clean.

@@ -1,0 +1,47 @@
+---
+title: "Versteckte Dateien auf dem Mac anzeigen (und den Library-Ordner)"
+description: "Versteckte Dateien auf dem Mac mit einem Kurzbefehl einblenden, den versteckten Library-Ordner öffnen und erfahren, welche versteckten Dateien sich löschen lassen."
+date: "2026-12-13"
+keywords: ["versteckte dateien anzeigen mac", "versteckte dateien mac", "befehl umschalt punkt mac", "library ordner anzeigen mac", "versteckte ordner mac"]
+tldr: "Drücke im Finder Befehl-Umschalt-Punkt (⌘⇧.), um versteckte Dateien ein- oder auszublenden. Den Library-Ordner öffnest du, indem du die Wahltaste hältst und im Finder Gehe zu → Library wählst. Versteckte Dateien sind meist Einstellungen und Caches – ansehen ja, löschen nur, was du verstehst."
+related: ["is-it-safe-to-delete-library-caches", "uninstall-apps-completely-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "Wie lautet der Kurzbefehl für versteckte Dateien?"
+    a: "Befehl-Umschalt-Punkt (⌘⇧.) in jedem Finder-Fenster oder Öffnen/Sichern-Dialog. Nochmals drücken blendet sie aus."
+  - q: "Wie öffne ich den Library-Ordner?"
+    a: "Halte die Wahltaste, öffne im Finder das Menü „Gehe zu“ und wähle Library. Oder drücke ⇧⌘G und tippe ~/Library."
+  - q: "Kann ich versteckte Dateien löschen, um Platz zu schaffen?"
+    a: "Manche, etwa große Caches und Reste gelöschter Apps. Lösche nicht massenhaft Systemdateien wie .DS_Store und nichts in /System – das bringt kaum Platz und kann Probleme verursachen."
+---
+
+macOS versteckt Dateien, die die meisten nie anfassen müssen – Einstellungen, Caches und Systemdaten. Manchmal musst du sie aber sehen.
+
+## Versteckte Dateien im Finder anzeigen
+
+Drücke <Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>.</Kbd> in einem Finder-Fenster. Versteckte Objekte erscheinen abgeblendet. Nochmals drücken blendet sie aus.
+
+Dauerhaft sichtbar machen im Terminal:
+
+```
+defaults write com.apple.finder AppleShowAllFiles -bool true
+killall Finder
+```
+
+Mit `false` statt `true` stellst du es zurück.
+
+## Den Library-Ordner öffnen
+
+Deine Library enthält App-Daten und Caches. Halte im Finder <Kbd>⌥</Kbd> und klicke auf **Gehe zu → Library**, oder drücke <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> und tippe `~/Library`.
+
+<DownloadCTA />
+
+## Was darf weg?
+
+| Objekt | Sicher? |
+|---|---|
+| Inhalt von `~/Library/Caches` | Meist – siehe [Library/Caches löschen?](/blog/is-it-safe-to-delete-library-caches) |
+| Reste entfernter Apps | Ja – siehe [Apps vollständig deinstallieren](/blog/uninstall-apps-completely-mac) |
+| `.DS_Store`-Dateien | Harmlos, aber winzig; kein echter Platzgewinn |
+| Alles in `/System` oder `/usr` | Nein |
+
+Welche versteckten Ordner wirklich groß sind, zeigt eine [Speicherplatz-Analyse](/disk-space-analyzer-mac), auch versteckte Ordner nach Größe.

@@ -1,0 +1,45 @@
+---
+title: "Mail prend trop de place sur Mac ? Supprimer pièces jointes et téléchargements"
+description: "Apple Mail garde des copies des messages et pièces jointes sur le Mac. Voyez combien Mail occupe et supprimez pièces jointes et téléchargements en sécurité."
+date: "2026-12-13"
+keywords: ["stockage pièces jointes mail mac", "mail prend de la place mac", "supprimer pièces jointes mail mac", "dossier mail downloads mac", "stockage apple mail mac"]
+tldr: "Mail stocke les messages dans ~/Library/Mail et les pièces jointes ouvertes dans son dossier Mail Downloads. Supprimez les anciens messages avec de grosses pièces jointes (ou utilisez Message → Supprimer les pièces jointes), videz la Corbeille et le courrier indésirable de Mail et nettoyez Mail Downloads. Pour les comptes IMAP, retirer des données du Mac ne supprime rien sur le serveur tant que vous ne supprimez pas les messages."
+related: ["delete-messages-attachments-mac", "full-disk-access-mac", "startup-disk-almost-full-mac"]
+faq:
+  - q: "Où Apple Mail stocke-t-il les pièces jointes ?"
+    a: "Les messages sont dans ~/Library/Mail. Les pièces jointes ouvertes sont aussi copiées dans ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads."
+  - q: "Peut-on supprimer le dossier Mail Downloads ?"
+    a: "Oui. Il contient des copies des pièces jointes ouvertes ; les originaux restent dans les messages."
+  - q: "Comment trouver les e-mails avec de grosses pièces jointes ?"
+    a: "Dans Mail, triez une boîte par taille (Présentation → Trier par → Taille) ou cherchez les messages avec pièces jointes, puis supprimez ceux qui ne servent plus."
+---
+
+Apple Mail conserve une copie locale de vos e-mails pour fonctionner hors ligne. Avec de grosses pièces jointes, cette copie peut atteindre de nombreux gigaoctets.
+
+## Voir combien Mail occupe
+
+Ouvrez **Réglages Système → Général → Stockage** et regardez **Mail**. Un [analyseur de disque](/disk-space-analyzer-mac) montre la taille exacte de `~/Library/Mail` (avec l’accès complet au disque).
+
+## Supprimer les grosses pièces jointes
+
+1. Dans Mail, choisissez **Présentation → Trier par → Taille** dans une boîte.
+2. Supprimez les messages inutiles, ou sélectionnez-en un et choisissez **Message → Supprimer les pièces jointes** pour ne garder que le texte.
+3. Choisissez **Boîte aux lettres → Effacer les éléments supprimés** et **Effacer le courrier indésirable**.
+
+Pour les comptes IMAP (iCloud, Gmail et la plupart des autres), supprimer un message le supprime aussi sur le serveur.
+
+<DownloadCTA />
+
+## Vider Mail Downloads
+
+Chaque pièce jointe ouverte est copiée dans :
+
+```
+~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads
+```
+
+Ces copies peuvent être supprimées : la pièce jointe reste dans l’e-mail.
+
+## Messages aussi
+
+Les conversations prennent souvent plus de place que les e-mails. Voir [supprimer les pièces jointes de Messages](/blog/delete-messages-attachments-mac).

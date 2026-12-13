@@ -45,11 +45,14 @@
     "subtitle": "A complete toolkit crafted for macOS, designed with the same care Apple puts into their hardware.",
     "items": [
       { "title": "Junk File Cleaner", "desc": "Eliminate caches, logs, and system junk automatically. Recover gigabytes in seconds without lifting a finger." },
-      { "title": "Duplicate Finder", "desc": "Smart hash-based detection finds exact and near-duplicate files across your entire Mac with zero false positives." },
-      { "title": "Storage Analyzer", "desc": "Visualize exactly what's eating your disk space with a beautiful, interactive breakdown by folder and file type." },
+      { "title": "Duplicate Finder", "desc": "Finds exact copies by comparing file contents, so files that only look alike are never flagged. Keep the best copy, send the rest to Trash." },
+      { "title": "Storage Analyzer & Space Map", "desc": "See your disk as a color map where every folder is sized by the space it takes. Click to drill in; right-click to reveal or remove." },
       { "title": "Privacy Protector", "desc": "Securely wipe browser history, cookies, and application traces. Your privacy, completely in your control." },
-      { "title": "Performance Boost", "desc": "Clean startup agents, heavy apps, and background processes that slow down your Mac over time." },
-      { "title": "Large File Scanner", "desc": "Instantly find and remove old downloads, archives, and forgotten files that have been hogging space for years." }
+      { "title": "Developer & AI Cleanup", "desc": "Clear Xcode build data, node_modules, package caches and local AI models (Ollama, Hugging Face, LM Studio), with a note on what downloads again." },
+      { "title": "Large File Scanner", "desc": "Instantly find and remove old downloads, archives, and forgotten files that have been hogging space for years." },
+      { "title": "Smart Search", "desc": "Type what you want in plain words, like “videos over 1 GB older than 6 months”, and get the matching files in a moment." },
+      { "title": "Live System Monitor", "desc": "CPU, memory, disk, network and battery health in real time, plus which apps use the most. Also in the menu bar." },
+      { "title": "Undo & Safe Delete", "desc": "Everything goes to the Trash first. Put it back with one click, or delete it for good when you are sure." }
     ]
   },
   "lifestyle": {
@@ -105,8 +108,17 @@
       "name": "Pro",
       "price": "$12.99",
       "sub": "One-time. No subscription ever.",
-      "features": ["Unlimited cleanup — no 2 GB cap", "App Uninstaller (removes leftover files)", "Privacy Cleaner", "Startup Manager", "Auto-scheduled scans", "Lifetime updates", "Priority support"],
-      "cta": "Get Pro — $12.99"
+      "features": ["Unlimited cleanup — no 2 GB cap", "App Uninstaller (removes leftover files)", "Privacy Cleaner", "Startup Manager", "Unlimited Auto-Clean", "Full System Monitor", "Auto-scheduled scans", "Lifetime updates", "Priority support"],
+      "cta": "Get Pro — $12.99",
+      "macs": "For 1 Mac"
+    },
+    "family": {
+      "badge": "5 MACS",
+      "name": "Family",
+      "price": "$24.99",
+      "sub": "One-time. Up to 5 Macs on one key.",
+      "features": ["Everything in Pro", "Use on up to 5 Macs", "One license key for the whole household", "Move Macs in and out any time", "Lifetime updates"],
+      "cta": "Get Family — $24.99"
     }
   },
   "faq": {
@@ -116,7 +128,7 @@
       { "q": "Is it safe to use?", "a": "Absolutely. MacDiskCleaner only deletes files you explicitly approve. Everything is moved to Trash before permanent removal, so nothing is ever unrecoverable, and it never touches system files it hasn't verified are safe to remove." },
       { "q": "Will it work on my Mac?", "a": "Yes. MacDiskCleaner supports macOS 14 Sonoma and later, including the latest macOS release, on both Apple Silicon (M1, M2, M3, M4) and Intel Macs — no Rosetta required." },
       { "q": "Is the free version really free?", "a": "Yes. There is no trial period and nothing expires: scanning and browsing every result are free forever, and you can clean up 2 GB in total at no cost. After 2 GB, the app asks for Pro or a license key before deleting more." },
-      { "q": "What exactly does Pro unlock?", "a": "Pro removes the 2 GB free cleanup cap and adds four tools the free tier doesn't include: the App Uninstaller (removes leftover support files, not just the app), Privacy Cleaner, Startup Manager, and Scheduled Scans — plus lifetime updates and priority support, all for a single $12.99 payment." },
+      { "q": "What exactly does Pro unlock?", "a": "Pro removes the 2 GB free cleanup cap and adds the tools the free tier doesn't include: the App Uninstaller (removes leftover support files, not just the app), Privacy Cleaner, Startup Manager, Scheduled Scans, unlimited Auto-Clean and the full System Monitor — plus lifetime updates and priority support, all for a single $12.99 payment." },
       { "q": "Is it a subscription?", "a": "No. Pro is a one-time $12.99 payment — no recurring billing, ever. You own your license." },
       { "q": "How many Macs can I use one license on?", "a": "Each Pro license activates on one Mac. Getting a new Mac? Choose Deactivate License in the old app (or contact support) and activate it on the new one. Need more Macs? Contact support." },
       { "q": "Can I get a refund?", "a": "Yes — a full 30-day, no-questions-asked refund on all Pro purchases. Email support@macdiskcleaner.com with your license key." },
@@ -174,10 +186,18 @@
     "safety": "Safety",
     "vsCleanMyMac": "vs. CleanMyMac",
     "contact": "Contact",
+    "help": "Help",
     "download": "Download",
     "guides": "Guides",
     "systemData": "System Data",
-    "macCleaner": "Mac Cleaner"
+    "macCleaner": "Mac Cleaner",
+    "diskAnalyzer": "Disk Analyzer",
+    "macOptimizer": "Mac Optimizer",
+    "macMemoryCleaner": "Mac Memory Cleaner",
+    "uninstaller": "Uninstaller",
+    "duplicates": "Duplicate Finder",
+    "largeFiles": "Large Files",
+    "noSubscription": "No Subscription"
   },
   "downloadStarter": {
     "started": "Your download has started",

@@ -1,0 +1,53 @@
+---
+title: "What Is Purgeable Space on Mac and How to Free It"
+description: "Purgeable space is storage macOS can free automatically when it needs room. Here’s what it contains, why it doesn’t free up right away, and how to clear it."
+date: "2026-12-13"
+keywords: ["purgeable space mac", "what is purgeable space on mac", "how to remove purgeable space mac", "purgeable storage mac", "clear purgeable space mac", "mac purgeable not freeing"]
+tldr: "Purgeable space is data macOS can delete on its own when space runs low — iCloud files that are also stored in the cloud, local Time Machine snapshots and some caches. You don’t normally need to remove it: macOS frees it as needed. To clear it now, delete local snapshots with tmutil, empty the Trash, and turn on Optimize Mac Storage for iCloud Drive."
+related: ["time-machine-local-snapshots", "how-to-clear-system-data-mac", "startup-disk-almost-full-mac"]
+faq:
+  - q: "Is purgeable space free space?"
+    a: "Almost. macOS counts it as available because it can remove it when an app needs room, but it still occupies the disk until then."
+  - q: "Why won’t purgeable space go away?"
+    a: "macOS only purges when it actually needs space. If an installer or app checks free space without asking macOS to purge first, it may report the disk as full."
+  - q: "Can I delete purgeable files manually?"
+    a: "Not directly — there is no purgeable folder. Remove the things it is made of: local Time Machine snapshots, iCloud files kept on the Mac, and caches."
+---
+
+In **System Settings → General → Storage** (or Disk Utility) you may see a large **purgeable** amount. It is space macOS can reclaim by itself — but not necessarily right now.
+
+## What purgeable space contains
+
+- **iCloud Drive files** that are already in the cloud and can be removed from the Mac and downloaded again later.
+- **Local Time Machine snapshots**, kept for about 24 hours or until space is needed.
+- **Caches** and other temporary data macOS knows how to rebuild.
+
+## Why it doesn’t clear immediately
+
+macOS purges only when an app asks for space. Most of the time that’s fine. Problems appear when an installer checks free space without triggering a purge, or when you want to copy a large file and the space isn’t freed fast enough.
+
+## How to free purgeable space now
+
+**1. Delete local Time Machine snapshots.** In Terminal:
+
+```
+tmutil listlocalsnapshots /
+```
+
+Then delete one by date, for example:
+
+```
+sudo tmutil deletelocalsnapshots 2026-12-12-101530
+```
+
+See [Time Machine local snapshots](/blog/time-machine-local-snapshots) for details.
+
+**2. Let iCloud remove local copies.** Turn on **System Settings → [your name] → iCloud → iCloud Drive → Optimize Mac Storage**, or right-click a big iCloud file in Finder and choose **Remove Download**.
+
+**3. Empty the Trash.** Files in the Trash are not purgeable — they need emptying.
+
+<DownloadCTA />
+
+## Free real space, not just purgeable
+
+Purgeable space returns on its own, but caches, old downloads, duplicates and large forgotten files don’t. A [disk space analyzer](/disk-space-analyzer-mac) shows where real space goes, and [MacDiskCleaner](/mac-cleaner) clears it safely through the Trash.

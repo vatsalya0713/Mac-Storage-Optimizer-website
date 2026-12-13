@@ -1,0 +1,51 @@
+---
+title: "Wo liegen iPhone-Backups auf dem Mac? Alte finden und löschen"
+description: "iPhone- und iPad-Backups liegen auf dem Mac unter ~/Library/Application Support/MobileSync/Backup. So findest du sie, siehst ihre Größe und löschst alte sicher."
+date: "2026-12-13"
+keywords: ["iphone backup speicherort mac", "wo sind iphone backups auf dem mac", "iphone backup löschen mac", "mobilesync backup mac", "alte iphone backups mac"]
+tldr: "Auf dem Mac liegen iPhone- und iPad-Backups unter ~/Library/Application Support/MobileSync/Backup. Sicher löschst du eines im Finder: Gerät in der Seitenleiste wählen, „Backups verwalten“ klicken, das alte Backup wählen und „Backup löschen“. Jedes Backup kann mehrere Gigabyte groß sein."
+related: ["startup-disk-almost-full-mac", "how-to-clear-system-data-mac", "mac-running-out-of-storage-fix-guide"]
+faq:
+  - q: "Wo werden iPhone-Backups auf dem Mac gespeichert?"
+    a: "Unter ~/Library/Application Support/MobileSync/Backup. Jedes Backup ist ein Ordner mit einer langen ID als Namen."
+  - q: "Kann ich alte iPhone-Backups gefahrlos löschen?"
+    a: "Ja, wenn du sie nicht mehr brauchst – etwa Backups eines verkauften Telefons oder ältere Backups eines Geräts, das inzwischen in iCloud sichert. Behalte von jedem genutzten Gerät mindestens ein aktuelles Backup."
+  - q: "Warum kann ich den Backup-Ordner nicht öffnen?"
+    a: "macOS schützt ihn. Nutze einfach Finder → dein Gerät → Backups verwalten, das braucht keine Extra-Rechte."
+  - q: "Zählen iPhone-Backups zu den Systemdaten?"
+    a: "Oft ja. Lokale Geräte-Backups sind einer der häufigsten Gründe für unerwartet große Systemdaten."
+---
+
+Jedes Mal, wenn du ein iPhone oder iPad auf dem Mac sicherst, landet eine komplette Kopie des Geräts lokal. Alte Backups gerät man schnell in Vergessenheit – und sie belegen Dutzende Gigabyte.
+
+## Hier liegen iPhone-Backups
+
+```
+~/Library/Application Support/MobileSync/Backup/
+```
+
+Öffne im Finder **Gehe zu → Gehe zum Ordner** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) und füge den Pfad ein. Jedes Backup ist ein Ordner mit langer ID, sodass schwer zu erkennen ist, zu welchem Gerät es gehört – darum ist das Löschen über die Geräteansicht im Finder sicherer.
+
+## Alte Backups sicher löschen
+
+1. Schließe ein iPhone oder iPad an (oder öffne den Finder, wenn schon eins eingerichtet ist).
+2. Wähle das Gerät in der Finder-Seitenleiste.
+3. Klicke auf **Backups verwalten**.
+4. Wähle das alte Backup – die Liste zeigt Gerätename und Datum – und klicke auf **Backup löschen**.
+
+Verschlüsselte Backups tragen ein Schloss. Beim Löschen gehen auch die darin gesicherten Health- und Schlüsselbunddaten verloren – behalte also das neueste Backup jedes genutzten Geräts.
+
+<DownloadCTA />
+
+## Wie viel Platz belegen Backups?
+
+Öffne **Systemeinstellungen → Allgemein → Speicher**. Geräte-Backups erscheinen unter **iOS-Dateien** (oder je nach macOS-Version in den **Systemdaten**). Eine [Speicherplatz-Analyse](/disk-space-analyzer-mac) zeigt die genaue Größe des MobileSync-Ordners.
+
+## Backups stattdessen in iCloud
+
+Öffne auf dem iPhone **Einstellungen → [dein Name] → iCloud → iCloud-Backup** und schalte es ein. Sobald das Telefon in iCloud sichert, kannst du die lokalen Kopien auf dem Mac entfernen.
+
+## Weiterlesen
+
+- [Startvolume fast voll? 8 Lösungen](/blog/startup-disk-almost-full-mac)
+- [Systemdaten auf dem Mac löschen](/blog/how-to-clear-system-data-mac)

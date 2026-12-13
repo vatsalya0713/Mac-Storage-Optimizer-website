@@ -45,11 +45,14 @@
     "subtitle": "Une suite d'outils complète conçue pour macOS, avec le même soin qu'Apple apporte à son matériel.",
     "items": [
       { "title": "Nettoyeur de fichiers indésirables", "desc": "Élimine automatiquement les caches, journaux et fichiers système indésirables. Récupérez des gigaoctets en quelques secondes, sans effort." },
-      { "title": "Détecteur de doublons", "desc": "La détection intelligente basée sur le hachage trouve les fichiers en double exacts ou quasi identiques sur tout votre Mac, sans faux positifs." },
-      { "title": "Analyseur de stockage", "desc": "Visualisez précisément ce qui occupe votre espace disque grâce à une répartition interactive et détaillée par dossier et par type de fichier." },
+      { "title": "Détecteur de doublons", "desc": "Trouve les copies exactes en comparant le contenu : les fichiers qui se ressemblent seulement ne sont jamais signalés. Gardez la meilleure copie, le reste va à la corbeille." },
+      { "title": "Analyseur de stockage et Carte de l’espace", "desc": "Voyez votre disque comme une carte colorée où chaque dossier a la taille de l’espace qu’il occupe. Cliquez pour explorer ; clic droit pour afficher ou supprimer." },
       { "title": "Protecteur de confidentialité", "desc": "Efface en toute sécurité l'historique du navigateur, les cookies et les traces d'applications. Votre confidentialité, entièrement sous votre contrôle." },
-      { "title": "Boost de performance", "desc": "Nettoie les agents de démarrage, les applications lourdes et les processus en arrière-plan qui ralentissent votre Mac avec le temps." },
-      { "title": "Scanner de fichiers volumineux", "desc": "Trouvez et supprimez instantanément les anciens téléchargements, archives et fichiers oubliés qui occupent de l'espace depuis des années." }
+      { "title": "Nettoyage développeur et IA", "desc": "Supprimez les données de build Xcode, node_modules, caches de paquets et modèles d’IA locaux (Ollama, Hugging Face, LM Studio), en sachant ce qui sera retéléchargé." },
+      { "title": "Scanner de fichiers volumineux", "desc": "Trouvez et supprimez instantanément les anciens téléchargements, archives et fichiers oubliés qui occupent de l'espace depuis des années." },
+      { "title": "Recherche intelligente", "desc": "Décrivez ce que vous cherchez avec vos mots, comme « vidéos de plus de 1 Go de plus de 6 mois », et obtenez les fichiers aussitôt." },
+      { "title": "Moniteur système en direct", "desc": "Processeur, mémoire, disque, réseau et santé de la batterie en temps réel, et les apps les plus gourmandes. Aussi dans la barre des menus." },
+      { "title": "Annuler et suppression sûre", "desc": "Tout passe d’abord par la corbeille. Remettez-le en un clic, ou supprimez-le définitivement quand vous êtes sûr." }
     ]
   },
   "lifestyle": {
@@ -105,8 +108,17 @@
       "name": "Pro",
       "price": "12,99 $",
       "sub": "Achat unique. Jamais d'abonnement.",
-      "features": ["Nettoyage illimité — sans plafond de 2 Go", "Désinstalleur d'applications (supprime les fichiers résiduels)", "Nettoyeur de confidentialité", "Gestionnaire de démarrage", "Analyses planifiées automatiquement", "Mises à jour à vie", "Assistance prioritaire"],
-      "cta": "Obtenir Pro — 12,99 $"
+      "features": ["Nettoyage illimité — sans plafond de 2 Go", "Désinstalleur d'applications (supprime les fichiers résiduels)", "Nettoyeur de confidentialité", "Gestionnaire de démarrage", "Nettoyage auto illimité", "Moniteur système complet", "Analyses planifiées automatiquement", "Mises à jour à vie", "Assistance prioritaire"],
+      "cta": "Obtenir Pro — 12,99 $",
+      "macs": "Pour 1 Mac"
+    },
+    "family": {
+      "badge": "5 MAC",
+      "name": "Famille",
+      "price": "24,99 $",
+      "sub": "Paiement unique. Jusqu’à 5 Mac avec une clé.",
+      "features": ["Tout ce qu’offre Pro", "Utilisable sur 5 Mac", "Une seule clé pour toute la famille", "Changez de Mac quand vous voulez", "Mises à jour à vie"],
+      "cta": "Obtenir Famille — 24,99 $"
     }
   },
   "faq": {
@@ -116,7 +128,7 @@
       { "q": "Est-ce sûr à utiliser ?", "a": "Absolument. MacDiskCleaner ne supprime que les fichiers que vous approuvez explicitement. Tout est déplacé dans la corbeille avant suppression définitive, rien n'est donc jamais irrécupérable." },
       { "q": "Fonctionnera-t-il sur mon Mac ?", "a": "Oui. MacDiskCleaner prend en charge macOS 14 Sonoma et les versions plus récentes, sur les Mac Apple Silicon (M1, M2, M3, M4) comme sur les Mac Intel." },
       { "q": "La version gratuite est-elle vraiment gratuite ?", "a": "Oui, sans période d'essai ni expiration : analyser et consulter tous les résultats est gratuit pour toujours, et vous pouvez nettoyer 2 Go au total sans frais. Au-delà, l'app demande Pro ou une clé de licence avant de supprimer davantage." },
-      { "q": "Que débloque exactement Pro ?", "a": "Pro supprime la limite gratuite de 2 Go de nettoyage et ajoute quatre outils supplémentaires : le désinstalleur d'applications (supprime les fichiers résiduels, pas seulement l'app), le nettoyeur de confidentialité, le gestionnaire de démarrage et les analyses planifiées, plus les mises à jour à vie et l'assistance prioritaire, pour un paiement unique de 12,99 $." },
+      { "q": "Que débloque exactement Pro ?", "a": "Pro supprime la limite gratuite de 2 Go de nettoyage et ajoute des outils supplémentaires : le désinstalleur d'applications (supprime les fichiers résiduels, pas seulement l'app), le nettoyeur de confidentialité, le gestionnaire de démarrage, les analyses planifiées, le nettoyage auto illimité et le moniteur système complet, plus les mises à jour à vie et l'assistance prioritaire, pour un paiement unique de 12,99 $." },
       { "q": "Est-ce un abonnement ?", "a": "Non. Pro est un paiement unique de 12,99 $ — jamais de facturation récurrente." },
       { "q": "Sur combien de Mac puis-je utiliser une licence ?", "a": "Chaque licence Pro s'active sur un seul Mac. Nouveau Mac ? Désactivez la licence dans l'ancienne app (ou contactez le support) puis activez-la sur le nouveau." },
       { "q": "Puis-je être remboursé ?", "a": "Oui — un remboursement intégral sous 30 jours, sans justification, sur tous les achats Pro. Écrivez à support@macdiskcleaner.com avec votre clé de licence." },
@@ -174,10 +186,18 @@
     "safety": "Sécurité",
     "vsCleanMyMac": "vs. CleanMyMac",
     "contact": "Contact",
+    "help": "Aide",
     "download": "Télécharger",
     "guides": "Guides",
     "systemData": "Données système",
-    "macCleaner": "Nettoyeur Mac"
+    "macCleaner": "Nettoyeur Mac",
+    "diskAnalyzer": "Analyseur de disque",
+    "macOptimizer": "Optimiseur Mac",
+    "macMemoryCleaner": "Nettoyeur de mémoire Mac",
+    "uninstaller": "Désinstalleur",
+    "duplicates": "Doublons",
+    "largeFiles": "Gros fichiers",
+    "noSubscription": "Sans abonnement"
   },
   "downloadStarter": {
     "started": "Votre téléchargement a commencé",
