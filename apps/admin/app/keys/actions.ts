@@ -5,6 +5,9 @@ import { verifySession, audit } from '@/lib/dal'
 import { revalidatePath } from 'next/cache'
 import { randomInt } from 'node:crypto'
 import { safeSearchTerm } from '@/lib/search'
+import { sendLicenseEmail } from '@/lib/licenseEmail'
+
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/
 
 const PAGE_SIZE = 25
 
@@ -54,8 +57,15 @@ export async function resetActivations(licenseKey: string) {
   revalidatePath('/activations')
 }
 
-export async function generateKey(tier: string, maxActivations: number) {
+// Creates a key by hand (gift, support case, or a test customer). The app
+// only understands tier "pro"; Family is a pro key with 5 Mac slots. With an
+// email, the key is saved against that customer and emailed through Resend —
+// the same email a real purchase sends — so this also tests delivery.
+export async function generateKey(maxActivations: number, email?: string, name?: string) {
   await verifySession()
+  const macs = Math.min(Math.max(Math.trunc(maxActivations) || 1, 1), 50)
+  const to = email?.trim().toLowerCase() || ''
+  if (to && !EMAIL.test(to)) throw new Error('That email address doesn’t look right.')
   // MSO-XXXX-XXXX-XXXX from a cryptographic RNG, same alphabet as the website.
   const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
   const segment = () => Array.from({ length: 4 }, () => alphabet[randomInt(alphabet.length)]).join('')
@@ -66,18 +76,64 @@ export async function generateKey(tier: string, maxActivations: number) {
     .insert([
       {
         key: keyString,
-        tier: tier,
-        max_activations: maxActivations,
+        tier: 'pro',
+        max_activations: macs,
         is_revoked: false,
         payment_provider: 'manual_admin',
+        ...(to ? { customer_email: to } : {}),
+        ...(name?.trim() ? { customer_name: name.trim().slice(0, 120) } : {}),
       },
     ])
     .select('*')
     .single()
 
   if (error) throw new Error(error.message)
-  await audit('key.generate', data.key, { tier, maxActivations })
+  await audit('key.generate', data.key, { maxActivations: macs, emailed: Boolean(to) })
+
+  let emailError: string | null = null
+  if (to) {
+    try {
+      await sendLicenseEmail({ to, licenseKey: data.key, macs })
+      await audit('key.email', data.key, { to })
+    } catch (e) {
+      emailError = (e as Error).message
+    }
+  }
   revalidatePath('/keys')
   revalidatePath('/')
-  return data
+  return { key: data, emailError }
+}
+
+// Sends a key's license email again (customer lost it, typo at checkout, or
+// to check that Resend delivers). Uses the saved customer email unless another
+// address is given.
+export async function emailKey(id: string, toOverride?: string): Promise<{ ok: true; to: string } | { ok: false; error: string }> {
+  await verifySession()
+  const { data, error } = await supabaseAdmin.from('license_keys').select('key, customer_email, max_activations, is_revoked').eq('id', id).single()
+  if (error || !data) return { ok: false, error: error?.message ?? 'Key not found' }
+  if (data.is_revoked) return { ok: false, error: 'This key is revoked.' }
+  const to = (toOverride?.trim() || data.customer_email || '').toLowerCase()
+  if (!EMAIL.test(to)) return { ok: false, error: 'No valid email address for this key.' }
+  try {
+    await sendLicenseEmail({ to, licenseKey: data.key, macs: data.max_activations ?? 1 })
+  } catch (e) {
+    return { ok: false, error: (e as Error).message }
+  }
+  await audit('key.email', data.key, { to })
+  return { ok: true, to }
+}
+
+// Checks Resend end to end without creating a key: a clearly marked test
+// email with a sample key that activates nothing.
+export async function sendTestEmail(to: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  await verifySession()
+  const address = to.trim().toLowerCase()
+  if (!EMAIL.test(address)) return { ok: false, error: 'That email address doesn’t look right.' }
+  try {
+    await sendLicenseEmail({ to: address, licenseKey: 'MSO-TEST-TEST-TEST', macs: 1, test: true })
+  } catch (e) {
+    return { ok: false, error: (e as Error).message }
+  }
+  await audit('email.test', address)
+  return { ok: true }
 }

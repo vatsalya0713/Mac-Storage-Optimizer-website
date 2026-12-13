@@ -3,8 +3,8 @@
 #   curl -fsSL https://www.macdiskcleaner.com/install.sh | bash
 #
 # Downloads the latest release, verifies its published SHA-256, and installs it
-# into /Applications. Files fetched with curl aren't quarantined by macOS, so
-# there is no "unidentified developer" prompt.
+# into /Applications. The app is signed and notarized by Apple, so it opens
+# with no security prompt.
 set -euo pipefail
 
 SITE="https://www.macdiskcleaner.com"

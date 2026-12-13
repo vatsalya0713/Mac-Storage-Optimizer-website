@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { revokeKey, generateKey, resetActivations } from './actions'
-import { Plus, Ban, Loader2, Copy, Check, RotateCcw, Download } from 'lucide-react'
+import { revokeKey, generateKey, resetActivations, emailKey, sendTestEmail } from './actions'
+import { Plus, Ban, Loader2, Copy, Check, RotateCcw, Download, Mail, Send } from 'lucide-react'
 import { PaginatedSearch } from '@/components/PaginatedSearch'
 
 export default function KeysClient({
@@ -21,8 +21,28 @@ export default function KeysClient({
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
   const [showModal, setShowModal] = useState(false)
-  const [tier, setTier] = useState('pro')
   const [maxActivations, setMaxActivations] = useState(1)
+  const [email, setEmail] = useState('')
+  const [name, setName] = useState('')
+  const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null)
+
+  const handleEmail = (id: string, saved?: string | null) => {
+    const to = window.prompt('Send this license key to which email?', saved ?? '')
+    if (!to) return
+    startTransition(async () => {
+      const res = await emailKey(id, to)
+      setNotice(res.ok ? { ok: true, text: `License email sent to ${res.to}. Check the inbox (and spam) to confirm delivery.` } : { ok: false, text: `Email not sent: ${res.error}` })
+    })
+  }
+
+  const handleTestEmail = () => {
+    const to = window.prompt('Send a test license email (sample key, activates nothing) to:')
+    if (!to) return
+    startTransition(async () => {
+      const res = await sendTestEmail(to)
+      setNotice(res.ok ? { ok: true, text: `Test email sent to ${to}. If it arrives, Resend is working.` } : { ok: false, text: `Resend failed: ${res.error}` })
+    })
+  }
 
   const handleRevoke = async (id: string) => {
     if (confirm('Are you sure you want to revoke this key? This cannot be undone.')) {
@@ -44,11 +64,19 @@ export default function KeysClient({
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault()
     startTransition(async () => {
-      const newKey = await generateKey(tier, maxActivations)
-      setShowModal(false)
-      // Prepend the new key locally instead of a full page reload — matches
-      // the optimistic-update pattern already used for revoke/deactivate.
-      setKeys((prev) => [newKey, ...prev])
+      try {
+        const { key: newKey, emailError } = await generateKey(maxActivations, email, name)
+        setShowModal(false)
+        setKeys((prev) => [newKey, ...prev])
+        setEmail('')
+        setName('')
+        if (email) {
+          setNotice(emailError ? { ok: false, text: `Key created, but the email failed: ${emailError}` } : { ok: true, text: `Key created and emailed to ${email}.` })
+        }
+      } catch (err) {
+        setNotice({ ok: false, text: (err as Error).message })
+      }
+      return
     })
   }
 
@@ -71,6 +99,13 @@ export default function KeysClient({
             <Download className="w-4 h-4" /> Export CSV
           </a>
           <button
+            onClick={handleTestEmail}
+            disabled={isPending}
+            className="flex items-center justify-center gap-2 px-4 py-2 bg-white/5 border border-white/10 text-gray-200 font-medium rounded-xl hover:bg-white/10 transition-colors text-sm whitespace-nowrap"
+          >
+            <Send className="w-4 h-4" /> Test email
+          </button>
+          <button
             onClick={() => setShowModal(true)}
             className="flex items-center justify-center gap-2 px-4 py-2 bg-white text-black font-medium rounded-xl hover:bg-gray-100 transition-colors text-sm whitespace-nowrap"
           >
@@ -78,6 +113,13 @@ export default function KeysClient({
           </button>
         </div>
       </div>
+
+      {notice && (
+        <div className={`rounded-xl border px-4 py-3 text-sm flex justify-between gap-4 ${notice.ok ? 'bg-green-500/10 border-green-500/20 text-green-300' : 'bg-red-500/10 border-red-500/20 text-red-300'}`}>
+          <span>{notice.text}</span>
+          <button onClick={() => setNotice(null)} className="text-gray-400 hover:text-white">Dismiss</button>
+        </div>
+      )}
 
       <div className="border border-white/10 rounded-2xl bg-white/5 overflow-hidden backdrop-blur-sm">
         <div className="overflow-x-auto">
@@ -134,6 +176,16 @@ export default function KeysClient({
                   <td className="px-6 py-4 text-right">
                     {!key.is_revoked && (
                       <button
+                        onClick={() => handleEmail(key.id, key.customer_email)}
+                        disabled={isPending}
+                        className="text-gray-500 hover:text-green-400 transition-colors p-2 rounded-lg hover:bg-green-500/10"
+                        title="Email this key to the customer"
+                      >
+                        <Mail className="w-4 h-4" />
+                      </button>
+                    )}
+                    {!key.is_revoked && (
+                      <button
                         onClick={() => handleReset(key.key)}
                         disabled={isPending}
                         className="text-gray-500 hover:text-blue-400 transition-colors p-2 rounded-lg hover:bg-blue-500/10"
@@ -175,25 +227,46 @@ export default function KeysClient({
               <h3 className="text-xl font-semibold mb-4">Generate License Key</h3>
               <form onSubmit={handleGenerate} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-400 mb-1">Tier</label>
+                  <label className="block text-sm font-medium text-gray-400 mb-1">Plan</label>
                   <select
-                    value={tier}
-                    onChange={(e) => setTier(e.target.value)}
+                    value={maxActivations === 1 ? '1' : maxActivations === 5 ? '5' : 'custom'}
+                    onChange={(e) => e.target.value !== 'custom' && setMaxActivations(Number(e.target.value))}
                     className="w-full px-4 py-2 bg-black border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/50"
                   >
-                    <option value="pro">Pro</option>
-                    <option value="basic">Basic</option>
-                    <option value="lifetime">Lifetime</option>
+                    <option value="1">Pro — 1 Mac</option>
+                    <option value="5">Family — 5 Macs</option>
+                    <option value="custom">Custom number of Macs</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-400 mb-1">Max Activations</label>
+                  <label className="block text-sm font-medium text-gray-400 mb-1">Customer email (optional — the key is emailed)</label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="customer@example.com"
+                    className="w-full px-4 py-2 bg-black border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-400 mb-1">Customer name (optional)</label>
+                  <input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full px-4 py-2 bg-black border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-400 mb-1">Macs this key works on</label>
                   <input
                     type="number"
                     min="1"
                     value={maxActivations}
-                    onChange={(e) => setMaxActivations(parseInt(e.target.value))}
+                    max="50"
+                    onChange={(e) => setMaxActivations(Math.max(1, parseInt(e.target.value) || 1))}
                     className="w-full px-4 py-2 bg-black border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/50"
                   />
                 </div>

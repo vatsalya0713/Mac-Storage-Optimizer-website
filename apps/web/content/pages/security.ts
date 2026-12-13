@@ -40,7 +40,7 @@ export const securityCopy: Localized<SecurityCopy> = {
     verifyTitle: 'Verify your download',
     verifyText: 'Version {version}. Compare this checksum with your file using the Terminal command below.',
     notarizedNote:
-      "MacDiskCleaner is distributed directly from this website and isn't on the Mac App Store, so macOS asks you to confirm the first launch of the downloaded .dmg — the download page shows how, and the Terminal installer avoids the prompt entirely. After that, updates install from inside the app.",
+      "MacDiskCleaner is distributed directly from this website, signed with an Apple Developer ID and notarized by Apple — Apple scans every release for malware before it is published, so the app opens without security warnings. Updates install from inside the app, and each download is checked against its SHA-256 checksum.",
     faq: [
       { q: 'Can MacDiskCleaner delete system files?', a: 'No. System folders, Keychains, Preferences and privacy databases are on a block list that is checked immediately before every deletion, so they can never be removed — even by mistake.' },
       { q: 'Can I undo a cleanup?', a: 'Yes. Everything is moved to the Trash, so you can open the Trash and use Put Back until you empty it.' },
@@ -70,7 +70,7 @@ export const securityCopy: Localized<SecurityCopy> = {
     verifyTitle: 'Verifica tu descarga',
     verifyText: 'Versión {version}. Compara esta suma de control con tu archivo usando el comando de Terminal de abajo.',
     notarizedNote:
-      'MacDiskCleaner se distribuye directamente desde esta web y no está en la Mac App Store, por eso macOS te pide confirmar el primer arranque del .dmg descargado; la página de descarga explica cómo, y el instalador por Terminal evita el aviso. Después, las actualizaciones se instalan desde la app.',
+      'MacDiskCleaner se distribuye directamente desde esta web, firmada con un Developer ID de Apple y notarizada por Apple: Apple revisa cada versión en busca de malware antes de publicarla, así que la app se abre sin avisos de seguridad. Las actualizaciones se instalan desde la app y cada descarga se comprueba con su suma SHA-256.',
     faq: [
       { q: '¿Puede MacDiskCleaner borrar archivos del sistema?', a: 'No. Las carpetas del sistema, los llaveros, las preferencias y las bases de datos de privacidad están en una lista de bloqueo que se comprueba justo antes de cada borrado, así que nunca se pueden eliminar, ni siquiera por error.' },
       { q: '¿Puedo deshacer una limpieza?', a: 'Sí. Todo se mueve a la Papelera, así que puedes abrirla y usar «Devolver» hasta que la vacíes.' },
@@ -100,7 +100,7 @@ export const securityCopy: Localized<SecurityCopy> = {
     verifyTitle: 'Download überprüfen',
     verifyText: 'Version {version}. Vergleiche diese Prüfsumme mit deiner Datei per Terminal-Befehl unten.',
     notarizedNote:
-      'MacDiskCleaner wird direkt über diese Website vertrieben und ist nicht im Mac App Store. Deshalb bittet macOS beim ersten Start der geladenen .dmg um Bestätigung – die Download-Seite zeigt wie, und der Terminal-Installer vermeidet die Abfrage ganz. Danach installieren sich Updates aus der App.',
+      'MacDiskCleaner wird direkt über diese Website vertrieben, ist mit einer Apple Developer ID signiert und von Apple notarisiert – Apple prüft jede Version vor der Veröffentlichung auf Malware, daher öffnet sich die App ohne Sicherheitswarnung. Updates installieren sich aus der App, jeder Download wird per SHA-256-Prüfsumme geprüft.',
     faq: [
       { q: 'Kann MacDiskCleaner Systemdateien löschen?', a: 'Nein. Systemordner, Schlüsselbunde, Einstellungen und Datenschutz-Datenbanken stehen auf einer Sperrliste, die direkt vor jedem Löschen geprüft wird – sie können also nie entfernt werden, auch nicht versehentlich.' },
       { q: 'Kann ich ein Aufräumen rückgängig machen?', a: 'Ja. Alles wird in den Papierkorb verschoben – öffne ihn und nutze „Zurücklegen“, solange du ihn nicht geleert hast.' },
@@ -130,7 +130,7 @@ export const securityCopy: Localized<SecurityCopy> = {
     verifyTitle: 'Vérifiez votre téléchargement',
     verifyText: 'Version {version}. Comparez cette somme de contrôle avec votre fichier grâce à la commande Terminal ci-dessous.',
     notarizedNote:
-      'MacDiskCleaner est distribué directement depuis ce site et n’est pas sur le Mac App Store : macOS vous demande donc de confirmer le premier lancement du .dmg téléchargé — la page de téléchargement explique comment, et l’installateur Terminal évite l’alerte. Ensuite, les mises à jour s’installent depuis l’app.',
+      'MacDiskCleaner est distribué directement depuis ce site, signé avec un Developer ID Apple et notarié par Apple — Apple vérifie chaque version avant sa publication, l’app s’ouvre donc sans avertissement de sécurité. Les mises à jour s’installent depuis l’app et chaque téléchargement est vérifié par sa somme SHA-256.',
     faq: [
       { q: 'MacDiskCleaner peut-il supprimer des fichiers système ?', a: 'Non. Les dossiers système, trousseaux, préférences et bases de confidentialité sont sur une liste de blocage vérifiée juste avant chaque suppression : ils ne peuvent jamais être supprimés, même par erreur.' },
       { q: 'Puis-je annuler un nettoyage ?', a: 'Oui. Tout est placé dans la Corbeille : ouvrez-la et utilisez « Remettre » tant qu’elle n’est pas vidée.' },

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { CheckCircle2, Settings, Terminal } from "lucide-react";
+import { CheckCircle2, Terminal } from "lucide-react";
 
 // Every "Download" button on the site lands on /downloads?start=1 (in the
 // visitor's language). This starts the .dmg download immediately (the file
@@ -57,16 +57,7 @@ export function DownloadStarter() {
         <ol className="space-y-3 text-[14px] text-[#1D1D1F] list-decimal pl-5 mb-6">
           <li>{t.rich("step1", rich)}</li>
           <li>{t.rich("step2", rich)}</li>
-          <li>
-            {t.rich("step3", rich)}
-            <a
-              href="x-apple.systempreferences:com.apple.preference.security"
-              className="ml-2 inline-flex items-center gap-1 text-[#007AFF] font-semibold"
-            >
-              <Settings size={13} /> {t("openSettings")}
-            </a>
-          </li>
-          <li>{t("step4")}</li>
+          <li>{t("step3")}</li>
         </ol>
 
         <div className="rounded-2xl bg-white border border-[rgba(0,0,0,0.06)] p-5">

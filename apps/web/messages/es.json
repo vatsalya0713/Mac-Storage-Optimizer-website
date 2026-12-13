@@ -24,19 +24,49 @@
     "subtitle": "Libera gigabytes de almacenamiento, elimina archivos basura ocultos, encuentra duplicados y mantén tu Mac como el primer día.",
     "ctaPrimary": "Descargar gratis",
     "ctaSecondary": "Ver cómo funciona",
-    "trust": ["Sin suscripción", "Pago único", "100% seguro y confiable", "Reembolso de 30 días"],
+    "trust": [
+      "Sin suscripción",
+      "Pago único",
+      "100% seguro y confiable",
+      "Reembolso de 30 días"
+    ],
     "scanLabel": "Escaneo completo",
     "scanValue": "23.4 GB",
     "scanSub": "espacio recuperable encontrado",
-    "scanRows": [["Archivos basura", "2.1 GB"], ["Duplicados", "1.3 GB"], ["Registros", "0.8 GB"]],
+    "scanRows": [
+      [
+        "Archivos basura",
+        "2.1 GB"
+      ],
+      [
+        "Duplicados",
+        "1.3 GB"
+      ],
+      [
+        "Registros",
+        "0.8 GB"
+      ]
+    ],
     "scanCta": "Limpiar ahora"
   },
   "stats": {
     "items": [
-      { "num": "$12.99", "label": "Pro de pago único, sin suscripción" },
-      { "num": "2 GB", "label": "Limpieza gratis, sin prueba" },
-      { "num": "100%", "label": "Análisis en tu Mac" },
-      { "num": "30 días", "label": "Garantía de reembolso" }
+      {
+        "num": "$12.99",
+        "label": "Pro de pago único, sin suscripción"
+      },
+      {
+        "num": "2 GB",
+        "label": "Limpieza gratis, sin prueba"
+      },
+      {
+        "num": "100%",
+        "label": "Análisis en tu Mac"
+      },
+      {
+        "num": "30 días",
+        "label": "Garantía de reembolso"
+      }
     ]
   },
   "features": {
@@ -44,15 +74,42 @@
     "title": "Todas las herramientas que tu Mac necesita.",
     "subtitle": "Un conjunto completo de herramientas diseñado para macOS, con el mismo cuidado que Apple pone en su hardware.",
     "items": [
-      { "title": "Limpiador de archivos basura", "desc": "Elimina automáticamente cachés, registros y archivos basura del sistema. Recupera gigabytes en segundos sin esfuerzo." },
-      { "title": "Buscador de duplicados", "desc": "Encuentra copias exactas comparando el contenido, así nunca marca archivos que solo se parecen. Conserva la mejor copia y envía el resto a la Papelera." },
-      { "title": "Analizador de almacenamiento y Mapa de espacio", "desc": "Ve tu disco como un mapa de colores donde cada carpeta ocupa según su tamaño. Haz clic para entrar; clic derecho para mostrar o eliminar." },
-      { "title": "Protector de privacidad", "desc": "Elimina de forma segura el historial del navegador, las cookies y los rastros de aplicaciones. Tu privacidad, bajo tu control." },
-      { "title": "Limpieza para desarrolladores e IA", "desc": "Elimina datos de compilación de Xcode, node_modules, cachés de paquetes y modelos de IA locales (Ollama, Hugging Face, LM Studio), indicando qué se vuelve a descargar." },
-      { "title": "Buscador de archivos grandes", "desc": "Encuentra y elimina al instante descargas antiguas, archivos comprimidos y archivos olvidados que ocupan espacio desde hace años." },
-      { "title": "Búsqueda inteligente", "desc": "Escribe lo que buscas con tus palabras, como “videos de más de 1 GB de hace 6 meses”, y obtén los archivos al instante." },
-      { "title": "Monitor del sistema en vivo", "desc": "CPU, memoria, disco, red y salud de la batería en tiempo real, y qué apps consumen más. También en la barra de menús." },
-      { "title": "Deshacer y borrado seguro", "desc": "Todo va primero a la Papelera. Devuélvelo con un clic o bórralo para siempre cuando estés seguro." }
+      {
+        "title": "Limpiador de archivos basura",
+        "desc": "Elimina automáticamente cachés, registros y archivos basura del sistema. Recupera gigabytes en segundos sin esfuerzo."
+      },
+      {
+        "title": "Buscador de duplicados",
+        "desc": "Encuentra copias exactas comparando el contenido, así nunca marca archivos que solo se parecen. Conserva la mejor copia y envía el resto a la Papelera."
+      },
+      {
+        "title": "Analizador de almacenamiento y Mapa de espacio",
+        "desc": "Ve tu disco como un mapa de colores donde cada carpeta ocupa según su tamaño. Haz clic para entrar; clic derecho para mostrar o eliminar."
+      },
+      {
+        "title": "Protector de privacidad",
+        "desc": "Elimina de forma segura el historial del navegador, las cookies y los rastros de aplicaciones. Tu privacidad, bajo tu control."
+      },
+      {
+        "title": "Limpieza para desarrolladores e IA",
+        "desc": "Elimina datos de compilación de Xcode, node_modules, cachés de paquetes y modelos de IA locales (Ollama, Hugging Face, LM Studio), indicando qué se vuelve a descargar."
+      },
+      {
+        "title": "Buscador de archivos grandes",
+        "desc": "Encuentra y elimina al instante descargas antiguas, archivos comprimidos y archivos olvidados que ocupan espacio desde hace años."
+      },
+      {
+        "title": "Búsqueda inteligente",
+        "desc": "Escribe lo que buscas con tus palabras, como “videos de más de 1 GB de hace 6 meses”, y obtén los archivos al instante."
+      },
+      {
+        "title": "Monitor del sistema en vivo",
+        "desc": "CPU, memoria, disco, red y salud de la batería en tiempo real, y qué apps consumen más. También en la barra de menús."
+      },
+      {
+        "title": "Deshacer y borrado seguro",
+        "desc": "Todo va primero a la Papelera. Devuélvelo con un clic o bórralo para siempre cuando estés seguro."
+      }
     ]
   },
   "lifestyle": {
@@ -71,9 +128,21 @@
     "label": "Cómo funciona",
     "title": "Tres pasos. Resultados reales.",
     "steps": [
-      { "num": "01", "title": "Descarga e instala", "desc": "Una descarga ligera de 5 MB. Arrástrala a Aplicaciones y estará lista en segundos." },
-      { "num": "02", "title": "Ejecuta un escaneo inteligente", "desc": "Un solo clic inicia un análisis profundo e inteligente de todo tu Mac: basura, duplicados, archivos grandes y más." },
-      { "num": "03", "title": "Limpia con confianza", "desc": "Revisa lo que se encontró, selecciona qué eliminar y recupera tu espacio de forma segura. Sin sorpresas." }
+      {
+        "num": "01",
+        "title": "Descarga e instala",
+        "desc": "Una descarga ligera de 5 MB. Arrástrala a Aplicaciones y estará lista en segundos."
+      },
+      {
+        "num": "02",
+        "title": "Ejecuta un escaneo inteligente",
+        "desc": "Un solo clic inicia un análisis profundo e inteligente de todo tu Mac: basura, duplicados, archivos grandes y más."
+      },
+      {
+        "num": "03",
+        "title": "Limpia con confianza",
+        "desc": "Revisa lo que se encontró, selecciona qué eliminar y recupera tu espacio de forma segura. Sin sorpresas."
+      }
     ]
   },
   "screenshots": {
@@ -82,14 +151,54 @@
     "titleAccent": "Ama cada detalle.",
     "subtitle": "Explora la interfaz real de MacDiskCleaner: hermosa, intuitiva y realmente eficaz.",
     "tabs": [
-      { "id": "dashboard", "label": "Panel", "title": "Panel inteligente", "desc": "Vista completa del estado de almacenamiento de tu Mac: anillo de uso de disco, contador de espacio recuperable y recomendaciones de limpieza personalizadas, todo en un solo lugar." },
-      { "id": "duplicates", "label": "Duplicados", "title": "Buscador de duplicados", "desc": "Encuentra y elimina archivos duplicados exactos en todo tu Mac. La agrupación inteligente te permite conservar los originales y borrar las copias." },
-      { "id": "largefiles", "label": "Archivos grandes", "title": "Buscador de archivos grandes", "desc": "Localiza al instante los archivos enormes que ocupan tu almacenamiento en silencio. Ordena por tamaño y recupera espacio rápidamente." },
-      { "id": "oldfiles", "label": "Archivos antiguos", "title": "Limpieza de archivos antiguos", "desc": "Identifica archivos que no has abierto en meses o años. Archívalos o elimínalos de forma segura para liberar gigabytes de espacio desperdiciado." },
-      { "id": "cleanup", "label": "Limpieza inteligente", "title": "Limpieza con un clic", "desc": "Elimina la basura con un solo clic. Caché, caché de desarrollo, archivos temporales, registros, descargas y duplicados, todo identificado y limpiado de forma segura en un solo barrido." },
-      { "id": "uninstaller", "label": "Desinstalador", "title": "Desinstalador de aplicaciones", "desc": "Elimina por completo las aplicaciones junto con sus datos y preferencias ocultas para liberar el máximo espacio posible." },
-      { "id": "privacy", "label": "Limpiador de privacidad", "title": "Limpiador de privacidad", "desc": "Borra el historial, la caché y las cookies del navegador, además de los elementos recientes de Finder y la caché de miniaturas de Quick Look, todo en un solo lugar." },
-      { "id": "startup", "label": "Gestor de inicio", "title": "Gestor de inicio", "desc": "Ve todo lo que se inicia automáticamente al iniciar sesión y desactiva lo que no necesitas para un Mac más rápido y silencioso." }
+      {
+        "id": "dashboard",
+        "label": "Panel",
+        "title": "Panel inteligente",
+        "desc": "Vista completa del estado de almacenamiento de tu Mac: anillo de uso de disco, contador de espacio recuperable y recomendaciones de limpieza personalizadas, todo en un solo lugar."
+      },
+      {
+        "id": "duplicates",
+        "label": "Duplicados",
+        "title": "Buscador de duplicados",
+        "desc": "Encuentra y elimina archivos duplicados exactos en todo tu Mac. La agrupación inteligente te permite conservar los originales y borrar las copias."
+      },
+      {
+        "id": "largefiles",
+        "label": "Archivos grandes",
+        "title": "Buscador de archivos grandes",
+        "desc": "Localiza al instante los archivos enormes que ocupan tu almacenamiento en silencio. Ordena por tamaño y recupera espacio rápidamente."
+      },
+      {
+        "id": "oldfiles",
+        "label": "Archivos antiguos",
+        "title": "Limpieza de archivos antiguos",
+        "desc": "Identifica archivos que no has abierto en meses o años. Archívalos o elimínalos de forma segura para liberar gigabytes de espacio desperdiciado."
+      },
+      {
+        "id": "cleanup",
+        "label": "Limpieza inteligente",
+        "title": "Limpieza con un clic",
+        "desc": "Elimina la basura con un solo clic. Caché, caché de desarrollo, archivos temporales, registros, descargas y duplicados, todo identificado y limpiado de forma segura en un solo barrido."
+      },
+      {
+        "id": "uninstaller",
+        "label": "Desinstalador",
+        "title": "Desinstalador de aplicaciones",
+        "desc": "Elimina por completo las aplicaciones junto con sus datos y preferencias ocultas para liberar el máximo espacio posible."
+      },
+      {
+        "id": "privacy",
+        "label": "Limpiador de privacidad",
+        "title": "Limpiador de privacidad",
+        "desc": "Borra el historial, la caché y las cookies del navegador, además de los elementos recientes de Finder y la caché de miniaturas de Quick Look, todo en un solo lugar."
+      },
+      {
+        "id": "startup",
+        "label": "Gestor de inicio",
+        "title": "Gestor de inicio",
+        "desc": "Ve todo lo que se inicia automáticamente al iniciar sesión y desactiva lo que no necesitas para un Mac más rápido y silencioso."
+      }
     ]
   },
   "pricing": {
@@ -100,7 +209,12 @@
       "name": "Gratis",
       "price": "$0",
       "sub": "Gratis para siempre.",
-      "features": ["Escanea todo tu Mac — nada oculto", "Duplicados, archivos grandes y antiguos, descargas y basura", "Limpieza gratis hasta 2 GB en total", "Escaneos ilimitados"],
+      "features": [
+        "Escanea todo tu Mac — nada oculto",
+        "Duplicados, archivos grandes y antiguos, descargas y basura",
+        "Limpieza gratis hasta 2 GB en total",
+        "Escaneos ilimitados"
+      ],
       "cta": "Descargar gratis"
     },
     "pro": {
@@ -108,7 +222,17 @@
       "name": "Pro",
       "price": "$12.99",
       "sub": "Pago único. Sin suscripción, nunca.",
-      "features": ["Limpieza ilimitada — sin el límite de 2 GB", "Desinstalador de apps (elimina archivos residuales)", "Limpiador de privacidad", "Gestor de inicio", "Limpieza automática ilimitada", "Monitor del sistema completo", "Escaneos programados automáticamente", "Actualizaciones de por vida", "Soporte prioritario"],
+      "features": [
+        "Limpieza ilimitada — sin el límite de 2 GB",
+        "Desinstalador de apps (elimina archivos residuales)",
+        "Limpiador de privacidad",
+        "Gestor de inicio",
+        "Limpieza automática ilimitada",
+        "Monitor del sistema completo",
+        "Escaneos programados automáticamente",
+        "Actualizaciones de por vida",
+        "Soporte prioritario"
+      ],
       "cta": "Obtener Pro — $12.99",
       "macs": "Para 1 Mac"
     },
@@ -117,7 +241,13 @@
       "name": "Familia",
       "price": "24,99 $",
       "sub": "Pago único. Hasta 5 Macs con una clave.",
-      "features": ["Todo lo de Pro", "Úsalo en hasta 5 Macs", "Una sola clave para toda la casa", "Cambia de Mac cuando quieras", "Actualizaciones de por vida"],
+      "features": [
+        "Todo lo de Pro",
+        "Úsalo en hasta 5 Macs",
+        "Una sola clave para toda la casa",
+        "Cambia de Mac cuando quieras",
+        "Actualizaciones de por vida"
+      ],
       "cta": "Obtener Familia — 24,99 $"
     }
   },
@@ -125,18 +255,54 @@
     "label": "Preguntas frecuentes",
     "title": "Preguntas comunes.",
     "items": [
-      { "q": "¿Es seguro usarlo?", "a": "Totalmente. MacDiskCleaner solo elimina los archivos que tú apruebas explícitamente. Todo se mueve a la papelera antes de eliminarse de forma permanente, así que nunca es irrecuperable." },
-      { "q": "¿Funcionará en mi Mac?", "a": "Sí. MacDiskCleaner es compatible desde macOS 14 Sonoma y versiones posteriores, tanto en Macs con Apple Silicon (M1, M2, M3, M4) como con Intel." },
-      { "q": "¿La versión gratuita es realmente gratis?", "a": "Sí, sin periodo de prueba ni caducidad: escanear y ver todos los resultados es gratis para siempre, y puedes limpiar 2 GB en total sin coste. Después de 2 GB, la app pide Pro o una clave de licencia antes de borrar más." },
-      { "q": "¿Qué desbloquea exactamente Pro?", "a": "Pro elimina el límite gratuito de 2 GB de limpieza y añade las herramientas que la versión gratuita no incluye: Desinstalador de apps (elimina archivos residuales, no solo la app), Limpiador de privacidad, Gestor de inicio, Escaneos programados, limpieza automática ilimitada y el Monitor del sistema completo, además de actualizaciones de por vida y soporte prioritario, todo por un único pago de $12.99." },
-      { "q": "¿Es una suscripción?", "a": "No. Pro es un pago único de $12.99 — sin cobros recurrentes, nunca." },
-      { "q": "¿En cuántos Mac puedo usar una licencia?", "a": "Cada licencia Pro se activa en un solo Mac. ¿Mac nuevo? Desactiva la licencia en la app anterior (o contacta con soporte) y actívala en el nuevo." },
-      { "q": "¿Puedo obtener un reembolso?", "a": "Sí — un reembolso completo de 30 días sin preguntas en todas las compras Pro. Escribe a support@macdiskcleaner.com con tu clave de licencia." },
-      { "q": "¿En qué se diferencia de CleanMyMac u OnyX?", "a": "MacDiskCleaner es una compra única sin suscripción, a diferencia de los planes de CleanMyMac, e incluye un buscador de duplicados y archivos grandes guiado que OnyX no tiene." },
-      { "q": "¿Recopila o sube mis datos?", "a": "No. Todo el escaneo y análisis ocurre en tu Mac. Solo tu clave de licencia se envía a nuestro servidor, y únicamente durante la activación." },
-      { "q": "¿El precio es el mismo para clientes en EE. UU.?", "a": "Sí — $12.99 USD en todas partes, pago único, con tarjeta, Apple Pay y Google Pay disponibles en el checkout." },
-      { "q": "¿Qué hago si necesito ayuda?", "a": "Usa la página de Contacto o escribe a support@macdiskcleaner.com. Respondemos todos los mensajes, y los clientes Pro reciben atención prioritaria." },
-      { "q": "¿Necesito conexión a internet para usarlo?", "a": "Solo brevemente, para activar tu licencia Pro la primera vez y buscar actualizaciones. El escaneo y la limpieza funcionan completamente sin conexión." }
+      {
+        "q": "¿Es seguro usarlo?",
+        "a": "Totalmente. MacDiskCleaner solo elimina los archivos que tú apruebas explícitamente. Todo se mueve a la papelera antes de eliminarse de forma permanente, así que nunca es irrecuperable."
+      },
+      {
+        "q": "¿Funcionará en mi Mac?",
+        "a": "Sí. MacDiskCleaner es compatible desde macOS 14 Sonoma y versiones posteriores, tanto en Macs con Apple Silicon (M1, M2, M3, M4) como con Intel."
+      },
+      {
+        "q": "¿La versión gratuita es realmente gratis?",
+        "a": "Sí, sin periodo de prueba ni caducidad: escanear y ver todos los resultados es gratis para siempre, y puedes limpiar 2 GB en total sin coste. Después de 2 GB, la app pide Pro o una clave de licencia antes de borrar más."
+      },
+      {
+        "q": "¿Qué desbloquea exactamente Pro?",
+        "a": "Pro elimina el límite gratuito de 2 GB de limpieza y añade las herramientas que la versión gratuita no incluye: Desinstalador de apps (elimina archivos residuales, no solo la app), Limpiador de privacidad, Gestor de inicio, Escaneos programados, limpieza automática ilimitada y el Monitor del sistema completo, además de actualizaciones de por vida y soporte prioritario, todo por un único pago de $12.99."
+      },
+      {
+        "q": "¿Es una suscripción?",
+        "a": "No. Pro es un pago único de $12.99 — sin cobros recurrentes, nunca."
+      },
+      {
+        "q": "¿En cuántos Mac puedo usar una licencia?",
+        "a": "Cada licencia Pro se activa en un solo Mac. ¿Mac nuevo? Desactiva la licencia en la app anterior (o contacta con soporte) y actívala en el nuevo."
+      },
+      {
+        "q": "¿Puedo obtener un reembolso?",
+        "a": "Sí — un reembolso completo de 30 días sin preguntas en todas las compras Pro. Escribe a support@macdiskcleaner.com con tu clave de licencia."
+      },
+      {
+        "q": "¿En qué se diferencia de CleanMyMac u OnyX?",
+        "a": "MacDiskCleaner es una compra única sin suscripción, a diferencia de los planes de CleanMyMac, e incluye un buscador de duplicados y archivos grandes guiado que OnyX no tiene."
+      },
+      {
+        "q": "¿Recopila o sube mis datos?",
+        "a": "No. Todo el escaneo y análisis ocurre en tu Mac. Solo tu clave de licencia se envía a nuestro servidor, y únicamente durante la activación."
+      },
+      {
+        "q": "¿El precio es el mismo para clientes en EE. UU.?",
+        "a": "Sí — $12.99 USD en todas partes, pago único, con tarjeta, Apple Pay y Google Pay disponibles en el checkout."
+      },
+      {
+        "q": "¿Qué hago si necesito ayuda?",
+        "a": "Usa la página de Contacto o escribe a support@macdiskcleaner.com. Respondemos todos los mensajes, y los clientes Pro reciben atención prioritaria."
+      },
+      {
+        "q": "¿Necesito conexión a internet para usarlo?",
+        "a": "Solo brevemente, para activar tu licencia Pro la primera vez y buscar actualizaciones. El escaneo y la limpieza funcionan completamente sin conexión."
+      }
     ]
   },
   "footer": {
@@ -202,14 +368,12 @@
   "downloadStarter": {
     "started": "Tu descarga ha comenzado",
     "notStarted": "¿No ha empezado? <link>Haz clic aquí para descargar</link>.",
-    "firstTime": "Cómo abrirlo la primera vez (20 segundos, solo una vez):",
-    "step1": "Abre el archivo descargado <b>MacDiskCleaner.dmg</b> y arrastra <b>MacDiskCleaner</b> a la carpeta <b>Aplicaciones</b>.",
-    "step2": "Abre MacDiskCleaner desde Aplicaciones. macOS mostrará <i>\"Apple no ha podido verificar…\"</i>: ciérralo con el botón de la izquierda, sin eliminar la app. <warn>Nunca hagas clic en \"Trasladar a la Papelera\".</warn>",
-    "step3": "Abre <b>Ajustes del Sistema → Privacidad y seguridad</b>, baja hasta <i>\"Se ha bloqueado MacDiskCleaner\"</i>, haz clic en <b>Abrir igualmente</b> y confirma con tu contraseña.",
-    "openSettings": "Abrir Privacidad y seguridad",
-    "step4": "Listo: a partir de ahora se abre con normalidad y las actualizaciones se instalan solas, sin avisos.",
-    "zeroTitle": "¿Prefieres que no aparezca ningún aviso?",
-    "zeroText": "Pega esto en Terminal: instala y abre la app sin ningún aviso de seguridad:"
+    "firstTime": "Instálala en menos de un minuto:",
+    "step1": "Abre <b>MacDiskCleaner.dmg</b> y arrastra <b>MacDiskCleaner</b> a la carpeta <b>Aplicaciones</b>.",
+    "step2": "Abre MacDiskCleaner desde Aplicaciones. Está firmada y notarizada por Apple, así que no verás avisos de seguridad; si macOS pide una vez confirmar una app de internet, pulsa <b>Abrir</b>.",
+    "step3": "Listo. Las actualizaciones se instalan solas desde la app.",
+    "zeroTitle": "¿Prefieres Terminal?",
+    "zeroText": "Esta línea descarga, verifica e instala la última versión:"
   },
   "contact": {
     "metaTitle": "Contactar con el soporte de MacDiskCleaner",

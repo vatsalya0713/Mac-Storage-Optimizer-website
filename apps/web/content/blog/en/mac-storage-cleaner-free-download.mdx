@@ -2,15 +2,15 @@
 title: "Free Mac Cleaner Download: How to Install MacDiskCleaner Safely"
 description: "Download a free Mac cleaner — no email, no trial. What’s included, requirements, and how to install and open it safely the first time."
 date: "2026-02-05"
-updated: "2026-10-09"
+updated: "2026-12-14"
 keywords: ["mac storage cleaner free download", "free mac cleaner download", "free mac disk cleaner", "maccleaner free", "mac clean up free", "mac storage cleaner download", "mac storage cleaner app"]
-tldr: "Download MacDiskCleaner free from macdiskcleaner.com/downloads — one universal app for Apple Silicon and Intel Macs on macOS 14 or later, no account needed. For a warning-free install, paste the one-line Terminal command from the downloads page. If you use the .dmg instead, drag the app to Applications, open it once, then click Open Anyway in System Settings → Privacy & Security."
+tldr: "Download MacDiskCleaner free from macdiskcleaner.com/downloads — one universal app for Apple Silicon and Intel Macs on macOS 14 or later, no account needed. It is signed and notarized by Apple, so installing is just: open the .dmg, drag the app to Applications, and open it — no security warning. A one-line Terminal installer is available too."
 related: ["best-free-mac-cleaner-apps-2026", "how-to-clean-junk-files-mac", "disk-cleanup-mac"]
 faq:
   - q: "Is MacDiskCleaner free to download?"
     a: "Yes. The download is free with no account, email or credit card. The free tier never expires: scan everything and clean up to 2 GB in total."
-  - q: "Why does macOS say it can’t verify the app?"
-    a: "macOS shows that message for apps downloaded in a browser that aren’t distributed through the Mac App Store. It’s a one-time check: click Done, then Open Anyway in Privacy & Security — or use the Terminal installer, which avoids it."
+  - q: "Will macOS warn me when I open it?"
+    a: "No. MacDiskCleaner is signed with an Apple Developer ID and notarized by Apple, so it opens without the “unidentified developer” warning. The first time, macOS may just ask you to confirm opening an app from the internet — click Open."
   - q: "Does it work on M1, M2, M3 and M4 Macs?"
     a: "Yes. MacDiskCleaner is a universal app with native code for Apple Silicon and Intel, on macOS 14 Sonoma or later."
   - q: "How do I update it?"
@@ -36,24 +36,23 @@ Pro ($12.99 once) removes the 2 GB limit and adds an app uninstaller, privacy cl
 - Apple Silicon (M1 or newer) or Intel processor
 - About 50 MB of free space
 
-## Option 1: Install with no warning (Terminal)
+## Install in 3 steps
 
-Open **Terminal** (Applications → Utilities), paste this line and press Return:
+1. Click **Download** on the [downloads page](/downloads) and open **MacDiskCleaner.dmg**.
+2. Drag **MacDiskCleaner** into the **Applications** folder.
+3. Open it from Applications or Launchpad.
+
+MacDiskCleaner is signed with an Apple Developer ID and **notarized by Apple**, so there's no "Apple could not verify" warning and no trip to Privacy & Security. If macOS asks once whether to open an app downloaded from the internet, click **Open**.
+
+## Prefer Terminal?
+
+Paste this line in **Terminal** (Applications → Utilities) and press Return:
 
 ```bash
 curl -fsSL https://www.macdiskcleaner.com/install.sh | bash
 ```
 
 It downloads the latest version, checks its published SHA-256 checksum, installs it in Applications and opens it. You can [read the script](/install.sh) before running it.
-
-## Option 2: Download the .dmg
-
-1. Click **Download** on the [downloads page](/downloads) and open **MacDiskCleaner.dmg**.
-2. Drag **MacDiskCleaner** into the **Applications** folder.
-3. Open it from Applications. macOS shows “Apple could not verify…” — click **Done** (never **Move to Bin**).
-4. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to MacDiskCleaner, then confirm with your password.
-
-That check only happens once. On macOS 14 Sonoma you can instead right-click the app and choose **Open**.
 
 <DownloadCTA />
 
@@ -64,6 +63,7 @@ It is when you get them from the developer’s own site and they behave transpar
 - **Never uploads** file names, paths or contents — scanning is local.
 - **Moves everything to the Trash** instead of erasing it.
 - **Blocks protected locations** such as system folders, Keychains and Preferences.
+- **Is signed and notarized by Apple**, which scans every release for malware.
 - **Publishes a SHA-256 checksum** for every release on the [safety page](/security).
 
 Avoid third-party download sites that wrap apps in their own installers.

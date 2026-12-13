@@ -2,15 +2,15 @@
 title: "Descarga gratis un limpiador de Mac: cómo instalar MacDiskCleaner con seguridad"
 description: "Descarga gratis un limpiador de Mac, sin correo ni prueba. Qué incluye, requisitos y cómo instalarlo y abrirlo con seguridad la primera vez."
 date: "2026-02-05"
-updated: "2026-10-09"
+updated: "2026-12-14"
 keywords: ["descargar limpiador mac gratis", "limpiador mac gratis descargar", "limpiador de disco mac gratis", "limpiar mac gratis", "descargar macdiskcleaner", "limpiador almacenamiento mac descarga"]
-tldr: "Descarga MacDiskCleaner gratis desde macdiskcleaner.com/downloads: una app universal para Mac con Apple Silicon e Intel con macOS 14 o posterior, sin cuenta. Para instalarla sin avisos, pega el comando de una línea de la página de descargas en Terminal. Si usas el .dmg, arrastra la app a Aplicaciones, ábrela una vez y haz clic en Abrir igualmente en Ajustes del Sistema → Privacidad y seguridad."
+tldr: "Descarga MacDiskCleaner gratis desde macdiskcleaner.com/downloads: una app universal para Mac con Apple Silicon e Intel con macOS 14 o posterior, sin cuenta. Está firmada y notarizada por Apple, así que instalarla es abrir el .dmg, arrastrar la app a Aplicaciones y abrirla, sin avisos de seguridad. También hay un instalador de una línea para Terminal."
 related: ["best-free-mac-cleaner-apps-2026", "how-to-clean-junk-files-mac", "disk-cleanup-mac"]
 faq:
   - q: "¿Descargar MacDiskCleaner es gratis?"
     a: "Sí. La descarga es gratuita, sin cuenta, correo ni tarjeta. El plan gratuito no caduca: analiza todo y limpia hasta 2 GB en total."
-  - q: "¿Por qué macOS dice que no puede verificar la app?"
-    a: "macOS muestra ese mensaje con las apps descargadas desde el navegador que no se distribuyen a través de la Mac App Store. Es una comprobación única: cierra el aviso y haz clic en Abrir igualmente en Privacidad y seguridad, o usa el instalador por Terminal, que lo evita."
+  - q: "¿macOS me mostrará un aviso al abrirla?"
+    a: "No. MacDiskCleaner está firmada con un Developer ID de Apple y notarizada por Apple, así que se abre sin el aviso de «desarrollador no identificado». La primera vez, macOS solo puede pedirte que confirmes abrir una app de internet: pulsa Abrir."
   - q: "¿Funciona en Mac con M1, M2, M3 y M4?"
     a: "Sí. MacDiskCleaner es una app universal con código nativo para Apple Silicon e Intel, en macOS 14 Sonoma o posterior."
   - q: "¿Cómo la actualizo?"
@@ -36,24 +36,23 @@ Pro (12,99 $ una vez) quita el límite de 2 GB y añade desinstalador, limpiador
 - Procesador Apple Silicon (M1 o posterior) o Intel
 - Unos 50 MB de espacio libre
 
-## Opción 1: Instalar sin avisos (Terminal)
+## Instalar en 3 pasos
 
-Abre **Terminal** (Aplicaciones → Utilidades), pega esta línea y pulsa Retorno:
+1. Pulsa **Descargar** en la [página de descargas](/downloads) y abre **MacDiskCleaner.dmg**.
+2. Arrastra **MacDiskCleaner** a la carpeta **Aplicaciones**.
+3. Ábrela desde Aplicaciones o Launchpad.
+
+MacDiskCleaner está firmada con un Developer ID de Apple y **notarizada por Apple**: no aparece el aviso «Apple no puede verificar» ni hay que ir a Privacidad y seguridad. Si macOS pregunta una vez si quieres abrir una app descargada de internet, pulsa **Abrir**.
+
+## ¿Prefieres Terminal?
+
+Pega esta línea en **Terminal** (Aplicaciones → Utilidades) y pulsa Retorno:
 
 ```bash
 curl -fsSL https://www.macdiskcleaner.com/install.sh | bash
 ```
 
 Descarga la última versión, comprueba su suma SHA-256 publicada, la instala en Aplicaciones y la abre. Puedes [leer el script](/install.sh) antes de ejecutarlo.
-
-## Opción 2: Descargar el .dmg
-
-1. Haz clic en **Descargar** en la [página de descargas](/downloads) y abre **MacDiskCleaner.dmg**.
-2. Arrastra **MacDiskCleaner** a la carpeta **Aplicaciones**.
-3. Ábrela desde Aplicaciones. macOS mostrará «Apple no ha podido verificar…»: cierra el aviso sin trasladar la app a la Papelera.
-4. Abre **Ajustes del Sistema → Privacidad y seguridad**, baja y haz clic en **Abrir igualmente** junto a MacDiskCleaner; confirma con tu contraseña.
-
-Esa comprobación solo ocurre una vez. En macOS 14 Sonoma también puedes hacer clic derecho en la app y elegir **Abrir**.
 
 <DownloadCTA />
 

@@ -134,7 +134,7 @@ export async function sendLicenseEmail({ to, licenseKey, macs = 1 }: { to: strin
     'Your MacDiskCleaner Pro license key:',
     licenseKey,
     '',
-    'If you bought from inside the app it unlocks by itself. Otherwise: open MacDiskCleaner, click "Unlock Pro" > "I already have a license key", paste the key and press Activate.',
+    'If you bought from inside the app it unlocks by itself. Otherwise: open MacDiskCleaner, click "Unlock Pro" > "Enter License Key", paste the key and press Activate.',
     '',
     `This key works on ${macsText}. ${moveText}, choose Deactivate License in the old app first (or reply to this email and we will help).`,
     '',
@@ -155,7 +155,7 @@ export async function sendLicenseEmail({ to, licenseKey, macs = 1 }: { to: strin
           ${licenseKey}
         </div>
         <p style="font-size: 14px; color: #1D1D1F; line-height: 1.6;"><strong>Bought from inside the app?</strong> It unlocks by itself &mdash; nothing to paste.</p>
-        <p style="font-size: 14px; color: #1D1D1F; line-height: 1.6;"><strong>Otherwise:</strong> open MacDiskCleaner, click <em>Unlock Pro</em> &rarr; <em>I already have a license key</em>, paste the key and press Activate.</p>
+        <p style="font-size: 14px; color: #1D1D1F; line-height: 1.6;"><strong>Otherwise:</strong> open MacDiskCleaner, click <em>Unlock Pro</em> &rarr; <em>Enter License Key</em>, paste the key and press Activate.</p>
         <p style="font-size: 13px; color: #6E6E73; line-height: 1.6;">This key works on <strong>${macsText}</strong>. ${moveText}, choose <em>Deactivate License</em> in the old app first &mdash; or just reply to this email and we&rsquo;ll help.</p>
         <p style="font-size: 13px; color: #9A9A9E;">30-day refund, no questions asked. Support: ${SUPPORT_EMAIL}</p>
       </div>
