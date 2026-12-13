@@ -1,13 +1,18 @@
 {
-  "version": "1.1.2",
-  "build": 19,
-  "releasedAt": "2026-09-28",
+  "version": "1.2.0",
+  "build": 35,
+  "releasedAt": "2026-12-14",
   "notes": [
-    "Full Disk Access guidance: an optional banner and a Settings row explain how to let scans include Safari, Mail and app data",
-    "New Help menu: what's new, safety & privacy, contact support, and report a problem with diagnostics filled in"
+    "Family plan: one payment for up to 5 Macs",
+    "Pay in your browser or right inside the app \u2014 Pro unlocks by itself",
+    "Large file and developer cleanup are now part of Pro",
+    "Search finds files by what's inside, tags and where they came from",
+    "Update popup and notifications, with one-click updates",
+    "Signed and notarized by Apple \u2014 opens without warnings",
+    "Faster scans and many fixes"
   ],
-  "url": "https://www.macdiskcleaner.com/downloads/MacDiskCleaner-1.1.2.dmg",
-  "sha256": "551c9cb9458af3b07d60621f017bf5021c274c684157b7473d36ce7da49b6cc6",
-  "sizeBytes": 5007212,
+  "url": "https://www.macdiskcleaner.com/downloads/MacDiskCleaner-1.2.0.dmg",
+  "sha256": "b5f0caa014e21d9156bd01037aa2d08ba5d7137c4fc71fe3c8ee8e884d3a0b16",
+  "sizeBytes": 8423760,
   "minMacOS": "14"
 }

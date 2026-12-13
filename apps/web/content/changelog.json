@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.2.0",
+    "date": "2026-12-14",
+    "notes": [
+      "Family plan: one payment for up to 5 Macs",
+      "Pay in your browser or right inside the app — Pro unlocks by itself",
+      "Large file and developer cleanup are now part of Pro",
+      "Search finds files by what's inside, tags and where they came from",
+      "Update popup and notifications, with one-click updates",
+      "Signed and notarized by Apple — opens without warnings",
+      "Faster scans and many fixes"
+    ]
+  },
+  {
     "version": "1.1.2",
     "date": "2026-09-28",
     "notes": [
