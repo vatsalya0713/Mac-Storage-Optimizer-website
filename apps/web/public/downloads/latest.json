@@ -1,18 +1,15 @@
 {
-  "version": "1.2.0",
-  "build": 35,
+  "version": "1.2.1",
+  "build": 37,
   "releasedAt": "2026-12-14",
   "notes": [
-    "Family plan: one payment for up to 5 Macs",
-    "Pay in your browser or right inside the app \u2014 Pro unlocks by itself",
-    "Large file and developer cleanup are now part of Pro",
-    "Search finds files by what's inside, tags and where they came from",
-    "Update popup and notifications, with one-click updates",
-    "Signed and notarized by Apple \u2014 opens without warnings",
-    "Faster scans and many fixes"
+    "Now runs on older Macs: macOS 12 Monterey and later",
+    "Opened from the download? It offers to move itself to Applications and reopens",
+    "New install window with a drag-to-Applications arrow",
+    "Many small fixes"
   ],
-  "url": "https://www.macdiskcleaner.com/downloads/MacDiskCleaner-1.2.0.dmg",
-  "sha256": "b5f0caa014e21d9156bd01037aa2d08ba5d7137c4fc71fe3c8ee8e884d3a0b16",
-  "sizeBytes": 8423760,
-  "minMacOS": "14"
+  "url": "https://www.macdiskcleaner.com/downloads/MacDiskCleaner-1.2.1.dmg",
+  "sha256": "6ad75962656808cbc23a557231b23e2b0845b5d5c430e095de04760d563ca896",
+  "sizeBytes": 7706986,
+  "minMacOS": "12"
 }

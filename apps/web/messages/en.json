@@ -18,7 +18,7 @@
     "download": "Download Free"
   },
   "hero": {
-    "badge": "macOS 14+ · Native on Apple Silicon & Intel",
+    "badge": "macOS 12+ · Native on Apple Silicon & Intel",
     "titleLine1": "The Mac cleaner",
     "titleAccent": "built for Mac.",
     "subtitle": "Free up gigabytes of storage, remove hidden junk, find duplicates, and keep your Mac running like the day you unboxed it.",
@@ -261,7 +261,7 @@
       },
       {
         "q": "Will it work on my Mac?",
-        "a": "Yes. MacDiskCleaner supports macOS 14 Sonoma and later, including the latest macOS release, on both Apple Silicon (M1, M2, M3, M4) and Intel Macs — no Rosetta required."
+        "a": "Yes. MacDiskCleaner supports macOS 12 Monterey and later, including the latest macOS release, on both Apple Silicon (M1, M2, M3, M4) and Intel Macs — no Rosetta required."
       },
       {
         "q": "Is the free version really free?",
@@ -331,7 +331,7 @@
     "downloadForMac": "Download Free for Mac",
     "ctaTitle": "Ready to clean up your Mac?",
     "ctaSubtitle": "Free to download. No account required to start.",
-    "versionLine": "Version {version} · {size} MB · macOS 14 or later · Apple Silicon & Intel",
+    "versionLine": "Version {version} · {size} MB · macOS 12 or later · Apple Silicon & Intel",
     "faqTitle": "Frequently asked questions",
     "relatedTitle": "Related guides",
     "updated": "Updated {date}",
@@ -411,5 +411,16 @@
     "decline": "Decline",
     "accept": "Accept",
     "label": "Cookie preferences"
+  },
+  "macCheck": {
+    "supported": "Your Mac: {mac}. MacDiskCleaner works on it.",
+    "tooOldTitle": "Your Mac runs {mac}",
+    "tooOldText": "MacDiskCleaner needs macOS 12 Monterey or later, so it won't open on this Mac. You can still free up space by hand with these free guides:",
+    "guide1": "How to check storage on a Mac",
+    "guide2": "What is safe to delete on a Mac",
+    "downloadAnyway": "Download anyway",
+    "unknown": "Works on macOS 12 Monterey or later, on Apple Silicon and Intel. To check yours: Apple menu → About This Mac.",
+    "otherTitle": "MacDiskCleaner is a Mac app",
+    "otherText": "Open this page on your Mac to download it: macdiskcleaner.com/downloads"
   }
 }

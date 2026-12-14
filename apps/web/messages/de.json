@@ -18,7 +18,7 @@
     "download": "Kostenlos herunterladen"
   },
   "hero": {
-    "badge": "macOS 14+ · Nativ auf Apple Silicon & Intel",
+    "badge": "macOS 12+ · Nativ auf Apple Silicon & Intel",
     "titleLine1": "Der Mac-Cleaner,",
     "titleAccent": "gemacht für den Mac.",
     "subtitle": "Gib Gigabytes an Speicherplatz frei, entferne versteckten Datenmüll, finde Duplikate und halte deinen Mac so schnell wie am ersten Tag.",
@@ -261,7 +261,7 @@
       },
       {
         "q": "Funktioniert es auf meinem Mac?",
-        "a": "Ja. MacDiskCleaner unterstützt macOS 14 Sonoma und neuer, sowohl auf Apple-Silicon- (M1, M2, M3, M4) als auch auf Intel-Macs."
+        "a": "Ja. MacDiskCleaner unterstützt macOS 12 Monterey und neuer, sowohl auf Apple-Silicon- (M1, M2, M3, M4) als auch auf Intel-Macs."
       },
       {
         "q": "Ist die kostenlose Version wirklich kostenlos?",
@@ -331,7 +331,7 @@
     "downloadForMac": "Kostenlos für Mac laden",
     "ctaTitle": "Bereit, deinen Mac aufzuräumen?",
     "ctaSubtitle": "Kostenloser Download. Kein Konto nötig, um loszulegen.",
-    "versionLine": "Version {version} · {size} MB · macOS 14 oder neuer · Apple Silicon & Intel",
+    "versionLine": "Version {version} · {size} MB · macOS 12 oder neuer · Apple Silicon & Intel",
     "faqTitle": "Häufige Fragen",
     "relatedTitle": "Passende Anleitungen",
     "updated": "Aktualisiert am {date}",
@@ -411,5 +411,16 @@
     "decline": "Ablehnen",
     "accept": "Akzeptieren",
     "label": "Cookie-Einstellungen"
+  },
+  "macCheck": {
+    "supported": "Dein Mac: {mac}. MacDiskCleaner läuft darauf.",
+    "tooOldTitle": "Dein Mac hat {mac}",
+    "tooOldText": "MacDiskCleaner braucht macOS 12 Monterey oder neuer und startet auf diesem Mac nicht. Speicher freigeben kannst du trotzdem – mit diesen kostenlosen Anleitungen:",
+    "guide1": "Speicherplatz auf dem Mac prüfen",
+    "guide2": "Was man auf dem Mac sicher löschen kann",
+    "downloadAnyway": "Trotzdem laden",
+    "unknown": "Läuft ab macOS 12 Monterey, auf Apple Silicon und Intel. So prüfst du deine Version: Apple-Menü → Über diesen Mac.",
+    "otherTitle": "MacDiskCleaner ist eine Mac-App",
+    "otherText": "Öffne diese Seite auf deinem Mac, um sie zu laden: macdiskcleaner.com/downloads"
   }
 }

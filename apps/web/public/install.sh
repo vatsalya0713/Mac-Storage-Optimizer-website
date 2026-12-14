@@ -15,7 +15,7 @@ die() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 
 [ "$(uname)" = "Darwin" ] || die "MacDiskCleaner is for macOS only."
 MAJOR="$(sw_vers -productVersion | cut -d. -f1)"
-[ "$MAJOR" -ge 14 ] || die "MacDiskCleaner needs macOS 14 (Sonoma) or later. You have $(sw_vers -productVersion)."
+[ "$MAJOR" -ge 12 ] || die "MacDiskCleaner needs macOS 12 (Monterey) or later. You have $(sw_vers -productVersion)."
 
 TMP="$(mktemp -d)"
 MOUNT="$TMP/mnt"

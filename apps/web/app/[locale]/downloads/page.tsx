@@ -10,6 +10,7 @@ import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
 import { AppleLogo } from '@/components/AppleLogo'
 import { DownloadStarter } from '@/components/DownloadStarter'
+import { MacCompatNote } from '@/components/MacCompatNote'
 import { PageHero } from '@/components/site/PageHero'
 import { FaqSection } from '@/components/site/FaqSection'
 import { Rich } from '@/components/site/Rich'
@@ -65,6 +66,7 @@ export default async function DownloadsPage({ params }: { params: Promise<Params
             <a href="/api/download?src=downloads-page" className="btn-primary text-[15px] py-3 px-7 inline-flex">
               <AppleLogo size={15} /> {c.dmgButton} <Download size={15} />
             </a>
+            <MacCompatNote />
             <p className="text-[13px] text-[#6E6E73] max-w-[560px] mx-auto mt-5 flex items-start justify-center gap-2">
               <ShieldCheck size={16} className="text-[#34C759] flex-shrink-0 mt-0.5" />
               <span><Rich text={c.trust} /></span>

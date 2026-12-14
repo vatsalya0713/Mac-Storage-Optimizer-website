@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.2.1",
+    "date": "2026-12-14",
+    "notes": [
+      "Now runs on older Macs: macOS 12 Monterey and later",
+      "Opened from the download? It offers to move itself to Applications and reopens",
+      "New install window with a drag-to-Applications arrow",
+      "Many small fixes"
+    ]
+  },
+  {
     "version": "1.2.0",
     "date": "2026-12-14",
     "notes": [

@@ -30,7 +30,7 @@ export const downloadsCopy: Localized<DownloadsCopy> = {
   en: {
     metaTitle: 'Download MacDiskCleaner for Mac — Free, Apple Silicon & Intel',
     metaDescription:
-      'Download the latest MacDiskCleaner: one free, universal app for Apple Silicon and Intel Macs on macOS 14+. No account, verified SHA-256 checksum.',
+      'Download the latest MacDiskCleaner: one free, universal app for Apple Silicon and Intel Macs on macOS 12+. No account, verified SHA-256 checksum.',
     breadcrumb: 'Download',
     h1: 'One download.',
     h1Accent: 'Every Mac.',
@@ -54,7 +54,7 @@ export const downloadsCopy: Localized<DownloadsCopy> = {
     viewScript: 'View the script',
     reqTitle: 'System requirements',
     requirements: [
-      'macOS 14 Sonoma or later',
+      'macOS 12 Monterey or later',
       'Apple Silicon (M1 or newer) or Intel processor',
       'About 50 MB of free disk space',
       'No account or sign-up required',
@@ -70,7 +70,7 @@ export const downloadsCopy: Localized<DownloadsCopy> = {
   es: {
     metaTitle: 'Descargar MacDiskCleaner para Mac: gratis, Apple Silicon e Intel',
     metaDescription:
-      'Descarga la última versión de MacDiskCleaner: una app gratis y universal para Mac Apple Silicon e Intel con macOS 14+. Sin cuenta, con SHA-256.',
+      'Descarga la última versión de MacDiskCleaner: una app gratis y universal para Mac Apple Silicon e Intel con macOS 12+. Sin cuenta, con SHA-256.',
     breadcrumb: 'Descargar',
     h1: 'Una descarga.',
     h1Accent: 'Todos los Mac.',
@@ -93,7 +93,7 @@ export const downloadsCopy: Localized<DownloadsCopy> = {
     terminalHint: 'Abre Terminal (Aplicaciones → Utilidades), pega el comando y pulsa Retorno.',
     viewScript: 'Ver el script',
     reqTitle: 'Requisitos del sistema',
-    requirements: ['macOS 14 Sonoma o posterior', 'Procesador Apple Silicon (M1 o posterior) o Intel', 'Unos 50 MB de espacio libre', 'Sin cuenta ni registro'],
+    requirements: ['macOS 12 Monterey o posterior', 'Procesador Apple Silicon (M1 o posterior) o Intel', 'Unos 50 MB de espacio libre', 'Sin cuenta ni registro'],
     faq: [
       { q: '¿La descarga es gratis?', a: 'Sí. La descarga es gratuita y el plan gratuito no caduca: analiza todo y limpia hasta 2 GB en total sin pagar. Pro es una mejora opcional de pago único de 12,99 $.' },
       { q: '¿Qué versión necesito para un Mac con chip M o Intel?', a: 'Solo hay una. La app es un binario universal con código nativo para Apple Silicon e Intel, así que la misma descarga funciona de forma nativa en ambos.' },
@@ -105,7 +105,7 @@ export const downloadsCopy: Localized<DownloadsCopy> = {
   de: {
     metaTitle: 'MacDiskCleaner für Mac herunterladen – kostenlos, Apple Silicon & Intel',
     metaDescription:
-      'Neueste Version von MacDiskCleaner laden: eine kostenlose, universelle App für Apple-Silicon- und Intel-Macs ab macOS 14. Ohne Konto, mit SHA-256.',
+      'Neueste Version von MacDiskCleaner laden: eine kostenlose, universelle App für Apple-Silicon- und Intel-Macs ab macOS 12. Ohne Konto, mit SHA-256.',
     breadcrumb: 'Download',
     h1: 'Ein Download.',
     h1Accent: 'Jeder Mac.',
@@ -128,7 +128,7 @@ export const downloadsCopy: Localized<DownloadsCopy> = {
     terminalHint: 'Terminal öffnen (Programme → Dienstprogramme), einfügen, Return drücken.',
     viewScript: 'Skript ansehen',
     reqTitle: 'Systemvoraussetzungen',
-    requirements: ['macOS 14 Sonoma oder neuer', 'Apple Silicon (ab M1) oder Intel-Prozessor', 'Etwa 50 MB freier Speicher', 'Kein Konto, keine Registrierung'],
+    requirements: ['macOS 12 Monterey oder neuer', 'Apple Silicon (ab M1) oder Intel-Prozessor', 'Etwa 50 MB freier Speicher', 'Kein Konto, keine Registrierung'],
     faq: [
       { q: 'Ist der Download kostenlos?', a: 'Ja. Der Download ist kostenlos und die Gratis-Version läuft nie ab: alles scannen und insgesamt bis zu 2 GB gratis aufräumen. Pro ist ein optionales Upgrade für einmalig 12,99 $.' },
       { q: 'Welche Version brauche ich für einen Mac mit M-Chip oder Intel?', a: 'Es gibt nur eine. Die App ist ein Universal Binary mit nativem Code für Apple Silicon und Intel – derselbe Download läuft auf beiden nativ.' },
@@ -140,7 +140,7 @@ export const downloadsCopy: Localized<DownloadsCopy> = {
   fr: {
     metaTitle: 'Télécharger MacDiskCleaner pour Mac — gratuit, Apple Silicon et Intel',
     metaDescription:
-      'Téléchargez la dernière version de MacDiskCleaner : une app gratuite et universelle pour Mac Apple Silicon et Intel sous macOS 14+, sans compte.',
+      'Téléchargez la dernière version de MacDiskCleaner : une app gratuite et universelle pour Mac Apple Silicon et Intel sous macOS 12+, sans compte.',
     breadcrumb: 'Télécharger',
     h1: 'Un seul téléchargement.',
     h1Accent: 'Tous les Mac.',
@@ -163,7 +163,7 @@ export const downloadsCopy: Localized<DownloadsCopy> = {
     terminalHint: 'Ouvrez le Terminal (Applications → Utilitaires), collez, appuyez sur Entrée.',
     viewScript: 'Voir le script',
     reqTitle: 'Configuration requise',
-    requirements: ['macOS 14 Sonoma ou ultérieur', 'Processeur Apple Silicon (M1 ou plus récent) ou Intel', 'Environ 50 Mo d’espace libre', 'Aucun compte ni inscription'],
+    requirements: ['macOS 12 Monterey ou ultérieur', 'Processeur Apple Silicon (M1 ou plus récent) ou Intel', 'Environ 50 Mo d’espace libre', 'Aucun compte ni inscription'],
     faq: [
       { q: 'Le téléchargement est-il gratuit ?', a: 'Oui. Le téléchargement est gratuit et l’offre gratuite n’expire jamais : analysez tout et nettoyez jusqu’à 2 Go au total sans payer. Pro est une option à 12,99 $ en paiement unique.' },
       { q: 'Quelle version pour un Mac à puce M ou Intel ?', a: 'Il n’y en a qu’une. L’app est un binaire universel avec du code natif pour Apple Silicon et Intel : le même téléchargement fonctionne nativement sur les deux.' },

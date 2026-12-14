@@ -31,7 +31,7 @@ export function StructuredData({ locale }: { locale: string }) {
     '@id': `${url}/#software`,
     name: 'MacDiskCleaner',
     applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'macOS 14+',
+    operatingSystem: 'macOS 12+',
     softwareVersion: latest.version,
     fileSize: `${Math.round(latest.sizeBytes / 1_048_576)}MB`,
     downloadUrl: `${SITE_URL}/api/download`,

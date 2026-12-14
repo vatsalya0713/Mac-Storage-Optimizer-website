@@ -18,7 +18,7 @@
     "download": "Descargar gratis"
   },
   "hero": {
-    "badge": "macOS 14+ · Nativo en Apple Silicon e Intel",
+    "badge": "macOS 12+ · Nativo en Apple Silicon e Intel",
     "titleLine1": "El limpiador de Mac",
     "titleAccent": "hecho para tu Mac.",
     "subtitle": "Libera gigabytes de almacenamiento, elimina archivos basura ocultos, encuentra duplicados y mantén tu Mac como el primer día.",
@@ -261,7 +261,7 @@
       },
       {
         "q": "¿Funcionará en mi Mac?",
-        "a": "Sí. MacDiskCleaner es compatible desde macOS 14 Sonoma y versiones posteriores, tanto en Macs con Apple Silicon (M1, M2, M3, M4) como con Intel."
+        "a": "Sí. MacDiskCleaner es compatible desde macOS 12 Monterey y versiones posteriores, tanto en Macs con Apple Silicon (M1, M2, M3, M4) como con Intel."
       },
       {
         "q": "¿La versión gratuita es realmente gratis?",
@@ -331,7 +331,7 @@
     "downloadForMac": "Descargar gratis para Mac",
     "ctaTitle": "¿Listo para limpiar tu Mac?",
     "ctaSubtitle": "Descarga gratuita. No necesitas crear una cuenta para empezar.",
-    "versionLine": "Versión {version} · {size} MB · macOS 14 o posterior · Apple Silicon e Intel",
+    "versionLine": "Versión {version} · {size} MB · macOS 12 o posterior · Apple Silicon e Intel",
     "faqTitle": "Preguntas frecuentes",
     "relatedTitle": "Guías relacionadas",
     "updated": "Actualizado el {date}",
@@ -411,5 +411,16 @@
     "decline": "Rechazar",
     "accept": "Aceptar",
     "label": "Preferencias de cookies"
+  },
+  "macCheck": {
+    "supported": "Tu Mac: {mac}. MacDiskCleaner funciona en él.",
+    "tooOldTitle": "Tu Mac tiene {mac}",
+    "tooOldText": "MacDiskCleaner necesita macOS 12 Monterey o posterior, así que no se abrirá en este Mac. Aun así puedes liberar espacio a mano con estas guías gratis:",
+    "guide1": "Cómo ver el almacenamiento en un Mac",
+    "guide2": "Qué se puede borrar en un Mac sin riesgo",
+    "downloadAnyway": "Descargar de todos modos",
+    "unknown": "Funciona en macOS 12 Monterey o posterior, en Apple Silicon e Intel. Para ver el tuyo: menú Apple → Acerca de este Mac.",
+    "otherTitle": "MacDiskCleaner es una app para Mac",
+    "otherText": "Abre esta página en tu Mac para descargarla: macdiskcleaner.com/downloads"
   }
 }
