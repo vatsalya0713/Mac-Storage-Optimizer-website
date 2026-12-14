@@ -47,7 +47,15 @@ export function Footer() {
         <hr className="divider mb-6" />
         <div className="flex flex-col sm:flex-row justify-between items-center gap-2 text-[12px] text-[#6E6E73]">
           <p>{t("copyright")}</p>
-          <p>{t("tagline")}</p>
+          <p>
+            {t.rich("tagline", {
+              heart: () => (
+                <svg aria-label="love" role="img" viewBox="0 0 24 24" width="13" height="13" className="inline-block align-[-2px] mx-[3px] fill-[#FF3B30]">
+                  <path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.1 4.5 6 4.5c2.2 0 3.6 1.2 4.5 2.6l1.5 2 1.5-2c.9-1.4 2.3-2.6 4.5-2.6 3.9 0 5.6 4.1 4 7.2C19.5 16.4 12 21 12 21z" />
+                </svg>
+              ),
+            })}
+          </p>
         </div>
       </div>
     </footer>
