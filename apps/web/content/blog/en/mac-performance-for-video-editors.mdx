@@ -1,0 +1,46 @@
+---
+title: "Mac Performance for Video Editors: Watch CPU, Heat and Disk"
+description: "Exports slow, timeline stutters, Mac running hot? How video editors can watch CPU, memory, disk speed, heat and free space from the menu bar while editing."
+date: "2026-12-14"
+keywords: ["mac performance video editing", "final cut slow mac", "premiere pro mac slow", "mac overheating video export", "monitor cpu while rendering mac", "video editing mac ram", "mac disk speed video editing"]
+tldr: "Video editing stresses every part of a Mac: CPU or GPU during export, memory for long timelines, disk speed for footage, and heat on long renders. Keep CPU or free space in the menu bar, check memory pressure when the timeline stutters, and enable heat and low-disk alerts so a long export doesn't fail at 90%."
+related: ["mac-storage-for-video-editors", "macbook-fan-loud", "move-files-external-drive-mac"]
+faq:
+  - q: "Why does my Mac get slower during long exports?"
+    a: "Heat. When the Mac gets hot, macOS lowers the processor speed to cool it. MacDiskCleaner's Monitor shows the temperature state and can alert you when the Mac runs hot."
+  - q: "How much free space does video editing need?"
+    a: "Keep at least 15–20% of the disk free. Render files, caches and exports can take tens of GB, and a full disk can make an export fail."
+  - q: "Should I edit from an external drive?"
+    a: "Yes, from a fast SSD (USB-C/Thunderbolt). Keep the library or project on it and the startup disk free for caches."
+---
+
+Editing video is the heaviest everyday job a Mac does. Knowing what's limiting you — processor, memory, disk or heat — saves hours of waiting.
+
+## Read the signs
+
+| Symptom | Likely limit | What to check |
+|---|---|---|
+| Export slower than usual | Heat | Temperature: Warm/Hot |
+| Timeline stutters | Memory or disk | Memory pressure, disk read speed |
+| Beach ball when scrubbing | Disk | Free space, external drive speed |
+| Export fails near the end | Disk full | Free space |
+| Fans loud for hours | Heat + CPU | Top apps by CPU |
+
+## Keep it in the menu bar
+
+With [MacDiskCleaner](/downloads), choose **Free space** or **CPU** in **Settings → Alerts & Menu Bar → Next to the icon**. Click the icon during an export to see CPU, memory, disk activity and the top apps — handy to spot a browser or sync app competing with your editor.
+
+The **Monitor** screen adds disk **read/write** speeds, memory pressure, swap and the **temperature** state.
+
+![MacDiskCleaner Monitor with disk and CPU charts](/real-app-monitor.png)
+
+## Alerts worth turning on
+
+- **Startup disk almost full** — before an export fails.
+- **Disk filling up fast** (Pro) — catches a render or cache writing GBs in minutes.
+- **Mac running hot** — when macOS starts slowing down to cool off.
+- **An app using a lot of CPU** — a stuck background app stealing power from your export.
+
+## Free space after a project
+
+Render files and caches pile up. See [storage for video editors](/blog/mac-storage-for-video-editors) for what's safe to delete, and use **Large Files** or **Search** ("videos over 1 GB older than 6 months") to find old footage to archive.

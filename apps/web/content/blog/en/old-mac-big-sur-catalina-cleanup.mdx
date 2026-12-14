@@ -1,0 +1,60 @@
+---
+title: "Clean Up an Old Mac on Big Sur or Catalina (No App Needed)"
+description: "Older Mac stuck on macOS 11 Big Sur, 10.15 Catalina or Mojave and out of space? A safe, manual cleanup checklist using only built-in tools."
+date: "2026-12-14"
+keywords: ["clean up mac big sur", "free up space catalina", "old mac storage full", "mojave free up disk space", "clean old macbook air 2014", "mac 10.15 disk full", "big sur storage management"]
+tldr: "On Big Sur, Catalina or Mojave, open Apple menu → About This Mac → Storage → Manage. Use its recommendations, then clear your Downloads folder, empty the Trash, remove old iPhone backups, delete unused apps and clear app caches in ~/Library/Caches. Restart afterwards. If your Mac can update to macOS 12 Monterey, do it — you'll get security fixes and can use modern cleanup tools."
+related: ["which-macos-can-my-mac-run", "speed-up-old-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Where is storage management on Big Sur?"
+    a: "Apple menu → About This Mac → Storage → Manage. On Monterey and earlier the same window is there; from Ventura on it moved to System Settings → General → Storage."
+  - q: "Is it safe to delete ~/Library/Caches?"
+    a: "The contents of app cache folders are safe to remove — apps rebuild them. Quit the apps first and don't delete the Caches folder itself or anything in /System."
+  - q: "Can I update my Big Sur Mac to Monterey?"
+    a: "Many can. Check Apple menu → About This Mac for the model year, then System Preferences → Software Update. Most Macs from 2015 onward can run Monterey."
+  - q: "Does MacDiskCleaner run on Big Sur?"
+    a: "No. It needs macOS 12 Monterey or later. On Big Sur and older, use the manual steps in this guide."
+---
+
+Older Macs often have small drives — 128 GB or 256 GB — and years of files. If yours is stuck on macOS 11 Big Sur, 10.15 Catalina or 10.14 Mojave, you can still free a lot of space safely with tools that are already on the Mac.
+
+## 1. Use Storage Management
+
+Open **Apple menu → About This Mac → Storage → Manage**. It offers:
+
+- **Store in iCloud** for Desktop, Documents and photos,
+- **Optimize Storage** to remove watched Apple TV movies and shows,
+- **Empty Trash Automatically** after 30 days,
+- **Reduce Clutter** to review large files and downloads.
+
+The sidebar also lists Applications, Documents, iOS Files and more, sorted by size.
+
+## 2. Clear the Downloads folder
+
+Open Finder → **Downloads**, choose **View → as List** and sort by **Size**. Old installers (`.dmg`, `.pkg`, `.zip`) are usually safe to delete once the app is installed.
+
+## 3. Delete old iPhone and iPad backups
+
+In Storage Management, click **iOS Files**. Old device backups are often 5–50 GB each. More in [where iPhone backups are stored on Mac](/blog/iphone-backups-location-mac).
+
+## 4. Remove apps you no longer use
+
+In **Applications**, sort by size. Remove big apps you don't use, and their leftovers in `~/Library/Application Support`. See [uninstall apps completely](/blog/uninstall-apps-completely-mac).
+
+## 5. Clear app caches carefully
+
+In Finder press **Shift-Command-G** and go to `~/Library/Caches`. Quit your apps, then delete the *contents* of folders for apps you recognise (browsers, Spotify, Slack). Don't touch `/System` or `/Library` without knowing what a file is. Background: [is it safe to delete Library caches?](/blog/is-it-safe-to-delete-library-caches)
+
+## 6. Empty the Trash and restart
+
+Files in the Trash still take space. Empty it, then restart so macOS can clear temporary files and purgeable space.
+
+## 7. Find large files
+
+In Finder press **Command-F**, set **Kind → Other → File Size**, and search for files larger than 1 GB. Old videos, disk images and virtual machines are usual suspects.
+
+## Should you update to Monterey?
+
+If your Mac supports it, yes. **macOS 12 Monterey** gets more security fixes than Big Sur and runs modern apps. Check [which macOS your Mac can run](/blog/which-macos-can-my-mac-run), and make room first with the steps above.
+
+Once you're on Monterey or later, [MacDiskCleaner](/downloads) can do all of this in one scan — caches, large and old files, duplicates and leftovers — and moves everything to the Trash so nothing is lost by accident.

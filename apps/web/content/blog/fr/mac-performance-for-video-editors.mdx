@@ -1,0 +1,46 @@
+---
+title: "Performances du Mac en montage vidéo : processeur, chaleur, disque"
+description: "Exports lents, timeline saccadée, Mac brûlant ? Surveillez processeur, mémoire, disque, chaleur et espace libre depuis la barre des menus pendant le montage."
+date: "2026-12-14"
+keywords: ["performances mac montage vidéo", "final cut lent mac", "premiere pro lent mac", "mac chauffe export vidéo", "surveiller processeur rendu mac", "ram montage vidéo mac", "vitesse disque montage mac"]
+tldr: "Le montage vidéo sollicite tout le Mac : processeur ou GPU à l’export, mémoire pour les longues timelines, vitesse du disque pour les rushes et chaleur sur les longs rendus. Gardez le processeur ou l’espace libre dans la barre des menus, vérifiez la pression mémoire quand la timeline saccade et activez les alertes de chaleur et de disque plein pour qu’un long export n’échoue pas à 90 %."
+related: ["mac-storage-for-video-editors", "macbook-fan-loud", "move-files-external-drive-mac"]
+faq:
+  - q: "Pourquoi le Mac ralentit-il pendant les longs exports ?"
+    a: "La chaleur. Quand le Mac chauffe, macOS réduit la vitesse du processeur pour le refroidir. Le Moniteur de MacDiskCleaner affiche la température et peut vous alerter quand le Mac chauffe."
+  - q: "Combien d’espace libre faut-il pour le montage ?"
+    a: "Gardez au moins 15 à 20 % du disque libre. Fichiers de rendu, caches et exports occupent vite des dizaines de Go, et un disque plein peut faire échouer un export."
+  - q: "Faut-il monter depuis un disque externe ?"
+    a: "Oui, depuis un SSD rapide (USB-C/Thunderbolt). Gardez-y la bibliothèque ou le projet et laissez le disque de démarrage libre pour les caches."
+---
+
+Le montage vidéo est le travail quotidien le plus lourd pour un Mac. Savoir ce qui vous limite — processeur, mémoire, disque ou chaleur — fait gagner des heures.
+
+## Lire les signes
+
+| Symptôme | Limite probable | À vérifier |
+|---|---|---|
+| Export plus lent que d’habitude | Chaleur | Température : tiède/chaude |
+| Timeline saccadée | Mémoire ou disque | Pression mémoire, lecture disque |
+| Roue colorée en parcourant | Disque | Espace libre, vitesse du disque externe |
+| L’export échoue à la fin | Disque plein | Espace libre |
+| Ventilateurs bruyants des heures | Chaleur + processeur | Apps les plus actives par processeur |
+
+## Dans la barre des menus
+
+Avec [MacDiskCleaner](/downloads), choisissez **Espace libre** ou **CPU** dans **Réglages → Alertes et barre des menus → À côté de l’icône**. Un clic pendant un export montre processeur, mémoire, activité du disque et les apps les plus actives : pratique pour repérer un navigateur ou une synchro qui concurrence votre logiciel de montage.
+
+L’écran **Moniteur** ajoute la **lecture/écriture** du disque, la pression mémoire, le swap et la **température**.
+
+![Moniteur de MacDiskCleaner avec graphiques disque et processeur](/real-app-monitor.png)
+
+## Alertes à activer
+
+- **Disque de démarrage presque plein** : avant qu’un export échoue.
+- **Disque qui se remplit vite** (Pro) : repère un rendu ou un cache qui écrit des Go en quelques minutes.
+- **Mac qui chauffe** : quand macOS ralentit pour refroidir.
+- **Une app qui utilise beaucoup le processeur** : une app bloquée qui vole de la puissance à votre export.
+
+## Libérer de l’espace après chaque projet
+
+Rendus et caches s’accumulent. Voir [le stockage pour monteurs vidéo](/blog/mac-storage-for-video-editors) et utilisez **Gros fichiers** ou **Rechercher** (« vidéos de plus de 1 Go plus anciennes que 6 mois ») pour trouver d’anciens rushes à archiver.

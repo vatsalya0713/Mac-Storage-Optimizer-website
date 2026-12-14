@@ -1,0 +1,67 @@
+---
+title: "RAM-Auslastung in der Mac-Menüleiste sehen – und welche App sie nutzt"
+description: "macOS zeigt den Arbeitsspeicher nicht in der Menüleiste. So siehst du die RAM-Nutzung neben der Uhr, welche App am meisten belegt und wann es wirklich zählt."
+date: "2026-12-14"
+keywords: ["ram auslastung menüleiste mac", "arbeitsspeicher menüleiste mac", "speicher monitor mac", "welche app braucht ram mac", "ram nutzung mac prüfen", "wie viel ram nutze ich mac", "arbeitsspeicher app mac"]
+tldr: "macOS kann den Arbeitsspeicher nicht selbst in der Menüleiste zeigen; die Aktivitätsanzeige zeigt ihn nur, solange sie offen ist. Ein Menüleisten-Monitor wie MacDiskCleaner zeigt den belegten Speicher neben der Uhr und mit einem Klick die drei Apps mit dem meisten Speicher sowie den Speicherdruck. Achte auf den Speicherdruck, nicht auf die GB: Grün ist in Ordnung, auch wenn der Speicher voll aussieht."
+related: ["mac-memory-pressure-explained", "how-to-free-up-memory-on-mac", "mac-menu-bar-system-monitor"]
+faq:
+  - q: "Kann ich die RAM-Nutzung ohne App in der Menüleiste sehen?"
+    a: "Nein. macOS zeigt den Speicher nur in der Aktivitätsanzeige. Für eine dauerhafte Anzeige brauchst du einen Menüleisten-Monitor wie MacDiskCleaner – dafür kostenlos."
+  - q: "Mein Mac zeigt fast den ganzen Speicher belegt. Ist das schlimm?"
+    a: "Meist nicht. macOS füllt freien Speicher absichtlich mit Cache. Ein Problem ist es erst, wenn der Speicherdruck gelb oder rot wird und die Auslagerung wächst."
+  - q: "Wie finde ich die App mit dem meisten Speicher?"
+    a: "In der Aktivitätsanzeige im Tab Speicher nach Speicher sortieren. In MacDiskCleaner auf das Menüleisten-Symbol klicken und „Aktivste Apps“ auf Speicher stellen."
+---
+
+Der Mac wird langsam und du fragst dich: *Ist der Speicher voll – und welche App frisst ihn?* Jedes Mal die Aktivitätsanzeige zu öffnen, dauert. Eine Anzeige in der Menüleiste beantwortet das auf einen Blick.
+
+## Option 1: Aktivitätsanzeige (integriert)
+
+Öffne die **Aktivitätsanzeige** (Programme → Dienstprogramme) und klicke auf **Speicher**:
+
+- Nach **Speicher** sortieren zeigt die schwersten Apps.
+- Unten zeigt **Speicherdruck** eine grüne, gelbe oder rote Kurve.
+- **Belegter Swap-Speicher** zeigt, wie viel macOS auf die Festplatte auslagern musste.
+
+Genau, aber nur sichtbar, solange das Fenster offen ist – und es warnt dich nie.
+
+## Option 2: Speicher in der Menüleiste
+
+[MacDiskCleaner](/downloads) legt ein kleines Symbol in die Menüleiste. So zeigst du den Speicher daneben:
+
+1. Öffne **Einstellungen → Hinweise & Menüleiste**.
+2. Wähle unter **Neben dem Symbol** die Option **Speicher**.
+
+Der belegte Speicher steht nun neben der Uhr. Ein Klick aufs Symbol zeigt:
+
+- Belegten und gesamten **Speicher** des Mac.
+- **Aktivste Apps** – stelle die Auswahl auf **Speicher**, um die drei größten zu sehen.
+- CPU, Festplatte, Netzwerk und Batterie im selben Fenster.
+
+![MacDiskCleaner-Monitor mit CPU- und Speicherdiagrammen](/real-app-monitor.png)
+
+Für alles im Detail öffne **Monitor** in der App: Speicher je App, fest belegt und komprimiert, Speicherdruck, belegter Auslagerungsspeicher und ein Live-Diagramm.
+
+## Was die Zahlen bedeuten
+
+| Du siehst | Bedeutet | Was tun |
+|---|---|---|
+| Speicher fast voll, Druck grün | Normal: macOS nutzt freien Speicher als Cache | Nichts |
+| Druck gelb, Auslagerung wächst | Speicher wird knapp | Ungenutzte Apps beenden |
+| Druck rot | Zu wenig Speicher, alles wird langsam | Größte App beenden, Browser-Tabs schließen |
+| Eine App mit vielen GB über Stunden | Mögliches Speicherleck | Diese App neu starten |
+
+Mehr dazu: [Speicherdruck erklärt](/blog/mac-memory-pressure-explained).
+
+## Lieber gewarnt werden
+
+Aktiviere **Arbeitsspeicher knapp** unter **Einstellungen → Hinweise & Menüleiste**. MacDiskCleaner meldet sich, wenn macOS kritischen Speicherdruck meldet, und nennt die App im Vordergrund. Mit **Bei der Anmeldung in der Menüleiste öffnen** passt es auch nach einem Neustart auf.
+
+## Kurz gesagt
+
+- macOS zeigt den Speicher nur in der Aktivitätsanzeige.
+- Ein Menüleisten-Monitor hält ihn neben der Uhr und nennt die schwersten Apps.
+- Entscheidend ist der Speicherdruck, nicht wie voll der Speicher aussieht.
+
+Menüleiste, Monitor und Hinweise von MacDiskCleaner sind kostenlos und laufen ab macOS 12 Monterey.

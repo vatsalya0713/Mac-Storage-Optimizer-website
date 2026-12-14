@@ -1,0 +1,51 @@
+---
+title: "Performances du Mac pour développeurs : processeur, RAM et disque"
+description: "Compilations lentes, ventilateurs bruyants, swap en hausse ? Surveillez processeur, mémoire et disque depuis la barre des menus et repérez Xcode, Docker ou Node."
+date: "2026-12-14"
+keywords: ["performances mac développeur", "mac lent compilation", "xcode processeur élevé", "docker utilise trop de mémoire mac", "node processeur élevé mac", "surveiller ram en codant mac", "swap mac développeur"]
+tldr: "Les développeurs sollicitent davantage le Mac : compilateurs, simulateurs, Docker et serveurs locaux. Gardez le processeur ou la mémoire dans la barre des menus, surveillez la pression mémoire et le swap pendant les compilations et recevez une notification quand un watcher ou un simulateur occupe un cœur pendant des minutes. MacDiskCleaner le fait gratuitement et nettoie aussi les caches de Xcode, npm, Docker et Homebrew."
+related: ["mac-storage-for-developers", "clear-xcode-cache", "docker-disk-space-mac"]
+faq:
+  - q: "Pourquoi mon Mac est-il lent pendant la compilation ?"
+    a: "La compilation utilise tous les cœurs : un processeur à 100 % pendant le build est normal. Si le Mac reste lent après, la pression mémoire est souvent élevée avec du swap, ou un watcher ne s’est pas arrêté."
+  - q: "Combien de RAM pour un Mac de développeur ?"
+    a: "16 Go suffisent pour la plupart du web et d’iOS. Avec Docker, plusieurs simulateurs ou des modèles d’IA locaux, 32 Go ou plus évitent un swap intensif. La pression mémoire vous le dira."
+  - q: "Puis-je voir quel outil utilise la mémoire ?"
+    a: "Oui. Cliquez sur l’icône de MacDiskCleaner et passez « Apps les plus actives » sur Mémoire, ou ouvrez le Moniteur pour toutes les apps avec Pro."
+---
+
+Le Mac d’un développeur fait tourner ce qu’un utilisateur ordinaire ne lance jamais : compilateurs, serveurs de langage, simulateurs, conteneurs, watchers. Quand l’un d’eux dérape, tout le Mac rame.
+
+## À surveiller
+
+| Signal | Sain | Problème |
+|---|---|---|
+| Processeur pendant un build | Près de 100 %, puis baisse | Reste élevé après le build |
+| Pression mémoire | Verte | Jaune/rouge pendant des minutes |
+| Swap utilisé | Faible, stable | Augmente de plusieurs Go |
+| Disque libre | 15 % ou plus | Moins de 10 % (builds et Docker échouent) |
+| Température | Normale/tiède | Chaude → macOS bride le processeur |
+
+## Les valeurs dans la barre des menus
+
+Dans [MacDiskCleaner](/downloads), allez dans **Réglages → Alertes et barre des menus → À côté de l’icône** et choisissez **CPU** ou **Mémoire**. Un clic sur l’icône montre processeur, mémoire, disque, réseau et les **Apps les plus actives** : vous voyez tout de suite s’il s’agit de Xcode, du simulateur, de Docker ou d’un processus Node.
+
+L’écran **Moniteur** affiche la pression mémoire, le **swap utilisé**, la lecture/écriture du disque et la température avec des graphiques en direct.
+
+![Moniteur de MacDiskCleaner pendant une compilation](/real-app-monitor.png)
+
+## Gourmands habituels
+
+- **Watchers emballés** (webpack, Vite, nodemon) à 100 % après un changement de branche.
+- **Simulateurs** restés ouverts en arrière-plan.
+- **Docker Desktop** qui réserve beaucoup de Go de mémoire.
+- **Indexation Xcode** après un gros pull : patientez, elle se termine.
+- **Modèles d’IA locaux** qui remplissent la mémoire et le swap.
+
+## Des alertes qui évitent le débogage
+
+Activez **Une app qui utilise beaucoup le processeur** : vous recevez une notification avec son nom quand une app occupe un cœur cinq minutes. **Mémoire presque saturée** se déclenche en pression critique ; **Mac qui chauffe**, quand macOS commence à brider.
+
+## Libérez aussi le disque
+
+Les builds échouent sur un disque plein. L’écran **Développeur** de MacDiskCleaner trouve les DerivedData de Xcode, les caches du simulateur, les caches npm, Yarn et pnpm, les dossiers node_modules des projets, les téléchargements Homebrew et l’image disque de Docker. Voir [le stockage pour développeurs](/blog/mac-storage-for-developers).

@@ -1,0 +1,51 @@
+---
+title: "Mac Performance Monitoring for Developers: CPU, RAM and Disk"
+description: "Builds slow, fans loud, swap growing? How developers can watch CPU, memory pressure and disk from the Mac menu bar and catch Xcode, Docker or Node hogs early."
+date: "2026-12-14"
+keywords: ["mac performance for developers", "developer mac slow build", "xcode high cpu", "docker using too much memory mac", "node high cpu mac", "monitor ram while coding mac", "mac swap usage developer"]
+tldr: "Developers push a Mac harder than most: compilers, simulators, Docker and dev servers. Keep CPU or memory in the menu bar, watch memory pressure and swap during builds, and get a notification when a process like a watcher or simulator keeps a core busy for minutes. MacDiskCleaner does this for free and also cleans Xcode, npm, Docker and Homebrew caches."
+related: ["mac-storage-for-developers", "clear-xcode-cache", "docker-disk-space-mac"]
+faq:
+  - q: "Why is my Mac slow while compiling?"
+    a: "Builds use every core, so the CPU at 100% during a build is normal. Slowness after the build ends usually means memory pressure is high and the Mac is swapping, or a watcher process didn't stop."
+  - q: "How much RAM does a developer Mac need?"
+    a: "16 GB is comfortable for most web and iOS work. With Docker, several simulators or local AI models, 32 GB or more avoids heavy swapping. Watch memory pressure to know for sure."
+  - q: "Can I see which dev tool is using memory?"
+    a: "Yes. Click the MacDiskCleaner menu bar icon and switch Top apps to Memory, or open Monitor for every app with Pro."
+---
+
+A developer's Mac runs things normal users never start: compilers, language servers, simulators, containers, file watchers. When one of them goes wrong, the whole Mac crawls.
+
+## What to keep an eye on
+
+| Signal | Healthy | Trouble |
+|---|---|---|
+| CPU during a build | Near 100%, then drops | Stays high after the build |
+| Memory pressure | Green | Yellow/red for minutes |
+| Swap used | Small, stable | Growing by GBs |
+| Free disk | 15%+ | Under 10% (builds and Docker fail) |
+| Temperature | Normal/Warm | Hot → macOS throttles the CPU |
+
+## Put the numbers in the menu bar
+
+In [MacDiskCleaner](/downloads), go to **Settings → Alerts & Menu Bar → Next to the icon** and choose **CPU** or **Memory**. One click on the icon shows CPU, memory, disk, network and the **Top apps**, so you see at once whether it's Xcode, the simulator, Docker or a Node process.
+
+The **Monitor** screen shows memory pressure, **swap used**, disk read/write and temperature with live charts.
+
+![MacDiskCleaner Monitor during a build](/real-app-monitor.png)
+
+## Usual developer hogs
+
+- **Runaway file watchers** (webpack, Vite, nodemon) stuck at 100% after a branch switch.
+- **Simulators** left running in the background.
+- **Docker Desktop** VMs holding many GB of memory.
+- **Xcode indexing** after a big pull — wait, it finishes.
+- **Local AI models** filling memory and swap.
+
+## Alerts that save a debugging session
+
+Turn on **An app using a lot of CPU**: you get a notification when an app keeps a core busy for five minutes, with its name. **Memory running low** fires on critical memory pressure; **Mac running hot** when macOS starts throttling.
+
+## Free the disk too
+
+Builds fail on a full disk. MacDiskCleaner's **Developer** screen finds Xcode DerivedData, simulator caches, npm, Yarn and pnpm caches, project node_modules folders, Homebrew downloads and the Docker disk image. See [storage for developers](/blog/mac-storage-for-developers).

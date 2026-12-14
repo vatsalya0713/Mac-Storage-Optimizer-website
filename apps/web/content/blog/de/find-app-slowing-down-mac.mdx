@@ -1,0 +1,55 @@
+---
+title: "Welche App bremst meinen Mac? In 10 Sekunden herausfinden"
+description: "Der Mac ist langsam und du weißt nicht warum. Finde die App, die gerade CPU, Speicher oder Festplatte belegt – über die Menüleiste oder die Aktivitätsanzeige."
+date: "2026-12-14"
+keywords: ["welche app bremst meinen mac", "mac langsam ursache", "mac langsam welche app", "app braucht cpu mac", "mac plötzlich langsam", "mac hängt ursache finden", "mac ruckelt"]
+tldr: "Öffne die Aktivitätsanzeige und sortiere die Tabs CPU und Speicher – oder klicke auf einen Menüleisten-Monitor wie MacDiskCleaner, der die drei Apps mit der meisten CPU-, Speicher- oder Festplattenlast zeigt. Belegt eine App minutenlang einen Kern, beende sie oder starte sie neu. Ist der Speicherdruck rot, beende ungenutzte Apps. MacDiskCleaner kann dich auch benachrichtigen, wenn eine App fünf Minuten die CPU belegt."
+related: ["check-cpu-usage-mac", "see-ram-usage-mac-menu-bar", "speed-up-mac"]
+faq:
+  - q: "Wie sehe ich, was meinen Mac bremst?"
+    a: "Prüfe drei Dinge: welche App die meiste CPU braucht, ob der Speicherdruck gelb oder rot ist und ob die Festplatte fast voll ist. Die Aktivitätsanzeige zeigt die ersten beiden, ein Menüleisten-Monitor alle drei mit einem Klick."
+  - q: "Kann ich eine App mit hoher CPU-Last gefahrlos beenden?"
+    a: "Bei normalen Apps ja – vorher speichern. Systemprozesse wie WindowServer oder kernel_task nicht sofort beenden; sie erholen sich von selbst."
+  - q: "Warum ist der Mac langsam, obwohl nichts offen ist?"
+    a: "Hintergrundaufgaben wie Spotlight-Indizierung, iCloud-Synchronisierung, Backups oder ein hängender Prozess. Suche den aktivsten Prozess; meist ist er in unter einer Stunde fertig."
+---
+
+Ein langsamer Mac hat fast immer eine von drei Ursachen: **eine App, die den Prozessor beschäftigt**, **zu wenig freier Arbeitsspeicher** oder **eine fast volle Festplatte**. Alle drei prüfst du in Sekunden.
+
+## Der 10-Sekunden-Check in der Menüleiste
+
+Mit [MacDiskCleaner](/downloads) in der Menüleiste klickst du auf das Symbol:
+
+1. **CPU** – Gesamtlast. Über 80 % ohne schwere Aufgabe ist ein Zeichen.
+2. **Speicher** – auf den Druck achten, nicht auf die GB.
+3. **Festplatte** – freier Speicher. Unter 10 % wird alles langsamer.
+4. **Aktivste Apps** – wechsle zwischen **CPU**, **Speicher** und **Festplatte**, um die drei aktivsten zu sehen.
+
+Mit Pro beendest du eine aktive App direkt dort.
+
+## Derselbe Check in der Aktivitätsanzeige
+
+- Tab **CPU** → nach **% CPU** sortieren. 100 % = ein ganzer Kern.
+- Tab **Speicher** → Kurve **Speicherdruck** ansehen.
+- Tab **Festplatte** → nach **Geschriebene Bytes** sortieren, um eine App zu finden, die die Festplatte strapaziert.
+
+## Typische Verursacher
+
+| Verursacher | Typisches Zeichen | Lösung |
+|---|---|---|
+| Browser-Tab mit Video oder Werbung | Browser-Prozess bei 100 %+ | Tab schließen |
+| Hängende Synchronisierung | Eine Stunde konstante CPU | App neu starten |
+| Spotlight (`mds_stores`) | Hohe CPU nach einem Update | Abwarten |
+| Zu viele offene Apps | Speicherdruck gelb/rot | Ungenutztes beenden |
+| Volle Festplatte | Unter 10 % frei | [Speicher freigeben](/blog/startup-disk-almost-full-mac) |
+| Hitze | `kernel_task` hoch, Lüfter laut | [Abkühlen](/blog/kernel-task-high-cpu-mac) |
+
+## Lass dich vom Mac warnen
+
+MacDiskCleaner meldet sich, wenn **eine App fünf Minuten am Stück viel CPU braucht**, wenn **der Arbeitsspeicher knapp wird**, wenn das **Startvolume fast voll** ist oder der **Mac sehr warm** wird. Jeder Hinweis nennt die Ursache und öffnet beim Klick den passenden Bildschirm. Aktivieren unter **Einstellungen → Hinweise & Menüleiste**.
+
+![MacDiskCleaner-Monitor mit den aktivsten Apps nach CPU](/real-app-monitor.png)
+
+## Kurz gesagt
+
+Klick aufs Menüleisten-Symbol, CPU, Speicherdruck und freien Speicher ablesen, „Aktivste Apps“ ansehen. Die Ursache steht fast immer auf diesem einen Bildschirm.

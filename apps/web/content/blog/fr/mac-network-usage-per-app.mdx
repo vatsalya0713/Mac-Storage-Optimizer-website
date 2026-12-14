@@ -1,0 +1,44 @@
+---
+title: "Quelle app utilise ma connexion sur Mac ? Voir l’usage réseau"
+description: "Voyez quelles apps utilisent le réseau sur Mac avec le Moniteur d’activité, repérez les envois en arrière-plan et suivez le débit dans la barre des menus."
+date: "2026-12-14"
+keywords: ["quelle app utilise internet mac", "utilisation réseau par app mac", "mac consomme des données en arrière-plan", "voir activité réseau mac", "mac envoie des données en arrière-plan", "moniteur réseau barre des menus mac", "internet lent mac une app"]
+tldr: "Ouvrez Moniteur d’activité → Réseau et triez par Octets envoyés ou Octets reçus pour voir les processus qui consomment le plus. Les gros envois sont souvent la synchronisation cloud (iCloud, Dropbox, Google Drive), les sauvegardes et les visioconférences ; les gros téléchargements, les mises à jour et le streaming. Pour une vue en direct, affichez le débit réseau dans la barre des menus."
+related: ["check-cpu-usage-mac", "mac-menu-bar-system-monitor", "mac-storage-keeps-filling-up"]
+faq:
+  - q: "Pourquoi mon Mac consomme-t-il autant de données ?"
+    a: "Généralement à cause de la synchronisation de Photos ou de Drive iCloud, d’une sauvegarde, d’une mise à jour ou du streaming. L’onglet Réseau du Moniteur d’activité montre quel processus."
+  - q: "Peut-on voir l’usage réseau par app sur un mois ?"
+    a: "Le Moniteur d’activité affiche des totaux depuis le lancement de chaque processus. Pour des totaux sur la durée, il faut un moniteur réseau dédié."
+  - q: "Peut-on limiter la connexion d’une app ?"
+    a: "macOS n’a pas de limite par app. Vous pouvez suspendre iCloud ou les mises à jour, ou quitter l’app."
+---
+
+Quand internet est lent, ou que le forfait du partage de connexion fond, une app envoie ou télécharge souvent en arrière-plan.
+
+## Moniteur d’activité → Réseau
+
+1. Ouvrez le **Moniteur d’activité** et cliquez sur **Réseau**.
+2. Triez par **Octets envoyés** pour les envois, ou **Octets reçus** pour les téléchargements.
+3. Le graphique du bas montre les données entrantes et sortantes par seconde.
+
+Les totaux comptent depuis le lancement de chaque processus ; un processus qui vient de redémarrer peut paraître petit.
+
+## Les plus gros consommateurs
+
+| Processus | Ce que c’est | Que faire |
+|---|---|---|
+| `bird`, `cloudd` | Synchronisation iCloud Drive | Suspendre depuis la barre latérale du Finder ou attendre |
+| `photolibraryd` | Envoi vers Photos iCloud | Suspendre dans Photos → Réglages → iCloud |
+| `softwareupdated` | Mises à jour de macOS | Suspendre dans Mise à jour de logiciels |
+| Dropbox, Google Drive | Synchronisation cloud | Suspendre depuis leur icône dans la barre des menus |
+| `backupd` | Time Machine vers un disque réseau | Laisser terminer |
+| Navigateurs, Zoom, Teams | Streaming et appels | Fermer les onglets ou les appels |
+
+## Quand le vrai problème est le disque plein
+
+Les gros téléchargements remplissent aussi le disque. Si l’espace libre chute de plusieurs Go en quelques minutes, un téléchargement ou une synchronisation écrit beaucoup. Voir [le stockage du Mac se remplit tout seul](/blog/mac-storage-keeps-filling-up).
+
+## Le débit en direct dans la barre des menus
+
+[MacDiskCleaner](/downloads) peut afficher votre débit de téléchargement à côté de son icône (**Réglages → Alertes et barre des menus → À côté de l’icône → Réseau**). Cliquez dessus pour voir envoi et réception, processeur, mémoire et les apps les plus actives. Si le disque se remplit vite, son alerte vous prévient (Pro). Fonctionne sur macOS 12 Monterey et ultérieur.

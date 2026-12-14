@@ -319,7 +319,7 @@
     "copied": "Kopiert",
     "instructionsTitle": "Nächste Schritte",
     "step1": "Lade MacDiskCleaner herunter und öffne es auf deinem Mac.",
-    "step2": "Gehe zu Einstellungen → Lizenz und füge den obigen Schlüssel ein.",
+    "step2": "Wähle in der App MacDiskCleaner › Lizenzschlüssel eingeben … und füge den obigen Schlüssel ein.",
     "step3": "Klicke auf Aktivieren – du bist sofort auf Pro upgegradet.",
     "downloadCta": "MacDiskCleaner herunterladen",
     "supportNote": "E-Mail nicht erhalten? Prüfe deinen Spam-Ordner oder kontaktiere support@macdiskcleaner.com.",
@@ -372,10 +372,8 @@
     "notStarted": "Nicht gestartet? <link>Hier klicken zum Herunterladen</link>.",
     "firstTime": "In unter einer Minute installiert:",
     "step1": "Öffne <b>MacDiskCleaner.dmg</b> und ziehe <b>MacDiskCleaner</b> in den Ordner <b>Programme</b>.",
-    "step2": "Öffne MacDiskCleaner aus Programme. Die App ist von Apple signiert und notarisiert, es gibt keine Sicherheitswarnung – fragt macOS einmal nach einer App aus dem Internet, klicke auf <b>Öffnen</b>.",
-    "step3": "Fertig. Updates installieren sich in der App von selbst.",
-    "zeroTitle": "Lieber über das Terminal?",
-    "zeroText": "Diese eine Zeile lädt, prüft und installiert die neueste Version:"
+    "step2": "Öffne MacDiskCleaner aus „Programme“. Beim ersten Start fragt macOS, ob du eine App aus dem Internet öffnen willst – klicke auf <b>Öffnen</b>. Die App ist von Apple signiert und notarisiert.",
+    "step3": "Fertig. Gibt es eine neue Version, meldet sich die App und aktualisiert mit einem Klick."
   },
   "contact": {
     "metaTitle": "MacDiskCleaner Support kontaktieren",
@@ -416,8 +414,8 @@
     "supported": "Dein Mac: {mac}. MacDiskCleaner läuft darauf.",
     "tooOldTitle": "Dein Mac hat {mac}",
     "tooOldText": "MacDiskCleaner braucht macOS 12 Monterey oder neuer und startet auf diesem Mac nicht. Speicher freigeben kannst du trotzdem – mit diesen kostenlosen Anleitungen:",
-    "guide1": "Speicherplatz auf dem Mac prüfen",
-    "guide2": "Was man auf dem Mac sicher löschen kann",
+    "guide1": "Kann dein Mac auf Monterey aktualisieren? Modell prüfen",
+    "guide2": "Speicher unter Big Sur oder Catalina von Hand freigeben",
     "downloadAnyway": "Trotzdem laden",
     "unknown": "Läuft ab macOS 12 Monterey, auf Apple Silicon und Intel. So prüfst du deine Version: Apple-Menü → Über diesen Mac.",
     "otherTitle": "MacDiskCleaner ist eine Mac-App",

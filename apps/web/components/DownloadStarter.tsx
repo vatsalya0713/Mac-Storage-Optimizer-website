@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { CheckCircle2, Terminal } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { detectMac, macLabel } from "@/lib/macVersion";
 import { HOLD_EVENT, TooOldNote } from "@/components/MacCompatNote";
 
@@ -94,21 +94,11 @@ export function DownloadStarter() {
         </p>
 
         <p className="text-[15px] font-bold text-[#1D1D1F] mb-3">{t("firstTime")}</p>
-        <ol className="space-y-3 text-[14px] text-[#1D1D1F] list-decimal pl-5 mb-6">
+        <ol className="space-y-3 text-[14px] text-[#1D1D1F] list-decimal pl-5">
           <li>{t.rich("step1", rich)}</li>
           <li>{t.rich("step2", rich)}</li>
           <li>{t("step3")}</li>
         </ol>
-
-        <div className="rounded-2xl bg-white border border-[rgba(0,0,0,0.06)] p-5">
-          <p className="flex items-center gap-2 text-[14px] font-bold text-[#1D1D1F] mb-2">
-            <Terminal size={15} /> {t("zeroTitle")}
-          </p>
-          <p className="text-[13px] text-[#6E6E73] mb-3">{t("zeroText")}</p>
-          <code className="block bg-[#F5F5F7] rounded-xl px-4 py-3 text-[13px] text-[#1D1D1F] break-all select-all">
-            curl -fsSL https://www.macdiskcleaner.com/install.sh | bash
-          </code>
-        </div>
       </div>
     </section>
   );

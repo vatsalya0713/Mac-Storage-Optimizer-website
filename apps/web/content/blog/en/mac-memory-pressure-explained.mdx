@@ -1,0 +1,47 @@
+---
+title: "Memory Pressure on Mac Explained: Green, Yellow and Red"
+description: "What the Memory Pressure graph in Activity Monitor means, why 'memory used' doesn't matter much, and what to do when memory pressure turns yellow or red."
+date: "2026-12-14"
+keywords: ["memory pressure mac", "mac memory pressure yellow", "memory pressure red mac", "activity monitor memory explained", "swap used mac", "is 8gb ram enough mac", "mac memory full"]
+tldr: "Memory pressure shows how hard macOS is working to fit everything in RAM. Green is fine even if 'memory used' is near the total. Yellow means it's compressing memory; red means it's swapping to disk and slowing down. Quit heavy apps and tabs, check what uses the most memory, keep disk space free for swap, and restart if pressure stays high."
+related: ["how-to-free-up-memory-on-mac", "run-out-of-application-memory-mac", "check-cpu-usage-mac"]
+faq:
+  - q: "Is it bad that my Mac uses almost all its RAM?"
+    a: "No. macOS uses spare RAM for caches on purpose. What matters is memory pressure: green is fine."
+  - q: "What is swap used?"
+    a: "Swap is memory macOS has moved to the disk. A little is normal. Several GB of swap with yellow or red pressure means the Mac needs more memory than it has."
+  - q: "Do RAM cleaner apps help?"
+    a: "Not really. Forcing macOS to drop caches usually makes apps slower when they need that data again. Quitting the app that uses the memory is what helps."
+---
+
+Open **Activity Monitor → Memory** and you'll see a small graph at the bottom called **Memory Pressure**. It's the most useful number for knowing whether your Mac has enough RAM.
+
+## The three colours
+
+- **Green** — macOS has enough memory. Even if "Memory Used" is close to your total, that's fine: unused RAM is wasted, so macOS fills it with caches.
+- **Yellow** — macOS is compressing memory to fit everything. Things still work, but it's working harder.
+- **Red** — macOS is swapping memory to the disk. Apps pause, beachballs appear, and the disk wears more.
+
+## The other numbers
+
+- **Memory Used**: App Memory + Wired + Compressed.
+- **Cached Files**: memory used to speed up files; released when apps need it.
+- **Swap Used**: memory written to disk. Small amounts are normal.
+
+## What to do when it's yellow or red
+
+1. **Sort by Memory** in Activity Monitor and quit the largest apps you aren't using.
+2. **Close browser tabs.** Each tab is its own process.
+3. **Keep disk space free.** Swap needs room on the startup disk; a full disk makes red pressure much worse. See [startup disk almost full](/blog/startup-disk-almost-full-mac).
+4. **Restart** if pressure stays high after quitting apps.
+5. **Check for leaks**: an app whose memory keeps growing over hours probably has a bug — update or restart it.
+
+If you see "Your system has run out of application memory", read [run out of application memory on Mac](/blog/run-out-of-application-memory-mac).
+
+## Is 8 GB enough?
+
+For web, email, documents and light photo editing, 8 GB on Apple silicon is workable. For many browser tabs, virtual machines, large Xcode projects, 4K video or local AI models, 16 GB or more avoids constant yellow pressure.
+
+## Watch it without opening Activity Monitor
+
+[MacDiskCleaner](/downloads) can show memory use next to its menu bar icon, lists the apps using the most memory in one click, and sends a notification when macOS reports critical memory pressure — naming the app in front. It runs on macOS 12 Monterey and later.

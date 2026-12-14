@@ -73,10 +73,10 @@ export function TooOldNote({ mac, children }: { mac: string; children?: React.Re
       <p className="text-[13px] text-[#6E6E73] mb-3">{t("tooOldText")}</p>
       <ul className="text-[14px] space-y-1 mb-1">
         <li>
-          <Link href="/blog/how-to-check-storage-on-mac" className="text-[#007AFF] font-semibold">{t("guide1")}</Link>
+          <Link href="/blog/which-macos-can-my-mac-run" className="text-[#007AFF] font-semibold">{t("guide1")}</Link>
         </li>
         <li>
-          <Link href="/blog/what-is-safe-to-delete-on-mac" className="text-[#007AFF] font-semibold">{t("guide2")}</Link>
+          <Link href="/blog/old-mac-big-sur-catalina-cleanup" className="text-[#007AFF] font-semibold">{t("guide2")}</Link>
         </li>
       </ul>
       {children}

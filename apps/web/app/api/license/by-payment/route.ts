@@ -15,10 +15,17 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'payment_id is required' }, { status: 400 })
   }
 
+  // Only right after the purchase (the success page), and never a revoked
+  // key: a payment ID that leaks later (a forwarded receipt, a shared
+  // screenshot of the URL) can't be used to read the key. The customer
+  // always has it in their email, and support can re-send it.
+  const since = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString()
   const { data, error } = await supabaseAdmin
     .from('license_keys')
     .select('key')
     .eq('order_id', paymentId)
+    .eq('is_revoked', false)
+    .gte('created_at', since)
     .maybeSingle()
 
   if (error) {

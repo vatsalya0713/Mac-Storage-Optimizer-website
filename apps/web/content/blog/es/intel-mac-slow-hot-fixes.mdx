@@ -1,0 +1,40 @@
+---
+title: "¿Mac Intel lento y caliente? 10 soluciones que ayudan en 2026"
+description: "¿MacBook Pro o iMac Intel caliente y lento? Por qué los Mac Intel se frenan, cómo encontrar la app culpable y 10 soluciones prácticas para enfriarlo y acelerarlo."
+date: "2026-12-14"
+keywords: ["mac intel lento", "macbook pro intel se calienta", "macbook pro sobrecalentamiento", "mac intel thermal throttling", "imac intel lento 2026", "kernel_task mac intel", "acelerar mac intel"]
+tldr: "Los Mac Intel se ralentizan cuando se calientan: macOS limita el procesador (verás kernel_task usando CPU) para enfriarlo. Busca en el Monitor de Actividad la app que mantiene ocupada la CPU y ciérrala, deja libres las rejillas, usa una superficie dura, prefiere Safari para vídeo, deja libre un 15–20 % del disco y reinicia con regularidad. Un monitor en la barra de menús con alerta de CPU detecta a tiempo las apps descontroladas."
+related: ["macbook-fan-loud", "kernel-task-high-cpu-mac", "check-cpu-usage-mac"]
+faq:
+  - q: "¿Por qué kernel_task usa tanta CPU en mi Mac Intel?"
+    a: "kernel_task ocupa la CPU a propósito para que otras apps no la usen mientras el Mac está demasiado caliente. Es un síntoma del calor, no la causa. Consulta nuestra guía de kernel_task."
+  - q: "¿Los Mac Intel siguen recibiendo actualizaciones?"
+    a: "Muchos sí, pero Apple ha anunciado que macOS 26 Tahoe es la última versión principal para Mac Intel. Las actualizaciones de seguridad continúan un tiempo después."
+  - q: "¿Merece la pena limpiar los ventiladores de un Mac Intel?"
+    a: "En MacBook Pro e iMac antiguos, el polvo es una causa habitual de calor. Un servicio técnico puede limpiar los ventiladores y cambiar la pasta térmica reseca."
+---
+
+Los Mac Intel, sobre todo los MacBook Pro de 13 y 15/16 pulgadas de 2016–2020, se calientan más que los Mac con Apple silicon. Cuando se calientan, macOS baja la velocidad del procesador para protegerlo. Por eso un Mac Intel caliente va lento.
+
+## Cómo saber que es el calor
+
+- Los ventiladores suenan y la base o el teclado están calientes.
+- En el **Monitor de Actividad**, `kernel_task` usa mucha CPU. Es macOS enfriando el Mac: consulta [kernel_task con CPU alta](/blog/kernel-task-high-cpu-mac).
+- Todo va más lento en verano o con el Mac sobre las piernas.
+
+## 10 soluciones
+
+1. **Encuentra la app que ocupa la CPU.** Ordena el Monitor de Actividad por % CPU. Una app al 100 % o más mantiene ocupado al menos un núcleo. [Cómo ver el uso de CPU](/blog/check-cpu-usage-mac).
+2. **Cierra lo que no uses**, sobre todo navegadores con muchas pestañas y videollamadas en segundo plano.
+3. **Usa una superficie dura y plana.** Camas y piernas tapan las rejillas.
+4. **Carga por el lado derecho** en los MacBook Pro de 2016–2019; muchos usuarios notan temperaturas más bajas al cargar por los puertos de la derecha.
+5. **Prefiere Safari para vídeo.** Usa la decodificación por hardware de forma eficiente y mantiene la CPU más fría.
+6. **Evita resoluciones escaladas en una pantalla 4K externa** con MacBook Intel antiguos; aumentan la carga gráfica y el calor.
+7. **Deja libre un 15–20 % del disco** para que la memoria virtual no añada trabajo. Empieza por [qué ocupa espacio](/blog/what-is-taking-up-space-on-mac).
+8. **Reduce los ítems de inicio** que se ejecutan siempre: [ítems de inicio del Mac](/blog/mac-startup-items).
+9. **Reinicia una vez por semana** para eliminar procesos atascados.
+10. **Haz limpiar los ventiladores** si el Mac tiene más de 4 años y siempre está caliente.
+
+## Detecta la causa a tiempo
+
+El calor suele empezar con una app que falla. [MacDiskCleaner](/downloads) puede mostrar CPU, memoria o red junto a su icono en la barra de menús, lista con un clic las apps que más CPU usan y envía una notificación cuando una app mantiene ocupado un núcleo durante cinco minutos o cuando el Mac se calienta. Funciona de forma nativa en Mac Intel con macOS 12 Monterey o posterior.

@@ -1,0 +1,47 @@
+---
+title: "Speicherdruck am Mac erklärt: Grün, Gelb und Rot"
+description: "Was die Grafik Speicherdruck in der Aktivitätsanzeige bedeutet, warum „Belegter Speicher“ wenig aussagt und was du bei gelbem oder rotem Speicherdruck tust."
+date: "2026-12-14"
+keywords: ["speicherdruck mac", "speicherdruck gelb mac", "speicherdruck rot", "aktivitätsanzeige speicher erklärt", "auslagerung mac", "reichen 8gb ram mac", "arbeitsspeicher voll mac"]
+tldr: "Der Speicherdruck zeigt, wie viel Mühe macOS hat, alles in den RAM zu bekommen. Grün ist in Ordnung, auch wenn „Belegter Speicher“ fast voll ist. Gelb heißt, macOS komprimiert; Rot heißt, es lagert auf die SSD aus und wird langsam. Beende schwere Apps und Tabs, prüfe, was am meisten Speicher nutzt, halte Platz für Auslagerung frei und starte neu, wenn der Druck hoch bleibt."
+related: ["how-to-free-up-memory-on-mac", "run-out-of-application-memory-mac", "check-cpu-usage-mac"]
+faq:
+  - q: "Ist es schlimm, dass mein Mac fast den ganzen RAM nutzt?"
+    a: "Nein. macOS nutzt freien RAM absichtlich als Cache. Entscheidend ist der Speicherdruck: Grün ist gut."
+  - q: "Was ist „Benutzter Auslagerungsspeicher“?"
+    a: "Arbeitsspeicher, den macOS auf die SSD verschoben hat. Etwas davon ist normal. Mehrere GB bei gelbem oder rotem Druck heißen: Der Mac braucht mehr Speicher, als er hat."
+  - q: "Helfen RAM-Cleaner-Apps?"
+    a: "Kaum. macOS zum Verwerfen von Caches zu zwingen, macht Apps meist langsamer, wenn sie die Daten wieder brauchen. Hilfreich ist, die App zu beenden, die den Speicher belegt."
+---
+
+Öffne **Aktivitätsanzeige → Speicher**, und unten siehst du eine kleine Grafik namens **Speicherdruck**. Sie ist der beste Hinweis darauf, ob dein Mac genug RAM hat.
+
+## Die drei Farben
+
+- **Grün** – macOS hat genug Speicher. Auch wenn „Belegter Speicher“ fast am Maximum ist, passt das: Ungenutzter RAM ist verschwendet, also füllt macOS ihn mit Caches.
+- **Gelb** – macOS komprimiert Speicher, damit alles passt. Es funktioniert, kostet aber mehr Arbeit.
+- **Rot** – macOS lagert Speicher auf die SSD aus. Apps stocken, der Wartecursor erscheint, und die SSD wird stärker beansprucht.
+
+## Die anderen Werte
+
+- **Belegter Speicher**: App-Speicher + reservierter + komprimierter Speicher.
+- **Cache-Dateien**: Speicher, der Dateien beschleunigt; wird freigegeben, wenn Apps ihn brauchen.
+- **Benutzter Auslagerungsspeicher**: auf die SSD geschriebener Speicher. Wenig ist normal.
+
+## Was tun bei Gelb oder Rot?
+
+1. **Nach Speicher sortieren** und die größten ungenutzten Apps beenden.
+2. **Browser-Tabs schließen.** Jeder Tab ist ein eigener Prozess.
+3. **Speicherplatz frei halten.** Auslagerung braucht Platz auf dem Startvolume; ein volles Laufwerk macht roten Druck viel schlimmer. Siehe [Startvolume fast voll](/blog/startup-disk-almost-full-mac).
+4. **Neu starten**, wenn der Druck nach dem Beenden von Apps hoch bleibt.
+5. **Nach Lecks suchen**: Eine App, deren Speicher über Stunden wächst, hat vermutlich einen Fehler – aktualisieren oder neu starten.
+
+Erscheint „Dein System hat keinen Programmspeicher mehr“, lies [Mac hat keinen Programmspeicher mehr](/blog/run-out-of-application-memory-mac).
+
+## Reichen 8 GB?
+
+Für Web, E-Mail, Dokumente und leichte Fotobearbeitung reichen 8 GB auf Apple silicon. Für viele Tabs, virtuelle Maschinen, große Xcode-Projekte, 4K-Video oder lokale KI-Modelle vermeiden 16 GB oder mehr dauernden gelben Druck.
+
+## Im Blick behalten, ohne die Aktivitätsanzeige zu öffnen
+
+[MacDiskCleaner](/downloads) zeigt den genutzten Arbeitsspeicher neben seinem Menüleisten-Symbol, listet mit einem Klick die Apps mit dem meisten Speicher und meldet sich, wenn macOS kritischen Speicherdruck meldet – mit der App im Vordergrund. Läuft ab macOS 12 Monterey.

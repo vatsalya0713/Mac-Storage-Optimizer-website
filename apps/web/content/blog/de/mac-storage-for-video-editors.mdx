@@ -1,0 +1,56 @@
+---
+title: "Mac-Speicher für Videoeditoren: Final Cut, Premiere und DaVinci"
+description: "Speicher auf dem Schnitt-Mac freigeben: Final-Cut-Pro-Renderdateien, Premiere-Pro-Mediencache und DaVinci-Resolve-Cache sicher löschen, Proxys und Exporte verwalten."
+date: "2026-12-14"
+keywords: ["final cut pro renderdateien löschen", "premiere mediencache mac", "davinci resolve cache löschen mac", "videoschnitt mac speicher voll", "generierte mediathekdateien löschen", "premiere cache leeren", "fcp mediathek zu groß"]
+tldr: "Schnittprogramme erzeugen riesige, wiederherstellbare Dateien. In Final Cut Pro wählst du Ablage → Generierte Mediathekdateien löschen, in Premiere Pro Einstellungen → Mediencache → Löschen, in DaVinci Resolve Playback → Delete Render Cache → All. Lege Material und Mediatheken auf eine externe SSD und lösche alte Exporte und Proxys nach der Auslieferung."
+related: ["find-delete-large-files-mac", "mac-storage-keeps-filling-up", "startup-disk-almost-full-mac"]
+faq:
+  - q: "Darf ich die Renderdateien von Final Cut Pro löschen?"
+    a: "Ja. Final Cut erzeugt sie bei Bedarf neu. Nutze Ablage → Generierte Mediathekdateien löschen, statt im Mediatheks-Paket zu löschen."
+  - q: "Wo liegt der Mediencache von Premiere Pro auf dem Mac?"
+    a: "Standardmäßig in ~/Library/Application Support/Adobe/Common in den Ordnern Media Cache und Media Cache Files. Ändern kannst du das unter Einstellungen → Mediencache."
+  - q: "Wie viel freien Speicher braucht ein Video-Mac?"
+    a: "Mehr als die meisten: mindestens 20 % frei plus die Größe der Renderings des aktuellen Projekts – oder arbeite von einer externen SSD."
+---
+
+4K- und ProRes-Material füllt ein Laufwerk schneller als alles andere. Der Großteil des Speichers in einem Schnitt-Workflow ist aber **generiert** – Renderings, optimierte Medien, Proxys und Caches – und lässt sich neu erstellen.
+
+## Final Cut Pro
+
+Eine Final-Cut-Mediathek enthält Medien sowie **Renderdateien**, **optimierte Medien** und **Proxymedien**.
+
+1. Wähle die Mediathek (oder ein Ereignis) in der Seitenleiste.
+2. Wähle **Ablage → Generierte Mediathekdateien löschen**.
+3. Wähle Renderdateien (alle oder unbenutzte), optimierte und Proxymedien.
+
+Lege die Mediathek bei großen Projekten auf eine externe SSD.
+
+## Premiere Pro
+
+Der **Mediencache** speichert angepasstes Audio und Indizes.
+
+- **Einstellungen → Mediencache → Löschen …** (unbenutzte Dateien wählen).
+- **Cache-Dateien automatisch löschen, die älter sind als** eine Anzahl Tage aktivieren.
+- Den Cache auf ein schnelles externes Laufwerk verlegen, wenn das interne klein ist.
+
+Standardort: `~/Library/Application Support/Adobe/Common/Media Cache Files`.
+
+## DaVinci Resolve
+
+Resolves Render-Cache liegt im Ordner **CacheClip** deines Cache-Speicherorts.
+
+- **Playback → Delete Render Cache → All** (oder Unused).
+- Speicherort unter **Project Settings → Master Settings → Working Folders** festlegen.
+
+## Exporte, Proxys und alte Projekte
+
+- Exporte nach Auslieferung und Sicherung löschen.
+- Proxys fertiger Projekte löschen.
+- Fertige Projekte auf ein externes Laufwerk archivieren.
+
+## Das Laufwerk beim Rendern im Blick
+
+Lange Renderings können das Laufwerk unbemerkt füllen. [MacDiskCleaner](/downloads) zeigt den freien Speicher in der Menüleiste, warnt unter deiner Schwelle und meldet (Pro), wenn in einer halben Stunde viele GB verschwinden. **Große Dateien** und **Space Lens** zeigen die größten Mediatheken und Caches; **Alte Dateien** findet Projekte, die du seit Monaten nicht angefasst hast.
+
+Scannen kostenlos, ab macOS 12 Monterey.

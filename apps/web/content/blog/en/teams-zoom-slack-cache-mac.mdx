@@ -1,0 +1,51 @@
+---
+title: "Clear Microsoft Teams, Zoom and Slack Cache on Mac"
+description: "Chat and meeting apps can store gigabytes of cache and recordings on a Mac. How to clear Microsoft Teams, Zoom, Slack, Discord and WhatsApp data safely."
+date: "2026-12-14"
+keywords: ["clear teams cache mac", "slack cache mac", "zoom taking up space mac", "discord cache mac", "whatsapp taking up space mac", "microsoft teams storage mac", "delete zoom recordings mac"]
+tldr: "Quit the app first, then clear its cache folder. New Microsoft Teams stores data in ~/Library/Containers/com.microsoft.teams2; Slack in ~/Library/Application Support/Slack (Cache, Service Worker); Discord in ~/Library/Application Support/discord (Cache, Code Cache); Zoom recordings in ~/Documents/Zoom. WhatsApp's media lives in its container. Clearing caches doesn't delete your messages, which are synced from the server."
+related: ["clear-cache-mac", "is-it-safe-to-delete-library-caches", "mac-storage-for-students"]
+faq:
+  - q: "Will clearing the Teams cache delete my chats?"
+    a: "No. Chats and files are stored in Microsoft's cloud. You may need to sign in again."
+  - q: "Where does Zoom save recordings on Mac?"
+    a: "Local recordings go to ~/Documents/Zoom by default. Delete meetings you don't need, or switch to cloud recording if your plan has it."
+  - q: "Is it safe to delete Slack's cache?"
+    a: "Yes, with Slack quit. Slack also has Help → Troubleshooting → Clear Cache and Restart."
+---
+
+Meeting and chat apps are built on web technology, and each keeps its own browser-style cache. Over a year they can quietly use several GB.
+
+## Before you start
+
+**Quit the app completely** (Command-Q). Clearing a cache while an app runs can corrupt it.
+
+In Finder, press **Shift-Command-G** to go to the folders below.
+
+## Microsoft Teams
+
+- New Teams: `~/Library/Containers/com.microsoft.teams2` — clear the cache folders inside, or reset Teams from its settings.
+- Classic Teams (older): `~/Library/Application Support/Microsoft/Teams`.
+
+Your chats stay in the cloud.
+
+## Slack
+
+**Help → Troubleshooting → Clear Cache and Restart** is the safest way. The data lives in `~/Library/Application Support/Slack`.
+
+## Zoom
+
+- **Recordings**: `~/Documents/Zoom` — one folder per meeting. Often the biggest item.
+- Cache: `~/Library/Application Support/zoom.us` (clear with Zoom quit).
+
+## Discord
+
+`~/Library/Application Support/discord` → `Cache`, `Code Cache`, `GPUCache`.
+
+## WhatsApp
+
+Media you've received is stored inside WhatsApp's container. Use **Settings → Storage** in WhatsApp (where available) or delete large chats' media from within the app.
+
+## Do it without hunting folders
+
+[MacDiskCleaner](/downloads)'s **Cleanup** screen finds app caches — including chat and meeting apps — and shows the size of each before you remove anything. **Large Files** finds old meeting recordings. Everything goes to the Trash first, so you can put things back. On macOS 12 Monterey and later.

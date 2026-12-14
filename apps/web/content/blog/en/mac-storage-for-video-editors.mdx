@@ -1,0 +1,56 @@
+---
+title: "Mac Storage for Video Editors: Final Cut, Premiere and DaVinci Cache"
+description: "Free up space on a video editing Mac: delete Final Cut Pro render files, Premiere Pro media cache and DaVinci Resolve cache safely, and manage proxies and exports."
+date: "2026-12-14"
+keywords: ["final cut pro render files delete", "premiere media cache mac", "davinci resolve cache delete mac", "video editing mac storage full", "delete generated library files", "clear premiere cache", "fcp library too big"]
+tldr: "Video editing apps create huge regenerable files. In Final Cut Pro choose File → Delete Generated Library Files; in Premiere Pro use Settings → Media Cache → Delete; in DaVinci Resolve use Playback → Delete Render Cache → All. Keep footage and libraries on an external SSD, and delete old exports and proxies after delivery."
+related: ["find-delete-large-files-mac", "mac-storage-keeps-filling-up", "startup-disk-almost-full-mac"]
+faq:
+  - q: "Is it safe to delete Final Cut Pro render files?"
+    a: "Yes. Final Cut regenerates them when needed. Use File → Delete Generated Library Files rather than deleting inside the library package."
+  - q: "Where is the Premiere Pro media cache on Mac?"
+    a: "By default in ~/Library/Application Support/Adobe/Common, in the Media Cache and Media Cache Files folders. Change it in Settings → Media Cache."
+  - q: "How much free space does a video Mac need?"
+    a: "More than most: keep at least 20% free plus the size of your current project's renders, or work from an external SSD."
+---
+
+4K and ProRes footage fills a drive faster than anything else. Most of the space in an editing workflow, though, is **generated** — renders, optimized media, proxies and caches — and can be rebuilt.
+
+## Final Cut Pro
+
+A Final Cut library holds media plus **Render Files**, **Optimized Media** and **Proxy Media**.
+
+1. Select the library (or an event) in the sidebar.
+2. Choose **File → Delete Generated Library Files**.
+3. Pick render files (all or unused), optimized and proxy media.
+
+Keep the library itself on an external SSD for big projects.
+
+## Premiere Pro
+
+The **Media Cache** stores conformed audio and indexes.
+
+- **Settings → Media Cache → Delete…** (choose unused files).
+- Set **Automatically delete cache files older than** a number of days.
+- Move the cache to a fast external drive if your internal disk is small.
+
+Default location: `~/Library/Application Support/Adobe/Common/Media Cache Files`.
+
+## DaVinci Resolve
+
+Resolve's render cache lives in the **CacheClip** folder of your cache location.
+
+- **Playback → Delete Render Cache → All** (or Unused).
+- Set the cache location in **Project Settings → Master Settings → Working Folders**.
+
+## Exports, proxies and old projects
+
+- Delete exports once delivered and backed up.
+- Delete proxies for finished projects.
+- Archive finished projects to an external drive.
+
+## Watch the disk while you render
+
+Long renders can fill the disk silently. [MacDiskCleaner](/downloads) shows free space in the menu bar, warns when it drops below your chosen level, and (Pro) alerts when many GB disappear within half an hour. **Large Files** and **Space Lens** show which libraries and caches are biggest; **Old Files** finds projects you haven't touched in months.
+
+Free to scan, on macOS 12 Monterey and later.

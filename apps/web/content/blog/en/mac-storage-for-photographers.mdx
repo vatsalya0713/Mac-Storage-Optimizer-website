@@ -1,0 +1,58 @@
+---
+title: "Mac Storage for Photographers: Lightroom Previews and RAW Files"
+description: "Photographer's guide to Mac storage: Lightroom previews and caches, RAW duplicates, Photos libraries and exports. What's safe to clear and how to keep space."
+date: "2026-12-14"
+keywords: ["lightroom taking up space mac", "lightroom previews delete", "photographer mac storage full", "raw files taking space mac", "camera raw cache mac", "duplicate raw photos mac", "lightroom catalog size"]
+tldr: "For photographers, space goes to RAW originals, Lightroom previews (Previews.lrdata), Smart Previews, the Camera Raw cache, exported JPEGs and duplicates from repeated imports. Keep originals on an external SSD, discard 1:1 previews for old folders, cap the Camera Raw cache, delete old exports, and find duplicate RAW files. Never delete the .lrcat catalog itself."
+related: ["photos-library-too-big-mac", "duplicate-photos-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Is it safe to delete Lightroom Previews.lrdata?"
+    a: "Yes, with Lightroom Classic closed. Lightroom rebuilds previews as you browse. Don't delete the .lrcat catalog file — it holds all your edits."
+  - q: "How big should the Camera Raw cache be?"
+    a: "It defaults to a few GB. You can set the size and purge it in Lightroom Classic → Settings → Performance."
+  - q: "Where should I keep RAW originals?"
+    a: "On a fast external SSD, with a second backup. Keep only current projects on the Mac's internal drive."
+---
+
+A 24–60 megapixel camera produces 25–80 MB per RAW file. A single wedding or trip can be 50–150 GB before you've exported anything. Here's where photographers' space goes on a Mac, and what you can safely reclaim.
+
+## Where the space goes
+
+| Item | Typical location | Safe to clear? |
+|---|---|---|
+| RAW originals | Your photo folders | Move, don't delete |
+| Lightroom Classic previews | Next to the catalog: `… Previews.lrdata` | Yes, rebuilt as needed |
+| Smart Previews | `… Smart Previews.lrdata` | Yes, if you don't edit offline |
+| Camera Raw cache | `~/Library/Caches/Adobe Camera Raw 2` | Yes, purge in Settings |
+| Lightroom (cloud) local copies | `~/Pictures/Lightroom Library.lrlibrary` | Only via Lightroom settings |
+| Exported JPEGs | Exports folders | Yes, if delivered |
+| Duplicate imports | Anywhere | Yes, keep one copy |
+
+## 1. Shrink Lightroom Classic previews
+
+1:1 previews are huge. In **Library → Previews → Discard 1:1 Previews** for older folders, and set **Catalog Settings → File Handling → Automatically Discard 1:1 Previews** to *After 1 Week*. With Lightroom closed, you can also delete the whole `Previews.lrdata` folder; it rebuilds.
+
+## 2. Cap the Camera Raw cache
+
+**Lightroom Classic → Settings → Performance → Camera Raw Cache**: set a sensible size (for example 10–20 GB) and click **Purge Cache** when you need space.
+
+## 3. Move originals to an external SSD
+
+In Lightroom Classic, move folders inside the **Folders** panel (drag to the external drive) so the catalog keeps track. Moving them in Finder breaks the links.
+
+## 4. Find duplicate RAW files
+
+Importing the same card twice, or copying folders "just in case", creates exact duplicates. A duplicate finder that compares content (not just names) finds them safely — see [duplicate photos on Mac](/blog/duplicate-photos-mac).
+
+## 5. Clear old exports
+
+Exports are copies. Once delivered and backed up, they can go. Sort your exports folder by date.
+
+## How MacDiskCleaner helps
+
+- **Large Files** and **Space Lens** show which shoots and caches take the most space.
+- **Duplicates** finds identical RAW and JPEG files by content.
+- **Old Files** lists exports you haven't opened in months.
+- **Cleanup** includes app caches like the Camera Raw cache.
+
+Everything goes to the Trash first. [Download MacDiskCleaner](/downloads) — free to scan, on macOS 12 Monterey and later.

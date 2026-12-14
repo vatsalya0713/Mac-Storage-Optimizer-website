@@ -1,0 +1,67 @@
+---
+title: "How to See RAM Usage in the Mac Menu Bar (and Which App Uses It)"
+description: "macOS has no memory reading in the menu bar. Here's how to see RAM use next to the clock, which app is using the most memory, and when it actually matters."
+date: "2026-12-14"
+keywords: ["ram usage mac menu bar", "show memory usage menu bar mac", "mac memory monitor menu bar", "which app is using memory mac", "check ram usage mac", "mac memory usage app", "how much ram am i using mac"]
+tldr: "macOS can't show memory use in the menu bar by itself; Activity Monitor's Memory tab shows it only while open. A menu bar monitor such as MacDiskCleaner shows memory in use next to the clock and, with one click, the three apps using the most memory plus the memory pressure. Watch memory pressure, not the GB number: green is fine even when memory looks full."
+related: ["mac-memory-pressure-explained", "how-to-free-up-memory-on-mac", "mac-menu-bar-system-monitor"]
+faq:
+  - q: "Can I show RAM usage in the Mac menu bar without an app?"
+    a: "No. macOS shows memory only inside Activity Monitor. To keep it visible all the time you need a menu bar monitor such as MacDiskCleaner, which is free for this."
+  - q: "My Mac shows almost all memory used. Is that bad?"
+    a: "Usually not. macOS fills spare memory with cache on purpose. It only becomes a problem when memory pressure turns yellow or red and swap keeps growing."
+  - q: "How do I find which app uses the most memory?"
+    a: "In Activity Monitor, open the Memory tab and sort by Memory. In MacDiskCleaner, click the menu bar icon and switch Top apps to Memory."
+---
+
+You notice your Mac slowing down and wonder: *is it out of memory, and which app is eating it?* Opening Activity Monitor every time is slow. A reading in the menu bar answers it at a glance.
+
+## Option 1: Activity Monitor (built in)
+
+Open **Activity Monitor** (Applications → Utilities) and click **Memory**:
+
+- Sort by **Memory** to see the heaviest apps.
+- At the bottom, **Memory Pressure** shows a green, yellow or red graph.
+- **Swap Used** tells you how much macOS had to move to the disk.
+
+It's accurate, but you only see it while the window is open, and nothing warns you.
+
+## Option 2: Memory in the menu bar
+
+[MacDiskCleaner](/downloads) puts a small item in the menu bar. To show memory next to the icon:
+
+1. Open **Settings → Alerts & Menu Bar**.
+2. Under **Next to the icon**, choose **Memory**.
+
+Now the memory in use sits next to the clock. Click the icon and you get:
+
+- **Memory** used and the total in the Mac.
+- **Top apps** — switch the picker to **Memory** to see the three apps holding the most.
+- CPU, disk, network and battery in the same panel.
+
+![MacDiskCleaner Monitor with live CPU and memory charts](/real-app-monitor.png)
+
+For the full picture, open **Monitor** in the app: memory by app, wired and compressed memory, memory pressure, swap used and a live chart.
+
+## What the numbers mean
+
+| You see | Means | Do this |
+|---|---|---|
+| Memory almost full, pressure green | Normal: macOS uses spare memory as cache | Nothing |
+| Pressure yellow, swap growing | Memory is tight | Quit apps you don't need |
+| Pressure red | Mac is short on memory, everything slows | Quit the top app, close browser tabs |
+| One app using many GB for hours | Possible memory leak | Restart that app |
+
+[Memory pressure explained](/blog/mac-memory-pressure-explained) goes deeper.
+
+## Get warned instead of checking
+
+Turn on **Memory running low** in **Settings → Alerts & Menu Bar**. MacDiskCleaner then sends a notification when macOS reports critical memory pressure, naming the app in front. Turn on **Open at login in the menu bar** so it keeps watching after a restart.
+
+## The short version
+
+- macOS shows memory only in Activity Monitor.
+- A menu bar monitor keeps it next to the clock and names the heaviest apps.
+- Judge by memory pressure, not by how full memory looks.
+
+MacDiskCleaner's menu bar item, Monitor and alerts are free and run on macOS 12 Monterey and later.

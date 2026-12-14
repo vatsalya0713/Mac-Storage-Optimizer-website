@@ -1,0 +1,40 @@
+---
+title: "Mac Intel lent et chaud ? 10 solutions efficaces en 2026"
+description: "MacBook Pro ou iMac Intel chaud et lent ? Pourquoi les Mac Intel se brident, comment trouver l’app en cause et 10 solutions pour le refroidir."
+date: "2026-12-14"
+keywords: ["mac intel lent", "macbook pro intel chauffe", "macbook pro surchauffe", "mac intel thermal throttling", "imac intel lent 2026", "kernel_task mac intel", "accélérer mac intel"]
+tldr: "Les Mac Intel ralentissent quand ils chauffent : macOS bride le processeur (kernel_task utilise alors beaucoup de processeur) pour le refroidir. Trouvez dans le Moniteur d’activité l’app qui occupe le processeur et quittez-la, dégagez les aérations, utilisez une surface dure, préférez Safari pour la vidéo, gardez 15–20 % d’espace libre et redémarrez régulièrement. Un moniteur dans la barre des menus avec alerte processeur repère tôt les apps incontrôlées."
+related: ["macbook-fan-loud", "kernel-task-high-cpu-mac", "check-cpu-usage-mac"]
+faq:
+  - q: "Pourquoi kernel_task utilise-t-il autant de processeur sur mon Mac Intel ?"
+    a: "kernel_task occupe volontairement le processeur pour que les autres apps ne l’utilisent pas tant que le Mac est trop chaud. C’est un symptôme de la chaleur, pas la cause. Voir notre guide kernel_task."
+  - q: "Les Mac Intel reçoivent-ils encore des mises à jour ?"
+    a: "Beaucoup, oui, mais Apple a annoncé que macOS 26 Tahoe est la dernière version majeure pour les Mac Intel. Les mises à jour de sécurité continuent encore un temps."
+  - q: "Faut-il faire nettoyer les ventilateurs d’un Mac Intel ?"
+    a: "Sur les anciens MacBook Pro et iMac, la poussière est une cause fréquente de chaleur. Un réparateur peut nettoyer les ventilateurs et remplacer la pâte thermique séchée."
+---
+
+Les Mac Intel — surtout les MacBook Pro 13 et 15/16 pouces de 2016–2020 — chauffent plus que les Mac Apple silicon. Quand ils chauffent, macOS réduit la vitesse du processeur pour le protéger. Voilà pourquoi un Mac Intel chaud semble lent.
+
+## Comment savoir que c’est la chaleur
+
+- Les ventilateurs sont bruyants et le dessous ou le clavier est chaud.
+- Dans le **Moniteur d’activité**, `kernel_task` utilise beaucoup de processeur. C’est macOS qui refroidit le Mac — voir [kernel_task et processeur élevé](/blog/kernel-task-high-cpu-mac).
+- Tout est plus lent en été ou sur les genoux.
+
+## 10 solutions
+
+1. **Trouvez l’app qui occupe le processeur.** Triez le Moniteur d’activité par % processeur. Une app à 100 % ou plus occupe au moins un cœur. [Vérifier l’utilisation du processeur](/blog/check-cpu-usage-mac).
+2. **Quittez ce que vous n’utilisez pas**, surtout les navigateurs chargés d’onglets et les visioconférences en arrière-plan.
+3. **Utilisez une surface dure et plane.** Lits et genoux bouchent les aérations.
+4. **Chargez par le côté droit** sur les MacBook Pro 2016–2019 ; beaucoup d’utilisateurs constatent des températures plus basses en chargeant par les ports de droite.
+5. **Préférez Safari pour la vidéo.** Son décodage matériel efficace garde le processeur plus frais.
+6. **Évitez les résolutions mises à l’échelle sur un écran 4K externe** avec les anciens MacBook Intel ; cela augmente la charge graphique et la chaleur.
+7. **Gardez 15–20 % du disque libre** pour que la mémoire virtuelle n’ajoute pas de travail. Commencez par [ce qui prend de la place](/blog/what-is-taking-up-space-on-mac).
+8. **Réduisez les éléments de connexion** toujours actifs : [éléments de démarrage du Mac](/blog/mac-startup-items).
+9. **Redémarrez chaque semaine** pour éliminer les processus bloqués.
+10. **Faites nettoyer les ventilateurs** si le Mac a plus de 4 ans et chauffe en permanence.
+
+## Repérez la cause tôt
+
+La chaleur commence généralement par une app qui se comporte mal. [MacDiskCleaner](/downloads) peut afficher processeur, mémoire ou réseau à côté de son icône dans la barre des menus, liste en un clic les apps les plus gourmandes et vous avertit quand une app occupe un cœur pendant cinq minutes ou quand le Mac chauffe. Il fonctionne nativement sur les Mac Intel sous macOS 12 Monterey ou ultérieur.

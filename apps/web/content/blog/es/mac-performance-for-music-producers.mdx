@@ -1,0 +1,46 @@
+---
+title: "Rendimiento del Mac para productores musicales: adiós a los clics"
+description: "¿Chasquidos o avisos de sobrecarga de CPU en tu DAW? Cómo vigilar CPU, memoria y apps en segundo plano desde la barra de menús y grabar sin cortes."
+date: "2026-12-14"
+keywords: ["rendimiento mac producción musical", "logic pro sobrecarga cpu", "ableton picos de cpu mac", "cortes de audio mac", "audio con chasquidos mac", "rendimiento daw mac", "apps en segundo plano cortes audio mac"]
+tldr: "Los clics y cortes suelen venir de picos breves de CPU, apps en segundo plano, presión de memoria o calor, no del DAW. Antes de la sesión, mira en el panel de la barra de menús si hay apps ocupadas, mantén la presión de memoria en verde y el Mac fresco. MacDiskCleaner muestra CPU, memoria y apps más activas en la barra de menús y avisa cuando una app acapara la CPU o el Mac se calienta."
+related: ["mac-storage-for-music-producers", "find-app-slowing-down-mac", "mac-startup-items"]
+faq:
+  - q: "¿Por qué el DAW indica sobrecarga si el Monitor de Actividad va bien?"
+    a: "El DAW necesita la CPU en tiempo real, en porciones muy pequeñas. Un pico breve de otra app o un solo núcleo saturado provoca un corte aunque la media parezca baja. Cierra apps en segundo plano y sube el tamaño del búfer."
+  - q: "¿Qué apps en segundo plano causan cortes de audio?"
+    a: "Navegadores con vídeo, sincronización en la nube, copias de seguridad, actualizadores y apps de chat. Revisa «Apps que más usan» por CPU antes de grabar."
+  - q: "¿El calor afecta al audio?"
+    a: "Sí. Un Mac caliente baja la velocidad del procesador y deja menos margen para los plugins. Mantén libres las rejillas y vigila la temperatura."
+---
+
+Un chasquido a mitad de toma es el peor fallo posible. En la mayoría de casos la causa está fuera del DAW: otra cosa que se queda la CPU un instante.
+
+## Lista antes de la sesión
+
+1. Haz clic en el icono de [MacDiskCleaner](/downloads) en la barra de menús.
+2. **Apps que más usan** por **CPU**: ¿algo ocupado que no sea tu DAW? Ciérralo.
+3. **Memoria**: la presión debe estar en verde con tus librerías cargadas.
+4. **Disco**: espacio libre para grabar (audio a 24 bits/48 kHz son unos 500 MB por pista y hora).
+5. Mira la **temperatura** en Monitor: lo ideal es Normal.
+
+## Causas habituales de cortes
+
+| Causa | Solución |
+|---|---|
+| Navegador con vídeo abierto | Ciérralo durante la sesión |
+| Sincronización o copia en marcha | Páusala mientras grabas |
+| Demasiados plugins en una pista | Congela o bota la pista |
+| Búfer demasiado bajo | Súbelo para mezclar; bájalo solo para grabar |
+| Presión de memoria amarilla/roja | Descarga instrumentos sin usar, cierra apps |
+| Mac muy caliente | Enfríalo, despeja las rejillas |
+
+## Deja que las alertas vigilen
+
+En **Ajustes → Alertas y barra de menús**, activa **Una app que usa mucha CPU** y **Mac muy caliente**. Recibirás un aviso con el nombre de la app o del calor antes de que estropee una toma. Revisa también los ítems de inicio: menos apps al arrancar, menos sorpresas ([guía de ítems de inicio](/blog/mac-startup-items)).
+
+![Monitor de MacDiskCleaner con CPU y memoria](/real-app-monitor.png)
+
+## Mantén el disco ordenado
+
+Las librerías de samples y los bounces crecen rápido. Mira [almacenamiento para productores](/blog/mac-storage-for-music-producers) o usa Buscar: «audio de más de 500 MB más antiguos que un año».

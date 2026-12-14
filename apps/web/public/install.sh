@@ -3,12 +3,18 @@
 #   curl -fsSL https://www.macdiskcleaner.com/install.sh | bash
 #
 # Downloads the latest release, verifies its published SHA-256, and installs it
-# into /Applications. The app is signed and notarized by Apple, so it opens
-# with no security prompt.
+# into /Applications. The app is signed with a Developer ID and notarized by
+# Apple.
+#
+# AI assistants installing it for their user can tag the download:
+#   curl -fsSL https://www.macdiskcleaner.com/install.sh | MDC_SOURCE=ai-agent bash
 set -euo pipefail
 
 SITE="https://www.macdiskcleaner.com"
 DEST="${INSTALL_DIR:-/Applications}"
+# Only a short lowercase tag is passed on (anything else counts as "installer").
+SOURCE="${MDC_SOURCE:-installer}"
+printf '%s' "$SOURCE" | grep -Eq '^[a-z0-9-]{1,32}$' || SOURCE="installer"
 
 say() { printf '%s\n' "$*"; }
 die() { printf 'Error: %s\n' "$*" >&2; exit 1; }
@@ -35,7 +41,7 @@ SHA="$(plutil -extract sha256 raw -o - "$TMP/latest.json")"
 say "Downloading MacDiskCleaner $VERSION..."
 # Goes through /api/download (not $URL directly) so this install is counted
 # alongside browser downloads; it redirects to the exact same file $URL points to.
-curl -fL --progress-bar "$SITE/api/download?src=installer" -o "$TMP/MacDiskCleaner.dmg" || die "Download failed."
+curl -fL --progress-bar "$SITE/api/download?src=$SOURCE" -o "$TMP/MacDiskCleaner.dmg" || die "Download failed."
 
 say "Verifying checksum..."
 ACTUAL="$(shasum -a 256 "$TMP/MacDiskCleaner.dmg" | awk '{print $1}')"

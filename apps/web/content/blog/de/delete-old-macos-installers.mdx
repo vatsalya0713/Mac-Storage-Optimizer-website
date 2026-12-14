@@ -1,0 +1,45 @@
+---
+title: "Alte macOS-Installer und Update-Dateien sicher löschen"
+description: "Finde und lösche alte „macOS installieren“-Apps, Update-Reste sowie Xcode- und App-Installer, die je 12–15 GB belegen – und was du nicht löschen solltest."
+date: "2026-12-14"
+keywords: ["macos installer löschen", "macos installieren app löschen", "alte macos update dateien entfernen", "macos installer belegt speicher", "macos sonoma installieren löschen", "macos update dateien speicherort", "kann ich macos installieren löschen"]
+tldr: "Eine vollständige „macOS … installieren“-App in Programme belegt 12–15 GB und kann nach dem Update weg – du kannst sie jederzeit neu laden. Vergessene Installer liegen oft in Programme oder Downloads. Lösche nichts von Hand in /System oder /Library/Updates, solange ein Update aussteht; lass das Softwareupdate fertig werden oder starte vorher neu."
+related: ["not-enough-space-to-update-macos", "how-to-clear-system-data-mac", "clean-up-downloads-folder-mac"]
+faq:
+  - q: "Darf ich „macOS Sequoia installieren“ (oder Sonoma) aus Programme löschen?"
+    a: "Ja, nach dem Upgrade. Die App wird nur zum Installieren dieser Version gebraucht und lässt sich bei Apple erneut laden."
+  - q: "Wo speichert macOS Update-Dateien?"
+    a: "Geladene Updates werden an geschützten Systemorten vorbereitet und nach der Installation entfernt. Hängt ein Update, hilft meist ein Neustart oder das Installieren."
+  - q: "Sollte ich einen Installer für einen bootfähigen USB-Stick behalten?"
+    a: "Nur wenn du einen bootfähigen Installer erstellen willst. Sonst löschen und bei Bedarf neu laden."
+---
+
+macOS-Installer gehören zu den größten Einzeldateien auf einem Mac – und werden nach dem Upgrade oft vergessen.
+
+## 1. Programme prüfen
+
+Öffne **Programme** und suche nach Apps wie **macOS Monterey installieren**, **macOS Ventura installieren**, **macOS Sonoma installieren**, **macOS Sequoia installieren** usw. Jede belegt 12–15 GB. Hast du schon aktualisiert, zieh sie in den Papierkorb.
+
+## 2. Downloads prüfen
+
+In **Downloads** liegen oft alte `InstallAssistant.pkg`-Dateien, `.dmg`-Installer und Xcode-`.xip`-Archive (über 10 GB). Lösche, was du nicht mehr brauchst – siehe [Downloads aufräumen](/blog/clean-up-downloads-folder-mac).
+
+## 3. Xcode und große App-Installer
+
+Xcode-`.xip`-Dateien, Adobe-Installer und Installer von Spiele-Launchern können nach der Installation weg.
+
+## 4. System-Update-Dateien in Ruhe lassen
+
+Suche nicht in `/System`, `/Library/Updates` oder versteckten Ordnern. macOS verwaltet dort vorbereitete Updates. Belegt ein hängendes Update Platz:
+
+1. Mac neu starten.
+2. **Softwareupdate** öffnen und installieren oder fertig laufen lassen.
+3. Kommt der Platz nicht zurück, lies [Systemdaten nach macOS-Update riesig](/blog/system-data-huge-after-macos-update).
+
+## 5. Papierkorb leeren
+
+Installer im Papierkorb belegen weiter Platz. Leere ihn.
+
+## In einem Scan finden
+
+Die Bereiche **Große Dateien** und **Downloads** in [MacDiskCleaner](/downloads) zeigen alte Installer mit Größe und Alter, und **Bereinigen** kümmert sich um übrig gebliebene Caches und Protokolle. Alles landet zuerst im Papierkorb. Ab macOS 12 Monterey.

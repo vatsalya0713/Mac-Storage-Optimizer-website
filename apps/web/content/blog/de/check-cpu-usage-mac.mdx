@@ -1,0 +1,48 @@
+---
+title: "CPU-Auslastung auf dem Mac prüfen (und finden, was bremst)"
+description: "Drei Wege, die CPU-Auslastung am Mac zu sehen: Aktivitätsanzeige, Dock-Symbol und Menüleisten-Monitor. Was normal ist und was bei hoher CPU-Last hilft."
+date: "2026-12-14"
+keywords: ["cpu auslastung mac prüfen", "mac cpu auslastung", "cpu auslastung anzeigen mac", "mac hohe cpu auslastung", "cpu monitor menüleiste mac", "aktivitätsanzeige cpu", "was belegt meine cpu mac"]
+tldr: "Öffne die Aktivitätsanzeige und klicke auf CPU, um % CPU je App zu sehen; 100 % entspricht einem ganzen Kern. Für eine dauerhafte Anzeige zeige die CPU im Dock (Aktivitätsanzeige → Darstellung → Symbol im Dock → CPU-Auslastung anzeigen) oder mit einer Monitor-App in der Menüleiste. Hohe CPU über Minuten ohne schwere Aufgabe bedeutet meist eine hängende App oder einen Tab."
+related: ["mac-memory-pressure-explained", "macbook-fan-loud", "mac-menu-bar-system-monitor"]
+faq:
+  - q: "Was ist eine normale CPU-Auslastung beim Mac?"
+    a: "Im Leerlauf liegt die Gesamtauslastung meist unter 10–15 %. Kurze Spitzen beim Öffnen von Apps sind normal, lange Phasen nahe 100 % pro App nicht."
+  - q: "Warum zeigt eine App mehr als 100 % CPU?"
+    a: "Die Aktivitätsanzeige zählt pro Kern. Eine App bei 250 % nutzt zweieinhalb Kerne. Bei einem Mac mit 8 Kernen liegt das Maximum bei 800 %."
+  - q: "Kann ich die CPU-Auslastung in der Menüleiste sehen?"
+    a: "Mit macOS allein nicht. Die Aktivitätsanzeige kann sie im Dock zeigen. Monitor-Apps wie MacDiskCleaner zeigen sie neben der Uhr."
+---
+
+## 1. Aktivitätsanzeige
+
+Öffne die **Aktivitätsanzeige** (Programme → Dienstprogramme oder Spotlight). Im Tab **CPU**:
+
+- **% CPU** je App. 100 % = ein ganzer Kern.
+- **System / Benutzer / Inaktiv** unten zeigen die Summe.
+- Grafik **CPU-Last**: kurze Spitzen sind normal, eine flache hohe Linie nicht.
+
+Sortiere nach % CPU, um zu sehen, was gerade arbeitet. Um eine hängende App zu stoppen, wähle sie aus und klicke auf **✕**.
+
+## 2. Im Dock
+
+Wähle in der Aktivitätsanzeige **Darstellung → Symbol im Dock → CPU-Auslastung anzeigen**. Das Dock-Symbol wird zur Live-CPU-Anzeige, solange die Aktivitätsanzeige offen ist.
+
+## 3. In der Menüleiste
+
+Ein Menüleisten-Monitor zeigt die CPU ständig, ohne offenes Fenster. In [MacDiskCleaner](/downloads) wählst du **Einstellungen → Hinweise & Menüleiste → Neben dem Symbol → CPU**. Ein Klick aufs Symbol zeigt CPU, Arbeitsspeicher, Festplatte, Netzwerk, Batterie und die Apps mit der meisten CPU-Last.
+
+![MacDiskCleaner-Monitor mit CPU- und Speicherdiagrammen](/real-app-monitor.png)
+
+## Was hohe CPU-Last bedeutet
+
+| Was du siehst | Wahrscheinliche Ursache | Was tun |
+|---|---|---|
+| Eine App minutenlang bei 100 %+ | Hängende App, schwerer Tab, Sync | Beenden oder neu starten |
+| `kernel_task` hoch | Mac ist heiß | Abkühlen: [kernel_task-Ratgeber](/blog/kernel-task-high-cpu-mac) |
+| `mds_stores` hoch | Spotlight indiziert | Warten, meist nach Updates |
+| `WindowServer` hoch | Viele Displays oder Animationen | Fenster schließen, Bewegung reduzieren |
+
+## Lieber eine Mitteilung bekommen
+
+MacDiskCleaner kann dich benachrichtigen, wenn eine App fünf Minuten am Stück einen Prozessorkern belegt – mit Namen der App. Aktiviere **Bei der Anmeldung in der Menüleiste öffnen**, damit es nach einem Neustart weiter aufpasst. Läuft ab macOS 12 Monterey.

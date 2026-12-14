@@ -1,0 +1,50 @@
+---
+title: "Was leert den Akku meines MacBook? Die schuldige App finden"
+description: "MacBook-Akku leert sich schnell? Sieh, welche Apps viel Energie brauchen, finde CPU-Fresser über die Menüleiste und behebe die üblichen Ursachen."
+date: "2026-12-14"
+keywords: ["was leert meinen macbook akku", "macbook akku schnell leer", "app verbraucht akku mac", "akkuverbrauch mac prüfen", "macbook akku tipps", "energiebedarf mac", "batterie menüleiste mac"]
+tldr: "Klicke auf das Batteriesymbol in der Menüleiste, um Apps mit „hohem Energieverbrauch“ zu sehen, oder öffne den Tab Energie der Aktivitätsanzeige. Schneller Akkuverbrauch kommt fast immer von einer App, die die CPU beschäftigt – ein Tab, eine Synchronisierung oder ein hängender Prozess. Ein Menüleisten-Monitor wie MacDiskCleaner zeigt Ladung und aktivste Apps zusammen und warnt, wenn eine App die CPU belegt."
+related: ["check-battery-health-mac", "find-app-slowing-down-mac", "macbook-fan-loud"]
+faq:
+  - q: "Wie sehe ich, welche App den Akku leert?"
+    a: "Klicke auf das Batteriesymbol in der Menüleiste: macOS listet Apps mit hohem Energieverbrauch. Der Tab Energie der Aktivitätsanzeige zeigt den Energiebedarf je App."
+  - q: "Warum leert sich der Akku im Ruhezustand?"
+    a: "Meist Power Nap, Bluetooth-Geräte oder eine App, die den Ruhezustand verhindert. Prüfe Systemeinstellungen → Batterie → Optionen und die Spalte „Verhindert Ruhezustand“ im Tab Energie."
+  - q: "Leert hohe CPU-Last den Akku?"
+    a: "Ja. Eine einzige App, die einen Kern belegt, kann die Laufzeit stark verkürzen und den Mac erwärmen. Sie zu beenden ist der schnellste Weg."
+---
+
+Fällt dein MacBook bei leichter Arbeit in zwei Stunden von 100 % auf 40 %, arbeitet etwas viel mehr als nötig. Meist ist es eine App.
+
+## 1. Frag macOS
+
+Klicke auf das **Batteriesymbol** in der Menüleiste. Unter **Hoher Energieverbrauch** listet macOS die Verursacher. Mehr Details: **Aktivitätsanzeige → Energie**, nach **Energiebedarf** sortieren.
+
+## 2. Suche den CPU-Fresser
+
+Hoher Energieverbrauch ist fast immer hohe CPU-Last. Klicke in [MacDiskCleaner](/downloads) auf das Menüleisten-Symbol:
+
+- **Batterie** – Ladung und ob geladen wird.
+- **CPU** – aktuelle Gesamtlast.
+- **Aktivste Apps** auf **CPU** – die drei aktivsten Apps.
+
+Die Ladung neben der Uhr? Wähle **Batterie** unter **Einstellungen → Hinweise & Menüleiste → Neben dem Symbol**. Der **Monitor** zeigt außerdem **Zustand**, **Ladezyklen** und **Restzeit**.
+
+## Übliche Ursachen
+
+| Ursache | Lösung |
+|---|---|
+| Browser-Tab mit Video oder viel Werbung | Schließen, Inhaltsblocker nutzen |
+| Videocalls (Zoom, Teams, Meet) | Kamera aus, wenn nicht nötig |
+| Synchronisierung in Endlosschleife | Pausieren und fortsetzen oder App neu starten |
+| Hohe Bildschirmhelligkeit | Senken – einer der größten Verbraucher |
+| Externe Displays oder Geräte | Im Akkubetrieb abstecken |
+| Spotlight indiziert nach Update | Am Netzteil fertig werden lassen |
+
+## Automatisch gewarnt werden
+
+Aktiviere **Eine App mit hoher CPU-Last** unter **Einstellungen → Hinweise & Menüleiste**. MacDiskCleaner meldet sich, wenn eine App den Prozessor fünf Minuten beschäftigt – mit Namen, oft das erste Zeichen für Akkuverbrauch. **Mac sehr warm** warnt, wenn macOS zum Abkühlen drosselt.
+
+## Kurz gesagt
+
+Batteriesymbol → Hoher Energieverbrauch. Dann „Aktivste Apps“ nach CPU prüfen. Den Fresser beenden und die Hinweise den nächsten finden lassen.

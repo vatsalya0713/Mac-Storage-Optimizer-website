@@ -1,0 +1,47 @@
+---
+title: "La pression mémoire sur Mac expliquée : vert, jaune et rouge"
+description: "Ce que signifie la Pression mémoire du Moniteur d’activité, pourquoi la « mémoire utilisée » compte peu et que faire quand elle passe au jaune ou au rouge."
+date: "2026-12-14"
+keywords: ["pression mémoire mac", "pression mémoire jaune mac", "pression mémoire rouge", "moniteur d’activité mémoire expliqué", "mémoire virtuelle utilisée mac", "8 go de ram suffisant mac", "mémoire pleine mac"]
+tldr: "La pression mémoire montre l’effort de macOS pour tout faire tenir en RAM. Vert, c’est bon, même si la « mémoire utilisée » est proche du total. Jaune signifie qu’il compresse la mémoire ; rouge, qu’il utilise le disque et ralentit. Quittez les apps et onglets lourds, regardez ce qui consomme le plus, gardez de l’espace disque libre et redémarrez si la pression reste élevée."
+related: ["how-to-free-up-memory-on-mac", "run-out-of-application-memory-mac", "check-cpu-usage-mac"]
+faq:
+  - q: "Est-ce grave que mon Mac utilise presque toute la RAM ?"
+    a: "Non. macOS utilise volontairement la RAM libre comme cache. Ce qui compte, c’est la pression mémoire : en vert, tout va bien."
+  - q: "Qu’est-ce que la mémoire virtuelle utilisée ?"
+    a: "C’est de la mémoire que macOS a déplacée sur le disque. Un peu, c’est normal. Plusieurs Go avec une pression jaune ou rouge signifient que le Mac a besoin de plus de mémoire qu’il n’en a."
+  - q: "Les apps « nettoyeurs de RAM » servent-elles à quelque chose ?"
+    a: "Pas vraiment. Forcer macOS à vider ses caches rend souvent les apps plus lentes quand elles en ont de nouveau besoin. Ce qui aide, c’est de quitter l’app qui consomme la mémoire."
+---
+
+Ouvrez **Moniteur d’activité → Mémoire** : en bas, un petit graphique s’appelle **Pression mémoire**. C’est l’indicateur le plus utile pour savoir si votre Mac a assez de RAM.
+
+## Les trois couleurs
+
+- **Vert** — macOS a assez de mémoire. Même si la « Mémoire utilisée » frôle le total, c’est normal : la RAM inutilisée est gaspillée, alors macOS la remplit de caches.
+- **Jaune** — macOS compresse la mémoire pour tout faire tenir. Tout fonctionne, mais avec plus d’effort.
+- **Rouge** — macOS déplace de la mémoire sur le disque. Les apps se figent, le curseur en rotation apparaît et le disque s’use davantage.
+
+## Les autres valeurs
+
+- **Mémoire utilisée** : mémoire des apps + résidente + compressée.
+- **Fichiers en cache** : mémoire qui accélère les fichiers ; libérée quand les apps en ont besoin.
+- **Mémoire virtuelle utilisée** : mémoire écrite sur le disque. Un peu, c’est normal.
+
+## Que faire en jaune ou en rouge
+
+1. **Triez par Mémoire** dans le Moniteur d’activité et quittez les plus grosses apps inutilisées.
+2. **Fermez des onglets.** Chaque onglet est un processus.
+3. **Gardez de l’espace disque libre.** La mémoire virtuelle a besoin de place ; un disque plein aggrave fortement la pression rouge. Voir [disque de démarrage presque plein](/blog/startup-disk-almost-full-mac).
+4. **Redémarrez** si la pression reste élevée après avoir quitté des apps.
+5. **Repérez les fuites** : une app dont la mémoire grossit pendant des heures a probablement un bug — mettez-la à jour ou relancez-la.
+
+Si vous voyez « Votre système n’a plus de mémoire d’application », lisez [le Mac n’a plus de mémoire d’application](/blog/run-out-of-application-memory-mac).
+
+## 8 Go suffisent-ils ?
+
+Pour le web, les e-mails, les documents et la retouche photo légère, 8 Go sur Apple silicon conviennent. Pour beaucoup d’onglets, des machines virtuelles, de gros projets Xcode, la vidéo 4K ou des modèles d’IA locaux, 16 Go ou plus évitent une pression jaune permanente.
+
+## Surveillez-la sans ouvrir le Moniteur d’activité
+
+[MacDiskCleaner](/downloads) peut afficher la mémoire utilisée à côté de son icône dans la barre des menus, liste en un clic les apps qui consomment le plus de mémoire et vous avertit quand macOS signale une pression mémoire critique, en nommant l’app au premier plan. Fonctionne sur macOS 12 Monterey et ultérieur.

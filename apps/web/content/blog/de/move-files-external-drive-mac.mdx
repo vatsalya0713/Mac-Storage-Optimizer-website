@@ -1,0 +1,53 @@
+---
+title: "Dateien am Mac auf ein externes Laufwerk verschieben: Fotos, Musik"
+description: "Internen Speicher freigeben, indem du das Richtige auf eine externe SSD verschiebst: Fotomediathek, Musik, iPhone-Backups, Videoprojekte und Archive – sicher."
+date: "2026-12-14"
+keywords: ["dateien auf externe festplatte verschieben mac", "fotomediathek auf externe festplatte", "iphone backup externe festplatte mac", "externe ssd für mac speicher", "speicher freigeben mac externe festplatte", "musikmediathek externe festplatte mac", "bestes format externe festplatte mac"]
+tldr: "Nutze eine schnelle externe SSD mit APFS. Verschiebe ganze Mediatheken mit der Methode der jeweiligen App: Halte beim Öffnen von Fotos die Wahltaste gedrückt, um eine Mediathek auf dem externen Laufwerk zu wählen, nutze Musik → Einstellungen → Dateien für den Medienordner und verschiebe Videoprojekte und Archive im Finder. iPhone-Backups brauchen einen symbolischen Link. Behalte immer ein zweites Backup."
+related: ["photos-library-too-big-mac", "iphone-backups-location-mac", "is-256gb-enough-macbook"]
+faq:
+  - q: "Welches Format sollte ein externes Laufwerk für den Mac haben?"
+    a: "APFS für SSDs, die nur am Mac genutzt werden. exFAT, wenn du es auch unter Windows brauchst – für Mediatheken wie Fotos ist es aber weniger robust."
+  - q: "Kann die Fotomediathek auf einem externen Laufwerk liegen?"
+    a: "Ja. Kopiere die Mediathek auf das Laufwerk, halte beim Öffnen von Fotos die Wahltaste gedrückt und wähle sie aus. In den Fotos-Einstellungen kannst du sie zur Systemfotomediathek machen."
+  - q: "Ist meine einzige Kopie auf einem externen Laufwerk sicher?"
+    a: "Nein. Externe Laufwerke fallen aus und gehen verloren. Sichere alles Verschobene zusätzlich (Time Machine oder Cloud)."
+---
+
+Ist das interne Laufwerk voll und nicht aufrüstbar, ist eine externe SSD die praktischste Lösung. Der Trick: das Richtige auf die richtige Art verschieben.
+
+## Das Laufwerk wählen
+
+- **SSD statt HDD** für alles, was du oft öffnest.
+- **USB-C / Thunderbolt** für Tempo.
+- In **Festplattendienstprogramm** mit **APFS** formatieren (exFAT nur, wenn du auch Windows brauchst).
+
+## Was verschieben (und wie)
+
+### Fotomediathek
+1. Fotos beenden.
+2. **Fotos-Mediathek** aus `Bilder` auf das externe Laufwerk ziehen.
+3. Beim Öffnen von Fotos **Wahltaste** gedrückt halten und die kopierte Mediathek wählen.
+4. Unter **Fotos → Einstellungen → Allgemein** auf **Als Systemfotomediathek verwenden** klicken, wenn du iCloud-Fotos nutzt.
+5. Nach der Kontrolle die alte Mediathek vom internen Laufwerk löschen.
+
+### Musik und TV-Medien
+**Musik → Einstellungen → Dateien → Speicherort des Medienordners** → Ordner auf dem externen Laufwerk wählen, dann **Ablage → Mediathek → Mediathek organisieren → Dateien zusammenlegen**.
+
+### Videoprojekte
+Final-Cut-Mediatheken und Premiere-/DaVinci-Projekte im Finder verschieben und Medien bei Bedarf neu verknüpfen. Siehe [Speicher für Videoeditoren](/blog/mac-storage-for-video-editors).
+
+### iPhone-Backups
+Der Finder sichert nach `~/Library/Application Support/MobileSync/Backup`. Verschieben geht nur mit symbolischem Link; alternativ alte Backups löschen – siehe [iPhone-Backups auf dem Mac](/blog/iphone-backups-location-mac).
+
+### Archive
+Fertige Projekte, alte Downloads und Disk-Images: einfach im Finder verschieben.
+
+## Was du nicht verschieben solltest
+
+- **Programme** (die meisten Apps erwarten, aus Programme zu starten).
+- **Deine Benutzer-Library** oder Systemordner.
+
+## Finden, was sich lohnt
+
+**Space Lens** in [MacDiskCleaner](/downloads) zeigt die größten Ordner als Karte, und **Alte Dateien** listet große Dateien, die du seit Monaten nicht geöffnet hast – ideale Kandidaten für ein externes Laufwerk. Ab macOS 12 Monterey.

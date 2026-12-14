@@ -1,0 +1,55 @@
+---
+title: "¿Qué app está ralentizando mi Mac? Descúbrelo en 10 segundos"
+description: "El Mac va lento y no sabes por qué. Encuentra la app que usa la CPU, la memoria o el disco ahora mismo, desde la barra de menús o el Monitor de Actividad."
+date: "2026-12-14"
+keywords: ["qué app ralentiza mi mac", "por qué mi mac va lento", "mac lento qué app", "app usando cpu mac", "mac va lento de repente", "encontrar causa mac lento", "mac se traba"]
+tldr: "Abre el Monitor de Actividad y ordena las pestañas CPU y Memoria, o haz clic en un monitor de barra de menús como MacDiskCleaner, que muestra las tres apps que más CPU, memoria o disco usan ahora. Si una app mantiene un núcleo ocupado durante minutos, ciérrala o reiníciala. Si la presión de memoria está en rojo, cierra apps que no uses. MacDiskCleaner también avisa cuando una app acapara la CPU cinco minutos."
+related: ["check-cpu-usage-mac", "see-ram-usage-mac-menu-bar", "speed-up-mac"]
+faq:
+  - q: "¿Cómo veo qué está ralentizando mi Mac?"
+    a: "Comprueba tres cosas: qué app usa más CPU, si la presión de memoria está en amarillo o rojo y si el disco está casi lleno. El Monitor de Actividad muestra las dos primeras; un monitor de barra de menús, las tres con un clic."
+  - q: "¿Es seguro cerrar una app que usa mucha CPU?"
+    a: "Sí, en apps normales; guarda antes tu trabajo. No fuerces la salida de procesos del sistema como WindowServer o kernel_task: se recuperan solos."
+  - q: "¿Por qué va lento el Mac si no tengo nada abierto?"
+    a: "Tareas en segundo plano como la indexación de Spotlight, la sincronización de iCloud, copias de seguridad o un proceso atascado. Busca el proceso más ocupado; suele terminar en menos de una hora."
+---
+
+Un Mac lento casi siempre tiene una de tres causas: **una app que mantiene ocupado el procesador**, **poca memoria libre** o **un disco casi lleno**. Puedes comprobar las tres en segundos.
+
+## La comprobación de 10 segundos desde la barra de menús
+
+Con [MacDiskCleaner](/downloads) en la barra de menús, haz clic en su icono:
+
+1. **CPU**: uso total. Más del 80 % sin nada pesado abierto es una señal.
+2. **Memoria**: mira la presión, no los GB.
+3. **Disco**: espacio libre. Por debajo del 10 % todo va más lento.
+4. **Apps que más usan**: cambia entre **CPU**, **Memoria** y **Disco** para ver las tres más activas.
+
+Con Pro puedes cerrar una app ocupada desde ahí mismo.
+
+## Lo mismo en el Monitor de Actividad
+
+- Pestaña **CPU** → ordena por **% CPU**. 100 % es un núcleo entero.
+- Pestaña **Memoria** → mira el gráfico de **Presión de memoria**.
+- Pestaña **Disco** → ordena por **Bytes escritos** para ver qué app machaca el disco.
+
+## Culpables habituales
+
+| Culpable | Señal típica | Solución |
+|---|---|---|
+| Pestaña con vídeo o anuncios | Proceso del navegador al 100 %+ | Cierra la pestaña |
+| Sincronización atascada (nube, correo) | CPU constante durante una hora | Reinicia la app |
+| Spotlight (`mds_stores`) | CPU alta tras una actualización | Espera a que termine |
+| Demasiadas apps abiertas | Presión de memoria amarilla/roja | Cierra lo que no uses |
+| Disco lleno | Menos del 10 % libre | [Libera espacio](/blog/startup-disk-almost-full-mac) |
+| Calor | `kernel_task` alto, ventiladores | [Enfríalo](/blog/kernel-task-high-cpu-mac) |
+
+## Que el Mac te avise
+
+MacDiskCleaner puede enviarte una notificación cuando **una app usa mucha CPU** cinco minutos seguidos, cuando **queda poca memoria**, cuando el **disco de arranque está casi lleno** o cuando el **Mac se calienta**. Cada alerta nombra la causa y, al hacer clic, abre la pantalla adecuada. Actívalas en **Ajustes → Alertas y barra de menús**.
+
+![Monitor de MacDiskCleaner con las apps que más CPU usan](/real-app-monitor.png)
+
+## En resumen
+
+Haz clic en el icono de la barra de menús, lee CPU, presión de memoria y espacio libre, y mira «Apps que más usan». La causa casi siempre está en esa pantalla.

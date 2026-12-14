@@ -1,0 +1,48 @@
+---
+title: "How to Check CPU Usage on Mac (and Find What's Slowing It)"
+description: "Three ways to check CPU usage on a Mac: Activity Monitor, the Dock icon and a menu bar monitor. What normal CPU usage looks like and what to do about high CPU."
+date: "2026-12-14"
+keywords: ["check cpu usage mac", "mac cpu usage", "how to see cpu usage on mac", "mac high cpu usage", "cpu monitor mac menu bar", "activity monitor cpu", "what is using my cpu mac"]
+tldr: "Open Activity Monitor and click the CPU tab to see each app's % CPU; 100% means one full core. For a constant view, show CPU in the Dock (Activity Monitor → View → Dock Icon → Show CPU Usage) or in the menu bar with a monitor app. High CPU for minutes at a time, with nothing heavy running, usually means a stuck app or tab."
+related: ["mac-memory-pressure-explained", "macbook-fan-loud", "mac-menu-bar-system-monitor"]
+faq:
+  - q: "What is normal CPU usage on a Mac?"
+    a: "At rest, total CPU use is usually under 10–15%. Short spikes when opening apps are normal. Long stretches near 100% per app are not."
+  - q: "Why does an app show more than 100% CPU?"
+    a: "Activity Monitor counts per core. An app at 250% is using two and a half cores. On an 8-core Mac the maximum is 800%."
+  - q: "Can I see CPU usage in the menu bar?"
+    a: "Not with macOS alone. Activity Monitor can show it in the Dock. Menu bar monitors such as MacDiskCleaner show it next to the clock."
+---
+
+## 1. Activity Monitor
+
+Open **Activity Monitor** (Applications → Utilities, or Spotlight). On the **CPU** tab:
+
+- **% CPU** per app. 100% = one full core.
+- **System / User / Idle** at the bottom show the total.
+- **CPU Load** graph: short spikes are fine; a flat high line is not.
+
+Sort by % CPU to see what's busy right now. To stop a stuck app, select it and click **✕**.
+
+## 2. In the Dock
+
+In Activity Monitor choose **View → Dock Icon → Show CPU Usage**. The Dock icon turns into a live CPU bar while Activity Monitor is open.
+
+## 3. In the menu bar
+
+A menu bar monitor shows CPU all the time without keeping a window open. In [MacDiskCleaner](/downloads), go to **Settings → Alerts & Menu Bar → Next to the icon → CPU**. Click the icon to see CPU, memory, disk, network, battery and the top apps by CPU.
+
+![MacDiskCleaner Monitor with CPU and memory charts](/real-app-monitor.png)
+
+## What high CPU means
+
+| What you see | Likely cause | What to do |
+|---|---|---|
+| One app at 100%+ for minutes | Stuck app, heavy tab, sync | Quit or restart it |
+| `kernel_task` high | Mac is hot | Cool it down: [kernel_task guide](/blog/kernel-task-high-cpu-mac) |
+| `mds_stores` high | Spotlight indexing | Wait, usually after updates |
+| `WindowServer` high | Many displays or animations | Close windows, reduce motion |
+
+## Get a notification instead
+
+MacDiskCleaner can notify you when an app keeps a processor core busy for five minutes in a row, with the app's name. Turn on **Open at login in the menu bar** so it keeps watching after a restart. It runs on macOS 12 Monterey and later.

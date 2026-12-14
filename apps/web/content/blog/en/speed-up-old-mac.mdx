@@ -1,0 +1,73 @@
+---
+title: "How to Speed Up an Old Mac: 12 Fixes That Still Work"
+description: "Old MacBook or iMac slow? 12 fixes that still work on 2015–2020 Macs: free up disk space, tame login items, find heavy apps, check heat and update safely."
+date: "2026-12-14"
+keywords: ["speed up old mac", "old macbook slow", "how to make old mac faster", "old imac slow fix", "speed up macbook pro 2015", "old mac running slow", "make old macbook faster"]
+tldr: "An old Mac is usually slow for three reasons: a nearly full disk, too many apps starting at login, and one app keeping the processor busy. Keep at least 15–20% of the disk free, trim login items, quit what you don't use, check for heat, and stay on the newest macOS your Mac supports. MacDiskCleaner runs on macOS 12 Monterey and later and does the space and monitoring part for you."
+related: ["which-macos-can-my-mac-run", "intel-mac-slow-hot-fixes", "macbook-fan-loud"]
+faq:
+  - q: "Why is my old Mac so slow?"
+    a: "Most often the startup disk is almost full, so macOS has no room for swap and caches, or an app is using a lot of CPU or memory in the background. Age itself matters less than people think."
+  - q: "Will an SSD make an old Mac faster?"
+    a: "On Macs that still have a spinning hard drive (many iMacs and Mac minis before 2018 had a Fusion Drive or HDD), an SSD is the single biggest speed upgrade. Macs with built-in SSDs can't be upgraded that way."
+  - q: "Should I reinstall macOS to speed up my Mac?"
+    a: "Usually not. Freeing disk space and fixing login items gives most of the benefit without erasing anything. Reinstall only if the system itself is damaged."
+  - q: "Does MacDiskCleaner work on old Macs?"
+    a: "Yes, on any Mac running macOS 12 Monterey or later, Intel or Apple silicon. That includes many 2015–2017 MacBooks, MacBook Pros, iMacs and Mac minis."
+---
+
+A slow old Mac is rarely "just old". In most cases something specific is holding it back — and you can find it in a few minutes. These fixes are ordered from the biggest win to the smallest.
+
+## 1. Free up disk space first
+
+macOS needs free space to work: it writes swap files when memory runs out, keeps caches, and stages updates. When a disk is more than 85–90% full, everything slows down. Aim to keep **at least 15–20% free** (30–40 GB on a 256 GB Mac).
+
+Start with [what is taking up space](/blog/what-is-taking-up-space-on-mac), then clear caches, old downloads and large files you no longer need. [MacDiskCleaner](/downloads) shows space by category and moves everything to the Trash, so you can put it back.
+
+## 2. Trim login items
+
+Old Macs collect years of helpers that start at login: updaters, cloud sync tools, chat apps. Open **System Settings → General → Login Items** (on Monterey: **System Preferences → Users & Groups → Login Items**) and remove what you don't need. Hidden launch agents in `~/Library/LaunchAgents` are covered in [Mac startup items](/blog/mac-startup-items).
+
+## 3. Find the app that's eating the CPU
+
+One runaway app can make a whole Mac feel slow. Open **Activity Monitor**, click the **% CPU** column, and look at the top. A browser tab, a sync tool or a stuck process is a common culprit. See [how to check CPU usage on Mac](/blog/check-cpu-usage-mac).
+
+## 4. Watch memory pressure
+
+In Activity Monitor's **Memory** tab, the Memory Pressure graph matters more than "memory used". Yellow or red means the Mac is swapping to disk. Quit heavy apps, close tabs, and read [memory pressure explained](/blog/mac-memory-pressure-explained).
+
+## 5. Check for heat
+
+Intel Macs slow down when they get hot (thermal throttling). Clean vents, use the Mac on a hard surface, and check whether one app keeps it hot — see [MacBook fan loud all the time](/blog/macbook-fan-loud).
+
+## 6. Update to the newest macOS your Mac supports
+
+Newer macOS versions fix bugs and security holes. Check [which macOS your Mac can run](/blog/which-macos-can-my-mac-run). Make sure you have enough space first: [not enough space to update macOS](/blog/not-enough-space-to-update-macos).
+
+## 7. Clear browser load
+
+Dozens of tabs and extensions are often the heaviest thing on an old Mac. Remove extensions you don't use and keep tab counts reasonable.
+
+## 8. Reduce visual effects
+
+**System Settings → Accessibility → Display → Reduce motion** and **Reduce transparency** help older graphics chips.
+
+## 9. Restart once in a while
+
+A restart clears swap and stuck processes. Once a week is fine for an old Mac.
+
+## 10. Remove apps you don't use — completely
+
+Dragging to the Trash leaves support files behind. See [uninstall apps completely](/blog/uninstall-apps-completely-mac).
+
+## 11. Upgrade the drive if it's a spinning disk
+
+Many iMacs and Mac minis before 2018 have an HDD or Fusion Drive. Booting from an external SSD, or replacing the drive at a repair shop, makes them feel new.
+
+## 12. Keep it clean automatically
+
+Most old Macs slow down again within months. MacDiskCleaner's Auto-Clean clears caches and logs on a schedule, and its alerts tell you when the disk is almost full or an app keeps the CPU busy.
+
+## Try it on your old Mac
+
+[MacDiskCleaner](/downloads) runs natively on Intel and Apple silicon Macs with **macOS 12 Monterey or later**. Scanning is free, and you can clean up to 2 GB at no cost. The [downloads page](/downloads) checks your macOS version before you download.

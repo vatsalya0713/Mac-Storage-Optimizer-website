@@ -1,0 +1,51 @@
+---
+title: "Borrar la caché de Microsoft Teams, Zoom y Slack en Mac"
+description: "Las apps de chat y reuniones pueden guardar gigas de caché y grabaciones en el Mac. Cómo borrar con seguridad los datos de Teams, Zoom, Slack, Discord y WhatsApp."
+date: "2026-12-14"
+keywords: ["borrar caché teams mac", "caché slack mac", "zoom ocupa espacio mac", "caché discord mac", "whatsapp ocupa espacio mac", "almacenamiento microsoft teams mac", "borrar grabaciones zoom mac"]
+tldr: "Cierra primero la app y luego limpia su carpeta de caché. El nuevo Teams guarda datos en ~/Library/Containers/com.microsoft.teams2; Slack en ~/Library/Application Support/Slack; Discord en ~/Library/Application Support/discord (Cache, Code Cache); las grabaciones de Zoom en ~/Documents/Zoom. Borrar cachés no elimina tus mensajes, que se sincronizan desde el servidor."
+related: ["clear-cache-mac", "is-it-safe-to-delete-library-caches", "mac-storage-for-students"]
+faq:
+  - q: "¿Borrar la caché de Teams elimina mis chats?"
+    a: "No. Los chats y archivos están en la nube de Microsoft. Puede que tengas que volver a iniciar sesión."
+  - q: "¿Dónde guarda Zoom las grabaciones en Mac?"
+    a: "Las grabaciones locales van a ~/Documents/Zoom por defecto. Borra las reuniones que no necesites o usa la grabación en la nube si tu plan la incluye."
+  - q: "¿Es seguro borrar la caché de Slack?"
+    a: "Sí, con Slack cerrado. Slack también tiene Ayuda → Solución de problemas → Borrar caché y reiniciar."
+---
+
+Las apps de reuniones y chat están hechas con tecnología web, y cada una guarda su propia caché tipo navegador. En un año pueden usar varios GB sin que lo notes.
+
+## Antes de empezar
+
+**Cierra la app por completo** (Comando-Q). Borrar una caché con la app abierta puede dañarla.
+
+En el Finder, pulsa **Mayúsculas-Comando-G** para ir a las carpetas de abajo.
+
+## Microsoft Teams
+
+- Nuevo Teams: `~/Library/Containers/com.microsoft.teams2`; limpia las carpetas de caché o restablece Teams desde sus ajustes.
+- Teams clásico (antiguo): `~/Library/Application Support/Microsoft/Teams`.
+
+Tus chats siguen en la nube.
+
+## Slack
+
+**Ayuda → Solución de problemas → Borrar caché y reiniciar** es la forma más segura. Los datos están en `~/Library/Application Support/Slack`.
+
+## Zoom
+
+- **Grabaciones**: `~/Documents/Zoom`, una carpeta por reunión. Suele ser lo más grande.
+- Caché: `~/Library/Application Support/zoom.us` (bórrala con Zoom cerrado).
+
+## Discord
+
+`~/Library/Application Support/discord` → `Cache`, `Code Cache`, `GPUCache`.
+
+## WhatsApp
+
+Los archivos recibidos se guardan dentro del contenedor de WhatsApp. Usa **Ajustes → Almacenamiento** en WhatsApp (si está disponible) o borra los archivos de chats grandes desde la propia app.
+
+## Sin buscar carpetas
+
+La pantalla **Limpieza** de [MacDiskCleaner](/downloads) encuentra las cachés de apps, incluidas las de chat y reuniones, y muestra el tamaño de cada una antes de quitar nada. **Archivos grandes** encuentra grabaciones de reuniones antiguas. Todo va primero a la Papelera, así que puedes recuperarlo. En macOS 12 Monterey y posteriores.

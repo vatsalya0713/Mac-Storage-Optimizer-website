@@ -1,0 +1,60 @@
+---
+title: "Alten Mac unter Big Sur oder Catalina aufräumen (ohne App)"
+description: "Alter Mac mit macOS 11 Big Sur, 10.15 Catalina oder Mojave und kein Platz mehr? Eine sichere Checkliste zum manuellen Aufräumen nur mit Bordmitteln."
+date: "2026-12-14"
+keywords: ["mac big sur aufräumen", "catalina speicher freigeben", "alter mac speicher voll", "mojave speicherplatz freigeben", "macbook air 2014 aufräumen", "mac 10.15 festplatte voll", "big sur speicher verwalten"]
+tldr: "Unter Big Sur, Catalina oder Mojave öffnest du Apple-Menü → Über diesen Mac → Festplatten → Verwalten. Nutze die Empfehlungen, leere dann den Ordner Downloads und den Papierkorb, lösche alte iPhone-Backups, entferne ungenutzte Apps und leere App-Caches in ~/Library/Caches. Danach neu starten. Kann dein Mac auf macOS 12 Monterey aktualisieren, tu es: Du bekommst Sicherheitsupdates und moderne Aufräum-Tools."
+related: ["which-macos-can-my-mac-run", "speed-up-old-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Wo ist die Speicherverwaltung unter Big Sur?"
+    a: "Apple-Menü → Über diesen Mac → Festplatten → Verwalten. Bis Monterey gibt es dieses Fenster; ab Ventura liegt es unter Systemeinstellungen → Allgemein → Speicher."
+  - q: "Darf ich ~/Library/Caches leeren?"
+    a: "Den Inhalt der App-Cache-Ordner ja, Apps bauen ihn neu auf. Beende die Apps vorher und lösche weder den Ordner Caches selbst noch etwas in /System."
+  - q: "Kann ich meinen Big-Sur-Mac auf Monterey aktualisieren?"
+    a: "Viele ja. Prüfe das Baujahr unter Über diesen Mac und dann Systemeinstellungen → Softwareupdate. Die meisten Macs ab 2015 unterstützen Monterey."
+  - q: "Läuft MacDiskCleaner unter Big Sur?"
+    a: "Nein. Es braucht macOS 12 Monterey oder neuer. Unter Big Sur und älter nutze die manuellen Schritte dieser Anleitung."
+---
+
+Alte Macs haben oft kleine Laufwerke mit 128 oder 256 GB und Dateien aus vielen Jahren. Bleibt deiner bei macOS 11 Big Sur, 10.15 Catalina oder 10.14 Mojave, kannst du trotzdem sicher viel Platz schaffen, mit Werkzeugen, die schon an Bord sind.
+
+## 1. Speicherverwaltung nutzen
+
+Öffne **Apple-Menü → Über diesen Mac → Festplatten → Verwalten**. Dort gibt es:
+
+- **In iCloud speichern** für Schreibtisch, Dokumente und Fotos,
+- **Speicher optimieren**, um gesehene Apple-TV-Filme und -Serien zu entfernen,
+- **Papierkorb automatisch leeren** nach 30 Tagen,
+- **Unordnung reduzieren**, um große Dateien und Downloads zu prüfen.
+
+Die Seitenleiste listet außerdem Programme, Dokumente, iOS-Dateien und mehr nach Größe.
+
+## 2. Downloads leeren
+
+Öffne Finder → **Downloads**, wähle **Darstellung → Als Liste** und sortiere nach **Größe**. Alte Installer (`.dmg`, `.pkg`, `.zip`) können weg, sobald die App installiert ist.
+
+## 3. Alte iPhone- und iPad-Backups löschen
+
+Klicke in der Speicherverwaltung auf **iOS-Dateien**. Alte Backups sind oft 5–50 GB groß. Mehr unter [wo iPhone-Backups auf dem Mac liegen](/blog/iphone-backups-location-mac).
+
+## 4. Ungenutzte Apps entfernen
+
+Sortiere **Programme** nach Größe. Entferne große, ungenutzte Apps und ihre Reste in `~/Library/Application Support`. Siehe [Apps vollständig deinstallieren](/blog/uninstall-apps-completely-mac).
+
+## 5. Caches vorsichtig leeren
+
+Drücke im Finder **Umschalt-Befehl-G** und gehe zu `~/Library/Caches`. Beende deine Apps und lösche den *Inhalt* der Ordner von Apps, die du kennst (Browser, Spotify, Slack). Fasse `/System` oder `/Library` nicht an, wenn du nicht weißt, was eine Datei ist. Hintergrund: [darf man Library-Caches löschen?](/blog/is-it-safe-to-delete-library-caches)
+
+## 6. Papierkorb leeren und neu starten
+
+Dateien im Papierkorb belegen weiter Platz. Leere ihn und starte neu, damit macOS temporäre Dateien und löschbaren Speicher freigibt.
+
+## 7. Große Dateien finden
+
+Drücke im Finder **Befehl-F**, wähle **Art → Andere → Dateigröße** und suche nach Dateien über 1 GB. Alte Videos, Disk-Images und virtuelle Maschinen sind die üblichen Verdächtigen.
+
+## Lohnt sich Monterey?
+
+Wenn dein Mac es unterstützt, ja. **macOS 12 Monterey** bekommt mehr Sicherheitsupdates als Big Sur und führt moderne Apps aus. Prüfe, [welches macOS dein Mac kann](/blog/which-macos-can-my-mac-run), und schaffe vorher mit den Schritten oben Platz.
+
+Ab Monterey erledigt [MacDiskCleaner](/downloads) all das in einem Scan – Caches, große und alte Dateien, Duplikate und Reste – und legt alles in den Papierkorb, damit nichts versehentlich verloren geht.

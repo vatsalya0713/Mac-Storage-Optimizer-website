@@ -1,0 +1,55 @@
+---
+title: "Which App Is Slowing Down My Mac? Find It in 10 Seconds"
+description: "Your Mac feels slow and you don't know why. Find the app using the CPU, memory or disk right now — from the menu bar or Activity Monitor — and what to do next."
+date: "2026-12-14"
+keywords: ["which app is slowing down my mac", "what is slowing down my mac", "find app slowing mac", "mac slow which app", "app using cpu mac", "mac lagging find cause", "mac slow suddenly"]
+tldr: "Open Activity Monitor and sort the CPU and Memory tabs, or click a menu bar monitor such as MacDiskCleaner, which lists the three apps using the most CPU, memory or disk right now. If one app keeps a core busy for minutes, quit or restart it. If memory pressure is red, quit apps you don't need. MacDiskCleaner can also notify you when an app hogs the CPU for five minutes."
+related: ["check-cpu-usage-mac", "see-ram-usage-mac-menu-bar", "speed-up-mac"]
+faq:
+  - q: "How do I see what is slowing down my Mac?"
+    a: "Check three things: which app uses the most CPU, whether memory pressure is yellow or red, and whether the disk is almost full. Activity Monitor shows the first two; a menu bar monitor shows all three in one click."
+  - q: "Is it safe to quit an app using a lot of CPU?"
+    a: "Yes for normal apps — save your work first. Don't force quit system processes such as WindowServer or kernel_task; they recover on their own."
+  - q: "Why is my Mac slow even though nothing is open?"
+    a: "Background tasks like Spotlight indexing, iCloud sync, backups or a stuck helper process can keep the CPU busy. Look for the busiest process; it usually finishes within an hour."
+---
+
+A slow Mac almost always has one of three causes: **an app keeping the processor busy**, **too little free memory**, or **an almost full disk**. You can check all three in seconds.
+
+## The 10-second check from the menu bar
+
+With [MacDiskCleaner](/downloads) in the menu bar, click its icon:
+
+1. **CPU** — total use. Above 80% with nothing heavy running is a sign.
+2. **Memory** — look at the pressure, not the GB.
+3. **Disk** — free space. Under 10% free slows everything.
+4. **Top apps** — switch between **CPU**, **Memory** and **Disk** to see the three busiest apps.
+
+With Pro you can quit a busy app right there.
+
+## The same check in Activity Monitor
+
+- **CPU tab** → sort by **% CPU**. 100% means one whole core.
+- **Memory tab** → check the **Memory Pressure** graph.
+- **Disk tab** → sort by **Bytes Written** to spot an app hammering the disk.
+
+## Common culprits
+
+| Culprit | Typical sign | Fix |
+|---|---|---|
+| Browser tab with video or ads | Browser helper at 100%+ CPU | Close the tab |
+| Stuck sync (cloud, mail) | Steady CPU for an hour | Restart the app |
+| Spotlight (`mds_stores`) | High CPU after an update | Wait until it finishes |
+| Too many apps open | Memory pressure yellow/red | Quit what you don't use |
+| Full disk | Under 10% free | [Free up space](/blog/startup-disk-almost-full-mac) |
+| Heat | `kernel_task` high, fans loud | [Cool it down](/blog/kernel-task-high-cpu-mac) |
+
+## Let the Mac tell you
+
+MacDiskCleaner can send a notification when **an app uses a lot of CPU** for five minutes in a row, when **memory runs low**, when the **startup disk is almost full** or when the **Mac runs hot**. Each alert names the cause and opens the right screen when clicked. Turn them on in **Settings → Alerts & Menu Bar**.
+
+![MacDiskCleaner Monitor showing top apps by CPU](/real-app-monitor.png)
+
+## The short version
+
+Click the menu bar icon, read CPU, memory pressure and free space, and look at Top apps. The cause is almost always on that one screen.

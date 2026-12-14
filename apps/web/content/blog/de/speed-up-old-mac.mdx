@@ -1,0 +1,73 @@
+---
+title: "Alten Mac schneller machen: 12 Tipps, die noch funktionieren"
+description: "Alter MacBook oder iMac langsam? 12 Tipps für Macs von 2015–2020: Speicher freigeben, Anmeldeobjekte ausmisten, CPU-Fresser finden und Hitze prüfen."
+date: "2026-12-14"
+keywords: ["alten mac schneller machen", "altes macbook langsam", "alter mac beschleunigen", "alter imac langsam lösung", "macbook pro 2015 schneller machen", "alter mac langsam was tun", "mac leistung verbessern alt"]
+tldr: "Ein alter Mac ist meist aus drei Gründen langsam: Das Startvolume ist fast voll, zu viele Apps starten bei der Anmeldung, und eine App hält den Prozessor beschäftigt. Halte mindestens 15–20 % frei, miste Anmeldeobjekte aus, beende ungenutzte Apps, achte auf Hitze und nutze das neueste macOS, das dein Mac unterstützt. MacDiskCleaner läuft ab macOS 12 Monterey und übernimmt Speicher und Überwachung."
+related: ["which-macos-can-my-mac-run", "intel-mac-slow-hot-fixes", "macbook-fan-loud"]
+faq:
+  - q: "Warum ist mein alter Mac so langsam?"
+    a: "Fast immer ist das Startvolume beinahe voll, sodass macOS keinen Platz für Auslagerung und Caches hat, oder eine App nutzt im Hintergrund viel CPU oder Arbeitsspeicher. Das Alter spielt eine kleinere Rolle, als man denkt."
+  - q: "Macht eine SSD einen alten Mac schneller?"
+    a: "Bei Macs mit Festplatte (viele iMacs und Mac minis vor 2018 hatten HDD oder Fusion Drive) ist eine SSD das größte Upgrade überhaupt. Macs mit fest verbauter SSD lassen sich so nicht aufrüsten."
+  - q: "Sollte ich macOS neu installieren, um den Mac zu beschleunigen?"
+    a: "Meist nicht. Speicher freigeben und Anmeldeobjekte aufräumen bringt fast den ganzen Effekt, ohne etwas zu löschen. Neu installieren nur bei beschädigtem System."
+  - q: "Läuft MacDiskCleaner auf alten Macs?"
+    a: "Ja, auf jedem Mac mit macOS 12 Monterey oder neuer, Intel oder Apple silicon. Dazu gehören viele MacBook-, MacBook-Pro-, iMac- und Mac-mini-Modelle von 2015–2017."
+---
+
+Ein langsamer alter Mac ist selten „einfach alt“. Meist bremst ihn etwas Konkretes, und das findest du in wenigen Minuten. Die Tipps sind nach Wirkung sortiert.
+
+## 1. Zuerst Speicher freigeben
+
+macOS braucht freien Speicher: für Auslagerung bei knappem RAM, für Caches und für Updates. Ist das Volume zu über 85–90 % voll, wird alles langsamer. Ziel: **mindestens 15–20 % frei** (30–40 GB bei 256 GB).
+
+Starte mit [was auf dem Mac Speicher belegt](/blog/what-is-taking-up-space-on-mac) und entferne dann Caches, alte Downloads und große Dateien, die du nicht mehr brauchst. [MacDiskCleaner](/downloads) zeigt den Speicher nach Kategorien und legt alles in den Papierkorb, sodass du es zurückholen kannst.
+
+## 2. Anmeldeobjekte ausmisten
+
+Alte Macs sammeln über Jahre Helfer an, die bei der Anmeldung starten: Updater, Cloud-Sync, Chat-Apps. Öffne **Systemeinstellungen → Allgemein → Anmeldeobjekte** (unter Monterey: **Systemeinstellungen → Benutzer:innen & Gruppen → Anmeldeobjekte**) und entferne, was du nicht brauchst. Versteckte Agenten in `~/Library/LaunchAgents` erklärt [Mac-Startobjekte](/blog/mac-startup-items).
+
+## 3. Die App finden, die die CPU frisst
+
+Eine einzige außer Kontrolle geratene App kann den ganzen Mac lahmlegen. Öffne die **Aktivitätsanzeige**, klicke auf **% CPU** und sieh oben nach. Ein Browser-Tab, ein Sync-Tool oder ein hängender Prozess sind typische Ursachen. Siehe [CPU-Auslastung auf dem Mac prüfen](/blog/check-cpu-usage-mac).
+
+## 4. Speicherdruck beobachten
+
+Im Tab **Speicher** der Aktivitätsanzeige zählt die Grafik „Speicherdruck“ mehr als „Belegter Speicher“. Gelb oder Rot heißt: Der Mac nutzt die SSD als Arbeitsspeicher. Beende schwere Apps und Tabs und lies [Speicherdruck erklärt](/blog/mac-memory-pressure-explained).
+
+## 5. Hitze prüfen
+
+Intel-Macs drosseln sich, wenn sie heiß werden. Halte die Lüftungsschlitze frei, nutze eine feste Unterlage und prüfe, ob eine App den Mac heiß hält: [MacBook-Lüfter dauernd laut](/blog/macbook-fan-loud).
+
+## 6. Auf das neueste unterstützte macOS aktualisieren
+
+Neuere Versionen beheben Fehler und Sicherheitslücken. Prüfe, [welches macOS dein Mac kann](/blog/which-macos-can-my-mac-run), und sorge vorher für Platz: [nicht genug Speicher für das macOS-Update](/blog/not-enough-space-to-update-macos).
+
+## 7. Den Browser entlasten
+
+Dutzende Tabs und Erweiterungen sind auf alten Macs oft die größte Last. Entferne ungenutzte Erweiterungen und halte die Tab-Zahl im Rahmen.
+
+## 8. Effekte reduzieren
+
+**Systemeinstellungen → Bedienungshilfen → Anzeige → Bewegung reduzieren** und **Transparenz reduzieren** helfen älteren Grafikchips.
+
+## 9. Ab und zu neu starten
+
+Ein Neustart leert die Auslagerung und beendet hängende Prozesse. Einmal pro Woche ist auf einem alten Mac sinnvoll.
+
+## 10. Ungenutzte Apps vollständig entfernen
+
+Wer Apps nur in den Papierkorb zieht, lässt Support-Dateien zurück. Siehe [Apps vollständig deinstallieren](/blog/uninstall-apps-completely-mac).
+
+## 11. Festplatte gegen SSD tauschen
+
+Viele iMacs und Mac minis vor 2018 haben HDD oder Fusion Drive. Von einer externen SSD zu starten oder die Platte in einer Werkstatt zu tauschen, wirkt Wunder.
+
+## 12. Automatisch sauber halten
+
+Die meisten alten Macs werden nach ein paar Monaten wieder langsam. Die automatische Bereinigung von MacDiskCleaner entfernt Caches und Protokolle nach Plan, und Hinweise melden sich, wenn das Volume fast voll ist oder eine App die CPU belegt.
+
+## Auf deinem alten Mac ausprobieren
+
+[MacDiskCleaner](/downloads) läuft nativ auf Intel- und Apple-silicon-Macs mit **macOS 12 Monterey oder neuer**. Scannen ist kostenlos, und bis zu 2 GB kannst du gratis bereinigen. Die [Download-Seite](/downloads) prüft vorher deine macOS-Version.

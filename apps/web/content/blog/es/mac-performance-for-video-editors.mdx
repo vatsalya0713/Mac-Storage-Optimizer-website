@@ -1,0 +1,46 @@
+---
+title: "Rendimiento del Mac para editar vídeo: CPU, calor y disco"
+description: "¿Exportaciones lentas, timeline a tirones, Mac muy caliente? Cómo vigilar CPU, memoria, velocidad de disco, calor y espacio libre desde la barra de menús al editar."
+date: "2026-12-14"
+keywords: ["rendimiento mac edición de vídeo", "final cut lento mac", "premiere pro lento mac", "mac se calienta al exportar", "ver cpu al renderizar mac", "ram para editar vídeo mac", "velocidad de disco edición mac"]
+tldr: "Editar vídeo exige todo al Mac: CPU o GPU al exportar, memoria en timelines largos, velocidad de disco para el material y calor en renders largos. Deja la CPU o el espacio libre en la barra de menús, mira la presión de memoria si el timeline da tirones y activa las alertas de calor y poco espacio para que una exportación no falle al 90 %."
+related: ["mac-storage-for-video-editors", "macbook-fan-loud", "move-files-external-drive-mac"]
+faq:
+  - q: "¿Por qué el Mac se vuelve más lento en exportaciones largas?"
+    a: "Por el calor. Cuando el Mac se calienta, macOS baja la velocidad del procesador para enfriarlo. El Monitor de MacDiskCleaner muestra la temperatura y puede avisarte cuando el Mac se calienta."
+  - q: "¿Cuánto espacio libre necesita la edición de vídeo?"
+    a: "Deja al menos un 15–20 % del disco libre. Archivos de render, cachés y exportaciones pueden ocupar decenas de GB, y un disco lleno puede hacer fallar la exportación."
+  - q: "¿Conviene editar desde un disco externo?"
+    a: "Sí, desde un SSD rápido (USB-C/Thunderbolt). Guarda ahí la biblioteca o el proyecto y deja el disco de arranque libre para las cachés."
+---
+
+Editar vídeo es lo más pesado que hace un Mac a diario. Saber qué te limita —procesador, memoria, disco o calor— ahorra horas de espera.
+
+## Lee las señales
+
+| Síntoma | Límite probable | Qué mirar |
+|---|---|---|
+| Exportación más lenta de lo normal | Calor | Temperatura: templado/caliente |
+| El timeline da tirones | Memoria o disco | Presión de memoria, lectura de disco |
+| Ruleta al desplazarte | Disco | Espacio libre, velocidad del externo |
+| La exportación falla al final | Disco lleno | Espacio libre |
+| Ventiladores a tope durante horas | Calor + CPU | Apps que más usan por CPU |
+
+## En la barra de menús
+
+Con [MacDiskCleaner](/downloads), elige **Espacio libre** o **CPU** en **Ajustes → Alertas y barra de menús → Junto al icono**. Haz clic en el icono durante una exportación para ver CPU, memoria, actividad de disco y las apps más activas: útil para pillar un navegador o una sincronización que compite con tu editor.
+
+La pantalla **Monitor** añade la velocidad de **lectura/escritura** del disco, presión de memoria, swap y la **temperatura**.
+
+![Monitor de MacDiskCleaner con gráficos de disco y CPU](/real-app-monitor.png)
+
+## Alertas que conviene activar
+
+- **Disco de arranque casi lleno**: antes de que falle una exportación.
+- **El disco se llena rápido** (Pro): detecta un render o una caché que escribe GB en minutos.
+- **Mac muy caliente**: cuando macOS empieza a frenar para enfriarse.
+- **Una app que usa mucha CPU**: una app atascada que roba potencia a tu exportación.
+
+## Libera espacio tras cada proyecto
+
+Los renders y cachés se acumulan. Mira [almacenamiento para editores de vídeo](/blog/mac-storage-for-video-editors) y usa **Archivos grandes** o **Buscar** («vídeos de más de 1 GB más antiguos que 6 meses») para encontrar material antiguo que archivar.

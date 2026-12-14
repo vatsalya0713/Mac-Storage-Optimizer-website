@@ -1,0 +1,58 @@
+---
+title: "Stockage Mac pour photographes : aperçus Lightroom et fichiers RAW"
+description: "Guide pour photographes : aperçus et caches Lightroom, RAW en double, photothèques et exports. Ce qui peut être supprimé sans risque et comment gagner de la place."
+date: "2026-12-14"
+keywords: ["lightroom prend de la place mac", "supprimer aperçus lightroom", "photographe mac stockage plein", "fichiers raw prennent de la place mac", "cache camera raw mac", "photos raw en double mac", "taille catalogue lightroom"]
+tldr: "En photo, l’espace part dans les originaux RAW, les aperçus Lightroom (Previews.lrdata), les aperçus dynamiques, le cache Camera Raw, les JPEG exportés et les doublons d’imports répétés. Gardez les originaux sur un SSD externe, supprimez les aperçus 1:1 des anciens dossiers, limitez le cache Camera Raw, effacez les anciens exports et cherchez les RAW en double. Ne supprimez jamais le catalogue .lrcat."
+related: ["photos-library-too-big-mac", "duplicate-photos-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Peut-on supprimer Previews.lrdata de Lightroom ?"
+    a: "Oui, Lightroom Classic fermé. Lightroom recrée les aperçus pendant la navigation. Ne supprimez pas le catalogue .lrcat : il contient toutes vos retouches."
+  - q: "Quelle taille pour le cache Camera Raw ?"
+    a: "Quelques Go par défaut. Vous pouvez fixer sa taille et le purger dans Lightroom Classic → Réglages → Performances."
+  - q: "Où garder les originaux RAW ?"
+    a: "Sur un SSD externe rapide, avec une seconde sauvegarde. Ne gardez sur le disque interne que les projets en cours."
+---
+
+Un appareil de 24–60 mégapixels produit 25–80 Mo par RAW. Un mariage ou un voyage représente vite 50–150 Go avant le moindre export. Voici où part l’espace d’un photographe sur Mac, et ce que vous pouvez récupérer sans risque.
+
+## Où part l’espace
+
+| Élément | Emplacement habituel | Supprimable ? |
+|---|---|---|
+| Originaux RAW | Vos dossiers photo | À déplacer, pas à supprimer |
+| Aperçus Lightroom Classic | À côté du catalogue : `… Previews.lrdata` | Oui, recréés au besoin |
+| Aperçus dynamiques | `… Smart Previews.lrdata` | Oui, si vous ne retouchez pas hors ligne |
+| Cache Camera Raw | `~/Library/Caches/Adobe Camera Raw 2` | Oui, à purger dans les réglages |
+| Copies locales de Lightroom (cloud) | `~/Pictures/Lightroom Library.lrlibrary` | Seulement via les réglages de Lightroom |
+| JPEG exportés | Dossiers d’export | Oui, une fois livrés |
+| Imports en double | Partout | Oui, gardez une copie |
+
+## 1. Réduisez les aperçus de Lightroom Classic
+
+Les aperçus 1:1 sont énormes. Utilisez **Bibliothèque → Aperçus → Supprimer les aperçus 1:1** sur les anciens dossiers, et dans **Paramètres du catalogue → Gestion des fichiers**, réglez la suppression automatique *après une semaine*. Lightroom fermé, vous pouvez aussi supprimer tout le dossier `Previews.lrdata` ; il sera recréé.
+
+## 2. Limitez le cache Camera Raw
+
+**Lightroom Classic → Réglages → Performances → Cache Camera Raw** : fixez une taille raisonnable (par exemple 10–20 Go) et cliquez sur **Purger le cache** quand il faut de la place.
+
+## 3. Déplacez les originaux sur un SSD externe
+
+Dans Lightroom Classic, déplacez les dossiers depuis le panneau **Dossiers** (glissez-les vers le disque externe) pour que le catalogue les suive. Déplacés dans le Finder, les liens sont rompus.
+
+## 4. Trouvez les RAW en double
+
+Importer deux fois la même carte ou copier des dossiers « au cas où » crée des doublons exacts. Un outil qui compare le contenu (et pas seulement le nom) les trouve sans risque — voir [photos en double sur Mac](/blog/duplicate-photos-mac).
+
+## 5. Supprimez les anciens exports
+
+Les exports sont des copies. Une fois livrés et sauvegardés, ils peuvent partir. Triez votre dossier d’exports par date.
+
+## Comment MacDiskCleaner aide
+
+- **Gros fichiers** et **Space Lens** montrent quelles séances et quels caches prennent le plus de place.
+- **Doublons** trouve les RAW et JPEG identiques par leur contenu.
+- **Anciens fichiers** liste les exports que vous n’avez pas ouverts depuis des mois.
+- **Nettoyage** inclut les caches d’apps comme celui de Camera Raw.
+
+Tout passe d’abord par la Corbeille. [Téléchargez MacDiskCleaner](/downloads) — analyse gratuite, sur macOS 12 Monterey et ultérieur.

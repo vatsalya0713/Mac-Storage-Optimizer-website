@@ -1,0 +1,45 @@
+---
+title: "Delete Old macOS Installers and Update Files Safely"
+description: "Find and delete old 'Install macOS' apps, leftover update files and Xcode or app installers that waste 12–15 GB each on your Mac — and what not to delete."
+date: "2026-12-14"
+keywords: ["delete macos installer", "install macos app delete", "remove old macos update files", "macos installer taking space", "delete install macos sonoma", "macos update files location", "can i delete install macos"]
+tldr: "A full 'Install macOS …' app in Applications takes 12–15 GB and is safe to delete after the update — you can download it again. Leftover installers often sit in Applications or Downloads. Don't delete files in /System or /Library/Updates by hand while an update is pending; let Software Update finish or restart first."
+related: ["not-enough-space-to-update-macos", "how-to-clear-system-data-mac", "clean-up-downloads-folder-mac"]
+faq:
+  - q: "Can I delete Install macOS Sequoia (or Sonoma) from Applications?"
+    a: "Yes, after the upgrade is done. It's only needed to install that version, and you can download it again from Apple."
+  - q: "Where does macOS keep update files?"
+    a: "Downloaded updates are staged in protected system locations and removed after installation. If an update is stuck, restarting or installing it usually clears them."
+  - q: "Should I keep an installer for a USB boot drive?"
+    a: "Only if you plan to make a bootable installer. Otherwise, delete it and download again when needed."
+---
+
+macOS installers are among the biggest single files on a Mac — and they're often forgotten after the upgrade.
+
+## 1. Check Applications
+
+Open **Applications** and look for apps named **Install macOS Monterey**, **Install macOS Ventura**, **Install macOS Sonoma**, **Install macOS Sequoia** and so on. Each is 12–15 GB. If you've already upgraded, drag it to the Trash.
+
+## 2. Check Downloads
+
+Old `InstallAssistant.pkg` files, `.dmg` installers and Xcode `.xip` archives (10+ GB) often sit in **Downloads**. Delete the ones you've finished with — see [Downloads cleanup](/blog/clean-up-downloads-folder-mac).
+
+## 3. Xcode and big app installers
+
+Xcode `.xip` files, Adobe installers and game launchers' installers can be removed after installation.
+
+## 4. Leave system update files alone
+
+Don't hunt in `/System`, `/Library/Updates` or hidden folders. macOS manages staged updates there. If an update is stuck and taking space:
+
+1. Restart the Mac.
+2. Open **Software Update** and install or let it finish.
+3. If space still doesn't come back, see [System Data huge after a macOS update](/blog/system-data-huge-after-macos-update).
+
+## 5. Empty the Trash
+
+Installers in the Trash still use space. Empty it.
+
+## Find them in one scan
+
+[MacDiskCleaner](/downloads)'s **Large Files** and **Downloads** screens show old installers with size and age, and **Cleanup** handles leftover caches and logs. Everything goes to the Trash first. On macOS 12 Monterey and later.

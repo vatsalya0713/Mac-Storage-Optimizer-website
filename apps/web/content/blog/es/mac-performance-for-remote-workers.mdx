@@ -1,0 +1,47 @@
+---
+title: "Rendimiento del Mac en videollamadas: Zoom, Teams y Slack"
+description: "¿Llamadas de Zoom o Teams a tirones, ventiladores ruidosos, batería que se acaba? Cómo vigilar CPU, red, batería y calor desde la barra de menús del Mac."
+date: "2026-12-14"
+keywords: ["zoom lento mac", "teams cpu alta mac", "ventilador mac zoom", "videollamada lenta mac", "batería mac zoom", "ver velocidad de internet barra de menús mac", "teletrabajo rendimiento mac"]
+tldr: "Las videollamadas usan CPU para el vídeo, red para la emisión y mucha batería. Si una llamada va a tirones, mira tres cosas en la barra de menús: CPU y apps más activas, descarga/subida de red y calor. MacDiskCleaner las muestra con un clic y avisa cuando una app acapara la CPU o el Mac se calienta, motivos habituales de los cortes."
+related: ["teams-zoom-slack-cache-mac", "what-is-draining-battery-mac", "mac-network-usage-per-app"]
+faq:
+  - q: "¿Por qué se calienta el Mac en las llamadas de Zoom?"
+    a: "Codificar y decodificar vídeo, los fondos virtuales y compartir pantalla usan mucha CPU. Desactiva el fondo virtual y cierra otras apps pesadas."
+  - q: "¿Cómo sé si la llamada va mal por el Mac o por internet?"
+    a: "Si la CPU está alta y los ventiladores suenan, es el Mac. Si la CPU va bien pero baja la subida o la descarga, es la red. El panel de MacDiskCleaner muestra ambas."
+  - q: "¿Puedo ver la velocidad de red en la barra de menús?"
+    a: "Sí. En MacDiskCleaner elige Red en Ajustes → Alertas y barra de menús → Junto al icono para ver la velocidad de descarga junto al reloj."
+---
+
+Cuando una llamada se congela, quieres saber en dos segundos si es tu Mac o tu conexión.
+
+## ¿El Mac o la red?
+
+| Ves | Es | Solución |
+|---|---|---|
+| CPU alta, ventiladores | El Mac | Quita el fondo virtual, cierra otras apps |
+| CPU bien, descarga/subida bajas | La red | Acércate al Wi-Fi, pausa subidas grandes |
+| Mac caliente y cada vez más lento | Calor | Superficie dura, rejillas libres |
+| La batería baja rápido | CPU + pantalla | Enchúfalo, baja el brillo |
+| La app de llamadas usa mucha memoria | App abierta muchas horas | Reiníciala entre reuniones |
+
+## Vigílalo desde la barra de menús
+
+Haz clic en el icono de [MacDiskCleaner](/downloads) durante una llamada:
+
+- **CPU** y **Apps que más usan**: ¿es Zoom/Teams o compite una pestaña o una sincronización?
+- **Red**: descarga y subida en directo.
+- **Batería**: carga y si se está cargando.
+
+Elige **Red** en **Ajustes → Alertas y barra de menús → Junto al icono** para tener la velocidad de descarga junto al reloj todo el día.
+
+![Monitor de MacDiskCleaner con gráficos de red y CPU](/real-app-monitor.png)
+
+## Alertas para días de muchas reuniones
+
+Activa **Una app que usa mucha CPU** y **Mac muy caliente**. Sabrás cuándo algo mantiene ocupado el procesador cinco minutos, antes de que la siguiente llamada empiece a ir a tirones.
+
+## Limpia las cachés de las apps de chat
+
+Teams, Slack y Zoom guardan GB de caché y descargas. Mira [caché de Teams, Zoom y Slack](/blog/teams-zoom-slack-cache-mac) para saber qué se puede borrar.

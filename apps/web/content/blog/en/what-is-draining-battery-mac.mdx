@@ -1,0 +1,50 @@
+---
+title: "What's Draining My MacBook Battery? Find the App Responsible"
+description: "MacBook battery dropping fast? See which apps use significant energy, check CPU hogs from the menu bar, and fix the usual causes of fast battery drain."
+date: "2026-12-14"
+keywords: ["what is draining my macbook battery", "macbook battery draining fast", "app draining battery mac", "mac battery drain check", "macbook battery life tips", "energy impact mac", "mac battery menu bar"]
+tldr: "Click the battery icon in the menu bar to see apps 'Using Significant Energy', or open Activity Monitor's Energy tab. Most fast drain comes from one app keeping the CPU busy — a browser tab, a sync or a stuck helper. A menu bar monitor such as MacDiskCleaner shows battery charge and the busiest apps together and can warn you when an app hogs the CPU."
+related: ["check-battery-health-mac", "find-app-slowing-down-mac", "macbook-fan-loud"]
+faq:
+  - q: "How do I see which app is draining my MacBook battery?"
+    a: "Click the battery icon in the menu bar: macOS lists apps using significant energy. Activity Monitor's Energy tab shows Energy Impact per app."
+  - q: "Why does my MacBook battery drain when it's asleep?"
+    a: "Usually Power Nap, Bluetooth devices or an app preventing sleep. Check System Settings → Battery → Options, and look for apps listed under 'Preventing Sleep' in Activity Monitor's Energy tab."
+  - q: "Does high CPU drain the battery?"
+    a: "Yes. A single app keeping one core busy can cut battery life sharply and make the Mac warm. Quitting it is the fastest fix."
+---
+
+If your MacBook goes from 100% to 40% in a couple of hours of light work, something is working much harder than it should. It's usually one app.
+
+## 1. Ask macOS
+
+Click the **battery icon** in the menu bar. Under **Using Significant Energy**, macOS lists the apps to blame. For more detail, open **Activity Monitor → Energy** and sort by **Energy Impact**.
+
+## 2. Look for a CPU hog
+
+High energy use is almost always high CPU use. In [MacDiskCleaner](/downloads), click the menu bar icon:
+
+- **Battery** — charge, and whether it's charging.
+- **CPU** — total use right now.
+- **Top apps** set to **CPU** — the three busiest apps.
+
+Want the battery charge next to the clock? Choose **Battery** under **Settings → Alerts & Menu Bar → Next to the icon**. The **Monitor** screen also shows battery **health**, **cycle count** and **time left**.
+
+## Usual causes of fast drain
+
+| Cause | Fix |
+|---|---|
+| Browser tab playing video or heavy ads | Close it; use a content blocker |
+| Video calls (Zoom, Teams, Meet) | Turn off camera when not needed |
+| Cloud sync stuck in a loop | Pause and resume, or restart the app |
+| Screen brightness high | Lower it; it's one of the biggest power users |
+| External display or devices | Unplug when on battery |
+| Spotlight indexing after an update | Let it finish while plugged in |
+
+## Get warned automatically
+
+Turn on **An app using a lot of CPU** in **Settings → Alerts & Menu Bar**. MacDiskCleaner sends a notification when an app keeps the processor busy for five minutes, with the app's name — often the first sign of battery drain. **Mac running hot** warns when macOS starts slowing down to cool off.
+
+## The short version
+
+Battery icon → Using Significant Energy. Then check Top apps by CPU. Quit the hog, and let alerts catch the next one.

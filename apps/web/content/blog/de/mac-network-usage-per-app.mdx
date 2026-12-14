@@ -1,0 +1,44 @@
+---
+title: "Welche App nutzt mein Internet am Mac? Netzwerknutzung prüfen"
+description: "Sieh mit der Aktivitätsanzeige, welche Apps am Mac das Netzwerk nutzen, finde Uploads im Hintergrund und behalte das Tempo in der Menüleiste im Blick."
+date: "2026-12-14"
+keywords: ["welche app nutzt internet mac", "netzwerknutzung pro app mac", "mac verbraucht daten im hintergrund", "netzwerkaktivität mac prüfen", "mac lädt im hintergrund hoch", "netzwerk monitor menüleiste mac", "internet langsam mac eine app"]
+tldr: "Öffne Aktivitätsanzeige → Netzwerk und sortiere nach Gesendete Bytes oder Empfangene Bytes, um die Prozesse mit den meisten Daten zu sehen. Große Uploads sind meist Cloud-Sync (iCloud, Dropbox, Google Drive), Backups und Videocalls; große Downloads Updates und Streaming. Für eine Live-Ansicht zeige die Netzwerkgeschwindigkeit in der Menüleiste."
+related: ["check-cpu-usage-mac", "mac-menu-bar-system-monitor", "mac-storage-keeps-filling-up"]
+faq:
+  - q: "Warum verbraucht mein Mac so viele Daten?"
+    a: "Meist wegen iCloud-Fotos- oder Drive-Sync, eines Backups, eines macOS- oder App-Updates oder Streaming. Der Tab Netzwerk der Aktivitätsanzeige zeigt den Prozess."
+  - q: "Kann ich die Netzwerknutzung pro App über einen Monat sehen?"
+    a: "Die Aktivitätsanzeige zeigt Summen seit dem Start jedes Prozesses. Für Langzeitwerte pro App brauchst du einen speziellen Netzwerkmonitor."
+  - q: "Kann ich das Internet einer App begrenzen?"
+    a: "macOS bietet keine Limits pro App. Du kannst iCloud oder Updates pausieren oder die App beenden."
+---
+
+Wenn das Internet langsam ist oder das Hotspot-Datenvolumen schwindet, lädt oft eine App im Hintergrund hoch oder herunter.
+
+## Aktivitätsanzeige → Netzwerk
+
+1. Öffne die **Aktivitätsanzeige** und klicke auf **Netzwerk**.
+2. Sortiere nach **Gesendete Bytes** für Uploads oder **Empfangene Bytes** für Downloads.
+3. Die Grafik unten zeigt ein- und ausgehende Daten pro Sekunde.
+
+Die Summen zählen ab Prozessstart; ein frisch neu gestarteter Prozess wirkt daher klein.
+
+## Typische Vielnutzer
+
+| Prozess | Was es ist | Was tun |
+|---|---|---|
+| `bird`, `cloudd` | iCloud-Drive-Sync | In der Finder-Seitenleiste pausieren oder warten |
+| `photolibraryd` | iCloud-Fotos-Upload | In Fotos → Einstellungen → iCloud pausieren |
+| `softwareupdated` | macOS-Updates | In Softwareupdate pausieren |
+| Dropbox, Google Drive | Cloud-Sync | Über ihr Menüleisten-Symbol pausieren |
+| `backupd` | Time Machine auf ein Netzlaufwerk | Fertig laufen lassen |
+| Browser, Zoom, Teams | Streaming und Calls | Tabs oder Calls schließen |
+
+## Wenn eigentlich das volle Laufwerk das Problem ist
+
+Große Downloads füllen auch das Laufwerk. Sinkt der freie Speicher in Minuten um viele GB, schreibt meist ein Download oder Sync sehr viel. Siehe [Mac-Speicher füllt sich ständig](/blog/mac-storage-keeps-filling-up).
+
+## Live-Geschwindigkeit in der Menüleiste
+
+[MacDiskCleaner](/downloads) kann die aktuelle Download-Geschwindigkeit neben seinem Menüleisten-Symbol zeigen (**Einstellungen → Hinweise & Menüleiste → Neben dem Symbol → Netzwerk**). Ein Klick zeigt Upload und Download, CPU, Arbeitsspeicher und die aktivsten Apps. Füllt sich die Festplatte schnell, meldet sich sein Hinweis (Pro). Läuft ab macOS 12 Monterey.

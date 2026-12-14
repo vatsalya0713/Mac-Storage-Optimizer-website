@@ -1,0 +1,46 @@
+---
+title: "Performances du Mac pour la MAO : fini les clics et décrochages"
+description: "Craquements ou surcharge dans votre DAW ? Surveillez processeur, mémoire et apps en arrière-plan depuis la barre des menus et enregistrez sans coupure."
+date: "2026-12-14"
+keywords: ["performances mac mao", "logic pro surcharge processeur", "ableton pics processeur mac", "décrochages audio mac", "craquements audio mac processeur", "performances daw mac", "apps arrière-plan coupures audio mac"]
+tldr: "Les clics et décrochages viennent surtout de brefs pics processeur, d’apps en arrière-plan, de la pression mémoire ou de la chaleur, pas du DAW lui-même. Avant une session, vérifiez dans le panneau de la barre des menus les apps actives en fond, gardez la pression mémoire au vert et le Mac au frais. MacDiskCleaner affiche processeur, mémoire et apps les plus actives dans la barre des menus et prévient quand une app accapare le processeur ou que le Mac chauffe."
+related: ["mac-storage-for-music-producers", "find-app-slowing-down-mac", "mac-startup-items"]
+faq:
+  - q: "Pourquoi mon DAW signale une surcharge alors que le Moniteur d’activité semble normal ?"
+    a: "Le DAW a besoin du processeur en temps réel, par toutes petites tranches. Un bref pic d’une autre app ou un seul cœur saturé provoque un décrochage même si la moyenne est basse. Quittez les apps en arrière-plan et augmentez la taille du tampon."
+  - q: "Quelles apps en arrière-plan causent des coupures audio ?"
+    a: "Navigateurs avec vidéo, synchronisation cloud, sauvegardes, outils de mise à jour et messageries. Vérifiez « Apps les plus actives » par processeur avant d’enregistrer."
+  - q: "La chaleur affecte-t-elle l’audio ?"
+    a: "Oui. Un Mac chaud réduit la vitesse du processeur et laisse moins de marge aux plug-ins. Dégagez les aérations et surveillez la température."
+---
+
+Un craquement au milieu d’une prise est le pire des bugs. Le plus souvent, la cause est hors du DAW : autre chose prend le processeur un instant.
+
+## Check-list avant la session
+
+1. Cliquez sur l’icône de [MacDiskCleaner](/downloads) dans la barre des menus.
+2. **Apps les plus actives** par **processeur** : autre chose que votre DAW est actif ? Quittez-le.
+3. **Mémoire** : la pression doit rester verte avec vos banques chargées.
+4. **Disque** : assez d’espace pour enregistrer (l’audio en 24 bits/48 kHz fait environ 500 Mo par piste et par heure).
+5. **Température** dans le Moniteur : Normale, c’est l’idéal.
+
+## Causes fréquentes de décrochages
+
+| Cause | Solution |
+|---|---|
+| Navigateur avec vidéo ouvert | Fermez-le pendant la session |
+| Synchronisation ou sauvegarde en cours | Mettez-la en pause pendant l’enregistrement |
+| Trop de plug-ins sur une piste | Gelez ou bouncez la piste |
+| Tampon trop petit | Augmentez-le pour mixer, réduisez-le seulement pour enregistrer |
+| Pression mémoire jaune/rouge | Déchargez les instruments inutiles, quittez des apps |
+| Mac qui chauffe | Refroidissez-le, dégagez les aérations |
+
+## Laissez les alertes veiller
+
+Dans **Réglages → Alertes et barre des menus**, activez **Une app qui utilise beaucoup le processeur** et **Mac qui chauffe**. Vous recevrez une notification avec le nom de l’app ou sur la chaleur avant qu’elle ne gâche une prise. Vérifiez aussi les éléments d’ouverture : moins d’apps au démarrage, moins de surprises ([guide des éléments de démarrage](/blog/mac-startup-items)).
+
+![Moniteur de MacDiskCleaner avec processeur et mémoire](/real-app-monitor.png)
+
+## Gardez le disque en ordre
+
+Banques de sons et bounces grossissent vite. Voir [le stockage pour producteurs](/blog/mac-storage-for-music-producers) ou utilisez Rechercher : « audio de plus de 500 Mo plus anciens que 1 an ».

@@ -1,0 +1,58 @@
+---
+title: "Mac-Speicher für Fotografen: Lightroom-Vorschauen und RAW-Dateien"
+description: "Ratgeber für Fotografen: Lightroom-Vorschauen und Caches, doppelte RAWs, Fotomediatheken und Exporte – was du sicher löschen kannst und wie du Platz gewinnst."
+date: "2026-12-14"
+keywords: ["lightroom belegt viel speicher mac", "lightroom vorschauen löschen", "fotograf mac speicher voll", "raw dateien belegen speicher mac", "camera raw cache mac", "doppelte raw fotos mac", "lightroom katalog größe"]
+tldr: "Bei Fotografen geht der Platz an RAW-Originale, Lightroom-Vorschauen (Previews.lrdata), Smart-Vorschauen, den Camera-Raw-Cache, exportierte JPEGs und Duplikate durch doppelte Importe. Lege Originale auf eine externe SSD, verwirf 1:1-Vorschauen alter Ordner, begrenze den Camera-Raw-Cache, lösche alte Exporte und finde doppelte RAWs. Lösche niemals den .lrcat-Katalog selbst."
+related: ["photos-library-too-big-mac", "duplicate-photos-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Darf ich Previews.lrdata von Lightroom löschen?"
+    a: "Ja, bei geschlossenem Lightroom Classic. Lightroom baut die Vorschauen beim Durchsehen neu auf. Lösche nicht den .lrcat-Katalog – er enthält alle Bearbeitungen."
+  - q: "Wie groß sollte der Camera-Raw-Cache sein?"
+    a: "Standardmäßig ein paar GB. Größe und Leeren findest du in Lightroom Classic → Einstellungen → Leistung."
+  - q: "Wo sollten RAW-Originale liegen?"
+    a: "Auf einer schnellen externen SSD mit zweitem Backup. Behalte nur aktuelle Projekte auf dem internen Laufwerk."
+---
+
+Eine Kamera mit 24–60 Megapixeln erzeugt 25–80 MB pro RAW. Eine Hochzeit oder Reise sind schnell 50–150 GB, bevor du etwas exportiert hast. So verteilt sich der Speicher bei Fotografen – und das kannst du sicher zurückholen.
+
+## Wohin der Speicher geht
+
+| Element | Typischer Ort | Löschbar? |
+|---|---|---|
+| RAW-Originale | Deine Fotoordner | Verschieben, nicht löschen |
+| Lightroom-Classic-Vorschauen | Neben dem Katalog: `… Previews.lrdata` | Ja, werden neu erstellt |
+| Smart-Vorschauen | `… Smart Previews.lrdata` | Ja, wenn du nicht offline bearbeitest |
+| Camera-Raw-Cache | `~/Library/Caches/Adobe Camera Raw 2` | Ja, in den Einstellungen leeren |
+| Lokale Kopien von Lightroom (Cloud) | `~/Pictures/Lightroom Library.lrlibrary` | Nur über die Lightroom-Einstellungen |
+| Exportierte JPEGs | Export-Ordner | Ja, wenn ausgeliefert |
+| Doppelte Importe | Überall | Ja, eine Kopie behalten |
+
+## 1. Lightroom-Classic-Vorschauen verkleinern
+
+1:1-Vorschauen sind riesig. Nutze **Bibliothek → Vorschauen → 1:1-Vorschauen verwerfen** für ältere Ordner und stelle in den **Katalogeinstellungen → Dateihandhabung** das automatische Verwerfen *nach einer Woche* ein. Bei geschlossenem Lightroom kannst du auch den ganzen Ordner `Previews.lrdata` löschen; er wird neu aufgebaut.
+
+## 2. Camera-Raw-Cache begrenzen
+
+**Lightroom Classic → Einstellungen → Leistung → Camera-Raw-Cache**: eine vernünftige Größe festlegen (etwa 10–20 GB) und bei Bedarf **Cache leeren** klicken.
+
+## 3. Originale auf eine externe SSD verschieben
+
+Verschiebe Ordner in Lightroom Classic im Bedienfeld **Ordner** (auf das externe Laufwerk ziehen), damit der Katalog sie weiter findet. Im Finder verschoben, gehen die Verknüpfungen verloren.
+
+## 4. Doppelte RAWs finden
+
+Dieselbe Karte zweimal importiert oder Ordner „sicherheitshalber“ kopiert – schon gibt es exakte Duplikate. Ein Duplikat-Finder, der Inhalte statt nur Namen vergleicht, findet sie sicher – siehe [doppelte Fotos auf dem Mac](/blog/duplicate-photos-mac).
+
+## 5. Alte Exporte löschen
+
+Exporte sind Kopien. Sind sie ausgeliefert und gesichert, können sie weg. Sortiere den Export-Ordner nach Datum.
+
+## So hilft MacDiskCleaner
+
+- **Große Dateien** und **Space Lens** zeigen, welche Shootings und Caches am meisten Platz brauchen.
+- **Duplikate** findet identische RAW- und JPEG-Dateien anhand des Inhalts.
+- **Alte Dateien** listet Exporte, die du seit Monaten nicht geöffnet hast.
+- **Bereinigen** umfasst App-Caches wie den Camera-Raw-Cache.
+
+Alles landet zuerst im Papierkorb. [MacDiskCleaner laden](/downloads) – Scannen kostenlos, ab macOS 12 Monterey.

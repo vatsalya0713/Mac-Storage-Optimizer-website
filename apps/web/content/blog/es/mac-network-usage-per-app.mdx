@@ -1,0 +1,44 @@
+---
+title: "¿Qué app usa mi internet en Mac? Ver el uso de red"
+description: "Mira qué apps usan la red en un Mac con el Monitor de Actividad, descubre qué sube datos en segundo plano y vigila la velocidad de descarga desde la barra de menús."
+date: "2026-12-14"
+keywords: ["qué app usa internet mac", "uso de red por app mac", "mac consume datos en segundo plano", "ver actividad de red mac", "mac subiendo datos en segundo plano", "monitor de red barra de menús mac", "internet lento mac una app"]
+tldr: "Abre Monitor de Actividad → Red y ordena por Bytes enviados o Bytes recibidos para ver qué procesos usan más datos. Las mayores subidas suelen ser sincronización en la nube (iCloud, Dropbox, Google Drive), copias de seguridad y videollamadas; las descargas grandes, actualizaciones y streaming. Para verlo en directo, muestra la velocidad de red en la barra de menús."
+related: ["check-cpu-usage-mac", "mac-menu-bar-system-monitor", "mac-storage-keeps-filling-up"]
+faq:
+  - q: "¿Por qué mi Mac consume tantos datos?"
+    a: "Normalmente por la sincronización de Fotos o Drive de iCloud, una copia de seguridad, una actualización o streaming. La pestaña Red del Monitor de Actividad muestra qué proceso es."
+  - q: "¿Puedo ver el uso de red por app de todo un mes?"
+    a: "El Monitor de Actividad muestra totales desde que empezó cada proceso. Para totales a largo plazo necesitas un monitor de red específico."
+  - q: "¿Puedo limitar el internet de una app?"
+    a: "macOS no tiene límites por app. Puedes pausar iCloud, pausar las actualizaciones o cerrar la app."
+---
+
+Cuando internet va lento, o los datos del hotspot desaparecen, a menudo hay una app subiendo o descargando en segundo plano.
+
+## Monitor de Actividad → Red
+
+1. Abre el **Monitor de Actividad** y pulsa **Red**.
+2. Ordena por **Bytes enviados** para ver las subidas, o **Bytes recibidos** para las descargas.
+3. El gráfico de abajo muestra los datos de entrada y salida por segundo.
+
+Los totales cuentan desde que empezó cada proceso, así que uno recién reiniciado puede parecer pequeño.
+
+## Los que más consumen
+
+| Proceso | Qué es | Qué hacer |
+|---|---|---|
+| `bird`, `cloudd` | Sincronización de iCloud Drive | Pausar desde la barra lateral del Finder o esperar |
+| `photolibraryd` | Subida de Fotos de iCloud | Pausar en Fotos → Ajustes → iCloud |
+| `softwareupdated` | Actualizaciones de macOS | Pausar en Actualización de software |
+| Dropbox, Google Drive | Sincronización en la nube | Pausar desde su icono en la barra de menús |
+| `backupd` | Time Machine a un disco en red | Dejar que termine |
+| Navegadores, Zoom, Teams | Streaming y llamadas | Cerrar pestañas o llamadas |
+
+## Cuando el problema real es el disco lleno
+
+Las descargas grandes también llenan el disco. Si el espacio libre cae muchos GB en minutos, suele haber una descarga o sincronización escribiendo mucho. Consulta [el almacenamiento del Mac se llena solo](/blog/mac-storage-keeps-filling-up).
+
+## Velocidad en directo en la barra de menús
+
+[MacDiskCleaner](/downloads) puede mostrar la velocidad de descarga junto a su icono en la barra de menús (**Ajustes → Alertas y barra de menús → Junto al icono → Red**). Púlsalo para ver subida y descarga, CPU, memoria y las apps más activas. Si el disco empieza a llenarse rápido, su alerta te avisa (Pro). Funciona en macOS 12 Monterey y posteriores.

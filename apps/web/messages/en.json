@@ -319,7 +319,7 @@
     "copied": "Copied",
     "instructionsTitle": "Next steps",
     "step1": "Download and open MacDiskCleaner on your Mac.",
-    "step2": "Go to Settings → License, and paste the key above.",
+    "step2": "In the app, choose MacDiskCleaner › Enter License Key… and paste the key above.",
     "step3": "Click Activate — you're upgraded to Pro immediately.",
     "downloadCta": "Download MacDiskCleaner",
     "supportNote": "Didn't get the email? Check your spam folder, or contact support@macdiskcleaner.com.",
@@ -372,10 +372,8 @@
     "notStarted": "Didn't start? <link>Click here to download</link>.",
     "firstTime": "Install it in under a minute:",
     "step1": "Open the downloaded <b>MacDiskCleaner.dmg</b> and drag <b>MacDiskCleaner</b> into the <b>Applications</b> folder.",
-    "step2": "Open MacDiskCleaner from Applications. It's signed and notarized by Apple, so there's no security warning — if macOS asks once to confirm an app from the internet, click <b>Open</b>.",
-    "step3": "Done. Updates install themselves from inside the app.",
-    "zeroTitle": "Prefer Terminal?",
-    "zeroText": "This one line downloads, verifies and installs the latest version:"
+    "step2": "Open MacDiskCleaner from Applications. The first time, macOS asks you to confirm opening an app downloaded from the internet — click <b>Open</b>. It's signed and notarized by Apple.",
+    "step3": "That's it. When a new version is out, the app lets you know and updates in one click."
   },
   "contact": {
     "metaTitle": "Contact MacDiskCleaner Support",
@@ -416,8 +414,8 @@
     "supported": "Your Mac: {mac}. MacDiskCleaner works on it.",
     "tooOldTitle": "Your Mac runs {mac}",
     "tooOldText": "MacDiskCleaner needs macOS 12 Monterey or later, so it won't open on this Mac. You can still free up space by hand with these free guides:",
-    "guide1": "How to check storage on a Mac",
-    "guide2": "What is safe to delete on a Mac",
+    "guide1": "Can your Mac update to Monterey? Check your model",
+    "guide2": "Free up space on Big Sur or Catalina by hand",
     "downloadAnyway": "Download anyway",
     "unknown": "Works on macOS 12 Monterey or later, on Apple Silicon and Intel. To check yours: Apple menu → About This Mac.",
     "otherTitle": "MacDiskCleaner is a Mac app",

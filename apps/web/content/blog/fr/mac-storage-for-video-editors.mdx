@@ -1,0 +1,56 @@
+---
+title: "Stockage Mac pour monteurs : caches Final Cut, Premiere et DaVinci"
+description: "Libérez de l’espace sur un Mac de montage : supprimez rendus Final Cut Pro, cache de médias Premiere Pro et cache DaVinci Resolve en toute sécurité."
+date: "2026-12-14"
+keywords: ["supprimer fichiers de rendu final cut pro", "cache de médias premiere mac", "supprimer cache davinci resolve mac", "montage vidéo mac stockage plein", "supprimer fichiers générés bibliothèque", "vider cache premiere", "bibliothèque fcp trop grande"]
+tldr: "Les logiciels de montage créent d’énormes fichiers régénérables. Dans Final Cut Pro, choisissez Fichier → Supprimer les fichiers générés de la bibliothèque ; dans Premiere Pro, Réglages → Cache de médias → Supprimer ; dans DaVinci Resolve, Playback → Delete Render Cache → All. Gardez rushes et bibliothèques sur un SSD externe et supprimez exports et proxys anciens après livraison."
+related: ["find-delete-large-files-mac", "mac-storage-keeps-filling-up", "startup-disk-almost-full-mac"]
+faq:
+  - q: "Peut-on supprimer les fichiers de rendu de Final Cut Pro ?"
+    a: "Oui. Final Cut les recrée au besoin. Utilisez Fichier → Supprimer les fichiers générés de la bibliothèque plutôt que de supprimer dans le paquet de la bibliothèque."
+  - q: "Où est le cache de médias de Premiere Pro sur Mac ?"
+    a: "Par défaut dans ~/Library/Application Support/Adobe/Common, dans les dossiers Media Cache et Media Cache Files. Modifiable dans Réglages → Cache de médias."
+  - q: "De combien d’espace libre a besoin un Mac de montage ?"
+    a: "Plus que la moyenne : au moins 20 % libres plus la taille des rendus du projet en cours, ou travaillez depuis un SSD externe."
+---
+
+Les rushes 4K et ProRes remplissent un disque plus vite que tout. Mais l’essentiel de l’espace d’un montage est **généré** — rendus, médias optimisés, proxys et caches — et peut être recréé.
+
+## Final Cut Pro
+
+Une bibliothèque Final Cut contient les médias ainsi que des **fichiers de rendu**, des **médias optimisés** et des **médias proxy**.
+
+1. Sélectionnez la bibliothèque (ou un événement) dans la barre latérale.
+2. Choisissez **Fichier → Supprimer les fichiers générés de la bibliothèque**.
+3. Cochez les fichiers de rendu (tous ou inutilisés), les médias optimisés et proxy.
+
+Pour les gros projets, gardez la bibliothèque sur un SSD externe.
+
+## Premiere Pro
+
+Le **cache de médias** stocke l’audio conformé et les index.
+
+- **Réglages → Cache de médias → Supprimer…** (choisissez les fichiers inutilisés).
+- Activez **Supprimer automatiquement les fichiers de cache de plus de** quelques jours.
+- Déplacez le cache vers un disque externe rapide si votre disque interne est petit.
+
+Emplacement par défaut : `~/Library/Application Support/Adobe/Common/Media Cache Files`.
+
+## DaVinci Resolve
+
+Le cache de rendu de Resolve se trouve dans le dossier **CacheClip** de votre emplacement de cache.
+
+- **Playback → Delete Render Cache → All** (ou Unused).
+- Définissez l’emplacement dans **Project Settings → Master Settings → Working Folders**.
+
+## Exports, proxys et anciens projets
+
+- Supprimez les exports une fois livrés et sauvegardés.
+- Supprimez les proxys des projets terminés.
+- Archivez les projets finis sur un disque externe.
+
+## Surveillez le disque pendant les rendus
+
+Les longs rendus peuvent remplir le disque sans prévenir. [MacDiskCleaner](/downloads) affiche l’espace libre dans la barre des menus, vous avertit sous le seuil choisi et (Pro) vous alerte quand plusieurs Go disparaissent en une demi-heure. **Gros fichiers** et **Space Lens** montrent les bibliothèques et caches les plus volumineux ; **Anciens fichiers** repère les projets inactifs depuis des mois.
+
+Analyse gratuite, sur macOS 12 Monterey et ultérieur.

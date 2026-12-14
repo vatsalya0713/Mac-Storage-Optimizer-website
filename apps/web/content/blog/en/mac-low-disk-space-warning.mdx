@@ -1,0 +1,39 @@
+---
+title: "Get a Warning Before Your Mac Runs Out of Space"
+description: "macOS only warns when the disk is nearly full. How to get an earlier low-disk-space alert on Mac, see free space in the menu bar, and keep space free automatically."
+date: "2026-12-14"
+keywords: ["mac low disk space warning", "mac storage full notification", "show free space menu bar mac", "mac disk space alert", "your disk is almost full mac", "monitor disk space mac", "free space in menu bar"]
+tldr: "macOS's own 'Your disk is almost full' warning appears very late. Show free space in Finder's status bar (View → Show Status Bar), or use a menu bar app that shows free space and warns at a level you choose — for example below 10% or 15%. Combine it with automatic cleaning of caches so the warning rarely comes."
+related: ["startup-disk-almost-full-mac", "mac-storage-keeps-filling-up", "auto-clean-mac-automatically"]
+faq:
+  - q: "When does macOS warn about low disk space?"
+    a: "Only when the startup disk is nearly full — often with just a few GB left, when the Mac is already slowing down."
+  - q: "How much free space should a Mac have?"
+    a: "Keep at least 15–20% free, or around 20–40 GB, so macOS has room for swap, caches and updates."
+  - q: "Can I see free space without opening an app?"
+    a: "In Finder, choose View → Show Status Bar to see available space at the bottom of every window. A menu bar app shows it all the time."
+---
+
+By the time macOS says **"Your disk is almost full"**, the Mac is already struggling: apps can't save, updates fail and swap has nowhere to go. An earlier warning gives you time to clean up calmly.
+
+## Built-in options
+
+- **Finder status bar**: **View → Show Status Bar** shows "xx GB available" at the bottom of Finder windows.
+- **Storage settings**: **System Settings → General → Storage** shows a bar and recommendations.
+- **Desktop info**: right-click the desktop → **Show View Options** → **Show item info** shows free space under your disk icon (if disks are shown on the desktop).
+
+None of these warn you in advance.
+
+## An earlier alert
+
+[MacDiskCleaner](/downloads) puts free space next to its menu bar icon, and the icon changes when space is low. Its **Smart alerts** send a notification when free space drops below the level you pick — 5, 10, 15 or 20% — once a day, and more often once it's critical.
+
+Pro adds a **"disk filling up fast"** alert: if many GB disappear within half an hour, usually a runaway download or app, you hear about it right away.
+
+## Prevent it
+
+1. **Auto-Clean** caches and logs every week or month: [automatic cleaning](/blog/auto-clean-mac-automatically).
+2. **Clean Downloads** regularly: [clean up the Downloads folder](/blog/clean-up-downloads-folder-mac).
+3. **Know what grows**: [why Mac storage keeps filling up](/blog/mac-storage-keeps-filling-up).
+
+Turn on **Open at login in the menu bar** in MacDiskCleaner's settings so alerts keep working after a restart. It runs on macOS 12 Monterey and later.

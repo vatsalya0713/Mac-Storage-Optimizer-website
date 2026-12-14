@@ -1,0 +1,49 @@
+---
+title: "Mac Storage for Music Producers: Logic Sound Library and Samples"
+description: "Free up space on a music production Mac: manage the Logic Pro sound library, move sample libraries to an external SSD and clean up old bounces and takes."
+date: "2026-12-14"
+keywords: ["logic pro sound library size", "delete garageband sound library", "move logic sound library external drive", "music production mac storage", "sample library taking space mac", "logic pro free up space", "apple loops delete"]
+tldr: "Logic Pro's full sound library can take 70+ GB, and third-party sample libraries often more. Use Logic Pro → Sound Library → Sound Library Manager to remove packs you don't use or relocate the library to an external SSD. Keep sample libraries on an external drive, delete old bounces and unused takes, and remove GarageBand content if you only use Logic."
+related: ["find-delete-large-files-mac", "uninstall-apps-completely-mac", "is-256gb-enough-macbook"]
+faq:
+  - q: "Can I delete Apple Loops?"
+    a: "You can remove sound packs in Logic Pro's Sound Library Manager. Deleting files by hand from /Library can confuse Logic, so use the manager."
+  - q: "Can Logic Pro's sound library live on an external drive?"
+    a: "Yes. Logic Pro → Sound Library → Relocate Sound Library moves it to an external drive formatted APFS or Mac OS Extended."
+  - q: "Is it safe to delete GarageBand if I use Logic?"
+    a: "Yes. Delete GarageBand from Applications; its extra content is in /Library/Application Support/GarageBand and can be removed too."
+---
+
+Music production eats storage in three places: the instrument and loop libraries, third-party sample packs, and project files full of takes and bounces.
+
+## Logic Pro and GarageBand content
+
+- Logic's **Sound Library** (Apple Loops, instruments, Drummer kits) can be **70 GB or more** when fully downloaded.
+- GarageBand has its own content in `/Library/Application Support/GarageBand`.
+
+**Remove what you don't use:** Logic Pro → **Sound Library → Open Sound Library Manager**, untick packs and remove them.
+
+**Relocate the library:** Logic Pro → **Sound Library → Relocate Sound Library**, and choose an external SSD. Logic moves it and keeps working.
+
+## Third-party sample libraries
+
+Kontakt libraries, Spitfire, EastWest and others are often 20–200 GB each. Most installers let you choose an external SSD; a fast USB-C or Thunderbolt SSD streams samples fine.
+
+## Projects, takes and bounces
+
+- **File → Project Management → Clean Up** in Logic removes unused audio files from a project.
+- Delete old **bounces** you've already shared.
+- Archive finished projects to an external drive.
+
+## Plugins and installers
+
+Plugin installers (`.pkg`, `.dmg`, `.zip`) pile up in Downloads. Once installed, delete them — see [clean up the Downloads folder](/blog/clean-up-downloads-folder-mac).
+
+## How MacDiskCleaner helps
+
+- **Space Lens** shows which libraries, packs and projects are biggest.
+- **Large Files** and **Old Files** find bounces and stems you haven't opened in months.
+- **Duplicates** finds the same sample pack copied twice.
+- **Uninstaller** (Pro) removes plugins' leftover support files.
+
+Everything goes to the Trash first. [Download MacDiskCleaner](/downloads) — on macOS 12 Monterey and later.

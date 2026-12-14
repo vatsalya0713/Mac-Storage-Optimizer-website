@@ -1,0 +1,51 @@
+---
+title: "Vider le cache de Microsoft Teams, Zoom et Slack sur Mac"
+description: "Messageries et visio stockent des Go de cache et d’enregistrements sur Mac. Comment vider sans risque Teams, Zoom, Slack, Discord et WhatsApp."
+date: "2026-12-14"
+keywords: ["vider cache teams mac", "cache slack mac", "zoom prend de la place mac", "cache discord mac", "whatsapp prend de la place mac", "stockage microsoft teams mac", "supprimer enregistrements zoom mac"]
+tldr: "Quittez d’abord l’app, puis videz son dossier de cache. Le nouveau Teams stocke ses données dans ~/Library/Containers/com.microsoft.teams2 ; Slack dans ~/Library/Application Support/Slack ; Discord dans ~/Library/Application Support/discord (Cache, Code Cache) ; les enregistrements Zoom dans ~/Documents/Zoom. Vider les caches ne supprime pas vos messages, synchronisés depuis le serveur."
+related: ["clear-cache-mac", "is-it-safe-to-delete-library-caches", "mac-storage-for-students"]
+faq:
+  - q: "Vider le cache de Teams supprime-t-il mes conversations ?"
+    a: "Non. Conversations et fichiers sont dans le cloud de Microsoft. Vous devrez peut-être vous reconnecter."
+  - q: "Où Zoom enregistre-t-il les réunions sur Mac ?"
+    a: "Les enregistrements locaux vont par défaut dans ~/Documents/Zoom. Supprimez les réunions inutiles ou utilisez l’enregistrement cloud si votre offre l’inclut."
+  - q: "Peut-on supprimer le cache de Slack ?"
+    a: "Oui, Slack fermé. Slack propose aussi Aide → Dépannage → Vider le cache et redémarrer."
+---
+
+Les apps de réunion et de messagerie reposent sur des technologies web, et chacune garde son propre cache façon navigateur. En un an, elles peuvent occuper plusieurs Go sans que vous le remarquiez.
+
+## Avant de commencer
+
+**Quittez complètement l’app** (Cmd-Q). Vider un cache pendant que l’app tourne peut l’endommager.
+
+Dans le Finder, appuyez sur **Maj-Cmd-G** pour aller aux dossiers ci-dessous.
+
+## Microsoft Teams
+
+- Nouveau Teams : `~/Library/Containers/com.microsoft.teams2` — videz les dossiers de cache ou réinitialisez Teams depuis ses réglages.
+- Teams classique (ancien) : `~/Library/Application Support/Microsoft/Teams`.
+
+Vos conversations restent dans le cloud.
+
+## Slack
+
+**Aide → Dépannage → Vider le cache et redémarrer** est la méthode la plus sûre. Les données sont dans `~/Library/Application Support/Slack`.
+
+## Zoom
+
+- **Enregistrements** : `~/Documents/Zoom` — un dossier par réunion. Souvent le plus gros poste.
+- Cache : `~/Library/Application Support/zoom.us` (à vider Zoom fermé).
+
+## Discord
+
+`~/Library/Application Support/discord` → `Cache`, `Code Cache`, `GPUCache`.
+
+## WhatsApp
+
+Les médias reçus sont stockés dans le conteneur de WhatsApp. Utilisez **Réglages → Stockage** dans WhatsApp (si disponible) ou supprimez les médias des grosses conversations depuis l’app.
+
+## Sans fouiller les dossiers
+
+L’écran **Nettoyage** de [MacDiskCleaner](/downloads) trouve les caches d’apps — y compris de messagerie et de visio — et affiche la taille de chacun avant de retirer quoi que ce soit. **Gros fichiers** retrouve les anciens enregistrements de réunion. Tout passe d’abord par la Corbeille, vous pouvez donc le remettre. Sur macOS 12 Monterey et ultérieur.

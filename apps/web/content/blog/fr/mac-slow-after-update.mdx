@@ -1,0 +1,44 @@
+---
+title: "Mac lent après une mise à jour de macOS ? Normal ou à corriger"
+description: "Pourquoi un Mac est lent des heures ou des jours après une mise à jour de macOS (indexation, photos, espace faible) et que faire s’il le reste."
+date: "2026-12-14"
+keywords: ["mac lent après mise à jour", "macbook lent après mise à jour macos", "mac lent après sequoia", "mac rame après mise à niveau", "indexation spotlight après mise à jour", "mac chauffe après mise à jour", "réparer mac lent après mise à jour"]
+tldr: "Pendant les premières heures (parfois un ou deux jours) après une mise à jour de macOS, Spotlight, Photos et d’autres services réindexent tout, ce qui consomme du processeur, fait chauffer le Mac et le rend lent. Laissez-le branché et allumé. S’il reste lent ensuite, vérifiez l’espace libre (les mises à jour laissent de grosses Données système), cherchez une app gourmande, mettez vos apps à jour et redémarrez."
+related: ["system-data-huge-after-macos-update", "check-cpu-usage-mac", "speed-up-old-mac"]
+faq:
+  - q: "Combien de temps dure l’indexation après une mise à jour ?"
+    a: "En général quelques heures, davantage avec de grosses photothèques ou beaucoup de fichiers. Garder le Mac branché et allumé l’accélère."
+  - q: "Pourquoi le disque est-il plus plein après la mise à jour ?"
+    a: "Les mises à jour conservent un temps des fichiers temporaires et des instantanés, et les Données système peuvent grossir. Une grande partie se libère seule en quelques jours."
+  - q: "Faut-il revenir à l’ancienne version si le Mac est lent ?"
+    a: "Rarement. La lenteur disparaît généralement après l’indexation, ou se règle en libérant de l’espace et en mettant les apps à jour. Revenir en arrière implique d’effacer le Mac."
+---
+
+Vous avez mis macOS à jour et maintenant le ventilateur souffle et tout saccade. C’est courant — et presque toujours temporaire.
+
+## Pourquoi il est lent au début
+
+Après une mise à jour, macOS reconstruit beaucoup de données :
+
+- **Spotlight** réindexe vos fichiers (`mds`, `mds_stores`, `mdworker` dans le Moniteur d’activité).
+- **Photos** réanalyse la photothèque (`photoanalysisd`).
+- Les **caches** se reconstruisent à l’ouverture des apps.
+- **iCloud** revérifie ce qui est synchronisé.
+
+Laissez le Mac **branché et allumé** quelques heures. Il se calme généralement tout seul.
+
+## S’il est encore lent après un jour
+
+1. **Vérifiez l’espace libre.** Les mises à jour peuvent laisser les Données système volumineuses un moment. Gardez 15–20 % libres — voir [Données système énormes après une mise à jour](/blog/system-data-huge-after-macos-update).
+2. **Trouvez l’app occupée.** Triez le Moniteur d’activité par % processeur — [vérifier l’utilisation du processeur](/blog/check-cpu-usage-mac).
+3. **Mettez vos apps à jour.** D’anciennes versions d’apps et de plug-ins peuvent mal fonctionner sous un nouveau macOS.
+4. **Vérifiez les éléments de connexion** ajoutés ou réactivés par la mise à jour : [éléments de démarrage du Mac](/blog/mac-startup-items).
+5. **Redémarrez** une fois l’indexation terminée.
+
+## Sur les anciens Mac
+
+Les anciens Mac Intel ressentent le plus les mises à jour. Si votre Mac prend tout juste en charge la nouvelle version, voir [accélérer un vieux Mac](/blog/speed-up-old-mac).
+
+## Gardez un œil dessus
+
+[MacDiskCleaner](/downloads) affiche CPU, mémoire ou espace libre dans la barre des menus et vous avertit si une app occupe le processeur pendant des minutes ou si le disque se remplit — pratique les jours qui suivent une mise à jour. Sur macOS 12 Monterey et ultérieur.

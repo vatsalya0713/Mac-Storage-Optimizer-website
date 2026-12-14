@@ -1,0 +1,56 @@
+---
+title: "Editores de vídeo en Mac: cachés de Final Cut, Premiere y DaVinci"
+description: "Libera espacio en un Mac de edición: borra los archivos de render de Final Cut Pro, la caché de medios de Premiere Pro y la de DaVinci Resolve con seguridad."
+date: "2026-12-14"
+keywords: ["borrar archivos de render final cut pro", "caché de medios premiere mac", "borrar caché davinci resolve mac", "mac edición de vídeo almacenamiento lleno", "eliminar archivos generados biblioteca", "limpiar caché premiere", "biblioteca fcp muy grande"]
+tldr: "Las apps de edición crean enormes archivos regenerables. En Final Cut Pro elige Archivo → Eliminar archivos generados de la biblioteca; en Premiere Pro, Ajustes → Caché de medios → Eliminar; en DaVinci Resolve, Playback → Delete Render Cache → All. Guarda el material y las bibliotecas en un SSD externo y borra exportaciones y proxies antiguos tras la entrega."
+related: ["find-delete-large-files-mac", "mac-storage-keeps-filling-up", "startup-disk-almost-full-mac"]
+faq:
+  - q: "¿Es seguro borrar los archivos de render de Final Cut Pro?"
+    a: "Sí. Final Cut los regenera cuando hace falta. Usa Archivo → Eliminar archivos generados de la biblioteca en vez de borrar dentro del paquete de la biblioteca."
+  - q: "¿Dónde está la caché de medios de Premiere Pro en Mac?"
+    a: "Por defecto en ~/Library/Application Support/Adobe/Common, en las carpetas Media Cache y Media Cache Files. Puedes cambiarla en Ajustes → Caché de medios."
+  - q: "¿Cuánto espacio libre necesita un Mac para vídeo?"
+    a: "Más que la mayoría: al menos un 20 % libre más el tamaño de los renders del proyecto actual, o trabaja desde un SSD externo."
+---
+
+El material en 4K y ProRes llena un disco más rápido que nada. Pero la mayor parte del espacio en un flujo de edición es **generado**: renders, medios optimizados, proxies y cachés, y se puede volver a crear.
+
+## Final Cut Pro
+
+Una biblioteca de Final Cut guarda medios y además **archivos de render**, **medios optimizados** y **medios proxy**.
+
+1. Selecciona la biblioteca (o un evento) en la barra lateral.
+2. Elige **Archivo → Eliminar archivos generados de la biblioteca**.
+3. Marca los archivos de render (todos o los no usados), los optimizados y los proxy.
+
+Para proyectos grandes, deja la biblioteca en un SSD externo.
+
+## Premiere Pro
+
+La **Caché de medios** guarda audio conformado e índices.
+
+- **Ajustes → Caché de medios → Eliminar…** (elige los archivos no usados).
+- Activa **Eliminar automáticamente los archivos de caché de más de** cierto número de días.
+- Mueve la caché a un disco externo rápido si tu disco interno es pequeño.
+
+Ubicación por defecto: `~/Library/Application Support/Adobe/Common/Media Cache Files`.
+
+## DaVinci Resolve
+
+La caché de render de Resolve está en la carpeta **CacheClip** de tu ubicación de caché.
+
+- **Playback → Delete Render Cache → All** (o Unused).
+- Define la ubicación en **Project Settings → Master Settings → Working Folders**.
+
+## Exportaciones, proxies y proyectos antiguos
+
+- Borra las exportaciones cuando estén entregadas y con copia.
+- Borra los proxies de proyectos terminados.
+- Archiva los proyectos acabados en un disco externo.
+
+## Vigila el disco mientras renderizas
+
+Los renders largos pueden llenar el disco sin avisar. [MacDiskCleaner](/downloads) muestra el espacio libre en la barra de menús, avisa cuando baja del nivel elegido y (Pro) alerta cuando desaparecen muchos GB en media hora. **Archivos grandes** y **Space Lens** muestran qué bibliotecas y cachés son las mayores; **Archivos antiguos** encuentra proyectos que no tocas desde hace meses.
+
+Analizar es gratis, en macOS 12 Monterey y posteriores.

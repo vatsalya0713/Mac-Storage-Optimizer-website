@@ -1,15 +1,17 @@
 {
-  "version": "1.2.1",
-  "build": 37,
+  "version": "1.2.2",
+  "build": 38,
   "releasedAt": "2026-12-14",
   "notes": [
-    "Now runs on older Macs: macOS 12 Monterey and later",
-    "Opened from the download? It offers to move itself to Applications and reopens",
-    "New install window with a drag-to-Applications arrow",
-    "Many small fixes"
+    "Closing the window keeps MacDiskCleaner running in the menu bar, with alerts on",
+    "New alert when one app keeps the processor busy for 5 minutes, naming the app",
+    "Option to open at login in the menu bar, and a heat check right at launch",
+    "Search understands Spanish, German and French, like \"PDFs von Gmail\"",
+    "Finds Gmail, Outlook and Google Drive downloads and screen recordings reliably",
+    "Full-colour app icon in the menu bar and many small fixes"
   ],
-  "url": "https://www.macdiskcleaner.com/downloads/MacDiskCleaner-1.2.1.dmg",
-  "sha256": "6ad75962656808cbc23a557231b23e2b0845b5d5c430e095de04760d563ca896",
-  "sizeBytes": 7706986,
+  "url": "https://www.macdiskcleaner.com/downloads/MacDiskCleaner-1.2.2.dmg",
+  "sha256": "73fd5a49a2884097b10c7a96c356e4b71beebbc09cf34abf351745ed7f18e1e2",
+  "sizeBytes": 7751043,
   "minMacOS": "12"
 }

@@ -1,6 +1,6 @@
 import { Webhooks } from '@dodopayments/nextjs'
 import { NextRequest, NextResponse } from 'next/server'
-import { createLicenseKey, findKeyByOrder, revokeByOrder, sendLicenseEmail } from '@/lib/license'
+import { createLicenseKey, findKeyByOrder, notifyNewSale, revokeByOrder, sendLicenseEmail } from '@/lib/license'
 import { MACHINE_ID_PATTERN } from '@/lib/checkout'
 import { PLANS, planForProduct, type PlanId } from '@/lib/plans'
 import { supabaseAdmin } from '@/lib/supabase'
@@ -93,6 +93,9 @@ const handler = webhookKey
 
         // If this throws, the delivery fails and is retried; the retry above
         // finds the key and sends only the email.
+        // Owner email first: if the customer email below fails, the retry
+        // takes the "existing key" path above and doesn't notify twice.
+        if (created) await notifyNewSale({ plan, amountMinor: data.total_amount, currency: data.currency, customerEmail: email, orderId })
         if (created) await sendLicenseEmail({ to: email, licenseKey: key, macs: PLANS[plan].macs })
       },
 

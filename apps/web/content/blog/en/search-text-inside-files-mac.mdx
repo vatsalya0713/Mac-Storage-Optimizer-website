@@ -1,0 +1,49 @@
+---
+title: "How to Search for Text Inside Files on a Mac"
+description: "Find a file by a word or phrase inside it — PDFs, Word, Excel, notes and text files. How Spotlight content search works on Mac, its limits, and a faster way."
+date: "2026-12-14"
+keywords: ["search text inside files mac", "search file contents mac", "find file by content mac", "search word in documents mac", "mac search inside pdf", "find text in files mac", "spotlight content search"]
+tldr: "Spotlight indexes the text inside most documents, so ⌘ Space plus a word finds files that contain it. In Finder, ⌘ F and choose Contents instead of Name. MacDiskCleaner's Search checks names, tags, comments, download source and the text inside at once, and lets you combine it with type, size and date: \"contract pdf from last year\"."
+related: ["find-pdf-files-mac", "find-word-excel-files-mac", "find-files-on-mac"]
+faq:
+  - q: "Does Mac search look inside files?"
+    a: "Yes. Spotlight indexes the text of PDFs, Office and iWork documents, text files, emails and more. Scanned images without a text layer are the main exception."
+  - q: "How do I search only by contents in Finder?"
+    a: "Press ⌘ F and type the word: Finder searches names and contents together. To match names only, pick the Name matches suggestion instead."
+  - q: "Can I search for an exact phrase?"
+    a: "In MacDiskCleaner put it in quotes to match a name exactly. Spotlight matches words, so use the most unusual word in the phrase."
+---
+
+You remember what the file *says*, not what it's *called*. Good news: your Mac already read it.
+
+## Spotlight content search
+
+Press **⌘ Space** and type the word. Spotlight looks in names **and** in the text of indexed files: PDFs, Word, Excel, PowerPoint, Pages, Numbers, Keynote, text and code files.
+
+Tip: use the **rarest word** you remember — a name, a reference number, a city.
+
+## Finder: contents and names together
+
+1. Press **⌘ F** in Finder and choose **This Mac**.
+2. Type the word. Finder searches names **and** contents; pick the **Name matches** suggestion only if you want names alone.
+3. Add filters with **+**: Kind, Last opened date.
+
+## Combine text with type, size and date
+
+[MacDiskCleaner](/downloads)'s **Search** matches a word against the **name, Finder tags, comments, download source and the text inside** — in one go — and lets you add more:
+
+| Type this | Finds |
+|---|---|
+| `contract pdf` | PDFs that mention "contract" |
+| `invoice from gmail` | Gmail downloads mentioning "invoice" |
+| `budget excel from last year` | Spreadsheets with "budget", last year |
+| `passport` | Scans named or tagged "passport" |
+
+![MacDiskCleaner Search results with size and date](/real-app-search.png)
+
+## When content search can't help
+
+- **Scanned images and photos of documents** without OCR — on recent macOS, Spotlight reads text in many images, but not always.
+- **Encrypted or password-protected** files.
+- **Hidden folders** and some Library folders aren't indexed.
+- **Excluded folders** in System Settings → Spotlight → Search Privacy.

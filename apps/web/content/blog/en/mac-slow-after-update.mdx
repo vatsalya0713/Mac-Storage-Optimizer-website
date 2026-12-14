@@ -1,0 +1,44 @@
+---
+title: "Mac Slow After a macOS Update? What's Normal and What to Fix"
+description: "Why a Mac feels slow for hours or days after a macOS update — indexing, photo analysis, low disk space — and what to do if it's still slow afterwards."
+date: "2026-12-14"
+keywords: ["mac slow after update", "macbook slow after macos update", "mac slow after sequoia update", "mac running slow after upgrade", "spotlight indexing after update slow", "mac hot after update", "fix slow mac after update"]
+tldr: "For the first hours (sometimes a day or two) after a macOS update, Spotlight, Photos and other services re-index everything, which uses CPU, heats the Mac and makes it feel slow. Leave it plugged in and awake. If it's still slow after that, check free disk space (updates leave large System Data), find any app using lots of CPU, update your apps, and restart."
+related: ["system-data-huge-after-macos-update", "check-cpu-usage-mac", "speed-up-old-mac"]
+faq:
+  - q: "How long does indexing take after an update?"
+    a: "Usually a few hours, longer with large photo libraries or many files. Keeping the Mac plugged in and awake speeds it up."
+  - q: "Why is my disk fuller after updating?"
+    a: "Updates keep temporary files and snapshots for a while, and System Data can grow. Much of it is freed automatically within days."
+  - q: "Should I downgrade if my Mac is slow after updating?"
+    a: "Rarely. Most slowness goes away after indexing, or is fixed by freeing space and updating apps. Downgrading means erasing the Mac."
+---
+
+You updated macOS and now the fan spins and everything lags. That's common — and usually temporary.
+
+## Why it's slow at first
+
+After an update, macOS rebuilds a lot of data:
+
+- **Spotlight** re-indexes your files (`mds`, `mds_stores`, `mdworker` in Activity Monitor).
+- **Photos** re-analyses your library (`photoanalysisd`).
+- **Caches** are rebuilt as you open apps.
+- **iCloud** re-checks what's synced.
+
+Leave the Mac **plugged in and awake** for a few hours. It usually settles by itself.
+
+## If it's still slow after a day
+
+1. **Check free space.** Updates can leave System Data large for a while. Keep 15–20% free — see [System Data huge after an update](/blog/system-data-huge-after-macos-update).
+2. **Find the busy app.** Sort Activity Monitor by % CPU — [how to check CPU usage](/blog/check-cpu-usage-mac).
+3. **Update your apps.** Old versions of apps and plugins can misbehave on a new macOS.
+4. **Check login items** added or re-enabled by the update: [Mac startup items](/blog/mac-startup-items).
+5. **Restart** once indexing has finished.
+
+## On older Macs
+
+Older Intel Macs feel updates the most. If your Mac only just supports the new version, see [speed up an old Mac](/blog/speed-up-old-mac).
+
+## Keep an eye on it
+
+[MacDiskCleaner](/downloads) shows CPU, memory or free space in the menu bar and notifies you if an app keeps the processor busy for minutes or the disk gets low — handy in the days after an update. On macOS 12 Monterey and later.

@@ -1,0 +1,46 @@
+---
+title: "Mac-Leistung für Videoschnitt: CPU, Hitze und Festplatte"
+description: "Langsamer Export, ruckelnde Timeline, heißer Mac? So behalten Cutter CPU, Speicher, Festplattentempo, Hitze und freien Platz in der Menüleiste im Blick."
+date: "2026-12-14"
+keywords: ["mac leistung videoschnitt", "final cut langsam mac", "premiere pro langsam mac", "mac überhitzt beim export", "cpu beim rendern mac", "ram videoschnitt mac", "festplatte tempo videoschnitt mac"]
+tldr: "Videoschnitt fordert alles vom Mac: CPU oder GPU beim Export, Speicher für lange Timelines, Festplattentempo für das Material und Hitze bei langen Renderings. Lege CPU oder freien Speicher in die Menüleiste, prüfe den Speicherdruck, wenn die Timeline ruckelt, und aktiviere Hinweise für Hitze und wenig Platz, damit ein langer Export nicht bei 90 % scheitert."
+related: ["mac-storage-for-video-editors", "macbook-fan-loud", "move-files-external-drive-mac"]
+faq:
+  - q: "Warum wird der Mac bei langen Exporten langsamer?"
+    a: "Hitze. Wird der Mac heiß, senkt macOS das Prozessortempo zum Abkühlen. Der Monitor von MacDiskCleaner zeigt die Temperatur und kann warnen, wenn der Mac sehr warm wird."
+  - q: "Wie viel freien Speicher braucht Videoschnitt?"
+    a: "Mindestens 15–20 % der Festplatte frei lassen. Renderdateien, Caches und Exporte belegen schnell Dutzende GB, und eine volle Festplatte kann einen Export scheitern lassen."
+  - q: "Sollte ich von einer externen Festplatte schneiden?"
+    a: "Ja, von einer schnellen SSD (USB-C/Thunderbolt). Mediathek oder Projekt dort ablegen und das Startvolume für Caches frei halten."
+---
+
+Videoschnitt ist die schwerste Alltagsarbeit für einen Mac. Zu wissen, was bremst – Prozessor, Speicher, Festplatte oder Hitze –, spart Stunden.
+
+## Die Zeichen lesen
+
+| Symptom | Wahrscheinliche Grenze | Was prüfen |
+|---|---|---|
+| Export langsamer als sonst | Hitze | Temperatur: warm/heiß |
+| Timeline ruckelt | Speicher oder Festplatte | Speicherdruck, Lesetempo |
+| Wartecursor beim Scrubben | Festplatte | Freier Speicher, Tempo der externen SSD |
+| Export scheitert am Ende | Festplatte voll | Freier Speicher |
+| Lüfter stundenlang laut | Hitze + CPU | Aktivste Apps nach CPU |
+
+## In der Menüleiste
+
+Wähle in [MacDiskCleaner](/downloads) **Freier Speicher** oder **CPU** unter **Einstellungen → Hinweise & Menüleiste → Neben dem Symbol**. Ein Klick während des Exports zeigt CPU, Speicher, Festplattenaktivität und die aktivsten Apps – praktisch, um einen Browser oder eine Synchronisierung zu entdecken, die mit deinem Schnittprogramm konkurriert.
+
+Der **Monitor** ergänzt **Lesen/Schreiben** der Festplatte, Speicherdruck, Auslagerung und die **Temperatur**.
+
+![MacDiskCleaner-Monitor mit Festplatten- und CPU-Diagrammen](/real-app-monitor.png)
+
+## Sinnvolle Hinweise
+
+- **Startvolume fast voll** – bevor ein Export scheitert.
+- **Festplatte füllt sich schnell** (Pro) – erkennt ein Rendering oder einen Cache, der GB in Minuten schreibt.
+- **Mac sehr warm** – wenn macOS zum Abkühlen drosselt.
+- **Eine App mit hoher CPU-Last** – eine hängende App, die deinem Export Leistung klaut.
+
+## Nach jedem Projekt Platz schaffen
+
+Renderdateien und Caches häufen sich. Siehe [Speicher für Videoschnitt](/blog/mac-storage-for-video-editors) und nutze **Große Dateien** oder **Suchen** („Videos größer als 1 GB älter als 6 Monate“), um altes Material zum Archivieren zu finden.

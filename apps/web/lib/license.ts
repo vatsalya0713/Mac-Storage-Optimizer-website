@@ -164,3 +164,50 @@ export async function sendLicenseEmail({ to, licenseKey, macs = 1, test = false 
 
   if (error) throw new Error(`Resend rejected the license email: ${error.message}`)
 }
+
+/**
+ * Tells the owner about a new sale: plan, amount, customer and order. Sent to
+ * SALES_NOTIFICATION_EMAIL, or the contact-form inbox if that isn't set.
+ * Never throws: a missed owner email must not fail the webhook, or the
+ * customer's license email would be retried and duplicated.
+ */
+export async function notifyNewSale({
+  plan,
+  amountMinor,
+  currency,
+  customerEmail,
+  orderId,
+}: {
+  plan: 'pro' | 'family'
+  amountMinor?: number | null
+  currency?: string | null
+  customerEmail: string
+  orderId: string
+}) {
+  try {
+    const to = process.env.SALES_NOTIFICATION_EMAIL || process.env.CONTACT_NOTIFICATION_EMAIL
+    const apiKey = process.env.RESEND_API_KEY
+    if (!to || !apiKey) return
+    const amount =
+      typeof amountMinor === 'number' && currency
+        ? new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(amountMinor / 100)
+        : 'amount unknown'
+    const planName = plan === 'family' ? 'Family (5 Macs)' : 'Pro (1 Mac)'
+    const resend = new Resend(apiKey)
+    await resend.emails.send({
+      from: process.env.RESEND_FROM_EMAIL || 'MacDiskCleaner <onboarding@resend.dev>',
+      to,
+      subject: `New sale: MacDiskCleaner ${planName} — ${amount}`,
+      text: [
+        `Plan: ${planName}`,
+        `Amount: ${amount}`,
+        `Customer: ${customerEmail}`,
+        `Order: ${orderId}`,
+        '',
+        'The license key was created and emailed to the customer.',
+      ].join('\n'),
+    })
+  } catch (error) {
+    console.error('Sale notification failed (non-fatal):', error instanceof Error ? error.message : error)
+  }
+}

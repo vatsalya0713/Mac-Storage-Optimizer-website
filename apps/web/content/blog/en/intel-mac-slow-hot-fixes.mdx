@@ -1,0 +1,40 @@
+---
+title: "Intel Mac Slow and Hot? 10 Fixes That Help in 2026"
+description: "Intel MacBook Pro or iMac running hot and slow? Why Intel Macs throttle, how to find the app causing it, and 10 practical fixes that cool it down and speed it up."
+date: "2026-12-14"
+keywords: ["intel mac slow", "intel macbook pro hot", "macbook pro overheating", "intel mac thermal throttling", "intel imac slow 2026", "kernel_task intel mac", "make intel mac faster"]
+tldr: "Intel Macs slow down when they're hot: macOS limits the processor (you'll see kernel_task using CPU) to cool it. Find the app keeping the CPU busy in Activity Monitor, quit it, keep vents clear, use a hard surface, prefer Safari for video, keep 15–20% of the disk free and restart regularly. A menu bar monitor with a CPU alert catches runaway apps early."
+related: ["macbook-fan-loud", "kernel-task-high-cpu-mac", "check-cpu-usage-mac"]
+faq:
+  - q: "Why is kernel_task using so much CPU on my Intel Mac?"
+    a: "kernel_task deliberately occupies the CPU to stop other apps from using it while the Mac is too hot. It's a symptom of heat, not the cause. See our kernel_task guide."
+  - q: "Do Intel Macs still get updates?"
+    a: "Many still do, but Apple has announced that macOS 26 Tahoe is the last major version for Intel Macs. Security updates continue for a while after that."
+  - q: "Is it worth cleaning an Intel Mac's fans?"
+    a: "On older MacBook Pros and iMacs, dust is a common reason for heat. A repair shop can clean the fans and replace dried thermal paste."
+---
+
+Intel Macs — especially 13-inch and 15/16-inch MacBook Pros from 2016–2020 — run hotter than Apple silicon Macs. When they get hot, macOS lowers the processor's speed to protect it. That's why a hot Intel Mac feels slow.
+
+## How to tell it's heat
+
+- The fans are loud and the bottom or keyboard is warm.
+- In **Activity Monitor**, `kernel_task` uses a lot of CPU. That is macOS cooling the Mac — see [kernel_task high CPU](/blog/kernel-task-high-cpu-mac).
+- Everything is slower in summer or on your lap.
+
+## 10 fixes
+
+1. **Find the app keeping the CPU busy.** Sort Activity Monitor by % CPU. A single app at 100% or more is keeping at least one core full. [How to check CPU usage](/blog/check-cpu-usage-mac).
+2. **Quit what you don't use**, especially browsers with many tabs and video calls in the background.
+3. **Use a hard, flat surface.** Beds and laps block the vents.
+4. **Charge from the right side** on 2016–2019 MacBook Pros; many users report cooler temperatures when charging on the right-hand ports.
+5. **Prefer Safari for video.** It uses hardware decoding efficiently on Macs, which keeps the CPU cooler.
+6. **Avoid an external 4K display at scaled resolutions** on older Intel MacBooks; it raises GPU load and heat.
+7. **Keep 15–20% of the disk free** so swap doesn't add extra work. Start with [what's taking up space](/blog/what-is-taking-up-space-on-mac).
+8. **Trim login items** that run all the time: [Mac startup items](/blog/mac-startup-items).
+9. **Restart weekly** to clear stuck processes.
+10. **Get the fans cleaned** if the Mac is 4+ years old and always hot.
+
+## Catch the cause early
+
+Heat usually starts with one app misbehaving. [MacDiskCleaner](/downloads) can show CPU, memory or network next to its menu bar icon, lists the top apps by CPU in one click, and sends a notification when an app keeps a processor core busy for five minutes or when the Mac runs hot. It runs natively on Intel Macs with macOS 12 Monterey or later.

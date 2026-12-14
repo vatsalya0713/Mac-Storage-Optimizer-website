@@ -1,0 +1,45 @@
+---
+title: "Supprimer les anciens installateurs et mises à jour macOS"
+description: "Trouvez et supprimez les anciennes apps « Installer macOS », les restes de mises à jour et les gros installateurs de 12–15 Go, sans toucher au système."
+date: "2026-12-14"
+keywords: ["supprimer installateur macos", "supprimer app installer macos", "supprimer fichiers mise à jour macos", "installateur macos prend de la place", "supprimer installer macos sonoma", "emplacement mises à jour macos", "peut-on supprimer installer macos"]
+tldr: "Une app complète « Installer macOS … » dans Applications pèse 12–15 Go et peut être supprimée après la mise à jour : vous pourrez la retélécharger. Les installateurs oubliés se trouvent souvent dans Applications ou Téléchargements. Ne supprimez rien à la main dans /System ou /Library/Updates si une mise à jour est en attente ; laissez Mise à jour de logiciels terminer ou redémarrez d’abord."
+related: ["not-enough-space-to-update-macos", "how-to-clear-system-data-mac", "clean-up-downloads-folder-mac"]
+faq:
+  - q: "Puis-je supprimer Installer macOS Sequoia (ou Sonoma) des Applications ?"
+    a: "Oui, une fois la mise à niveau terminée. L’app ne sert qu’à installer cette version et peut être retéléchargée chez Apple."
+  - q: "Où macOS garde-t-il les fichiers de mise à jour ?"
+    a: "Les mises à jour téléchargées sont préparées dans des emplacements système protégés et supprimées après l’installation. Si une mise à jour bloque, redémarrer ou l’installer les nettoie en général."
+  - q: "Faut-il garder un installateur pour une clé USB de démarrage ?"
+    a: "Seulement si vous comptez créer un installateur de démarrage. Sinon, supprimez-le et retéléchargez-le au besoin."
+---
+
+Les installateurs de macOS figurent parmi les plus gros fichiers d’un Mac — et sont souvent oubliés après la mise à niveau.
+
+## 1. Vérifiez Applications
+
+Ouvrez **Applications** et cherchez des apps nommées **Installer macOS Monterey**, **Installer macOS Ventura**, **Installer macOS Sonoma**, **Installer macOS Sequoia**, etc. Chacune pèse 12–15 Go. Si vous avez déjà mis à jour, glissez-la dans la Corbeille.
+
+## 2. Vérifiez Téléchargements
+
+D’anciens fichiers `InstallAssistant.pkg`, des installateurs `.dmg` et des archives `.xip` de Xcode (plus de 10 Go) traînent souvent dans **Téléchargements**. Supprimez ceux dont vous n’avez plus besoin — voir [nettoyer Téléchargements](/blog/clean-up-downloads-folder-mac).
+
+## 3. Xcode et gros installateurs d’apps
+
+Les `.xip` de Xcode, les installateurs Adobe et ceux des lanceurs de jeux peuvent partir après l’installation.
+
+## 4. Ne touchez pas aux fichiers de mise à jour système
+
+Ne fouillez pas dans `/System`, `/Library/Updates` ou les dossiers cachés. macOS y gère les mises à jour préparées. Si une mise à jour bloquée occupe de la place :
+
+1. Redémarrez le Mac.
+2. Ouvrez **Mise à jour de logiciels** et installez-la ou laissez-la se terminer.
+3. Si l’espace ne revient pas, voir [Données système énormes après une mise à jour](/blog/system-data-huge-after-macos-update).
+
+## 5. Videz la Corbeille
+
+Les installateurs dans la Corbeille occupent toujours de la place. Videz-la.
+
+## Trouvez-les en une analyse
+
+Les écrans **Gros fichiers** et **Téléchargements** de [MacDiskCleaner](/downloads) montrent les anciens installateurs avec leur taille et leur ancienneté, et **Nettoyage** s’occupe des caches et journaux restants. Tout passe d’abord par la Corbeille. Sur macOS 12 Monterey et ultérieur.

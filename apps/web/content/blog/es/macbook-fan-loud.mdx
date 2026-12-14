@@ -1,0 +1,46 @@
+---
+title: "¿Ventilador del MacBook siempre alto? Cómo encontrar la causa"
+description: "Por qué el ventilador de tu MacBook o iMac suena incluso en reposo, cómo encontrar la app culpable en el Monitor de Actividad y cómo silenciarlo."
+date: "2026-12-14"
+keywords: ["ventilador macbook alto", "ventilador mac siempre encendido", "ruido ventilador macbook pro", "por qué suena tanto el ventilador de mi mac", "ventilador imac ruido", "ventilador mac en reposo", "quitar ruido ventilador mac"]
+tldr: "Un ventilador alto significa que el Mac trabaja mucho o se está calentando. Abre el Monitor de Actividad, ordena por % CPU y busca una app cerca o por encima del 100 %: suele ser una pestaña del navegador, una herramienta de sincronización, Spotlight indexando tras una actualización o un proceso atascado. Ciérrala, deja libres las rejillas y reinicia. Si suena sin nada abierto, puede necesitar limpieza o revisión."
+related: ["intel-mac-slow-hot-fixes", "check-cpu-usage-mac", "kernel-task-high-cpu-mac"]
+faq:
+  - q: "¿Es malo que el ventilador del Mac suene mucho?"
+    a: "No por sí mismo: los ventiladores están para enfriar. Conviene revisarlo si pasa siempre, sin nada pesado abierto."
+  - q: "¿Por qué suena el ventilador después de actualizar macOS?"
+    a: "Tras una actualización, Spotlight y Fotos vuelven a indexar tus archivos durante unas horas. Deja el Mac enchufado y encendido; el ruido suele parar solo."
+  - q: "¿Los MacBook Air con Apple silicon tienen ventilador?"
+    a: "No. Los MacBook Air con chip M no tienen ventilador; cuando se calientan, bajan un poco el rendimiento en lugar de hacer ruido."
+---
+
+Los ventiladores se activan cuando el procesador o la gráfica se calientan. Si el tuyo suena mientras solo lees el correo, algo trabaja más de la cuenta.
+
+## Paso 1: encuentra la app
+
+1. Abre el **Monitor de Actividad** (Aplicaciones → Utilidades).
+2. Pulsa la pestaña **CPU** y ordena por **% CPU**.
+3. Observa las primeras líneas durante un minuto.
+
+Una app al **100 %** mantiene ocupado un núcleo completo. Causas habituales:
+
+- una **pestaña del navegador** con una web o un anuncio pesado,
+- la **sincronización en la nube** (iCloud, Dropbox, Google Drive) tras añadir muchos archivos,
+- **Spotlight** (`mds_stores`) o **Fotos** (`photoanalysisd`) indexando tras una actualización,
+- una **videollamada** o grabación de pantalla,
+- un proceso auxiliar atascado.
+
+## Paso 2: soluciónalo
+
+- Cierra la app o la pestaña. En el Monitor de Actividad puedes seleccionar un proceso y pulsar **Detener (✕)**.
+- Tras una actualización de macOS, deja que termine la indexación con el Mac enchufado.
+- Quita los procesos en segundo plano que no necesites: [ítems de inicio del Mac](/blog/mac-startup-items).
+- Mantén libres las rejillas y usa una superficie dura.
+
+## Paso 3: si no hay nada abierto
+
+Si el ventilador suena sin apps ocupadas, puede haber polvo dentro o un sensor de temperatura defectuoso. En Mac Intel, restablecer el SMC puede ayudar; la web de soporte de Apple explica cómo para cada modelo. Un servicio técnico puede limpiar los ventiladores.
+
+## Recibe un aviso en vez de oírlo
+
+[MacDiskCleaner](/downloads) envía una notificación cuando una app mantiene ocupado un núcleo durante cinco minutos y cuando macOS indica que el Mac se está calentando, con el nombre de la app. Su icono en la barra de menús muestra la CPU en directo y las tres apps más activas, para cerrar la culpable con un clic (Pro). Funciona en macOS 12 Monterey y posteriores.

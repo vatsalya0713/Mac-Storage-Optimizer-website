@@ -1,0 +1,44 @@
+---
+title: "Mac nach macOS-Update langsam? Was normal ist und was hilft"
+description: "Warum ein Mac nach einem macOS-Update stunden- oder tagelang langsam ist – Indizierung, Fotoanalyse, wenig Speicher – und was hilft, wenn es so bleibt."
+date: "2026-12-14"
+keywords: ["mac langsam nach update", "macbook langsam nach macos update", "mac langsam nach sequoia update", "mac läuft langsam nach upgrade", "spotlight indizierung nach update langsam", "mac heiß nach update", "langsamen mac nach update reparieren"]
+tldr: "In den ersten Stunden (manchmal ein, zwei Tage) nach einem macOS-Update indizieren Spotlight, Fotos und andere Dienste alles neu. Das kostet CPU, wärmt den Mac und macht ihn träge. Lass ihn am Strom und wach. Ist er danach noch langsam, prüfe den freien Speicher (Updates hinterlassen große Systemdaten), suche Apps mit hoher CPU-Last, aktualisiere deine Apps und starte neu."
+related: ["system-data-huge-after-macos-update", "check-cpu-usage-mac", "speed-up-old-mac"]
+faq:
+  - q: "Wie lange dauert die Indizierung nach einem Update?"
+    a: "Meist ein paar Stunden, länger bei großen Fotomediatheken oder vielen Dateien. Am Strom und wach geht es schneller."
+  - q: "Warum ist das Laufwerk nach dem Update voller?"
+    a: "Updates behalten temporäre Dateien und Snapshots eine Weile, und Systemdaten können wachsen. Vieles wird innerhalb weniger Tage automatisch frei."
+  - q: "Sollte ich downgraden, wenn der Mac nach dem Update langsam ist?"
+    a: "Selten. Meist verschwindet die Trägheit nach der Indizierung oder durch freien Speicher und App-Updates. Ein Downgrade bedeutet, den Mac zu löschen."
+---
+
+Du hast macOS aktualisiert, und jetzt dreht der Lüfter und alles ruckelt. Das ist häufig – und meist vorübergehend.
+
+## Warum er anfangs langsam ist
+
+Nach einem Update baut macOS viele Daten neu auf:
+
+- **Spotlight** indiziert deine Dateien neu (`mds`, `mds_stores`, `mdworker` in der Aktivitätsanzeige).
+- **Fotos** analysiert die Mediathek erneut (`photoanalysisd`).
+- **Caches** werden beim Öffnen von Apps neu erstellt.
+- **iCloud** prüft den Sync-Stand erneut.
+
+Lass den Mac ein paar Stunden **am Strom und wach**. Meist beruhigt er sich von selbst.
+
+## Wenn er nach einem Tag noch langsam ist
+
+1. **Freien Speicher prüfen.** Updates können die Systemdaten eine Weile groß lassen. Halte 15–20 % frei – siehe [Systemdaten nach Update riesig](/blog/system-data-huge-after-macos-update).
+2. **Die beschäftigte App finden.** Aktivitätsanzeige nach % CPU sortieren – [CPU-Auslastung prüfen](/blog/check-cpu-usage-mac).
+3. **Apps aktualisieren.** Alte Versionen von Apps und Plug-ins können unter neuem macOS Probleme machen.
+4. **Anmeldeobjekte prüfen**, die das Update hinzugefügt oder reaktiviert hat: [Mac-Startobjekte](/blog/mac-startup-items).
+5. **Neu starten**, wenn die Indizierung fertig ist.
+
+## Auf älteren Macs
+
+Ältere Intel-Macs spüren Updates am stärksten. Unterstützt dein Mac die neue Version gerade noch, lies [alten Mac schneller machen](/blog/speed-up-old-mac).
+
+## Im Blick behalten
+
+[MacDiskCleaner](/downloads) zeigt CPU, Arbeitsspeicher oder freien Speicher in der Menüleiste und meldet sich, wenn eine App den Prozessor minutenlang belegt oder der Speicher knapp wird – praktisch in den Tagen nach einem Update. Ab macOS 12 Monterey.

@@ -1,0 +1,58 @@
+---
+title: "Almacenamiento del Mac para fotógrafos: Lightroom y archivos RAW"
+description: "Guía para fotógrafos: vistas previas y cachés de Lightroom, RAW duplicados, fototecas y exportaciones. Qué se puede borrar con seguridad y cómo ganar espacio."
+date: "2026-12-14"
+keywords: ["lightroom ocupa mucho espacio mac", "borrar previsualizaciones lightroom", "fotógrafo mac almacenamiento lleno", "archivos raw ocupan espacio mac", "caché camera raw mac", "fotos raw duplicadas mac", "tamaño catálogo lightroom"]
+tldr: "En fotografía, el espacio se va en originales RAW, previsualizaciones de Lightroom (Previews.lrdata), Previsualizaciones inteligentes, la caché de Camera Raw, JPEG exportados y duplicados de importaciones repetidas. Guarda los originales en un SSD externo, descarta las previsualizaciones 1:1 de carpetas antiguas, limita la caché de Camera Raw, borra exportaciones viejas y busca RAW duplicados. Nunca borres el catálogo .lrcat."
+related: ["photos-library-too-big-mac", "duplicate-photos-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "¿Es seguro borrar Previews.lrdata de Lightroom?"
+    a: "Sí, con Lightroom Classic cerrado. Lightroom regenera las previsualizaciones al navegar. No borres el catálogo .lrcat: contiene todas tus ediciones."
+  - q: "¿Qué tamaño debe tener la caché de Camera Raw?"
+    a: "Por defecto son unos pocos GB. Puedes fijar el tamaño y vaciarla en Lightroom Classic → Ajustes → Rendimiento."
+  - q: "¿Dónde guardo los originales RAW?"
+    a: "En un SSD externo rápido, con una segunda copia. Deja en el disco interno solo los proyectos actuales."
+---
+
+Una cámara de 24–60 megapíxeles genera 25–80 MB por archivo RAW. Una boda o un viaje pueden ser 50–150 GB antes de exportar nada. Aquí ves adónde va el espacio de un fotógrafo en el Mac y qué puedes recuperar con seguridad.
+
+## Adónde va el espacio
+
+| Elemento | Ubicación habitual | ¿Se puede borrar? |
+|---|---|---|
+| Originales RAW | Tus carpetas de fotos | Muévelos, no los borres |
+| Previsualizaciones de Lightroom Classic | Junto al catálogo: `… Previews.lrdata` | Sí, se regeneran |
+| Previsualizaciones inteligentes | `… Smart Previews.lrdata` | Sí, si no editas sin conexión |
+| Caché de Camera Raw | `~/Library/Caches/Adobe Camera Raw 2` | Sí, vacíala en Ajustes |
+| Copias locales de Lightroom (nube) | `~/Pictures/Lightroom Library.lrlibrary` | Solo desde los ajustes de Lightroom |
+| JPEG exportados | Carpetas de exportación | Sí, si ya los entregaste |
+| Importaciones duplicadas | En cualquier sitio | Sí, deja una copia |
+
+## 1. Reduce las previsualizaciones de Lightroom Classic
+
+Las previsualizaciones 1:1 son enormes. Usa **Biblioteca → Previsualizaciones → Descartar previsualizaciones 1:1** en carpetas antiguas y en **Ajustes de catálogo → Gestión de archivos** elige descartarlas automáticamente *Tras una semana*. Con Lightroom cerrado también puedes borrar toda la carpeta `Previews.lrdata`; se regenera.
+
+## 2. Limita la caché de Camera Raw
+
+**Lightroom Classic → Ajustes → Rendimiento → Caché de Camera Raw**: fija un tamaño razonable (por ejemplo 10–20 GB) y pulsa **Vaciar caché** cuando necesites espacio.
+
+## 3. Pasa los originales a un SSD externo
+
+En Lightroom Classic, mueve las carpetas desde el panel **Carpetas** (arrástralas al disco externo) para que el catálogo no pierda el rastro. Si las mueves en el Finder se rompen los enlaces.
+
+## 4. Busca RAW duplicados
+
+Importar la misma tarjeta dos veces, o copiar carpetas «por si acaso», crea duplicados exactos. Un buscador que compare el contenido (no solo el nombre) los encuentra con seguridad; consulta [fotos duplicadas en Mac](/blog/duplicate-photos-mac).
+
+## 5. Borra exportaciones antiguas
+
+Las exportaciones son copias. Una vez entregadas y con copia de seguridad, pueden irse. Ordena tu carpeta de exportaciones por fecha.
+
+## Cómo ayuda MacDiskCleaner
+
+- **Archivos grandes** y **Space Lens** muestran qué sesiones y cachés ocupan más.
+- **Duplicados** encuentra RAW y JPEG idénticos por su contenido.
+- **Archivos antiguos** lista exportaciones que no abres desde hace meses.
+- **Limpieza** incluye cachés de apps como la de Camera Raw.
+
+Todo va primero a la Papelera. [Descarga MacDiskCleaner](/downloads): analizar es gratis, en macOS 12 Monterey y posteriores.

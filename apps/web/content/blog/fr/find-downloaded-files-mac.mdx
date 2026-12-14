@@ -1,0 +1,48 @@
+---
+title: "Retrouver ses téléchargements Gmail, WhatsApp ou Chrome sur Mac"
+description: "Votre Mac retient la provenance de chaque téléchargement. Retrouvez vos fichiers par source (Gmail, Outlook, WhatsApp, Slack, GitHub), même déplacés ou renommés."
+date: "2026-12-14"
+keywords: ["retrouver fichiers téléchargés mac", "où vont les téléchargements mac", "pièces jointes gmail mac", "fichiers whatsapp mac", "provenance fichier mac", "rechercher par provenance mac", "téléchargements récents mac"]
+tldr: "macOS enregistre l’adresse web d’origine de chaque téléchargement (Lire les informations → Provenance). Rechercher de MacDiskCleaner s’en sert : tapez « pdf depuis gmail », « depuis whatsapp », « zip venant de github » ou « depuis slack » pour retrouver vos téléchargements par source, même déplacés ou renommés."
+related: ["clean-up-downloads-folder-mac", "find-pdf-files-mac", "find-zip-files-mac"]
+faq:
+  - q: "Où vont les téléchargements sur Mac ?"
+    a: "Dans le dossier Téléchargements de votre dossier personnel, sauf si vous l’avez changé dans le navigateur. Dans le Finder, ⌥ ⌘ L l’ouvre."
+  - q: "Comment voir d’où vient un fichier ?"
+    a: "Sélectionnez-le dans le Finder, appuyez sur ⌘ I et regardez Plus d’infos → Provenance."
+  - q: "Puis-je retrouver les fichiers WhatsApp sur mon Mac ?"
+    a: "Oui. Dans Rechercher de MacDiskCleaner, tapez « depuis whatsapp », ou ajoutez un type : « images depuis whatsapp »."
+---
+
+Chaque fichier téléchargé porte une petite note sur sa provenance. Presque personne ne s’en sert, alors que c’est le moyen le plus rapide de retrouver une pièce jointe.
+
+## Rapide : le dossier Téléchargements
+
+Ouvrez le Finder et appuyez sur **⌥ ⌘ L**. Choisissez **Présentation → par liste**, puis triez par **Date d’ajout** pour voir les plus récents d’abord.
+
+## Voir la provenance d’un fichier
+
+Sélectionnez un fichier et appuyez sur **⌘ I**. Sous **Plus d’infos → Provenance**, vous voyez l’adresse web, par exemple `mail.google.com`.
+
+## Chercher par provenance
+
+**Rechercher** de [MacDiskCleaner](/downloads) utilise cette note. Tapez **depuis** et la source :
+
+| Tapez | Trouve |
+|---|---|
+| `pdf depuis gmail` | Pièces jointes PDF téléchargées depuis Gmail |
+| `depuis outlook` | Fichiers téléchargés depuis Outlook sur le web |
+| `images depuis whatsapp` | Images enregistrées depuis WhatsApp |
+| `depuis slack` | Fichiers téléchargés depuis Slack |
+| `zip venant de github` | Code et versions depuis GitHub |
+| `dmg venant de github` | Installeurs d’apps depuis GitHub |
+
+Cela fonctionne même après **déplacement ou renommage** : la note suit le fichier.
+
+![Rechercher de MacDiskCleaner retrouve les téléchargements par provenance](/real-app-search.png)
+
+## Faire le ménage au passage
+
+Les vieux téléchargements gaspillent beaucoup d’espace. Ajoutez une date : `depuis whatsapp plus anciens que 6 mois`, puis placez dans la Corbeille ce qui ne sert plus. Voir [nettoyer Téléchargements](/blog/clean-up-downloads-folder-mac).
+
+Remarque : les fichiers copiés depuis une clé USB ou par AirDrop n’ont généralement pas de provenance web ; cherchez-les par nom, type ou date.

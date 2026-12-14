@@ -1,0 +1,45 @@
+---
+title: "Borrar instaladores antiguos de macOS y archivos de actualización"
+description: "Encuentra y borra apps «Instalar macOS» antiguas, restos de actualizaciones e instaladores de Xcode o apps que ocupan 12–15 GB cada uno en tu Mac, y qué no borrar."
+date: "2026-12-14"
+keywords: ["borrar instalador macos", "eliminar app instalar macos", "borrar archivos actualización macos", "instalador macos ocupa espacio", "borrar instalar macos sonoma", "dónde están las actualizaciones de macos", "puedo borrar instalar macos"]
+tldr: "Una app completa «Instalar macOS …» en Aplicaciones ocupa 12–15 GB y se puede borrar tras actualizar: puedes volver a descargarla. Los instaladores olvidados suelen estar en Aplicaciones o en Descargas. No borres a mano archivos de /System ni de /Library/Updates con una actualización pendiente; deja que Actualización de software termine o reinicia antes."
+related: ["not-enough-space-to-update-macos", "how-to-clear-system-data-mac", "clean-up-downloads-folder-mac"]
+faq:
+  - q: "¿Puedo borrar Instalar macOS Sequoia (o Sonoma) de Aplicaciones?"
+    a: "Sí, cuando la actualización haya terminado. Solo sirve para instalar esa versión y puedes volver a descargarla de Apple."
+  - q: "¿Dónde guarda macOS los archivos de actualización?"
+    a: "Las actualizaciones descargadas se preparan en ubicaciones protegidas del sistema y se borran tras la instalación. Si una actualización se atasca, reiniciar o instalarla suele limpiarlas."
+  - q: "¿Debo guardar un instalador para un USB de arranque?"
+    a: "Solo si vas a crear un instalador de arranque. Si no, bórralo y vuelve a descargarlo cuando lo necesites."
+---
+
+Los instaladores de macOS están entre los archivos más grandes de un Mac, y a menudo se olvidan tras actualizar.
+
+## 1. Revisa Aplicaciones
+
+Abre **Aplicaciones** y busca apps llamadas **Instalar macOS Monterey**, **Instalar macOS Ventura**, **Instalar macOS Sonoma**, **Instalar macOS Sequoia**, etc. Cada una ocupa 12–15 GB. Si ya actualizaste, arrástrala a la Papelera.
+
+## 2. Revisa Descargas
+
+En **Descargas** suelen quedar archivos `InstallAssistant.pkg`, instaladores `.dmg` y archivos `.xip` de Xcode (más de 10 GB). Borra los que ya no necesites; consulta [limpiar Descargas](/blog/clean-up-downloads-folder-mac).
+
+## 3. Xcode e instaladores grandes
+
+Los `.xip` de Xcode, los instaladores de Adobe y los de lanzadores de juegos se pueden borrar tras instalar.
+
+## 4. No toques los archivos de actualización del sistema
+
+No busques en `/System`, `/Library/Updates` ni en carpetas ocultas. macOS gestiona ahí las actualizaciones preparadas. Si una actualización atascada ocupa espacio:
+
+1. Reinicia el Mac.
+2. Abre **Actualización de software** e instálala o deja que termine.
+3. Si el espacio sigue sin volver, consulta [Datos del sistema enormes tras actualizar macOS](/blog/system-data-huge-after-macos-update).
+
+## 5. Vacía la Papelera
+
+Los instaladores en la Papelera siguen ocupando espacio. Vacíala.
+
+## Encuéntralos en un análisis
+
+Las pantallas **Archivos grandes** y **Descargas** de [MacDiskCleaner](/downloads) muestran los instaladores antiguos con su tamaño y antigüedad, y **Limpieza** se ocupa de cachés y registros sobrantes. Todo va primero a la Papelera. En macOS 12 Monterey y posteriores.

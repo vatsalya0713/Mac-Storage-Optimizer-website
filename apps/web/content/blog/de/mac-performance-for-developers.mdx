@@ -1,0 +1,51 @@
+---
+title: "Mac-Leistung für Entwickler: CPU, RAM und Festplatte im Blick"
+description: "Langsame Builds, laute Lüfter, wachsender Swap? So behalten Entwickler CPU, Speicherdruck und Festplatte in der Menüleiste im Blick – samt Xcode, Docker, Node."
+date: "2026-12-14"
+keywords: ["mac leistung entwickler", "mac langsam beim kompilieren", "xcode hohe cpu", "docker braucht viel speicher mac", "node hohe cpu mac", "ram beim programmieren mac", "swap mac entwickler"]
+tldr: "Entwickler fordern den Mac stärker: Compiler, Simulatoren, Docker und Dev-Server. Lege CPU oder Speicher in die Menüleiste, achte beim Build auf Speicherdruck und Auslagerung und lass dich benachrichtigen, wenn ein Watcher oder Simulator minutenlang einen Kern belegt. MacDiskCleaner macht das kostenlos und bereinigt auch Caches von Xcode, npm, Docker und Homebrew."
+related: ["mac-storage-for-developers", "clear-xcode-cache", "docker-disk-space-mac"]
+faq:
+  - q: "Warum ist der Mac beim Kompilieren langsam?"
+    a: "Builds nutzen alle Kerne, 100 % CPU während eines Builds ist normal. Bleibt der Mac danach langsam, ist meist der Speicherdruck hoch und der Mac lagert aus – oder ein Watcher läuft weiter."
+  - q: "Wie viel RAM braucht ein Entwickler-Mac?"
+    a: "16 GB reichen für die meiste Web- und iOS-Arbeit. Mit Docker, mehreren Simulatoren oder lokalen KI-Modellen vermeiden 32 GB oder mehr starkes Auslagern. Der Speicherdruck sagt es dir."
+  - q: "Kann ich sehen, welches Tool den Speicher belegt?"
+    a: "Ja. Klicke auf das MacDiskCleaner-Symbol und stelle „Aktivste Apps“ auf Speicher, oder öffne den Monitor für alle Apps mit Pro."
+---
+
+Der Mac eines Entwicklers führt Dinge aus, die normale Nutzer nie starten: Compiler, Language Server, Simulatoren, Container, Datei-Watcher. Läuft einer davon aus dem Ruder, kriecht der ganze Mac.
+
+## Worauf achten
+
+| Signal | Gesund | Problem |
+|---|---|---|
+| CPU beim Build | Nahe 100 %, dann runter | Bleibt nach dem Build hoch |
+| Speicherdruck | Grün | Minutenlang gelb/rot |
+| Belegter Auslagerungsspeicher | Klein, stabil | Wächst um GB |
+| Freie Festplatte | 15 %+ | Unter 10 % (Builds und Docker scheitern) |
+| Temperatur | Normal/warm | Heiß → macOS drosselt die CPU |
+
+## Die Werte in der Menüleiste
+
+Wähle in [MacDiskCleaner](/downloads) **Einstellungen → Hinweise & Menüleiste → Neben dem Symbol** und dann **CPU** oder **Speicher**. Ein Klick aufs Symbol zeigt CPU, Speicher, Festplatte, Netzwerk und die **Aktivsten Apps** – du siehst sofort, ob es Xcode, der Simulator, Docker oder ein Node-Prozess ist.
+
+Der **Monitor** zeigt Speicherdruck, **belegten Auslagerungsspeicher**, Lesen/Schreiben der Festplatte und Temperatur mit Live-Diagrammen.
+
+![MacDiskCleaner-Monitor während eines Builds](/real-app-monitor.png)
+
+## Typische Entwickler-Fresser
+
+- **Hängende Datei-Watcher** (webpack, Vite, nodemon) bei 100 % nach einem Branch-Wechsel.
+- **Simulatoren**, die im Hintergrund weiterlaufen.
+- **Docker Desktop** mit vielen GB reserviertem Speicher.
+- **Xcode-Indizierung** nach einem großen Pull – abwarten.
+- **Lokale KI-Modelle**, die Speicher und Auslagerung füllen.
+
+## Hinweise, die Debugging sparen
+
+Aktiviere **Eine App mit hoher CPU-Last**: Du bekommst eine Mitteilung mit Namen, wenn eine App fünf Minuten einen Kern belegt. **Arbeitsspeicher knapp** meldet kritischen Speicherdruck, **Mac sehr warm** das Drosseln.
+
+## Auch die Festplatte freiräumen
+
+Builds scheitern bei voller Festplatte. Der Bildschirm **Entwickler** in MacDiskCleaner findet Xcode-DerivedData, Simulator-Caches, Caches von npm, Yarn und pnpm, node_modules-Ordner von Projekten, Homebrew-Downloads und das Docker-Festplattenimage. Siehe [Speicher für Entwickler](/blog/mac-storage-for-developers).

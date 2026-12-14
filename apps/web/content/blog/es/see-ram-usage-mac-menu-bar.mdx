@@ -1,0 +1,67 @@
+---
+title: "Ver el uso de RAM en la barra de menús del Mac (y qué app la usa)"
+description: "macOS no muestra la memoria en la barra de menús. Cómo ver la RAM en uso junto al reloj, qué app consume más memoria y cuándo importa de verdad."
+date: "2026-12-14"
+keywords: ["uso de ram barra de menús mac", "ver memoria en barra de menús mac", "monitor de memoria mac", "qué app usa memoria mac", "ver uso de ram mac", "cuánta ram uso mac", "memoria mac app"]
+tldr: "macOS no puede mostrar la memoria en la barra de menús por sí solo; el Monitor de Actividad solo la muestra mientras está abierto. Un monitor de barra de menús como MacDiskCleaner muestra la memoria en uso junto al reloj y, con un clic, las tres apps que más memoria usan y la presión de memoria. Fíjate en la presión, no en los GB: en verde todo va bien aunque la memoria parezca llena."
+related: ["mac-memory-pressure-explained", "how-to-free-up-memory-on-mac", "mac-menu-bar-system-monitor"]
+faq:
+  - q: "¿Puedo ver el uso de RAM en la barra de menús sin una app?"
+    a: "No. macOS solo muestra la memoria en el Monitor de Actividad. Para tenerla siempre a la vista necesitas un monitor de barra de menús como MacDiskCleaner, gratis para esto."
+  - q: "Mi Mac muestra casi toda la memoria usada. ¿Es malo?"
+    a: "Normalmente no. macOS llena la memoria libre con caché a propósito. Solo es un problema si la presión de memoria pasa a amarillo o rojo y el swap no para de crecer."
+  - q: "¿Cómo sé qué app usa más memoria?"
+    a: "En el Monitor de Actividad, pestaña Memoria, ordena por Memoria. En MacDiskCleaner, haz clic en el icono de la barra de menús y cambia «Apps que más usan» a Memoria."
+---
+
+Notas que el Mac va lento y te preguntas: *¿se ha quedado sin memoria y qué app se la come?* Abrir el Monitor de Actividad cada vez es lento. Un dato en la barra de menús lo responde de un vistazo.
+
+## Opción 1: Monitor de Actividad (incluido)
+
+Abre el **Monitor de Actividad** (Aplicaciones → Utilidades) y haz clic en **Memoria**:
+
+- Ordena por **Memoria** para ver las apps más pesadas.
+- Abajo, **Presión de memoria** muestra un gráfico verde, amarillo o rojo.
+- **Memoria de intercambio usada** indica cuánto ha tenido que pasar macOS al disco.
+
+Es preciso, pero solo lo ves con la ventana abierta y no te avisa de nada.
+
+## Opción 2: la memoria en la barra de menús
+
+[MacDiskCleaner](/downloads) añade un pequeño elemento a la barra de menús. Para mostrar la memoria junto al icono:
+
+1. Abre **Ajustes → Alertas y barra de menús**.
+2. En **Junto al icono**, elige **Memoria**.
+
+La memoria en uso aparece junto al reloj. Haz clic en el icono y verás:
+
+- La **memoria** usada y la total del Mac.
+- **Apps que más usan**: cambia el selector a **Memoria** para ver las tres que más ocupan.
+- CPU, disco, red y batería en el mismo panel.
+
+![Monitor de MacDiskCleaner con gráficos de CPU y memoria](/real-app-monitor.png)
+
+Para verlo todo, abre **Monitor** en la app: memoria por app, permanente y comprimida, presión de memoria, swap usado y un gráfico en directo.
+
+## Qué significan los números
+
+| Ves | Significa | Qué hacer |
+|---|---|---|
+| Memoria casi llena, presión verde | Normal: macOS usa la memoria libre como caché | Nada |
+| Presión amarilla, swap creciendo | La memoria va justa | Cierra apps que no uses |
+| Presión roja | Falta memoria, todo va lento | Cierra la app que más usa y pestañas del navegador |
+| Una app con muchos GB durante horas | Posible fuga de memoria | Reinicia esa app |
+
+En [la presión de memoria explicada](/blog/mac-memory-pressure-explained) tienes más detalle.
+
+## Que te avise en lugar de mirar
+
+Activa **Poca memoria** en **Ajustes → Alertas y barra de menús**. MacDiskCleaner te envía una notificación cuando macOS indica presión de memoria crítica, con el nombre de la app en primer plano. Activa **Abrir al iniciar sesión en la barra de menús** para que siga vigilando tras reiniciar.
+
+## En resumen
+
+- macOS solo muestra la memoria en el Monitor de Actividad.
+- Un monitor de barra de menús la deja junto al reloj y nombra las apps más pesadas.
+- Juzga por la presión de memoria, no por lo llena que parezca.
+
+La barra de menús, el Monitor y las alertas de MacDiskCleaner son gratis y funcionan en macOS 12 Monterey o posterior.

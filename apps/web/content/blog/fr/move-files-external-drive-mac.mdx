@@ -1,0 +1,53 @@
+---
+title: "Déplacer des fichiers sur un disque externe sur Mac : photos, musique"
+description: "Libérez le disque interne en déplaçant ce qu’il faut sur un SSD externe : photothèque, Musique, sauvegardes d’iPhone, projets vidéo et archives, en toute sécurité."
+date: "2026-12-14"
+keywords: ["déplacer fichiers disque externe mac", "déplacer photothèque disque externe", "déplacer sauvegarde iphone disque externe mac", "ssd externe pour mac", "libérer espace mac disque externe", "déplacer bibliothèque musique disque externe mac", "meilleur format disque externe mac"]
+tldr: "Utilisez un SSD externe rapide formaté en APFS. Déplacez les bibliothèques entières avec la méthode de chaque app : maintenez Option en ouvrant Photos pour choisir une photothèque sur le disque externe, utilisez Musique → Réglages → Fichiers pour déplacer les médias, et déplacez projets vidéo et archives dans le Finder. Les sauvegardes d’iPhone demandent un lien symbolique. Gardez toujours une seconde sauvegarde."
+related: ["photos-library-too-big-mac", "iphone-backups-location-mac", "is-256gb-enough-macbook"]
+faq:
+  - q: "Quel format pour un disque externe sur Mac ?"
+    a: "APFS pour un SSD utilisé uniquement avec des Mac. exFAT si vous en avez aussi besoin sous Windows, mais il est moins robuste pour des bibliothèques comme Photos."
+  - q: "Peut-on utiliser la photothèque depuis un disque externe ?"
+    a: "Oui. Copiez la photothèque sur le disque, maintenez Option en ouvrant Photos et choisissez-la. Vous pouvez en faire la photothèque système dans les réglages de Photos."
+  - q: "Est-il sûr de garder ma seule copie sur un disque externe ?"
+    a: "Non. Les disques externes tombent en panne et se perdent. Gardez une seconde sauvegarde (Time Machine ou cloud) de tout ce que vous déplacez."
+---
+
+Quand le disque interne est plein et non extensible, un SSD externe est la solution la plus pratique. L’astuce : déplacer ce qu’il faut, de la bonne façon.
+
+## Choisissez le disque
+
+- **SSD plutôt que HDD** pour ce que vous ouvrez souvent.
+- **USB-C / Thunderbolt** pour la vitesse.
+- Formatez en **APFS** dans **Utilitaire de disque** (exFAT seulement si vous avez aussi besoin de Windows).
+
+## Quoi déplacer (et comment)
+
+### Photothèque
+1. Quittez Photos.
+2. Glissez **Photothèque** depuis `Images` vers le disque externe.
+3. Maintenez **Option** en ouvrant Photos et choisissez la photothèque copiée.
+4. Dans **Photos → Réglages → Général**, cliquez sur **Utiliser comme photothèque système** si vous utilisez Photos iCloud.
+5. Après vérification, supprimez l’ancienne photothèque du disque interne.
+
+### Musique et médias TV
+**Musique → Réglages → Fichiers → Emplacement du dossier Médias** → choisissez un dossier sur le disque externe, puis **Fichier → Bibliothèque → Organiser la bibliothèque → Regrouper les fichiers**.
+
+### Projets vidéo
+Déplacez les bibliothèques Final Cut et les projets Premiere/DaVinci dans le Finder, puis reliez les médias si demandé. Voir [stockage pour monteurs vidéo](/blog/mac-storage-for-video-editors).
+
+### Sauvegardes d’iPhone
+Le Finder sauvegarde dans `~/Library/Application Support/MobileSync/Backup`. Les déplacer demande un lien symbolique ; sinon, supprimez les anciennes — voir [sauvegardes d’iPhone sur Mac](/blog/iphone-backups-location-mac).
+
+### Archives
+Projets terminés, anciens téléchargements et images disque : déplacez-les simplement dans le Finder.
+
+## Ce qu’il ne faut pas déplacer
+
+- **Applications** (la plupart des apps s’attendent à tourner depuis Applications).
+- **Votre Library utilisateur** et les dossiers système.
+
+## Trouvez ce qui vaut la peine d’être déplacé
+
+**Space Lens** de [MacDiskCleaner](/downloads) affiche les plus gros dossiers sous forme de carte, et **Anciens fichiers** liste les gros fichiers non ouverts depuis des mois — parfaits pour un disque externe. Sur macOS 12 Monterey et ultérieur.

@@ -1,0 +1,53 @@
+---
+title: "Move Files to an External Drive on Mac: Photos, Music and Backups"
+description: "Free up internal storage by moving the right things to an external SSD: Photos library, Music, iPhone backups, video projects and archives, safely."
+date: "2026-12-14"
+keywords: ["move files to external drive mac", "move photos library to external drive", "move iphone backup to external drive mac", "external ssd for mac storage", "free up space mac external drive", "move music library external drive mac", "best external drive format mac"]
+tldr: "Use a fast external SSD formatted as APFS. Move whole libraries with each app's own method: hold Option when opening Photos to choose a library on the external drive, use Music → Settings → Files to relocate media, and move video projects and archives in Finder. iPhone backups need a symbolic link or a backup to another location. Always keep a second backup."
+related: ["photos-library-too-big-mac", "iphone-backups-location-mac", "is-256gb-enough-macbook"]
+faq:
+  - q: "What format should an external drive for Mac use?"
+    a: "APFS for SSDs used only with Macs. Use exFAT if you also need it on Windows, but it's less robust for libraries like Photos."
+  - q: "Can I run the Photos library from an external drive?"
+    a: "Yes. Copy the library to the drive, then hold Option while opening Photos and choose it. You can make it the System Photo Library in Photos settings."
+  - q: "Is it safe to keep my only copy on an external drive?"
+    a: "No. External drives fail and get lost. Keep a second backup (Time Machine or cloud) of anything you move."
+---
+
+When the internal disk is full and can't be upgraded, an external SSD is the most practical fix. The trick is to move the right things the right way.
+
+## Choose the drive
+
+- **SSD, not HDD**, for anything you open often.
+- **USB-C / Thunderbolt** for speed.
+- Format as **APFS** in **Disk Utility** (exFAT only if you need Windows too).
+
+## What to move (and how)
+
+### Photos library
+1. Quit Photos.
+2. Drag **Photos Library** from `Pictures` to the external drive.
+3. Hold **Option** while opening Photos, choose the copied library.
+4. In **Photos → Settings → General**, click **Use as System Photo Library** if you use iCloud Photos.
+5. After checking everything is there, delete the old library from the internal disk.
+
+### Music and TV media
+**Music → Settings → Files → Music Media folder location** → change to a folder on the external drive, then **File → Library → Organize Library → Consolidate files**.
+
+### Video projects
+Move Final Cut libraries and Premiere/DaVinci projects in Finder, then relink media if asked. See [video editor storage](/blog/mac-storage-for-video-editors).
+
+### iPhone backups
+Finder backs up to `~/Library/Application Support/MobileSync/Backup`. Moving them requires a symbolic link; alternatively, delete old backups — see [iPhone backups on Mac](/blog/iphone-backups-location-mac).
+
+### Archives
+Finished projects, old downloads and disk images: just move them in Finder.
+
+## What not to move
+
+- **Applications** (most apps expect to run from Applications).
+- **Your user Library** or system folders.
+
+## Find what's worth moving
+
+[MacDiskCleaner](/downloads)'s **Space Lens** shows the biggest folders as a map, and **Old Files** lists big files you haven't opened in months — the perfect candidates for an external drive. On macOS 12 Monterey and later.

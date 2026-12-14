@@ -1,0 +1,56 @@
+---
+title: "Nettoyer un Mac de développeur : Xcode, simulateurs, node_modules"
+description: "Récupérez de l’espace sur un Mac de développeur : DerivedData Xcode, simulateurs iOS, node_modules, caches de paquets, Docker et modèles d’IA locaux."
+date: "2026-12-14"
+keywords: ["espace disque mac développeur", "supprimer derived data xcode", "supprimer simulateurs ios", "node_modules prend de la place mac", "docker prend trop de place mac", "libérer espace mac développeur", "vider cache npm mac"]
+tldr: "Sur un Mac de développeur, les plus gros gains sont DerivedData de Xcode, les anciennes Archives et iOS DeviceSupport, les simulateurs indisponibles (xcrun simctl delete unavailable), les node_modules des vieux projets, les caches des gestionnaires de paquets (npm, Yarn, pnpm, pip, Homebrew, CocoaPods), les images et volumes Docker inutilisés et les modèles d’IA locaux. Tout peut être recréé ou retéléchargé."
+related: ["clear-xcode-cache", "docker-disk-space-mac", "homebrew-cache-cleanup"]
+faq:
+  - q: "Peut-on supprimer DerivedData de Xcode ?"
+    a: "Oui. Ce sont des produits de compilation ; Xcode les recrée à la compilation suivante, qui sera un peu plus lente."
+  - q: "Comment supprimer les anciens simulateurs iOS ?"
+    a: "Lancez xcrun simctl delete unavailable dans le Terminal pour retirer les simulateurs des runtimes que vous n’avez plus. Retirez des runtimes entiers dans Xcode → Réglages → Platforms."
+  - q: "Peut-on supprimer node_modules ?"
+    a: "Oui, dans les projets sur lesquels vous ne travaillez pas. npm install, yarn ou pnpm install les restaurent depuis le lockfile."
+---
+
+Un Mac de développeur peut perdre 50–150 Go en produits de compilation, simulateurs et caches de paquets, sans un seul fichier écrit par vous. Voici la liste.
+
+## Xcode
+
+| Quoi | Où | Commande / action |
+|---|---|---|
+| DerivedData | `~/Library/Developer/Xcode/DerivedData` | Supprimer le contenu |
+| Archives | `~/Library/Developer/Xcode/Archives` | Supprimer les anciennes dans l’Organizer |
+| iOS DeviceSupport | `~/Library/Developer/Xcode/iOS DeviceSupport` | Supprimer les versions non testées |
+| Simulateurs | `~/Library/Developer/CoreSimulator` | `xcrun simctl delete unavailable` |
+| Runtimes de simulateur | Xcode → Réglages → Platforms | Retirer les anciens runtimes |
+
+Plus de détails : [vider le cache de Xcode](/blog/clear-xcode-cache).
+
+## JavaScript
+
+- **node_modules** des anciens projets : souvent 200 Mo–1 Go chacun.
+- **Caches** : `npm cache clean --force`, `yarn cache clean`, `pnpm store prune`.
+
+## Python, Ruby et autres
+
+- `pip cache purge`, anciens environnements virtuels, Conda `conda clean --all`.
+- Cache CocoaPods : `pod cache clean --all`.
+- Homebrew : `brew cleanup` — voir [nettoyer le cache Homebrew](/blog/homebrew-cache-cleanup).
+
+## Docker
+
+L’image disque de Docker Desktop grossit et ne rétrécit pas toute seule. `docker system prune` supprime conteneurs arrêtés, réseaux inutilisés et images orphelines ; ajoutez `-a` et `--volumes` avec prudence. Voir [espace disque de Docker sur Mac](/blog/docker-disk-space-mac).
+
+## Modèles d’IA locaux
+
+Ollama, LM Studio et outils similaires conservent des modèles de plusieurs Go. Retirez ceux que vous n’utilisez pas : [supprimer des modèles Ollama](/blog/delete-ollama-models-mac).
+
+## Tout en une analyse
+
+L’écran **Développeur** de [MacDiskCleaner](/downloads) (Pro) trouve DerivedData, archives, simulateurs, node_modules, caches de paquets et données Docker au même endroit, avec leur taille, et place dans la Corbeille ce que vous choisissez. **Données IA** montre les modèles locaux. L’alerte de la barre des menus vous prévient quand une compilation ou un `docker pull` remplit vite le disque.
+
+![Écran de nettoyage Développeur de MacDiskCleaner](/real-app-developer.png)
+
+Fonctionne nativement sur Apple silicon et Intel sous macOS 12 Monterey ou ultérieur.

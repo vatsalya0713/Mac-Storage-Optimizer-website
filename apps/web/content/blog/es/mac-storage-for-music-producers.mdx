@@ -1,0 +1,49 @@
+---
+title: "Productores musicales en Mac: Logic Pro y librerías de samples"
+description: "Libera espacio en un Mac de producción musical: gestiona la biblioteca de sonidos de Logic Pro, pasa librerías de samples a un SSD externo y limpia bounces y tomas."
+date: "2026-12-14"
+keywords: ["tamaño biblioteca de sonidos logic pro", "borrar biblioteca de sonidos garageband", "mover biblioteca logic disco externo", "producción musical mac almacenamiento", "librería de samples ocupa espacio mac", "logic pro liberar espacio", "borrar apple loops"]
+tldr: "La biblioteca de sonidos completa de Logic Pro puede ocupar más de 70 GB, y las librerías de samples de terceros a menudo más. Usa Logic Pro → Biblioteca de sonidos → Gestor de la biblioteca de sonidos para quitar paquetes o trasladar la biblioteca a un SSD externo. Guarda las librerías de samples en un disco externo, borra bounces antiguos y tomas sin usar, y elimina el contenido de GarageBand si solo usas Logic."
+related: ["find-delete-large-files-mac", "uninstall-apps-completely-mac", "is-256gb-enough-macbook"]
+faq:
+  - q: "¿Puedo borrar los Apple Loops?"
+    a: "Puedes quitar paquetes de sonido en el Gestor de la biblioteca de sonidos de Logic Pro. Borrar archivos a mano en /Library puede confundir a Logic, así que usa el gestor."
+  - q: "¿Puede estar la biblioteca de Logic Pro en un disco externo?"
+    a: "Sí. Logic Pro → Biblioteca de sonidos → Trasladar biblioteca de sonidos la mueve a un disco externo con formato APFS o Mac OS Plus."
+  - q: "¿Es seguro borrar GarageBand si uso Logic?"
+    a: "Sí. Borra GarageBand de Aplicaciones; su contenido extra está en /Library/Application Support/GarageBand y también se puede quitar."
+---
+
+La producción musical se come el almacenamiento en tres sitios: las bibliotecas de instrumentos y loops, los paquetes de samples de terceros y los proyectos llenos de tomas y bounces.
+
+## Contenido de Logic Pro y GarageBand
+
+- La **biblioteca de sonidos** de Logic (Apple Loops, instrumentos, kits de Drummer) puede ocupar **70 GB o más** si se descarga entera.
+- GarageBand tiene su propio contenido en `/Library/Application Support/GarageBand`.
+
+**Quita lo que no uses:** Logic Pro → **Biblioteca de sonidos → Abrir el Gestor de la biblioteca de sonidos**, desmarca paquetes y elimínalos.
+
+**Traslada la biblioteca:** Logic Pro → **Biblioteca de sonidos → Trasladar biblioteca de sonidos** y elige un SSD externo. Logic la mueve y sigue funcionando.
+
+## Librerías de samples de terceros
+
+Las librerías de Kontakt, Spitfire, EastWest y otras suelen ocupar 20–200 GB cada una. La mayoría de instaladores permiten elegir un SSD externo; un SSD USB-C o Thunderbolt rápido transmite los samples sin problema.
+
+## Proyectos, tomas y bounces
+
+- **Archivo → Gestión del proyecto → Limpiar** en Logic elimina los archivos de audio sin usar de un proyecto.
+- Borra los **bounces** antiguos que ya compartiste.
+- Archiva los proyectos terminados en un disco externo.
+
+## Plugins e instaladores
+
+Los instaladores de plugins (`.pkg`, `.dmg`, `.zip`) se acumulan en Descargas. Una vez instalados, bórralos; consulta [limpiar la carpeta Descargas](/blog/clean-up-downloads-folder-mac).
+
+## Cómo ayuda MacDiskCleaner
+
+- **Space Lens** muestra qué bibliotecas, paquetes y proyectos ocupan más.
+- **Archivos grandes** y **Archivos antiguos** encuentran bounces y stems que no abres desde hace meses.
+- **Duplicados** encuentra el mismo paquete de samples copiado dos veces.
+- **Desinstalador** (Pro) elimina los archivos de soporte que dejan los plugins.
+
+Todo va primero a la Papelera. [Descarga MacDiskCleaner](/downloads), en macOS 12 Monterey y posteriores.

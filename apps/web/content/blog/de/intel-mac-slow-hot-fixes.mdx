@@ -1,0 +1,40 @@
+---
+title: "Intel-Mac langsam und heiß? 10 Lösungen, die 2026 helfen"
+description: "Intel-MacBook-Pro oder iMac heiß und langsam? Warum Intel-Macs drosseln, wie du die verantwortliche App findest und 10 Tipps, die kühlen und beschleunigen."
+date: "2026-12-14"
+keywords: ["intel mac langsam", "intel macbook pro heiß", "macbook pro überhitzt", "intel mac thermal throttling", "intel imac langsam 2026", "kernel_task intel mac", "intel mac schneller machen"]
+tldr: "Intel-Macs werden langsam, wenn sie heiß sind: macOS drosselt den Prozessor (du siehst kernel_task mit hoher CPU), um ihn zu kühlen. Finde in der Aktivitätsanzeige die App, die die CPU belegt, und beende sie, halte die Lüftung frei, nutze eine feste Unterlage, nimm Safari für Videos, halte 15–20 % frei und starte regelmäßig neu. Ein Menüleisten-Monitor mit CPU-Hinweis erkennt außer Kontrolle geratene Apps früh."
+related: ["macbook-fan-loud", "kernel-task-high-cpu-mac", "check-cpu-usage-mac"]
+faq:
+  - q: "Warum nutzt kernel_task auf meinem Intel-Mac so viel CPU?"
+    a: "kernel_task belegt die CPU absichtlich, damit andere Apps sie nicht nutzen, solange der Mac zu heiß ist. Es ist ein Symptom der Hitze, nicht die Ursache. Siehe unseren kernel_task-Ratgeber."
+  - q: "Bekommen Intel-Macs noch Updates?"
+    a: "Viele ja, aber Apple hat angekündigt, dass macOS 26 Tahoe die letzte große Version für Intel-Macs ist. Sicherheitsupdates gibt es danach noch eine Weile."
+  - q: "Lohnt es sich, die Lüfter eines Intel-Macs zu reinigen?"
+    a: "Bei älteren MacBook Pros und iMacs ist Staub eine häufige Ursache für Hitze. Eine Werkstatt kann die Lüfter reinigen und eingetrocknete Wärmeleitpaste erneuern."
+---
+
+Intel-Macs – vor allem 13- und 15/16-Zoll-MacBook-Pros von 2016–2020 – werden heißer als Macs mit Apple silicon. Wird es heiß, senkt macOS den Prozessortakt, um ihn zu schützen. Deshalb fühlt sich ein heißer Intel-Mac langsam an.
+
+## So erkennst du, dass es die Hitze ist
+
+- Die Lüfter sind laut, und Unterseite oder Tastatur sind warm.
+- In der **Aktivitätsanzeige** nutzt `kernel_task` viel CPU. Das ist macOS beim Kühlen – siehe [kernel_task mit hoher CPU](/blog/kernel-task-high-cpu-mac).
+- Im Sommer oder auf dem Schoß ist alles langsamer.
+
+## 10 Lösungen
+
+1. **Die App finden, die die CPU belegt.** Sortiere die Aktivitätsanzeige nach % CPU. Eine App bei 100 % oder mehr belegt mindestens einen Kern. [CPU-Auslastung prüfen](/blog/check-cpu-usage-mac).
+2. **Beende, was du nicht nutzt**, vor allem Browser mit vielen Tabs und Videocalls im Hintergrund.
+3. **Feste, ebene Unterlage nutzen.** Bett und Schoß blockieren die Lüftung.
+4. **Rechts laden** bei MacBook Pros von 2016–2019; viele Nutzer berichten von niedrigeren Temperaturen beim Laden über die rechten Anschlüsse.
+5. **Safari für Videos nutzen.** Es dekodiert effizient per Hardware und hält die CPU kühler.
+6. **Skalierte Auflösungen an einem externen 4K-Display vermeiden** bei älteren Intel-MacBooks; das erhöht Grafiklast und Hitze.
+7. **15–20 % des Speichers frei halten**, damit Auslagerung keine Zusatzarbeit macht. Starte mit [was Speicher belegt](/blog/what-is-taking-up-space-on-mac).
+8. **Anmeldeobjekte reduzieren**, die ständig laufen: [Mac-Startobjekte](/blog/mac-startup-items).
+9. **Wöchentlich neu starten**, um hängende Prozesse loszuwerden.
+10. **Lüfter reinigen lassen**, wenn der Mac älter als 4 Jahre und ständig heiß ist.
+
+## Die Ursache früh erkennen
+
+Hitze beginnt meist mit einer App, die sich falsch verhält. [MacDiskCleaner](/downloads) zeigt CPU, Arbeitsspeicher oder Netzwerk neben seinem Menüleisten-Symbol, listet mit einem Klick die Apps mit der höchsten CPU-Last und meldet sich, wenn eine App fünf Minuten lang einen Prozessorkern belegt oder der Mac heiß wird. Läuft nativ auf Intel-Macs mit macOS 12 Monterey oder neuer.

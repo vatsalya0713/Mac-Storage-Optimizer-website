@@ -1,0 +1,46 @@
+---
+title: "MacBook-Lüfter dauernd laut? So findest du die Ursache"
+description: "Warum der Lüfter deines MacBook oder iMac selbst im Leerlauf laut ist, wie du die Ursache in der Aktivitätsanzeige findest und wie der Mac wieder leise wird."
+date: "2026-12-14"
+keywords: ["macbook lüfter laut", "mac lüfter läuft ständig", "macbook pro lüftergeräusch", "warum ist mein mac lüfter so laut", "imac lüfter laut", "mac lüfter laut im leerlauf", "mac lüfter leiser machen"]
+tldr: "Ein lauter Lüfter heißt: Der Mac arbeitet viel oder wird heiß. Öffne die Aktivitätsanzeige, sortiere nach % CPU und suche eine App nahe oder über 100 % – oft ein Browser-Tab, ein Sync-Tool, Spotlight-Indizierung nach einem Update oder ein hängender Prozess. Beende sie, halte die Lüftung frei und starte neu. Ist der Lüfter ohne Last laut, braucht der Mac eventuell eine Reinigung oder Reparatur."
+related: ["intel-mac-slow-hot-fixes", "check-cpu-usage-mac", "kernel-task-high-cpu-mac"]
+faq:
+  - q: "Ist ein lauter Mac-Lüfter schlimm?"
+    a: "An sich nicht – Lüfter sind zum Kühlen da. Prüfen solltest du es, wenn er ständig laut ist, ohne dass etwas Schweres läuft."
+  - q: "Warum ist der Lüfter nach einem macOS-Update laut?"
+    a: "Nach einem Update indizieren Spotlight und Fotos deine Dateien ein paar Stunden lang neu. Lass den Mac am Strom und wach; das Geräusch hört meist von selbst auf."
+  - q: "Haben MacBook Airs mit Apple silicon einen Lüfter?"
+    a: "Nein. MacBook Airs mit M-Chip sind lüfterlos; bei Hitze werden sie etwas langsamer statt lauter."
+---
+
+Lüfter springen an, wenn Prozessor oder Grafik heiß werden. Ist deiner laut, während du nur E-Mails liest, arbeitet etwas mehr als nötig.
+
+## Schritt 1: Die App finden
+
+1. Öffne die **Aktivitätsanzeige** (Programme → Dienstprogramme).
+2. Klicke auf **CPU** und sortiere nach **% CPU**.
+3. Beobachte die oberen Zeilen eine Minute lang.
+
+Eine App bei **100 %** belegt einen ganzen Kern. Häufige Ursachen:
+
+- ein **Browser-Tab** mit schwerer Seite oder Werbung,
+- **Cloud-Sync** (iCloud, Dropbox, Google Drive) nach vielen neuen Dateien,
+- **Spotlight** (`mds_stores`) oder **Fotos** (`photoanalysisd`) beim Neuindizieren nach einem Update,
+- ein **Videocall** oder eine Bildschirmaufnahme,
+- ein hängender Hilfsprozess.
+
+## Schritt 2: Beheben
+
+- Beende die App oder schließe den Tab. In der Aktivitätsanzeige kannst du einen Prozess auswählen und auf **Stopp (✕)** klicken.
+- Lass nach einem macOS-Update die Indizierung am Strom fertig laufen.
+- Entferne Hintergrundhelfer, die du nicht brauchst: [Mac-Startobjekte](/blog/mac-startup-items).
+- Halte die Lüftung frei und nutze eine feste Unterlage.
+
+## Schritt 3: Wenn nichts läuft
+
+Ist der Lüfter ohne beschäftigte Apps laut, ist der Mac innen vielleicht verstaubt oder ein Temperatursensor defekt. Bei Intel-Macs kann ein SMC-Reset helfen; Apples Support-Seiten erklären das für jedes Modell. Eine Werkstatt kann die Lüfter reinigen.
+
+## Lieber benachrichtigt werden als es hören
+
+[MacDiskCleaner](/downloads) meldet sich, wenn eine App fünf Minuten lang einen Prozessorkern belegt und wenn macOS meldet, dass der Mac heiß wird – mit Namen der App. Das Menüleisten-Symbol zeigt die CPU live und die drei aktivsten Apps, damit du den Verursacher mit einem Klick beendest (Pro). Läuft ab macOS 12 Monterey.

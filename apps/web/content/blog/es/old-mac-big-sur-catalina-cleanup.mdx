@@ -1,0 +1,60 @@
+---
+title: "Limpiar un Mac antiguo con Big Sur o Catalina (sin apps)"
+description: "¿Mac antiguo con macOS 11 Big Sur, 10.15 Catalina o Mojave sin espacio? Una lista de limpieza manual y segura usando solo herramientas integradas."
+date: "2026-12-14"
+keywords: ["limpiar mac big sur", "liberar espacio catalina", "mac antiguo almacenamiento lleno", "mojave liberar espacio disco", "limpiar macbook air 2014", "mac 10.15 disco lleno", "gestión almacenamiento big sur"]
+tldr: "En Big Sur, Catalina o Mojave abre menú Apple → Acerca de este Mac → Almacenamiento → Gestionar. Usa sus recomendaciones y después vacía la carpeta Descargas, vacía la Papelera, borra copias antiguas del iPhone, elimina apps que no uses y limpia las cachés de ~/Library/Caches. Reinicia al terminar. Si tu Mac puede actualizar a macOS 12 Monterey, hazlo: tendrás parches de seguridad y herramientas de limpieza modernas."
+related: ["which-macos-can-my-mac-run", "speed-up-old-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "¿Dónde está la gestión del almacenamiento en Big Sur?"
+    a: "Menú Apple → Acerca de este Mac → Almacenamiento → Gestionar. En Monterey y anteriores la ventana sigue ahí; desde Ventura está en Ajustes del Sistema → General → Almacenamiento."
+  - q: "¿Es seguro borrar ~/Library/Caches?"
+    a: "El contenido de las carpetas de caché de las apps se puede borrar: las apps lo regeneran. Cierra antes las apps y no borres la carpeta Caches en sí ni nada de /System."
+  - q: "¿Puedo actualizar mi Mac con Big Sur a Monterey?"
+    a: "Muchos sí. Mira el año del modelo en Acerca de este Mac y luego Preferencias del Sistema → Actualización de software. La mayoría de los Mac desde 2015 admiten Monterey."
+  - q: "¿MacDiskCleaner funciona en Big Sur?"
+    a: "No. Necesita macOS 12 Monterey o posterior. En Big Sur y anteriores, usa los pasos manuales de esta guía."
+---
+
+Los Mac antiguos suelen tener discos pequeños, de 128 o 256 GB, y años de archivos. Si el tuyo se ha quedado en macOS 11 Big Sur, 10.15 Catalina o 10.14 Mojave, aún puedes liberar mucho espacio de forma segura con las herramientas que ya trae.
+
+## 1. Usa la gestión del almacenamiento
+
+Abre **menú Apple → Acerca de este Mac → Almacenamiento → Gestionar**. Ofrece:
+
+- **Guardar en iCloud** el Escritorio, Documentos y fotos,
+- **Optimizar almacenamiento** para quitar películas y series de Apple TV ya vistas,
+- **Vaciar la Papelera automáticamente** tras 30 días,
+- **Reducir desorden** para revisar archivos grandes y descargas.
+
+La barra lateral también muestra Aplicaciones, Documentos, Archivos de iOS y más, ordenados por tamaño.
+
+## 2. Vacía la carpeta Descargas
+
+Abre Finder → **Descargas**, elige **Visualización → Como lista** y ordena por **Tamaño**. Los instaladores antiguos (`.dmg`, `.pkg`, `.zip`) se pueden borrar una vez instalada la app.
+
+## 3. Borra copias de seguridad antiguas del iPhone y iPad
+
+En la gestión del almacenamiento, pulsa **Archivos de iOS**. Cada copia antigua puede ocupar 5–50 GB. Más en [dónde se guardan las copias del iPhone en Mac](/blog/iphone-backups-location-mac).
+
+## 4. Elimina las apps que ya no usas
+
+En **Aplicaciones**, ordena por tamaño. Elimina las apps grandes que no uses y sus restos en `~/Library/Application Support`. Consulta [desinstalar apps por completo](/blog/uninstall-apps-completely-mac).
+
+## 5. Limpia las cachés con cuidado
+
+En Finder pulsa **Mayúsculas-Comando-G** y ve a `~/Library/Caches`. Cierra las apps y borra el *contenido* de las carpetas de apps que reconozcas (navegadores, Spotify, Slack). No toques `/System` ni `/Library` si no sabes qué es cada archivo. Contexto: [¿es seguro borrar las cachés de Library?](/blog/is-it-safe-to-delete-library-caches)
+
+## 6. Vacía la Papelera y reinicia
+
+Los archivos de la Papelera siguen ocupando espacio. Vacíala y reinicia para que macOS libere archivos temporales y espacio purgable.
+
+## 7. Busca archivos grandes
+
+En Finder pulsa **Comando-F**, elige **Tipo → Otros → Tamaño del archivo** y busca archivos de más de 1 GB. Vídeos antiguos, imágenes de disco y máquinas virtuales son los sospechosos habituales.
+
+## ¿Deberías actualizar a Monterey?
+
+Si tu Mac lo admite, sí. **macOS 12 Monterey** recibe más parches de seguridad que Big Sur y ejecuta apps modernas. Comprueba [qué macOS puede usar tu Mac](/blog/which-macos-can-my-mac-run) y haz sitio antes con los pasos anteriores.
+
+Ya en Monterey o posterior, [MacDiskCleaner](/downloads) hace todo esto en un solo análisis —cachés, archivos grandes y antiguos, duplicados y restos— y lo mueve todo a la Papelera para que nada se pierda por error.

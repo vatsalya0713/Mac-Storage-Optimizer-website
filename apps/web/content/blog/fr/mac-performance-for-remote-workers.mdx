@@ -1,0 +1,47 @@
+---
+title: "Performances du Mac en visio : Zoom, Teams et Slack"
+description: "Appels Zoom ou Teams saccadés, ventilateurs, batterie à plat ? Surveillez processeur, réseau, batterie et chaleur depuis la barre des menus du Mac."
+date: "2026-12-14"
+keywords: ["zoom lent mac", "teams processeur élevé mac", "ventilateur mac zoom", "visio saccadée mac", "batterie mac zoom", "vitesse internet barre des menus mac", "télétravail performances mac"]
+tldr: "Les visios utilisent le processeur pour la vidéo, le réseau pour le flux et beaucoup de batterie. Quand un appel saccade, vérifiez trois choses dans la barre des menus : processeur et apps les plus actives, téléchargement/envoi réseau et chaleur. MacDiskCleaner les affiche en un clic et prévient quand une app accapare le processeur ou que le Mac chauffe, causes fréquentes des saccades."
+related: ["teams-zoom-slack-cache-mac", "what-is-draining-battery-mac", "mac-network-usage-per-app"]
+faq:
+  - q: "Pourquoi le Mac chauffe-t-il pendant les appels Zoom ?"
+    a: "Coder et décoder la vidéo, les arrière-plans virtuels et le partage d’écran sollicitent beaucoup le processeur. Désactivez l’arrière-plan virtuel et fermez les autres apps lourdes."
+  - q: "Comment savoir si c’est le Mac ou internet ?"
+    a: "Si le processeur est élevé et les ventilateurs bruyants, c’est le Mac. Si le processeur va bien mais que l’envoi ou le téléchargement chute, c’est le réseau. Le panneau de MacDiskCleaner montre les deux."
+  - q: "Puis-je afficher le débit réseau dans la barre des menus ?"
+    a: "Oui. Dans MacDiskCleaner, choisissez Réseau dans Réglages → Alertes et barre des menus → À côté de l’icône pour voir le débit de téléchargement près de l’horloge."
+---
+
+Quand un appel se fige, vous voulez savoir en deux secondes si c’est votre Mac ou votre connexion.
+
+## Le Mac ou le réseau ?
+
+| Vous voyez | C’est | Solution |
+|---|---|---|
+| Processeur élevé, ventilateurs | Le Mac | Coupez l’arrière-plan virtuel, fermez d’autres apps |
+| Processeur normal, débit faible | Le réseau | Rapprochez-vous du Wi-Fi, suspendez les gros envois |
+| Mac chaud, de plus en plus lent | Chaleur | Surface dure, aérations dégagées |
+| Batterie qui chute vite | Processeur + écran | Branchez-le, baissez la luminosité |
+| App de visio très gourmande en mémoire | Ouverte depuis des heures | Relancez-la entre deux réunions |
+
+## Surveillez depuis la barre des menus
+
+Cliquez sur l’icône de [MacDiskCleaner](/downloads) pendant un appel :
+
+- **Processeur** et **Apps les plus actives** : est-ce Zoom/Teams, ou un onglet ou une synchro en concurrence ?
+- **Réseau** : téléchargement et envoi en direct.
+- **Batterie** : charge et état de charge.
+
+Choisissez **Réseau** dans **Réglages → Alertes et barre des menus → À côté de l’icône** pour garder le débit près de l’horloge toute la journée.
+
+![Moniteur de MacDiskCleaner avec graphiques réseau et processeur](/real-app-monitor.png)
+
+## Des alertes pour les journées de réunions
+
+Activez **Une app qui utilise beaucoup le processeur** et **Mac qui chauffe**. Vous saurez quand quelque chose occupe le processeur cinq minutes, avant que votre prochain appel ne saccade.
+
+## Videz les caches des messageries
+
+Teams, Slack et Zoom gardent des Go de cache et de téléchargements. Voir [le cache de Teams, Zoom et Slack](/blog/teams-zoom-slack-cache-mac) pour savoir quoi supprimer sans risque.

@@ -1,0 +1,48 @@
+---
+title: "Cómo ver el uso de CPU en Mac (y qué lo está ralentizando)"
+description: "Tres formas de ver el uso de CPU en un Mac: Monitor de Actividad, el icono del Dock y un monitor en la barra de menús. Qué es normal y qué hacer si la CPU está alta."
+date: "2026-12-14"
+keywords: ["ver uso cpu mac", "uso de cpu mac", "cómo ver la cpu en mac", "mac cpu alta", "monitor cpu barra de menús mac", "monitor de actividad cpu", "qué usa mi cpu mac"]
+tldr: "Abre el Monitor de Actividad y pulsa la pestaña CPU para ver el % CPU de cada app; 100 % equivale a un núcleo completo. Para verlo siempre, muestra la CPU en el Dock (Monitor de Actividad → Visualización → Icono del Dock → Mostrar uso de CPU) o en la barra de menús con una app de monitorización. Una CPU alta durante minutos, sin nada pesado abierto, suele ser una app o pestaña atascada."
+related: ["mac-memory-pressure-explained", "macbook-fan-loud", "mac-menu-bar-system-monitor"]
+faq:
+  - q: "¿Cuál es un uso normal de CPU en un Mac?"
+    a: "En reposo, el uso total suele estar por debajo del 10–15 %. Los picos breves al abrir apps son normales. Largos periodos cerca del 100 % por app no lo son."
+  - q: "¿Por qué una app muestra más del 100 % de CPU?"
+    a: "El Monitor de Actividad cuenta por núcleo. Una app al 250 % usa dos núcleos y medio. En un Mac de 8 núcleos el máximo es 800 %."
+  - q: "¿Puedo ver el uso de CPU en la barra de menús?"
+    a: "macOS por sí solo no. El Monitor de Actividad puede mostrarlo en el Dock. Apps de monitorización como MacDiskCleaner lo muestran junto al reloj."
+---
+
+## 1. Monitor de Actividad
+
+Abre el **Monitor de Actividad** (Aplicaciones → Utilidades, o Spotlight). En la pestaña **CPU**:
+
+- **% CPU** por app. 100 % = un núcleo completo.
+- **Sistema / Usuario / Inactivo** abajo muestran el total.
+- Gráfico de **Carga de CPU**: los picos cortos son normales; una línea alta y plana no.
+
+Ordena por % CPU para ver qué está ocupado ahora. Para detener una app atascada, selecciónala y pulsa **✕**.
+
+## 2. En el Dock
+
+En el Monitor de Actividad elige **Visualización → Icono del Dock → Mostrar uso de CPU**. El icono del Dock se convierte en una barra de CPU en directo mientras el Monitor de Actividad está abierto.
+
+## 3. En la barra de menús
+
+Un monitor en la barra de menús muestra la CPU siempre, sin ventanas abiertas. En [MacDiskCleaner](/downloads), ve a **Ajustes → Alertas y barra de menús → Junto al icono → CPU**. Pulsa el icono para ver CPU, memoria, disco, red, batería y las apps que más CPU usan.
+
+![Monitor de MacDiskCleaner con gráficos de CPU y memoria](/real-app-monitor.png)
+
+## Qué significa una CPU alta
+
+| Lo que ves | Causa probable | Qué hacer |
+|---|---|---|
+| Una app al 100 %+ durante minutos | App atascada, pestaña pesada, sincronización | Ciérrala o reiníciala |
+| `kernel_task` alto | El Mac está caliente | Enfríalo: [guía de kernel_task](/blog/kernel-task-high-cpu-mac) |
+| `mds_stores` alto | Spotlight indexando | Espera, suele pasar tras actualizar |
+| `WindowServer` alto | Muchas pantallas o animaciones | Cierra ventanas, reduce el movimiento |
+
+## Mejor recibir una notificación
+
+MacDiskCleaner puede avisarte cuando una app mantiene ocupado un núcleo durante cinco minutos seguidos, con el nombre de la app. Activa **Abrir al iniciar sesión en la barra de menús** para que siga vigilando tras reiniciar. Funciona en macOS 12 Monterey y posteriores.

@@ -1,0 +1,46 @@
+---
+title: "MacBook Fan Loud All the Time? How to Find the Cause"
+description: "Why your MacBook or iMac fan is loud even when idle, how to find the app causing it in Activity Monitor, and simple fixes to make your Mac quiet again."
+date: "2026-12-14"
+keywords: ["macbook fan loud", "mac fan always running", "macbook pro fan noise", "why is my mac fan so loud", "imac fan loud", "mac fan loud when idle", "stop mac fan noise"]
+tldr: "A loud fan means the Mac is working hard or getting hot. Open Activity Monitor, sort by % CPU and look for an app near or above 100% — often a browser tab, a sync tool, Spotlight indexing after an update, or a stuck process. Quit it, keep vents clear and restart. If the fan is loud with nothing running, dust or a sensor issue may need service."
+related: ["intel-mac-slow-hot-fixes", "check-cpu-usage-mac", "kernel-task-high-cpu-mac"]
+faq:
+  - q: "Is it bad if my Mac's fan is loud?"
+    a: "Not by itself — fans are there to cool the Mac. It's worth checking if it happens all the time, with nothing heavy running."
+  - q: "Why is my fan loud after a macOS update?"
+    a: "After an update, Spotlight and Photos re-index your files for a few hours. Leave the Mac plugged in and awake; the noise usually stops on its own."
+  - q: "Do MacBook Airs with Apple silicon have fans?"
+    a: "No. M-series MacBook Airs are fanless; they slow down slightly when hot instead of getting louder."
+---
+
+Fans turn on when the processor or graphics get hot. If yours is loud while you're only reading email, something is working harder than it should.
+
+## Step 1: Find the app
+
+1. Open **Activity Monitor** (Applications → Utilities).
+2. Click the **CPU** tab and sort by **% CPU**.
+3. Watch the top few lines for a minute.
+
+An app at **100%** is keeping one full processor core busy. Common causes:
+
+- a **browser tab** running a heavy site or ad,
+- **cloud sync** (iCloud, Dropbox, Google Drive) after adding many files,
+- **Spotlight** (`mds_stores`) or **Photos** (`photoanalysisd`) re-indexing after an update,
+- a **video call** or screen recording,
+- a stuck helper process.
+
+## Step 2: Fix it
+
+- Quit the app or close the tab. In Activity Monitor you can select a process and click **Stop (✕)**.
+- After a macOS update, let indexing finish while plugged in.
+- Remove background helpers you don't need: [Mac startup items](/blog/mac-startup-items).
+- Keep vents clear and use a hard surface.
+
+## Step 3: If nothing is running
+
+If the fan is loud with no busy apps, the Mac may be dusty inside, or a temperature sensor may be faulty. On Intel Macs, resetting the SMC can help; Apple's support site explains how for each model. A repair shop can clean the fans.
+
+## Get warned instead of hearing it
+
+[MacDiskCleaner](/downloads) sends a notification when an app keeps a processor core busy for five minutes and when macOS reports the Mac is running hot, naming the app. Its menu bar item shows live CPU and the top three apps, so you can quit the culprit in one click (Pro). Works on macOS 12 Monterey and later.

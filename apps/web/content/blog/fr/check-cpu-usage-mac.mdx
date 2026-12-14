@@ -1,0 +1,48 @@
+---
+title: "Vérifier l’utilisation du processeur sur Mac (et ce qui ralentit)"
+description: "Trois façons de voir l’utilisation du processeur sur Mac : Moniteur d’activité, Dock et barre des menus. Ce qui est normal et que faire si elle est élevée."
+date: "2026-12-14"
+keywords: ["vérifier utilisation processeur mac", "utilisation cpu mac", "voir le processeur sur mac", "mac processeur élevé", "moniteur cpu barre des menus mac", "moniteur d’activité processeur", "qu’est-ce qui utilise mon processeur mac"]
+tldr: "Ouvrez le Moniteur d’activité et cliquez sur Processeur pour voir le % processeur de chaque app ; 100 % équivaut à un cœur entier. Pour l’avoir en permanence, affichez-le dans le Dock (Moniteur d’activité → Présentation → Icône du Dock → Afficher l’utilisation du processeur) ou dans la barre des menus avec une app de surveillance. Un processeur élevé pendant des minutes, sans tâche lourde, signale généralement une app ou un onglet bloqué."
+related: ["mac-memory-pressure-explained", "macbook-fan-loud", "mac-menu-bar-system-monitor"]
+faq:
+  - q: "Quelle est une utilisation normale du processeur sur Mac ?"
+    a: "Au repos, l’utilisation totale reste en général sous 10–15 %. De brefs pics à l’ouverture des apps sont normaux ; de longues périodes près de 100 % par app ne le sont pas."
+  - q: "Pourquoi une app affiche-t-elle plus de 100 % ?"
+    a: "Le Moniteur d’activité compte par cœur. Une app à 250 % utilise deux cœurs et demi. Sur un Mac à 8 cœurs, le maximum est de 800 %."
+  - q: "Peut-on voir le processeur dans la barre des menus ?"
+    a: "Pas avec macOS seul. Le Moniteur d’activité peut l’afficher dans le Dock. Des apps de surveillance comme MacDiskCleaner l’affichent à côté de l’horloge."
+---
+
+## 1. Moniteur d’activité
+
+Ouvrez le **Moniteur d’activité** (Applications → Utilitaires, ou Spotlight). Dans l’onglet **Processeur** :
+
+- **% processeur** par app. 100 % = un cœur entier.
+- **Système / Utilisateur / Inactif** en bas indiquent le total.
+- Graphique **Charge du processeur** : les pics courts sont normaux, une ligne haute et plate ne l’est pas.
+
+Triez par % processeur pour voir ce qui travaille. Pour arrêter une app bloquée, sélectionnez-la et cliquez sur **✕**.
+
+## 2. Dans le Dock
+
+Dans le Moniteur d’activité, choisissez **Présentation → Icône du Dock → Afficher l’utilisation du processeur**. L’icône du Dock devient une jauge en direct tant que le Moniteur d’activité est ouvert.
+
+## 3. Dans la barre des menus
+
+Un moniteur dans la barre des menus affiche le processeur en permanence, sans fenêtre ouverte. Dans [MacDiskCleaner](/downloads), allez dans **Réglages → Alertes et barre des menus → À côté de l’icône → CPU**. Cliquez sur l’icône pour voir processeur, mémoire, disque, réseau, batterie et les apps les plus gourmandes.
+
+![Moniteur de MacDiskCleaner avec graphiques processeur et mémoire](/real-app-monitor.png)
+
+## Ce que signifie un processeur élevé
+
+| Ce que vous voyez | Cause probable | Que faire |
+|---|---|---|
+| Une app à 100 %+ pendant des minutes | App bloquée, onglet lourd, synchronisation | La quitter ou la relancer |
+| `kernel_task` élevé | Le Mac chauffe | Le refroidir : [guide kernel_task](/blog/kernel-task-high-cpu-mac) |
+| `mds_stores` élevé | Indexation Spotlight | Patienter, souvent après une mise à jour |
+| `WindowServer` élevé | Nombreux écrans ou animations | Fermer des fenêtres, réduire les animations |
+
+## Recevez plutôt une notification
+
+MacDiskCleaner peut vous prévenir quand une app occupe un cœur pendant cinq minutes d’affilée, en la nommant. Activez **Ouvrir à la connexion dans la barre des menus** pour qu’il continue à surveiller après un redémarrage. Fonctionne sur macOS 12 Monterey et ultérieur.

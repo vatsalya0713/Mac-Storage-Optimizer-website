@@ -1,0 +1,46 @@
+---
+title: "Ventilateur du MacBook toujours bruyant ? Trouvez la cause"
+description: "Pourquoi le ventilateur de votre MacBook ou iMac souffle même au repos, comment trouver l’app en cause dans le Moniteur d’activité et retrouver le silence."
+date: "2026-12-14"
+keywords: ["ventilateur macbook bruyant", "ventilateur mac tourne tout le temps", "bruit ventilateur macbook pro", "pourquoi mon mac fait du bruit", "ventilateur imac bruyant", "ventilateur mac bruyant au repos", "réduire bruit ventilateur mac"]
+tldr: "Un ventilateur bruyant signifie que le Mac travaille beaucoup ou chauffe. Ouvrez le Moniteur d’activité, triez par % processeur et cherchez une app proche ou au-delà de 100 % : souvent un onglet de navigateur, un outil de synchronisation, l’indexation Spotlight après une mise à jour ou un processus bloqué. Quittez-la, dégagez les aérations et redémarrez. Si le ventilateur souffle sans rien d’ouvert, un nettoyage ou une réparation peut être nécessaire."
+related: ["intel-mac-slow-hot-fixes", "check-cpu-usage-mac", "kernel-task-high-cpu-mac"]
+faq:
+  - q: "Est-ce grave si le ventilateur de mon Mac est bruyant ?"
+    a: "Pas en soi : les ventilateurs servent à refroidir. Vérifiez si cela arrive tout le temps, sans tâche lourde en cours."
+  - q: "Pourquoi le ventilateur souffle-t-il après une mise à jour de macOS ?"
+    a: "Après une mise à jour, Spotlight et Photos réindexent vos fichiers pendant quelques heures. Laissez le Mac branché et allumé ; le bruit cesse en général tout seul."
+  - q: "Les MacBook Air Apple silicon ont-ils un ventilateur ?"
+    a: "Non. Les MacBook Air à puce M sont sans ventilateur ; quand ils chauffent, ils ralentissent légèrement au lieu de faire du bruit."
+---
+
+Les ventilateurs se déclenchent quand le processeur ou la puce graphique chauffe. Si le vôtre souffle alors que vous lisez vos e-mails, quelque chose travaille plus que nécessaire.
+
+## Étape 1 : trouvez l’app
+
+1. Ouvrez le **Moniteur d’activité** (Applications → Utilitaires).
+2. Cliquez sur l’onglet **Processeur** et triez par **% processeur**.
+3. Observez les premières lignes pendant une minute.
+
+Une app à **100 %** occupe un cœur entier. Causes fréquentes :
+
+- un **onglet de navigateur** avec un site ou une publicité lourds,
+- la **synchronisation cloud** (iCloud, Dropbox, Google Drive) après l’ajout de nombreux fichiers,
+- **Spotlight** (`mds_stores`) ou **Photos** (`photoanalysisd`) qui réindexent après une mise à jour,
+- une **visioconférence** ou un enregistrement d’écran,
+- un processus auxiliaire bloqué.
+
+## Étape 2 : corrigez
+
+- Quittez l’app ou fermez l’onglet. Dans le Moniteur d’activité, sélectionnez un processus et cliquez sur **Arrêter (✕)**.
+- Après une mise à jour de macOS, laissez l’indexation se terminer sur secteur.
+- Retirez les assistants d’arrière-plan inutiles : [éléments de démarrage du Mac](/blog/mac-startup-items).
+- Dégagez les aérations et utilisez une surface dure.
+
+## Étape 3 : si rien ne tourne
+
+Si le ventilateur souffle sans app occupée, le Mac est peut-être empoussiéré ou un capteur de température est défaillant. Sur les Mac Intel, réinitialiser le SMC peut aider ; l’assistance Apple explique comment pour chaque modèle. Un réparateur peut nettoyer les ventilateurs.
+
+## Soyez prévenu au lieu de l’entendre
+
+[MacDiskCleaner](/downloads) vous avertit quand une app occupe un cœur pendant cinq minutes et quand macOS signale que le Mac chauffe, en nommant l’app. Son icône dans la barre des menus affiche le processeur en direct et les trois apps les plus actives, pour quitter la coupable en un clic (Pro). Fonctionne sur macOS 12 Monterey et ultérieur.

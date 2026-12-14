@@ -1,0 +1,44 @@
+---
+title: "Which App Is Using My Internet on Mac? Check Network Usage"
+description: "See which apps are using your network on a Mac with Activity Monitor, find what's uploading in the background, and keep an eye on download speed from the menu bar."
+date: "2026-12-14"
+keywords: ["which app is using internet mac", "mac network usage per app", "mac using data in background", "check network activity mac", "mac uploading in background", "network monitor mac menu bar", "mac internet slow one app"]
+tldr: "Open Activity Monitor → Network and sort by Sent Bytes or Rcvd Bytes to see which processes use the most data. Big uploaders are usually cloud sync (iCloud, Dropbox, Google Drive), backups and video calls; big downloads are updates and streaming. For a live view, show network speed in the menu bar."
+related: ["check-cpu-usage-mac", "mac-menu-bar-system-monitor", "mac-storage-keeps-filling-up"]
+faq:
+  - q: "Why is my Mac using so much data?"
+    a: "Usually iCloud Photos or Drive syncing, a backup, a macOS or app update, or streaming. Activity Monitor's Network tab shows which process."
+  - q: "Can I see network usage per app over a month?"
+    a: "Activity Monitor shows totals since each process started. For long-term per-app totals you need a dedicated network monitor."
+  - q: "Can I limit an app's internet use?"
+    a: "macOS has no built-in per-app limits. You can pause iCloud syncing, pause updates, or quit the app."
+---
+
+When the internet feels slow, or your hotspot data disappears, one app is often uploading or downloading in the background.
+
+## Activity Monitor → Network
+
+1. Open **Activity Monitor** and click **Network**.
+2. Sort by **Sent Bytes** to find uploaders, or **Rcvd Bytes** for downloads.
+3. The graph at the bottom shows data in and out per second.
+
+Totals count since each process started, so a process that just restarted may look small.
+
+## Common heavy users
+
+| Process | What it is | What to do |
+|---|---|---|
+| `bird`, `cloudd` | iCloud Drive sync | Pause in Finder sidebar or wait |
+| `photolibraryd` | iCloud Photos upload | Pause in Photos → Settings → iCloud |
+| `softwareupdated` | macOS updates | Pause in Software Update |
+| Dropbox, Google Drive | Cloud sync | Pause from their menu bar icon |
+| `backupd` | Time Machine to a network disk | Let it finish |
+| Browsers, Zoom, Teams | Streaming and calls | Close tabs or calls |
+
+## When a full disk is the real problem
+
+Heavy downloads also fill the disk. If free space drops by many GB in minutes, a download or sync is usually writing a lot. See [Mac storage keeps filling up](/blog/mac-storage-keeps-filling-up).
+
+## Live speed in the menu bar
+
+[MacDiskCleaner](/downloads) can show your current download speed next to its menu bar icon (**Settings → Alerts & Menu Bar → Next to the icon → Network**). Click it for upload and download speed, CPU, memory and the busiest apps. If your disk starts filling up fast, its alert tells you (Pro). Works on macOS 12 Monterey and later.

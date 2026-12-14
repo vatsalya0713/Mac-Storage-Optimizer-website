@@ -1,0 +1,53 @@
+---
+title: "Pasar archivos a un disco externo en Mac: fotos, música y copias"
+description: "Libera el disco interno moviendo lo adecuado a un SSD externo: fototeca, Música, copias del iPhone, proyectos de vídeo y archivos, con seguridad."
+date: "2026-12-14"
+keywords: ["mover archivos a disco externo mac", "mover fototeca a disco externo", "mover copia iphone a disco externo mac", "ssd externo para mac", "liberar espacio mac disco externo", "mover biblioteca música disco externo mac", "mejor formato disco externo mac"]
+tldr: "Usa un SSD externo rápido con formato APFS. Mueve las bibliotecas completas con el método de cada app: mantén pulsada Opción al abrir Fotos para elegir una fototeca en el disco externo, usa Música → Ajustes → Archivos para trasladar los medios y mueve proyectos de vídeo y archivos en el Finder. Las copias del iPhone necesitan un enlace simbólico. Ten siempre una segunda copia."
+related: ["photos-library-too-big-mac", "iphone-backups-location-mac", "is-256gb-enough-macbook"]
+faq:
+  - q: "¿Qué formato debe tener un disco externo para Mac?"
+    a: "APFS para SSD que solo usarás con Mac. Usa exFAT si también lo necesitas en Windows, aunque es menos robusto para bibliotecas como Fotos."
+  - q: "¿Puedo usar la fototeca desde un disco externo?"
+    a: "Sí. Copia la fototeca al disco, mantén pulsada Opción al abrir Fotos y elígela. Puedes convertirla en la Fototeca del Sistema en los ajustes de Fotos."
+  - q: "¿Es seguro tener mi única copia en un disco externo?"
+    a: "No. Los discos externos fallan y se pierden. Ten una segunda copia (Time Machine o nube) de lo que muevas."
+---
+
+Cuando el disco interno está lleno y no se puede ampliar, un SSD externo es la solución más práctica. El truco es mover lo adecuado de la forma adecuada.
+
+## Elige el disco
+
+- **SSD, no HDD**, para lo que abras a menudo.
+- **USB-C / Thunderbolt** para la velocidad.
+- Formato **APFS** en **Utilidad de Discos** (exFAT solo si también necesitas Windows).
+
+## Qué mover (y cómo)
+
+### Fototeca
+1. Cierra Fotos.
+2. Arrastra **Fototeca** desde `Imágenes` al disco externo.
+3. Mantén pulsada **Opción** al abrir Fotos y elige la fototeca copiada.
+4. En **Fotos → Ajustes → General**, pulsa **Usar como Fototeca del Sistema** si usas Fotos de iCloud.
+5. Cuando compruebes que está todo, borra la fototeca antigua del disco interno.
+
+### Música y medios de TV
+**Música → Ajustes → Archivos → Ubicación de la carpeta Medios** → elige una carpeta del disco externo y después **Archivo → Biblioteca → Organizar biblioteca → Consolidar archivos**.
+
+### Proyectos de vídeo
+Mueve las bibliotecas de Final Cut y los proyectos de Premiere/DaVinci en el Finder y vuelve a vincular los medios si te lo pide. Consulta [almacenamiento para editores de vídeo](/blog/mac-storage-for-video-editors).
+
+### Copias del iPhone
+El Finder hace copias en `~/Library/Application Support/MobileSync/Backup`. Moverlas requiere un enlace simbólico; también puedes borrar las antiguas; consulta [copias del iPhone en Mac](/blog/iphone-backups-location-mac).
+
+### Archivos
+Proyectos terminados, descargas antiguas e imágenes de disco: muévelos en el Finder.
+
+## Qué no mover
+
+- **Aplicaciones** (la mayoría esperan ejecutarse desde Aplicaciones).
+- **Tu Library de usuario** ni carpetas del sistema.
+
+## Encuentra lo que merece moverse
+
+**Space Lens** de [MacDiskCleaner](/downloads) muestra las carpetas más grandes en un mapa, y **Archivos antiguos** lista archivos grandes que no abres desde hace meses: candidatos perfectos para un disco externo. En macOS 12 Monterey y posteriores.

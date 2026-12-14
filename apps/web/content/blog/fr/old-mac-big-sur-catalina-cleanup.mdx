@@ -1,0 +1,60 @@
+---
+title: "Nettoyer un vieux Mac sous Big Sur ou Catalina (sans app)"
+description: "Vieux Mac sous macOS 11 Big Sur, 10.15 Catalina ou Mojave sans espace ? Une liste de nettoyage manuel et sûr avec les seuls outils intégrés."
+date: "2026-12-14"
+keywords: ["nettoyer mac big sur", "libérer espace catalina", "vieux mac stockage plein", "mojave libérer espace disque", "nettoyer macbook air 2014", "mac 10.15 disque plein", "gestion stockage big sur"]
+tldr: "Sous Big Sur, Catalina ou Mojave, ouvrez menu Pomme → À propos de ce Mac → Stockage → Gérer. Suivez ses recommandations, puis videz Téléchargements et la Corbeille, supprimez les anciennes sauvegardes d’iPhone, les apps inutilisées et les caches d’apps dans ~/Library/Caches. Redémarrez ensuite. Si votre Mac peut passer à macOS 12 Monterey, faites-le : correctifs de sécurité et outils de nettoyage modernes à la clé."
+related: ["which-macos-can-my-mac-run", "speed-up-old-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Où est la gestion du stockage sous Big Sur ?"
+    a: "Menu Pomme → À propos de ce Mac → Stockage → Gérer. Jusqu’à Monterey, cette fenêtre existe ; depuis Ventura, elle est dans Réglages Système → Général → Stockage."
+  - q: "Peut-on supprimer ~/Library/Caches sans risque ?"
+    a: "Le contenu des dossiers de cache des apps, oui : les apps le recréent. Quittez d’abord les apps et ne supprimez ni le dossier Caches lui-même ni quoi que ce soit dans /System."
+  - q: "Puis-je passer mon Mac sous Big Sur à Monterey ?"
+    a: "Souvent oui. Vérifiez l’année du modèle dans À propos de ce Mac, puis Préférences Système → Mise à jour de logiciels. La plupart des Mac depuis 2015 prennent en charge Monterey."
+  - q: "MacDiskCleaner fonctionne-t-il sous Big Sur ?"
+    a: "Non. Il nécessite macOS 12 Monterey ou ultérieur. Sous Big Sur et versions antérieures, suivez les étapes manuelles de ce guide."
+---
+
+Les vieux Mac ont souvent de petits disques de 128 ou 256 Go et des années de fichiers. Si le vôtre est resté sous macOS 11 Big Sur, 10.15 Catalina ou 10.14 Mojave, vous pouvez quand même libérer beaucoup d’espace en toute sécurité avec les outils déjà présents.
+
+## 1. Utilisez la gestion du stockage
+
+Ouvrez **menu Pomme → À propos de ce Mac → Stockage → Gérer**. Vous y trouverez :
+
+- **Stocker dans iCloud** le Bureau, les Documents et les photos,
+- **Optimiser le stockage** pour retirer les films et séries Apple TV déjà vus,
+- **Vider la Corbeille automatiquement** après 30 jours,
+- **Réduire l’encombrement** pour passer en revue gros fichiers et téléchargements.
+
+La barre latérale liste aussi Applications, Documents, Fichiers iOS, etc., triés par taille.
+
+## 2. Videz le dossier Téléchargements
+
+Ouvrez Finder → **Téléchargements**, choisissez **Présentation → Par liste** et triez par **Taille**. Les anciens installateurs (`.dmg`, `.pkg`, `.zip`) peuvent partir une fois l’app installée.
+
+## 3. Supprimez les anciennes sauvegardes d’iPhone et d’iPad
+
+Dans la gestion du stockage, cliquez sur **Fichiers iOS**. Chaque ancienne sauvegarde pèse souvent 5–50 Go. Plus d’infos dans [où sont les sauvegardes d’iPhone sur Mac](/blog/iphone-backups-location-mac).
+
+## 4. Retirez les apps inutilisées
+
+Dans **Applications**, triez par taille. Supprimez les grosses apps inutilisées et leurs restes dans `~/Library/Application Support`. Voir [désinstaller complètement une app](/blog/uninstall-apps-completely-mac).
+
+## 5. Videz les caches avec prudence
+
+Dans le Finder, appuyez sur **Maj-Cmd-G** et allez dans `~/Library/Caches`. Quittez vos apps, puis supprimez le *contenu* des dossiers des apps que vous reconnaissez (navigateurs, Spotify, Slack). Ne touchez pas à `/System` ou `/Library` sans savoir ce qu’est un fichier. Contexte : [peut-on supprimer les caches de Library ?](/blog/is-it-safe-to-delete-library-caches)
+
+## 6. Videz la Corbeille et redémarrez
+
+Les fichiers dans la Corbeille occupent toujours de la place. Videz-la, puis redémarrez pour que macOS libère les fichiers temporaires et l’espace purgeable.
+
+## 7. Trouvez les gros fichiers
+
+Dans le Finder, appuyez sur **Cmd-F**, choisissez **Type → Autre → Taille du fichier** et cherchez les fichiers de plus de 1 Go. Vieilles vidéos, images disque et machines virtuelles sont les suspects habituels.
+
+## Faut-il passer à Monterey ?
+
+Si votre Mac le permet, oui. **macOS 12 Monterey** reçoit plus de correctifs de sécurité que Big Sur et fait tourner les apps modernes. Vérifiez [quel macOS votre Mac peut utiliser](/blog/which-macos-can-my-mac-run) et faites de la place avec les étapes ci-dessus.
+
+Une fois sous Monterey ou ultérieur, [MacDiskCleaner](/downloads) fait tout cela en une analyse — caches, gros et anciens fichiers, doublons et restes — et place tout dans la Corbeille pour que rien ne soit perdu par erreur.

@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.2.2",
+    "date": "2026-12-14",
+    "notes": [
+      "Closing the window keeps MacDiskCleaner running in the menu bar, with alerts on",
+      "New alert when one app keeps the processor busy for 5 minutes, naming the app",
+      "Option to open at login in the menu bar, and a heat check right at launch",
+      "Search understands Spanish, German and French, like \"PDFs von Gmail\"",
+      "Finds Gmail, Outlook and Google Drive downloads and screen recordings reliably",
+      "Full-colour app icon in the menu bar and many small fixes"
+    ]
+  },
+  {
     "version": "1.2.1",
     "date": "2026-12-14",
     "notes": [

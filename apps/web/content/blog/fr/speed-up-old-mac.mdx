@@ -1,0 +1,73 @@
+---
+title: "Accélérer un vieux Mac : 12 solutions qui marchent encore"
+description: "Vieux MacBook ou iMac lent ? 12 solutions pour les Mac de 2015–2020 : libérer de l’espace, trier l’ouverture, trouver les apps gourmandes, gérer la chaleur."
+date: "2026-12-14"
+keywords: ["accélérer vieux mac", "vieux macbook lent", "rendre un vieux mac plus rapide", "vieil imac lent solution", "accélérer macbook pro 2015", "vieux mac rame", "améliorer performances vieux mac"]
+tldr: "Un vieux Mac est généralement lent pour trois raisons : le disque de démarrage est presque plein, trop d’apps se lancent à la connexion et une app occupe le processeur. Gardez au moins 15–20 % d’espace libre, réduisez les éléments de connexion, quittez ce que vous n’utilisez pas, surveillez la chaleur et utilisez le macOS le plus récent pris en charge. MacDiskCleaner fonctionne sur macOS 12 Monterey et ultérieur et s’occupe de l’espace et de la surveillance."
+related: ["which-macos-can-my-mac-run", "intel-mac-slow-hot-fixes", "macbook-fan-loud"]
+faq:
+  - q: "Pourquoi mon vieux Mac est-il si lent ?"
+    a: "Presque toujours parce que le disque de démarrage est presque plein, si bien que macOS manque de place pour la mémoire virtuelle et les caches, ou parce qu’une app consomme beaucoup de processeur ou de mémoire en arrière-plan. L’âge compte moins qu’on ne le pense."
+  - q: "Un SSD rendra-t-il un vieux Mac plus rapide ?"
+    a: "Sur les Mac encore équipés d’un disque dur (beaucoup d’iMac et de Mac mini d’avant 2018 avaient un HDD ou un Fusion Drive), un SSD est la plus grosse amélioration possible. Les Mac à SSD soudé ne peuvent pas être mis à niveau ainsi."
+  - q: "Faut-il réinstaller macOS pour accélérer le Mac ?"
+    a: "En général non. Libérer de l’espace et trier les éléments de connexion apporte presque tout le gain sans rien effacer. Ne réinstallez que si le système est endommagé."
+  - q: "MacDiskCleaner fonctionne-t-il sur les vieux Mac ?"
+    a: "Oui, sur tout Mac sous macOS 12 Monterey ou ultérieur, Intel ou Apple silicon. Cela inclut de nombreux MacBook, MacBook Pro, iMac et Mac mini de 2015–2017."
+---
+
+Un vieux Mac lent n’est presque jamais « juste vieux ». Le plus souvent, quelque chose de précis le freine, et vous pouvez le trouver en quelques minutes. Ces solutions vont du plus efficace au moins efficace.
+
+## 1. Libérez d’abord de l’espace
+
+macOS a besoin d’espace libre : pour la mémoire virtuelle quand la RAM manque, pour les caches et pour préparer les mises à jour. Au-delà de 85–90 % d’occupation, tout ralentit. Visez **au moins 15–20 % libres** (30–40 Go sur un Mac de 256 Go).
+
+Commencez par [ce qui prend de la place sur votre Mac](/blog/what-is-taking-up-space-on-mac), puis supprimez caches, anciens téléchargements et gros fichiers inutiles. [MacDiskCleaner](/downloads) affiche l’espace par catégorie et place tout dans la Corbeille, pour pouvoir le récupérer.
+
+## 2. Réduisez les éléments de connexion
+
+Les vieux Mac accumulent des années d’assistants lancés à la connexion : outils de mise à jour, synchronisation cloud, apps de messagerie. Ouvrez **Réglages Système → Général → Ouverture** (sous Monterey : **Préférences Système → Utilisateurs et groupes → Ouverture**) et retirez l’inutile. Les agents cachés de `~/Library/LaunchAgents` sont expliqués dans [éléments de démarrage du Mac](/blog/mac-startup-items).
+
+## 3. Trouvez l’app qui mange le processeur
+
+Une seule app hors de contrôle peut ralentir tout le Mac. Ouvrez le **Moniteur d’activité**, cliquez sur la colonne **% processeur** et regardez en haut. Un onglet de navigateur, un outil de synchronisation ou un processus bloqué sont des coupables fréquents. Voir [comment vérifier l’utilisation du processeur sur Mac](/blog/check-cpu-usage-mac).
+
+## 4. Surveillez la pression mémoire
+
+Dans l’onglet **Mémoire** du Moniteur d’activité, le graphique Pression mémoire compte plus que la « mémoire utilisée ». Jaune ou rouge signifie que le Mac utilise le disque comme mémoire. Quittez les apps et onglets lourds, et lisez [la pression mémoire expliquée](/blog/mac-memory-pressure-explained).
+
+## 5. Vérifiez la chaleur
+
+Les Mac Intel ralentissent quand ils chauffent. Dégagez les aérations, posez le Mac sur une surface dure et vérifiez si une app le fait chauffer : [ventilateur du MacBook toujours bruyant](/blog/macbook-fan-loud).
+
+## 6. Passez au macOS le plus récent pris en charge
+
+Les versions récentes corrigent bugs et failles de sécurité. Vérifiez [quel macOS votre Mac peut utiliser](/blog/which-macos-can-my-mac-run) et prévoyez l’espace nécessaire : [pas assez d’espace pour mettre à jour macOS](/blog/not-enough-space-to-update-macos).
+
+## 7. Allégez le navigateur
+
+Des dizaines d’onglets et d’extensions sont souvent la plus grosse charge d’un vieux Mac. Retirez les extensions inutiles et gardez un nombre raisonnable d’onglets.
+
+## 8. Réduisez les effets visuels
+
+**Réglages Système → Accessibilité → Affichage → Réduire les animations** et **Réduire la transparence** soulagent les anciennes puces graphiques.
+
+## 9. Redémarrez de temps en temps
+
+Redémarrer vide la mémoire virtuelle et les processus bloqués. Une fois par semaine suffit sur un vieux Mac.
+
+## 10. Supprimez complètement les apps inutilisées
+
+Glisser une app dans la Corbeille laisse des fichiers de support. Voir [désinstaller complètement une app](/blog/uninstall-apps-completely-mac).
+
+## 11. Remplacez un disque dur par un SSD
+
+Beaucoup d’iMac et de Mac mini d’avant 2018 ont un HDD ou un Fusion Drive. Démarrer sur un SSD externe, ou faire changer le disque, les transforme.
+
+## 12. Gardez-le propre automatiquement
+
+La plupart des vieux Mac redeviennent lents en quelques mois. Le Nettoyage auto de MacDiskCleaner supprime caches et journaux selon un calendrier, et ses alertes vous préviennent quand le disque est presque plein ou qu’une app occupe le processeur.
+
+## Essayez-le sur votre vieux Mac
+
+[MacDiskCleaner](/downloads) fonctionne nativement sur les Mac Intel et Apple silicon sous **macOS 12 Monterey ou ultérieur**. L’analyse est gratuite et vous pouvez nettoyer jusqu’à 2 Go sans payer. La [page de téléchargement](/downloads) vérifie votre version de macOS avant le téléchargement.

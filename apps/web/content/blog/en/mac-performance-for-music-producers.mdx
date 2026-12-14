@@ -1,0 +1,46 @@
+---
+title: "Mac Performance for Music Producers: Stop Clicks and Dropouts"
+description: "Audio crackles, CPU overload warnings in your DAW? How producers can watch CPU, memory and background apps from the Mac menu bar and keep sessions glitch-free."
+date: "2026-12-14"
+keywords: ["mac music production performance", "logic pro cpu overload", "ableton cpu spikes mac", "audio dropouts mac", "mac crackling audio cpu", "daw performance mac", "background apps audio glitches mac"]
+tldr: "Clicks and dropouts usually come from short CPU spikes, background apps, memory pressure or heat — not the DAW itself. Before a session, check the menu bar panel for busy background apps, keep memory pressure green and the Mac cool. MacDiskCleaner shows CPU, memory and top apps in the menu bar and can warn when an app hogs the CPU or the Mac runs hot."
+related: ["mac-storage-for-music-producers", "find-app-slowing-down-mac", "mac-startup-items"]
+faq:
+  - q: "Why does my DAW show CPU overload when Activity Monitor looks fine?"
+    a: "DAWs need the CPU in real time, in tiny slices. A short spike from a background app or a single overloaded core can cause a dropout even when the average looks low. Quit background apps and raise the buffer size."
+  - q: "Which background apps cause audio glitches?"
+    a: "Browsers with video, cloud sync, backup software, updaters and chat apps. Check Top apps by CPU in the menu bar before you record."
+  - q: "Does heat affect audio performance?"
+    a: "Yes. A hot Mac lowers its processor speed, leaving less headroom for plugins. Keep vents clear and watch the temperature state."
+---
+
+A crackle in the middle of a take is the worst kind of bug. In most cases the cause is outside your DAW: something else grabbing the CPU for a moment.
+
+## Pre-session checklist
+
+1. Click the [MacDiskCleaner](/downloads) menu bar icon.
+2. **Top apps** by **CPU**: anything busy that isn't your DAW? Quit it.
+3. **Memory**: pressure should be green with your sample libraries loaded.
+4. **Disk**: enough free space for recording (audio at 24-bit/48 kHz is about 500 MB per track-hour).
+5. Check the **temperature** in Monitor: Normal is what you want.
+
+## Common causes of dropouts
+
+| Cause | Fix |
+|---|---|
+| Browser with video open | Close it during sessions |
+| Cloud sync or backup running | Pause it while recording |
+| Too many plugins on one track | Freeze or bounce the track |
+| Buffer size too low | Raise it for mixing, lower only for tracking |
+| Memory pressure yellow/red | Unload unused instruments, quit apps |
+| Mac running hot | Cool it down, clear the vents |
+
+## Let alerts watch for you
+
+In **Settings → Alerts & Menu Bar**, turn on **An app using a lot of CPU** and **Mac running hot**. You'll get a notification naming the app or warning about heat — before it ruins a take. Review startup items too: fewer apps launching at login means fewer surprises ([startup items guide](/blog/mac-startup-items)).
+
+![MacDiskCleaner Monitor showing CPU and memory](/real-app-monitor.png)
+
+## Keep the drive tidy
+
+Sample libraries and bounces grow fast. See [storage for music producers](/blog/mac-storage-for-music-producers), or use Search: "audio over 500 MB older than 1 year".

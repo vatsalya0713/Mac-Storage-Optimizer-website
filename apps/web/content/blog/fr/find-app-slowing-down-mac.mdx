@@ -1,0 +1,55 @@
+---
+title: "Quelle app ralentit mon Mac ? Trouvez-la en 10 secondes"
+description: "Votre Mac rame sans raison apparente ? Trouvez l’app qui utilise le processeur, la mémoire ou le disque, depuis la barre des menus ou le Moniteur d’activité."
+date: "2026-12-14"
+keywords: ["quelle app ralentit mon mac", "pourquoi mon mac est lent", "mac lent quelle app", "app utilise processeur mac", "mac lent tout à coup", "trouver cause lenteur mac", "mac qui rame"]
+tldr: "Ouvrez le Moniteur d’activité et triez les onglets Processeur et Mémoire, ou cliquez sur un moniteur de barre des menus comme MacDiskCleaner, qui liste les trois apps utilisant le plus de processeur, de mémoire ou de disque. Si une app occupe un cœur pendant des minutes, quittez-la ou relancez-la. Si la pression mémoire est rouge, quittez les apps inutiles. MacDiskCleaner peut aussi vous prévenir quand une app accapare le processeur cinq minutes."
+related: ["check-cpu-usage-mac", "see-ram-usage-mac-menu-bar", "speed-up-mac"]
+faq:
+  - q: "Comment voir ce qui ralentit mon Mac ?"
+    a: "Vérifiez trois choses : quelle app utilise le plus de processeur, si la pression mémoire est jaune ou rouge et si le disque est presque plein. Le Moniteur d’activité montre les deux premières ; un moniteur de barre des menus, les trois en un clic."
+  - q: "Puis-je quitter une app qui utilise beaucoup le processeur ?"
+    a: "Oui pour une app normale, après avoir enregistré votre travail. Ne forcez pas à quitter des processus système comme WindowServer ou kernel_task : ils se rétablissent seuls."
+  - q: "Pourquoi mon Mac est-il lent alors que rien n’est ouvert ?"
+    a: "Des tâches de fond comme l’indexation Spotlight, la synchronisation iCloud, les sauvegardes ou un processus bloqué. Cherchez le processus le plus actif ; il termine généralement en moins d’une heure."
+---
+
+Un Mac lent a presque toujours l’une de trois causes : **une app qui occupe le processeur**, **trop peu de mémoire libre** ou **un disque presque plein**. Vous pouvez vérifier les trois en quelques secondes.
+
+## Le contrôle de 10 secondes depuis la barre des menus
+
+Avec [MacDiskCleaner](/downloads) dans la barre des menus, cliquez sur son icône :
+
+1. **Processeur** : utilisation totale. Plus de 80 % sans tâche lourde est un signal.
+2. **Mémoire** : regardez la pression, pas les Go.
+3. **Disque** : espace libre. Sous 10 %, tout ralentit.
+4. **Apps les plus actives** : basculez entre **Processeur**, **Mémoire** et **Disque** pour voir les trois plus actives.
+
+Avec Pro, vous pouvez quitter une app directement depuis là.
+
+## Le même contrôle dans le Moniteur d’activité
+
+- Onglet **Processeur** → triez par **% processeur**. 100 % correspond à un cœur entier.
+- Onglet **Mémoire** → regardez la courbe **Pression mémoire**.
+- Onglet **Disque** → triez par **Octets écrits** pour repérer une app qui sollicite le disque.
+
+## Coupables fréquents
+
+| Coupable | Signe typique | Solution |
+|---|---|---|
+| Onglet avec vidéo ou publicités | Processus du navigateur à 100 %+ | Fermez l’onglet |
+| Synchronisation bloquée | Processeur constant pendant une heure | Relancez l’app |
+| Spotlight (`mds_stores`) | Processeur élevé après une mise à jour | Attendez la fin |
+| Trop d’apps ouvertes | Pression mémoire jaune/rouge | Quittez l’inutile |
+| Disque plein | Moins de 10 % libre | [Libérez de l’espace](/blog/startup-disk-almost-full-mac) |
+| Chaleur | `kernel_task` élevé, ventilateurs | [Refroidissez-le](/blog/kernel-task-high-cpu-mac) |
+
+## Laissez le Mac vous prévenir
+
+MacDiskCleaner peut envoyer une notification quand **une app utilise beaucoup le processeur** cinq minutes d’affilée, quand **la mémoire est presque saturée**, quand le **disque de démarrage est presque plein** ou quand le **Mac chauffe**. Chaque alerte nomme la cause et ouvre le bon écran au clic. Activez-les dans **Réglages → Alertes et barre des menus**.
+
+![Moniteur de MacDiskCleaner avec les apps les plus actives](/real-app-monitor.png)
+
+## En bref
+
+Cliquez sur l’icône de la barre des menus, lisez processeur, pression mémoire et espace libre, puis regardez « Apps les plus actives ». La cause est presque toujours sur cet écran.

@@ -7,7 +7,7 @@ import type { ToolCopy } from './types'
 // wired, compressed), memory pressure and swap, disk read/write, network,
 // battery (charge, cycle count, health), temperature state, top apps by CPU /
 // memory / disk; free = 1 min history and top 3 apps, Pro = 15 min, all apps,
-// Quit. Alerts: memory low, Mac running hot, startup disk almost full (all
+// Quit. Alerts: memory low, an app hogging the CPU, Mac running hot, startup disk almost full (all
 // free) and disk filling up fast (Pro).
 export const macSystemMonitorCopy: Localized<ToolCopy> = {
   en: {
@@ -41,7 +41,7 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
       { title: 'Battery health', text: 'Charge, charging state, cycle count and battery health in one card.' },
       { title: 'Temperature state', text: 'Normal, Warm or Hot at a glance, with an alert when your Mac runs hot.' },
       { title: 'Top apps', text: 'The apps using the most CPU, memory or disk. Free shows the top 3; Pro shows all and lets you quit them.', pro: true },
-      { title: 'Menu bar widget and alerts', text: 'Free space, CPU, memory or battery next to the clock, plus alerts for low memory, a hot Mac and an almost full disk.' },
+      { title: 'Menu bar widget and alerts', text: 'Free space, CPU, memory or battery next to the clock, plus alerts for low memory, an app hogging the CPU, a hot Mac and an almost full disk.' },
     ],
     stepsTitle: 'Find out why your Mac is slow in three steps',
     steps: [
@@ -97,7 +97,7 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
       { title: 'Salud de la batería', text: 'Carga, estado de carga, ciclos y salud de la batería en una tarjeta.' },
       { title: 'Temperatura', text: 'Normal, templado o caliente de un vistazo, con alerta si el Mac se calienta.' },
       { title: 'Apps principales', text: 'Las apps que más CPU, memoria o disco usan. Gratis muestra las 3 primeras; Pro todas y permite cerrarlas.', pro: true },
-      { title: 'Barra de menús y alertas', text: 'Espacio libre, CPU, memoria o batería junto al reloj, y alertas de poca memoria, Mac caliente y disco casi lleno.' },
+      { title: 'Barra de menús y alertas', text: 'Espacio libre, CPU, memoria o batería junto al reloj, y alertas de poca memoria, una app que acapara la CPU, Mac caliente y disco casi lleno.' },
     ],
     stepsTitle: 'Descubre por qué va lento tu Mac en tres pasos',
     steps: [
@@ -153,7 +153,7 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
       { title: 'Batteriezustand', text: 'Ladung, Ladestatus, Ladezyklen und Zustand in einer Karte.' },
       { title: 'Temperatur', text: 'Normal, warm oder heiß auf einen Blick, mit Hinweis, wenn der Mac heiß läuft.' },
       { title: 'Top-Apps', text: 'Die Apps mit der meisten CPU-, Speicher- oder Volume-Last. Gratis zeigt die Top 3; Pro alle, mit Beenden.', pro: true },
-      { title: 'Menüleiste und Hinweise', text: 'Freier Speicher, CPU, Arbeitsspeicher oder Batterie neben der Uhr, plus Hinweise bei wenig Speicher, heißem Mac und fast vollem Volume.' },
+      { title: 'Menüleiste und Hinweise', text: 'Freier Speicher, CPU, Arbeitsspeicher oder Batterie neben der Uhr, plus Hinweise bei wenig Speicher, einer App mit hoher CPU-Last, heißem Mac und fast vollem Volume.' },
     ],
     stepsTitle: 'In drei Schritten herausfinden, warum der Mac langsam ist',
     steps: [
@@ -209,7 +209,7 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
       { title: 'Santé de la batterie', text: 'Charge, état de charge, nombre de cycles et santé sur une carte.' },
       { title: 'Température', text: 'Normale, tiède ou chaude d’un coup d’œil, avec alerte si le Mac chauffe.' },
       { title: 'Apps principales', text: 'Les apps qui utilisent le plus le processeur, la mémoire ou le disque. Gratuit : les 3 premières ; Pro : toutes, avec Quitter.', pro: true },
-      { title: 'Barre des menus et alertes', text: 'Espace libre, processeur, mémoire ou batterie près de l’horloge, et alertes mémoire faible, Mac chaud et disque presque plein.' },
+      { title: 'Barre des menus et alertes', text: 'Espace libre, processeur, mémoire ou batterie près de l’horloge, et alertes mémoire faible, app qui accapare le processeur, Mac chaud et disque presque plein.' },
     ],
     stepsTitle: 'Savoir pourquoi votre Mac est lent en trois étapes',
     steps: [

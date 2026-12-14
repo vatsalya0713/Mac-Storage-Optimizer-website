@@ -1,0 +1,67 @@
+---
+title: "Voir la RAM utilisée dans la barre des menus du Mac"
+description: "macOS n’affiche pas la mémoire dans la barre des menus. Voici comment voir la RAM utilisée près de l’horloge, quelle app en consomme le plus et quand cela compte."
+date: "2026-12-14"
+keywords: ["ram utilisée barre des menus mac", "afficher mémoire barre des menus mac", "moniteur mémoire mac", "quelle app utilise la mémoire mac", "vérifier ram mac", "combien de ram j’utilise mac", "mémoire mac app"]
+tldr: "macOS ne peut pas afficher la mémoire dans la barre des menus ; le Moniteur d’activité ne la montre que lorsqu’il est ouvert. Un moniteur de barre des menus comme MacDiskCleaner affiche la mémoire utilisée près de l’horloge et, en un clic, les trois apps qui en utilisent le plus et la pression mémoire. Regardez la pression, pas les Go : en vert, tout va bien même si la mémoire semble pleine."
+related: ["mac-memory-pressure-explained", "how-to-free-up-memory-on-mac", "mac-menu-bar-system-monitor"]
+faq:
+  - q: "Peut-on afficher la RAM dans la barre des menus sans app ?"
+    a: "Non. macOS n’affiche la mémoire que dans le Moniteur d’activité. Pour l’avoir en permanence, il faut un moniteur de barre des menus comme MacDiskCleaner, gratuit pour cela."
+  - q: "Mon Mac affiche presque toute la mémoire utilisée. Est-ce grave ?"
+    a: "En général non. macOS remplit volontairement la mémoire libre avec du cache. Cela ne pose problème que si la pression mémoire passe au jaune ou au rouge et que le swap augmente."
+  - q: "Comment savoir quelle app utilise le plus de mémoire ?"
+    a: "Dans le Moniteur d’activité, onglet Mémoire, triez par Mémoire. Dans MacDiskCleaner, cliquez sur l’icône de la barre des menus et passez « Apps les plus actives » sur Mémoire."
+---
+
+Votre Mac ralentit et vous vous demandez : *la mémoire est-elle pleine, et quelle app la consomme ?* Ouvrir le Moniteur d’activité à chaque fois prend du temps. Une valeur dans la barre des menus répond d’un coup d’œil.
+
+## Option 1 : le Moniteur d’activité (intégré)
+
+Ouvrez le **Moniteur d’activité** (Applications → Utilitaires) et cliquez sur **Mémoire** :
+
+- Triez par **Mémoire** pour voir les apps les plus lourdes.
+- En bas, **Pression mémoire** affiche une courbe verte, jaune ou rouge.
+- **Mémoire swap utilisée** indique ce que macOS a dû déplacer sur le disque.
+
+C’est précis, mais visible seulement fenêtre ouverte, et rien ne vous prévient.
+
+## Option 2 : la mémoire dans la barre des menus
+
+[MacDiskCleaner](/downloads) ajoute un petit élément à la barre des menus. Pour afficher la mémoire à côté de l’icône :
+
+1. Ouvrez **Réglages → Alertes et barre des menus**.
+2. Sous **À côté de l’icône**, choisissez **Mémoire**.
+
+La mémoire utilisée s’affiche près de l’horloge. Cliquez sur l’icône pour voir :
+
+- La **mémoire** utilisée et la mémoire totale du Mac.
+- **Apps les plus actives** : passez le sélecteur sur **Mémoire** pour voir les trois qui en occupent le plus.
+- Processeur, disque, réseau et batterie dans le même panneau.
+
+![Moniteur de MacDiskCleaner avec graphiques processeur et mémoire](/real-app-monitor.png)
+
+Pour tout voir, ouvrez le **Moniteur** de l’app : mémoire par app, résidente et compressée, pression mémoire, swap utilisé et graphique en direct.
+
+## Ce que disent les chiffres
+
+| Vous voyez | Cela signifie | À faire |
+|---|---|---|
+| Mémoire presque pleine, pression verte | Normal : macOS utilise la mémoire libre comme cache | Rien |
+| Pression jaune, swap en hausse | La mémoire est juste | Quittez les apps inutiles |
+| Pression rouge | Le Mac manque de mémoire, tout ralentit | Quittez l’app la plus lourde, fermez des onglets |
+| Une app avec beaucoup de Go pendant des heures | Fuite de mémoire possible | Redémarrez cette app |
+
+[La pression mémoire expliquée](/blog/mac-memory-pressure-explained) va plus loin.
+
+## Être prévenu plutôt que vérifier
+
+Activez **Mémoire presque saturée** dans **Réglages → Alertes et barre des menus**. MacDiskCleaner envoie une notification quand macOS signale une pression mémoire critique, avec le nom de l’app au premier plan. Activez **Ouvrir à la connexion dans la barre des menus** pour qu’il continue de veiller après un redémarrage.
+
+## En bref
+
+- macOS n’affiche la mémoire que dans le Moniteur d’activité.
+- Un moniteur de barre des menus la garde près de l’horloge et nomme les apps les plus lourdes.
+- Jugez à la pression mémoire, pas au remplissage apparent.
+
+La barre des menus, le Moniteur et les alertes de MacDiskCleaner sont gratuits et fonctionnent sous macOS 12 Monterey ou ultérieur.
