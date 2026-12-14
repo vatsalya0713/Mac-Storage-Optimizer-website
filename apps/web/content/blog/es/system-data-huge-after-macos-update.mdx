@@ -1,0 +1,68 @@
+---
+title: "Datos del sistema enormes tras actualizar macOS: causas y solución"
+description: "¿Los Datos del sistema subieron a 100 o 300 GB tras actualizar a macOS Tahoe? Qué hay dentro, qué se puede borrar sin riesgo y cómo recuperar el espacio."
+date: "2026-12-14"
+keywords: ["datos del sistema enormes mac", "datos del sistema macos tahoe", "datos del sistema ocupan mucho mac", "datos del sistema no paran de crecer", "reducir datos del sistema mac", "almacenamiento datos del sistema macos 26"]
+tldr: "Cuando los Datos del sistema se disparan tras una actualización de macOS, las causas habituales son las instantáneas locales de Time Machine, archivos sobrantes de la actualización, una reindexación de Spotlight, cachés de apps y copias de seguridad del iPhone. Reinicia primero y deja el Mac una hora enchufado. Después revisa las instantáneas, borra copias e instaladores antiguos y limpia cachés. Instala la última actualización menor, porque algunas corrigieron errores al calcular los Datos del sistema. Nunca borres archivos dentro de /System."
+related: ["how-to-clear-system-data-mac", "time-machine-local-snapshots", "purgeable-space-mac"]
+faq:
+  - q: "¿Por qué crecieron tanto los Datos del sistema al actualizar macOS?"
+    a: "Tras una actualización importante el Mac suele guardar instantáneas locales de Time Machine, restos del instalador y datos temporales mientras Spotlight reindexa el disco. Casi todo baja solo en un día; las instantáneas y copias antiguas pueden necesitar ayuda."
+  - q: "¿Puedo borrar los Datos del sistema?"
+    a: "No en bloque, y no debes intentarlo. Sí puedes quitar lo que contienen y no necesitas: instantáneas locales, copias antiguas del iPhone, cachés, registros e instaladores. Nunca borres archivos de /System ni carpetas ocultas al azar."
+  - q: "¿Es un error de macOS Tahoe?"
+    a: "Algunos usuarios vieron cientos de gigabytes en Datos del sistema tras actualizaciones de macOS Tahoe, y versiones posteriores corrigieron parte de esos casos. Instala la última actualización antes de borrar nada drástico."
+  - q: "¿Reiniciar ayuda?"
+    a: "A menudo sí. Reiniciar borra archivos temporales y deja que macOS termine la limpieza posterior. Espera una hora enchufado antes de juzgar la cifra."
+---
+
+Actualizas macOS, abres **Ajustes del Sistema ▸ General ▸ Almacenamiento** y los Datos del sistema se han comido 150 GB, o en algunos casos tras actualizaciones de macOS Tahoe, más de 700 GB. Esto es lo que pasa y cómo recuperar el espacio con seguridad.
+
+## Paso 1: reinicia y espera una hora
+
+Justo después de actualizar, macOS sigue trabajando: Spotlight reindexa el disco, se reconstruyen cachés y se limpian archivos de la actualización. Reinicia, deja el Mac enchufado una hora y vuelve a mirar. Muchas veces los Datos del sistema bajan mucho por sí solos.
+
+## Paso 2: instala la última versión menor
+
+Algunas cifras enormes eran errores de cálculo, no archivos reales, y actualizaciones posteriores las corrigieron. Abre **Ajustes del Sistema ▸ General ▸ Actualización de software** e instala lo pendiente.
+
+## Paso 3: revisa las instantáneas locales de Time Machine
+
+Si usas Time Machine, macOS guarda instantáneas locales en el disco de arranque. Cuentan como Datos del sistema y pueden ocupar decenas de gigabytes. macOS las libera cuando necesita espacio, pero puedes verlas en Terminal:
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+Consulta [las instantáneas locales de Time Machine](/blog/time-machine-local-snapshots) para quitarlas con seguridad.
+
+## Paso 4: quita lo que se puede quitar
+
+Esto suele estar dentro de los Datos del sistema:
+
+| Qué | Dónde | ¿Se puede borrar? |
+|---|---|---|
+| Copias antiguas de iPhone y iPad | Finder ▸ tu dispositivo ▸ Gestionar copias de seguridad | Sí, de dispositivos que ya no usas |
+| Cachés de apps | ~/Library/Caches | Sí, las apps las regeneran |
+| Registros | ~/Library/Logs | Sí |
+| Instaladores antiguos de macOS | Aplicaciones («Instalar macOS …») | Sí, tras actualizar |
+| Datos de desarrollo | ~/Library/Developer | Casi todo; ver [caché de Xcode](/blog/clear-xcode-cache) |
+| Archivos de /System | — | **No, nunca** |
+
+## Paso 5: mira exactamente dónde está el espacio
+
+La barra de Almacenamiento no dice qué carpeta creció. Un analizador sí. En [MacDiskCleaner](/disk-space-analyzer-mac), **Almacenamiento** divide el disco en categorías, incluidas *macOS y datos del sistema* y *Cachés y registros*, y **Space Lens** muestra cada carpeta como un bloque del tamaño que ocupa.
+
+![Pantalla Almacenamiento de MacDiskCleaner con el espacio por categoría](/real-app-storage.png)
+
+La pantalla **Limpieza** lista cachés, registros y restos con el motivo de cada uno, y todo va primero a la Papelera. El plan gratis limpia hasta 2 GB; Pro (12,99 $ una vez) no tiene límite.
+
+## Lo que no debes hacer
+
+- No borres carpetas de /System, /private/var ni tus llaveros.
+- No ejecutes comandos de Terminal de foros que prometen «purgar» el almacenamiento.
+- No borres el Mac entero hasta probar los pasos anteriores: reinstalar es el último recurso.
+
+## En resumen
+
+Reinicia, espera, actualiza y luego ocúpate de instantáneas, copias, cachés e instaladores. [Descarga MacDiskCleaner gratis](/downloads) para ver qué carpeta creció de verdad.

@@ -1,0 +1,62 @@
+---
+title: "Comment voir le stockage sur un Mac (et ce qui l’occupe)"
+description: "Voyez combien d’espace est libre sur votre Mac et ce qui l’occupe — Réglages Système, Finder et analyseur de stockage — et ce que signifient les catégories."
+date: "2026-12-14"
+keywords: ["comment voir le stockage sur mac", "voir stockage mac", "combien de stockage mac", "espace disque mac", "stockage macbook", "vérifier espace disque mac", "ce qui prend de la place mac"]
+tldr: "Pour voir le stockage sur un Mac, ouvrez menu Pomme ▸ Réglages Système ▸ Général ▸ Stockage : la barre montre l’espace utilisé et disponible par catégorie. Pour un chiffre rapide, sélectionnez le disque dans le Finder et appuyez sur ⌘ I, ou activez Présentation ▸ Afficher la barre d’état. Pour voir quels dossiers occupent l’espace, utilisez un analyseur de stockage comme les écrans Stockage et Space Lens de MacDiskCleaner, qui sont gratuits."
+related: ["what-is-taking-up-space-on-mac", "purgeable-space-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "Où voir le stockage sur un Mac ?"
+    a: "Menu Pomme ▸ Réglages Système ▸ Général ▸ Stockage. Sur les anciens macOS : menu Pomme ▸ À propos de ce Mac ▸ Stockage."
+  - q: "Que signifie « Disponible » ?"
+    a: "L’espace libre plus l’espace purgeable que macOS peut libérer au besoin, comme les fichiers iCloud en cache. L’espace réellement libre peut être plus faible."
+  - q: "Pourquoi Stockage affiche-t-il « Calcul… » si longtemps ?"
+    a: "macOS mesure chaque catégorie. Cela peut prendre des minutes après une mise à jour ou sur un disque plein. Un analyseur affiche la taille des dossiers tout de suite."
+  - q: "Combien d’espace libre garder ?"
+    a: "Au moins 10 à 15 % du disque, et jamais moins d’environ 20 Go, pour que macOS puisse utiliser le swap et installer les mises à jour."
+---
+
+Que vous voyiez « Votre disque est presque plein » ou que vous soyez simplement curieux, voici comment voir le stockage sur un Mac — et ce qui l’occupe vraiment.
+
+## 1. Réglages Système : la vue d’ensemble
+
+Ouvrez **menu Pomme ▸ Réglages Système ▸ Général ▸ Stockage**. Vous verrez :
+
+- Une barre de l’espace utilisé par catégorie : Applications, Documents, Photos, Messages, iCloud Drive, macOS, Données système.
+- L’espace **Disponible** en haut à droite.
+- Des recommandations comme Stocker dans iCloud et Optimiser le stockage.
+
+Survolez une catégorie pour voir sa taille, ou cliquez sur **ⓘ** à côté pour les détails.
+
+## 2. Finder : le chiffre rapide
+
+- Sélectionnez **Macintosh HD** dans la barre latérale du Finder et appuyez sur **⌘ I** pour voir Capacité, Disponible et Utilisé.
+- Ou choisissez **Présentation ▸ Afficher la barre d’état** dans une fenêtre du Finder pour toujours voir l’espace libre en bas.
+
+## 3. Un analyseur : quels dossiers l’occupent
+
+macOS montre des catégories, pas des dossiers. Un analyseur lit le disque et montre exactement où va l’espace. Dans [MacDiskCleaner](/disk-space-analyzer-mac) (gratuit) :
+
+- **Stockage** affiche le disque par catégories — documents et bureau, données d’apps, développement, macOS et données système, caches et journaux, applications, téléchargements, photos et plus — avec tailles, nombre de fichiers et pourcentages.
+- **Space Lens** dessine votre dossier de départ ou tout le disque en blocs proportionnels, pour que les plus gros dossiers ressortent.
+
+![Écran Stockage de MacDiskCleaner avec l’espace par catégorie](/real-app-storage.png)
+
+## Ce que signifient les catégories
+
+| Catégorie | Ce qu’elle contient |
+|---|---|
+| Applications | Les apps de vos dossiers Applications |
+| Documents | Les fichiers de votre dossier de départ, du Bureau et des Téléchargements |
+| Photos | Votre photothèque |
+| iCloud Drive | Les fichiers iCloud gardés sur ce Mac |
+| macOS | Le système lui-même — impossible à réduire |
+| Données système | Caches, journaux, instantanés, sauvegardes, machines virtuelles et fichiers de développement — voir [ce que sont les Données système](/blog/how-to-clear-system-data-mac) |
+
+## « Disponible » ou « libre »
+
+Disponible inclut l’espace **purgeable** que macOS peut libérer au besoin. Si une app dit qu’il n’y a pas assez de place alors que Disponible semble suffisant, lisez [l’espace purgeable expliqué](/blog/purgeable-space-mac).
+
+## En bref
+
+Les Réglages Système pour la vue d’ensemble, le Finder pour le chiffre, un analyseur pour les dossiers. [Téléchargez MacDiskCleaner gratuitement](/downloads) et ouvrez **Stockage**.

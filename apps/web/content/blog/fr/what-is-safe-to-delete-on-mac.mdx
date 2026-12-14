@@ -1,0 +1,65 @@
+---
+title: "Que peut-on supprimer sans risque sur un Mac ? Liste claire"
+description: "Liste claire des fichiers et dossiers à supprimer sans risque sur Mac pour libérer de l’espace — caches, journaux, installeurs, sauvegardes — et ceux à garder."
+date: "2026-12-14"
+keywords: ["que peut on supprimer sur mac", "fichiers à supprimer mac sans risque", "quels fichiers supprimer sur mon mac", "dossiers supprimables mac", "supprimer library caches", "ce qu'il ne faut pas supprimer mac", "supprimer pour libérer espace mac"]
+tldr: "Supprimable sans risque sur un Mac : le contenu de ~/Library/Caches et ~/Library/Logs, les anciens installeurs .dmg/.pkg et zips des Téléchargements, les apps « Installer macOS » après la mise à jour, les sauvegardes d’iPhone d’appareils que vous n’utilisez plus, DerivedData et simulateurs Xcode inutiles, et les restes d’apps supprimées. Ne supprimez jamais /System, /Library/Extensions, ~/Library/Keychains, les préférences des apps que vous utilisez ni rien que vous ne reconnaissez pas. Passez d’abord par la Corbeille pour pouvoir annuler."
+related: ["is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac", "uninstall-apps-completely-mac"]
+faq:
+  - q: "Peut-on supprimer le dossier Caches de la Bibliothèque ?"
+    a: "Supprimer les fichiers dans ~/Library/Caches est sans risque : les apps les reconstruisent. Ne supprimez pas le dossier Caches lui-même et quittez d’abord les apps."
+  - q: "Puis-je supprimer d’anciennes sauvegardes d’iPhone ?"
+    a: "Oui, pour les appareils que vous n’utilisez plus ou sauvegardés dans iCloud. Supprimez-les depuis Finder ▸ votre appareil ▸ Gérer les sauvegardes."
+  - q: "Peut-on supprimer « Installer macOS » des Applications ?"
+    a: "Oui, une fois la mise à jour installée. Vous pourrez le retélécharger depuis l’App Store ou Mise à jour de logiciels."
+  - q: "Que ne faut-il jamais supprimer sur un Mac ?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, les bases de données de Mail et Messages, et les dossiers Preferences ou Application Support des apps que vous utilisez encore."
+---
+
+Supprimer le mauvais fichier peut casser une app ou faire perdre des données. Supprimer les bons peut libérer des dizaines de gigaoctets. Voici la liste claire.
+
+## ✅ Supprimable sans risque
+
+| Quoi | Où | Taille typique |
+|---|---|---|
+| Caches d’apps | ~/Library/Caches (les fichiers à l’intérieur) | 2–20 Go |
+| Journaux | ~/Library/Logs | moins de 1 Go |
+| Anciens installeurs (.dmg, .pkg) et zips | ~/Downloads | 1–30 Go |
+| Apps « Installer macOS … » | /Applications | ~13 Go chacune |
+| Sauvegardes d’iPhone/iPad d’anciens appareils | Finder ▸ appareil ▸ Gérer les sauvegardes | 5–100 Go |
+| DerivedData et anciens simulateurs Xcode | ~/Library/Developer | 10–100 Go |
+| node_modules d’anciens projets | vos dossiers de projets | 1–20 Go |
+| Restes d’apps supprimées | ~/Library/Application Support, Containers | 1–10 Go |
+| Fichiers en double | partout | variable |
+| Pièces jointes Mail déjà enregistrées ailleurs | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 Go |
+
+Guides : [caches de la Bibliothèque](/blog/is-it-safe-to-delete-library-caches), [cache Xcode](/blog/clear-xcode-cache), [sauvegardes d’iPhone](/blog/iphone-backups-location-mac), [désinstaller complètement une app](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Avec prudence
+
+- **Instantanés locaux Time Machine** — macOS les supprime lui-même ; voir [instantanés locaux](/blog/time-machine-local-snapshots).
+- **Photos et vidéos** — vérifiez d’abord qu’elles sont dans iCloud ou sauvegardées.
+- **Pièces jointes de Messages** — supprimez-les dans Messages pour garder la conversation cohérente.
+- **Images Docker et machines virtuelles** — supprimez-les depuis Docker ou l’app de virtualisation.
+
+## ❌ Ne jamais supprimer
+
+- **/System**, **/usr**, **/bin**, **/sbin** — macOS lui-même.
+- **/Library/Extensions** et les services de démarrage du système.
+- **~/Library/Keychains** — vos mots de passe.
+- Les dossiers **Preferences** et **Application Support** des apps que vous utilisez encore.
+- Tout ce que vous ne reconnaissez pas dans la Bibliothèque.
+
+## La bonne méthode
+
+1. **Placez dans la Corbeille, ne supprimez pas définitivement.** Vous pourrez remettre en place.
+2. **Quittez les apps** avant d’effacer leurs caches.
+3. **Redémarrez** ensuite pour que les apps reconstruisent ce dont elles ont besoin.
+
+[MacDiskCleaner](/downloads) s’en charge : **Nettoyage** ne liste que des éléments de la liste sûre, chacun avec la raison et son emplacement. Les emplacements protégés comme les dossiers système, les trousseaux et les préférences sont bloqués, et tout passe d’abord par la Corbeille — avec **Supprimés récemment** pour annuler.
+
+![Écran Nettoyage de MacDiskCleaner avec les caches et la raison de chacun](/real-app-cleanup-v2.png)
+
+## En bref
+
+Caches, journaux, installeurs, anciennes sauvegardes, données de développement et restes d’apps sont supprimables. Les dossiers système, les trousseaux et l’inconnu, non. [Téléchargez MacDiskCleaner gratuitement](/downloads) pour voir la liste sûre de votre Mac.

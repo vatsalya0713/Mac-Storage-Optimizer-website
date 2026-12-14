@@ -52,6 +52,8 @@ export async function GET() {
     `- [Free Mac Cleaner](${SITE_URL}/free-mac-cleaner): full detail on what's included in the free tier vs. Pro.`,
     `- [Mac Disk Space Analyzer](${SITE_URL}/disk-space-analyzer-mac): see what is taking up space on a Mac as a color map of folders (Space Lens), plus large-file filters and plain-word file search.`,
     `- [Mac Memory Cleaner](${SITE_URL}/mac-memory-cleaner): free memory cleaner for Mac — live memory pressure, the apps using the most RAM, low-memory alerts and quitting heavy apps from the menu bar (Pro).`,
+    `- [Mac File Search](${SITE_URL}/mac-file-search): find any file on a Mac in plain words ("videos over 1 GB older than 6 months", "pdfs from gmail"); searches names, tags, download source and text inside documents. Free.`,
+    `- [Mac System Monitor](${SITE_URL}/mac-system-monitor): live CPU, memory pressure, disk, network, battery health and temperature, top apps, menu bar widget and alerts. Free; Pro adds 15-min history and quitting apps.`,
     `- [Mac Optimizer](${SITE_URL}/mac-optimizer): optimize Mac storage — junk, duplicates, large files, login items and a live CPU/memory/disk monitor.`,
     `- [Mac Uninstaller](${SITE_URL}/mac-uninstaller): uninstall apps together with their Application Support, Caches, Preferences, Containers and Logs leftovers (Pro).`,
     `- [Duplicate File Finder](${SITE_URL}/duplicate-file-finder-mac): content-based duplicate detection that always keeps one copy.`,

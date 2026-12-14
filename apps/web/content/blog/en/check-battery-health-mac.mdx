@@ -1,0 +1,61 @@
+---
+title: "How to Check Battery Health and Cycle Count on a Mac"
+description: "Check your MacBook's battery health, maximum capacity and cycle count in System Settings or System Information — what the numbers mean and when to replace it."
+date: "2026-12-14"
+keywords: ["check battery health mac", "macbook battery cycle count", "macbook battery health", "battery maximum capacity mac", "service recommended battery mac", "how to check battery cycle count mac", "macbook battery replacement"]
+tldr: "To check battery health on a MacBook, open System Settings ▸ Battery and click ⓘ next to Battery Health to see Maximum Capacity and the condition. For the cycle count, hold Option, click the Apple menu ▸ System Information ▸ Power. Modern MacBook batteries are designed to keep about 80% capacity at 1,000 cycles; “Service Recommended” means it's time to consider a replacement. MacDiskCleaner's Monitor shows charge, cycle count and health together."
+related: ["mac-menu-bar-system-monitor", "speed-up-mac", "kernel-task-high-cpu-mac"]
+faq:
+  - q: "What is a good battery health on a MacBook?"
+    a: "Above 80% maximum capacity is good. Apple designs modern MacBook batteries to keep about 80% of their original capacity at 1,000 charge cycles."
+  - q: "What is a battery cycle?"
+    a: "Using 100% of the battery's capacity, in one go or spread over several charges. Using 50% twice counts as one cycle."
+  - q: "What does “Service Recommended” mean?"
+    a: "The battery holds noticeably less charge than when new, or has a problem. It still works, but you may want a replacement from Apple or an authorized provider."
+  - q: "How can I slow battery wear?"
+    a: "Keep Optimized Battery Charging on, avoid heat, don't leave the Mac at 100% in a hot place for days, and keep macOS updated."
+---
+
+Your MacBook doesn't last the afternoon like it used to? Here's how to check the battery's health and cycle count, and what the numbers mean.
+
+## Battery health in System Settings
+
+1. Open **System Settings ▸ Battery**.
+2. Click **ⓘ** next to **Battery Health**.
+
+You'll see the condition (**Normal** or **Service Recommended**) and the **Maximum Capacity** — how much charge it holds compared to new.
+
+## Cycle count in System Information
+
+1. Hold **Option** and click the **Apple menu ▸ System Information**.
+2. Choose **Power** in the sidebar.
+3. Read **Cycle Count** under Health Information.
+
+## Both at once
+
+[MacDiskCleaner's Monitor](/mac-system-monitor) shows **charge, charging state, cycle count and health** in one Battery card, next to CPU, memory and temperature — free.
+
+![MacDiskCleaner Monitor with the Battery card showing cycle count and health](/real-app-monitor.png)
+
+## What the numbers mean
+
+| Number | Meaning |
+|---|---|
+| 90–100% capacity | Like new |
+| 80–90% | Normal wear |
+| Below 80% | Noticeably shorter runtime |
+| Under 1,000 cycles | Within design life for modern MacBooks |
+| "Service Recommended" | Consider a replacement |
+
+Apple designs modern MacBook batteries to retain about **80% capacity at 1,000 cycles**.
+
+## Make the battery last longer
+
+- Keep **Optimized Battery Charging** on (System Settings ▸ Battery ▸ ⓘ).
+- **Avoid heat** — it wears batteries faster than anything. If the Mac runs hot, see [kernel_task and heat](/blog/kernel-task-high-cpu-mac).
+- Quit apps that keep the CPU busy in the background. The Monitor's top apps list shows them.
+- Keep macOS updated.
+
+## The short version
+
+System Settings ▸ Battery for health, System Information ▸ Power for cycles — or both in one card in [MacDiskCleaner](/downloads).

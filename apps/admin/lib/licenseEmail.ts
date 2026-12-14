@@ -1,11 +1,44 @@
 // Same license email the website's payment webhook sends (keep the two in
 // step), so the admin panel can re-send a key or test that Resend delivers.
-// Needs RESEND_API_KEY and RESEND_FROM_EMAIL in the admin project too.
+// Uses RESEND_API_KEY here if set; otherwise sends through the website.
 import { Resend } from 'resend'
+import { createHmac } from 'node:crypto'
 
 const SUPPORT_EMAIL = 'support@macdiskcleaner.com'
 
+function viaWebsiteSecret(): string | null {
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  return key ? createHmac('sha256', key).update('mdc-admin-mail-v1').digest('hex') : null
+}
+
+// Without its own Resend key, the admin panel asks the website to send the
+// email (the website already has Resend set up). The request is signed with a
+// secret derived from the Supabase service key that both projects hold.
+async function sendViaWebsite(payload: { to: string; licenseKey: string; macs: number; test: boolean }) {
+  const secret = viaWebsiteSecret()
+  if (!secret) throw new Error('SUPABASE_SERVICE_ROLE_KEY is not set in the admin project')
+  const site = process.env.WEBSITE_URL || 'https://www.macdiskcleaner.com'
+  const body = JSON.stringify(payload)
+  const ts = String(Date.now())
+  const sig = createHmac('sha256', secret).update(`${ts}.${body}`).digest('hex')
+  const res = await fetch(`${site}/api/internal/license-email`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-mdc-ts': ts, 'x-mdc-sig': sig },
+    body,
+    cache: 'no-store',
+    signal: AbortSignal.timeout(15_000),
+  })
+  if (!res.ok) {
+    const data = (await res.json().catch(() => null)) as { error?: string } | null
+    throw new Error(`Website could not send the email (${res.status}): ${data?.error ?? 'unknown error'}`)
+  }
+}
+
 export async function sendLicenseEmail({ to, licenseKey, macs = 1, test = false }: { to: string; licenseKey: string; macs?: number; test?: boolean }) {
+  if (!process.env.RESEND_API_KEY) {
+    await sendViaWebsite({ to, licenseKey, macs, test })
+    return
+  }
   const macsText = macs > 1 ? `up to ${macs} Macs` : 'one Mac'
   const moveText = macs > 1 ? 'To free a slot for another Mac' : 'To move it to a new Mac'
   const apiKey = process.env.RESEND_API_KEY

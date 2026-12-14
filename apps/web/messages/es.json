@@ -360,6 +360,8 @@
     "diskAnalyzer": "Analizador de disco",
     "macOptimizer": "Optimizador",
     "macMemoryCleaner": "Limpiador de memoria Mac",
+    "systemMonitor": "Monitor del sistema Mac",
+    "fileSearch": "Buscar archivos en Mac",
     "uninstaller": "Desinstalador",
     "duplicates": "Duplicados",
     "largeFiles": "Archivos grandes",

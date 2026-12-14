@@ -1,0 +1,49 @@
+---
+title: "kernel_task utilise trop de processeur sur Mac : causes et solutions"
+description: "Pourquoi kernel_task (et WindowServer) utilisent beaucoup de processeur sur Mac, pourquoi c’est souvent la chaleur, et comment trouver la vraie cause."
+date: "2026-12-14"
+keywords: ["kernel_task processeur élevé", "kernel_task mac", "windowserver processeur mac", "ventilateur mac bruyant", "mac chauffe", "utilisation processeur élevée mac", "kernel_task 100% cpu"]
+tldr: "kernel_task, c’est macOS lui-même. Quand le Mac chauffe, kernel_task occupe volontairement du temps processeur pour que les autres apps ne puissent pas le faire, ce qui refroidit le Mac : un kernel_task élevé signifie donc souvent de la chaleur, pas un bug. Trouvez ce qui chauffe le Mac (une app occupée, des aérations bouchées, une pièce chaude, la charge pendant un travail intensif), quittez-le et redémarrez. WindowServer dessine l’écran et travaille plus avec plusieurs écrans, beaucoup de fenêtres ou des effets visuels. Un moniteur comme MacDiskCleaner montre l’app principale et vous alerte quand le Mac chauffe."
+related: ["speed-up-mac", "mac-menu-bar-system-monitor", "how-to-free-up-memory-on-mac"]
+faq:
+  - q: "Puis-je quitter kernel_task ?"
+    a: "Non. C’est le cœur de macOS et il ne peut pas être quitté. Réglez la cause de la chaleur ou de la charge et il revient à la normale."
+  - q: "Pourquoi kernel_task utilise-t-il autant de processeur ?"
+    a: "Surtout pour gérer la température : il occupe le processeur pour que les apps qui chauffent reçoivent moins de temps. Il peut aussi monter avec un accessoire défectueux, d’anciennes extensions du noyau ou un capteur défaillant."
+  - q: "Qu’est-ce que WindowServer ?"
+    a: "Le processus de macOS qui dessine tout à l’écran. Il utilise plus de processeur et de mémoire avec plusieurs écrans ou des écrans haute résolution, beaucoup de fenêtres ouvertes et des effets de transparence."
+  - q: "Comment voir ce qui fait chauffer mon Mac ?"
+    a: "Ouvrez Moniteur d’activité ▸ Processeur et triez par % processeur, ou utilisez un moniteur système qui affiche l’app principale et l’état de température."
+---
+
+Le ventilateur hurle, le Mac rame et le Moniteur d’activité affiche **kernel_task** à 300 % de processeur. On dirait que macOS est cassé. Ce n’est pas le cas : il se protège.
+
+## Ce que fait kernel_task
+
+kernel_task est le noyau de macOS. L’une de ses tâches est la **gestion thermique** : quand le processeur devient trop chaud, kernel_task réclame du temps processeur pour que les apps occupées en reçoivent moins. Moins de travail, c’est moins de chaleur. Un kernel_task élevé est donc le plus souvent un *symptôme* de chaleur.
+
+## Trouvez ce qui chauffe votre Mac
+
+1. Ouvrez **Moniteur d’activité ▸ Processeur**, triez par **% processeur** et regardez ce qu’il y a sous kernel_task : un onglet de navigateur, un export vidéo, une app de synchronisation ou un processus bloqué.
+2. Ou ouvrez le [Moniteur de MacDiskCleaner](/mac-system-monitor) : il affiche sur un écran l’utilisation du processeur, l’état de température et les apps qui utilisent le plus le processeur.
+
+![Moniteur de MacDiskCleaner avec processeur, température et apps principales](/real-app-monitor.png)
+
+## Les solutions, dans l’ordre
+
+1. **Quittez l’app qui utilise le plus le processeur.** Fermez les onglets lourds.
+2. **Redémarrez.** Cela élimine les processus bloqués.
+3. **Refroidissez-le.** Utilisez le Mac sur une surface dure, dégagez les aérations, évitez le soleil direct. Les MacBook Intel chauffent aussi en chargeant sous forte charge.
+4. **Débranchez les accessoires** un par un : un hub USB ou un chargeur défectueux peut en être la cause.
+5. **Mettez à jour macOS et vos apps.**
+6. **Retirez les anciennes extensions système** dont vous n’avez plus besoin.
+
+MacDiskCleaner peut aussi envoyer l’alerte **« Votre Mac chauffe »**, pour que vous le remarquiez avant le ventilateur.
+
+## Et WindowServer ?
+
+WindowServer dessine votre écran. Il utilise plus de processeur avec des écrans externes ou haute résolution, beaucoup de fenêtres ouvertes et des effets de transparence. Fermez les fenêtres inutiles et essayez **Réglages Système ▸ Accessibilité ▸ Affichage ▸ Réduire la transparence**. S’il reste élevé, redémarrez.
+
+## En bref
+
+Un kernel_task élevé signifie de la chaleur. Trouvez l’app qui chauffe, quittez-la, refroidissez le Mac et redémarrez. [Téléchargez MacDiskCleaner gratuitement](/downloads) pour voir l’app principale et la température depuis la barre des menus.

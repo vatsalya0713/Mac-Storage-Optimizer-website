@@ -1,0 +1,49 @@
+---
+title: "kernel_task con CPU alta en Mac: qué significa y cómo solucionarlo"
+description: "Por qué kernel_task (y WindowServer) pueden usar mucha CPU en un Mac, por qué casi siempre es calor y cómo encontrar y resolver la causa real."
+date: "2026-12-14"
+keywords: ["kernel_task cpu alta", "kernel_task mac", "windowserver cpu alta mac", "ventilador mac ruidoso", "mac se calienta", "uso de cpu alto mac", "kernel_task 100% cpu"]
+tldr: "kernel_task es el propio macOS. Cuando el Mac se calienta, kernel_task ocupa tiempo de CPU a propósito para que otras apps no puedan, y así el Mac se enfría: un kernel_task alto suele indicar calor, no un fallo. Busca qué calienta el Mac (una app ocupada, rejillas tapadas, una habitación caliente, cargar mientras trabajas), ciérralo y reinicia. WindowServer dibuja la pantalla y se ocupa más con varias pantallas, muchas ventanas o efectos visuales. Un monitor como MacDiskCleaner muestra la app principal y avisa si el Mac se calienta."
+related: ["speed-up-mac", "mac-menu-bar-system-monitor", "how-to-free-up-memory-on-mac"]
+faq:
+  - q: "¿Puedo cerrar kernel_task?"
+    a: "No. Es el núcleo de macOS y no se puede cerrar. Resuelve la causa del calor o la carga y vuelve a la normalidad."
+  - q: "¿Por qué kernel_task usa tanta CPU?"
+    a: "Sobre todo para controlar la temperatura: ocupa la CPU para que las apps que más calientan reciban menos tiempo. También puede subir con accesorios defectuosos, extensiones antiguas o un sensor que falla."
+  - q: "¿Qué es WindowServer?"
+    a: "El proceso de macOS que dibuja todo en pantalla. Usa más CPU y memoria con varias pantallas o de alta resolución, muchas ventanas abiertas y efectos de transparencia."
+  - q: "¿Cómo veo qué calienta mi Mac?"
+    a: "Abre Monitor de Actividad ▸ CPU y ordena por % CPU, o usa un monitor del sistema que muestre la app principal y el estado de temperatura."
+---
+
+El ventilador ruge, el Mac va lento y Monitor de Actividad muestra **kernel_task** al 300 % de CPU. Parece que macOS está roto. No lo está: se está protegiendo.
+
+## Qué está haciendo kernel_task
+
+kernel_task es el núcleo de macOS. Una de sus tareas es la **gestión térmica**: cuando la CPU se calienta demasiado, kernel_task reclama tiempo de CPU para que las apps ocupadas reciban menos. Menos trabajo significa menos calor. Así que un kernel_task alto suele ser un *síntoma* de calor.
+
+## Encuentra qué calienta tu Mac
+
+1. Abre **Monitor de Actividad ▸ CPU**, ordena por **% CPU** y mira qué hay debajo de kernel_task: una pestaña del navegador, una exportación de vídeo, una app de sincronización o un proceso atascado.
+2. O abre el [Monitor de MacDiskCleaner](/mac-system-monitor): muestra el uso de CPU, el estado de temperatura y las apps que más CPU usan en una pantalla.
+
+![Monitor de MacDiskCleaner con CPU, temperatura y apps principales](/real-app-monitor.png)
+
+## Soluciones, por orden
+
+1. **Cierra la app que más CPU usa.** Cierra pestañas pesadas.
+2. **Reinicia.** Elimina procesos atascados.
+3. **Enfríalo.** Usa el Mac sobre una superficie dura, deja libres las rejillas y evita el sol directo. Los MacBook Intel también se calientan si cargan mientras trabajan mucho.
+4. **Desconecta accesorios** uno a uno: un hub USB o cargador defectuoso puede provocarlo.
+5. **Actualiza macOS y tus apps.**
+6. **Quita extensiones del sistema antiguas** que ya no necesites.
+
+MacDiskCleaner también puede enviar el aviso **«Tu Mac está muy caliente»**, para que lo notes antes que el ventilador.
+
+## ¿Y WindowServer?
+
+WindowServer dibuja la pantalla. Usa más CPU con pantallas externas o de alta resolución, muchas ventanas abiertas y efectos de transparencia. Cierra ventanas que no necesites y prueba **Ajustes del Sistema ▸ Accesibilidad ▸ Pantalla ▸ Reducir transparencia**. Si sigue alto, reinicia.
+
+## En resumen
+
+Un kernel_task alto significa calor. Encuentra la app que calienta, ciérrala, enfría el Mac y reinicia. [Descarga MacDiskCleaner gratis](/downloads) para ver la app principal y la temperatura desde la barra de menús.

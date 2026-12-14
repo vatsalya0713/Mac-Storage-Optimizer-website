@@ -1,0 +1,64 @@
+---
+title: "Photos Library Too Big on Mac? How to Shrink It Safely"
+description: "Photos library taking 50–200 GB on your Mac? See its real size, shrink it with iCloud, remove duplicates and big videos, or move it to an external drive."
+date: "2026-12-14"
+keywords: ["photos library too big mac", "photos taking up space mac", "reduce photos library size mac", "move photos library to external drive", "delete photos from mac not icloud", "photos library storage mac", "duplicate photos mac"]
+tldr: "To shrink a Photos library on Mac: turn on iCloud Photos with Optimize Mac Storage (originals stay in iCloud), empty the Recently Deleted album, delete or export large videos and screen recordings, merge duplicates with Photos' Duplicates album, and turn off “Copy items to the Photos library” if you import from folders. You can also move the whole library to an external SSD. Never delete files inside the .photoslibrary package by hand."
+related: ["duplicate-photos-mac", "optimize-mac-storage", "what-is-taking-up-space-on-mac"]
+faq:
+  - q: "Where is the Photos library on a Mac?"
+    a: "In ~/Pictures, named Photos Library.photoslibrary. It's a package: don't open it and delete files inside."
+  - q: "Can I delete photos from my Mac but keep them in iCloud?"
+    a: "With iCloud Photos on, deleting a photo deletes it everywhere. Use Optimize Mac Storage instead: the Mac keeps small versions and iCloud keeps the originals."
+  - q: "Why didn't deleting photos free space?"
+    a: "They sit in Recently Deleted for 30 days. Open that album and choose Delete All."
+  - q: "Can I move the Photos library to an external drive?"
+    a: "Yes. Quit Photos, copy the library to an APFS-formatted drive, hold Option while opening Photos and choose the new library."
+---
+
+Photos is often the biggest single thing on a Mac. Here's how to shrink it without losing memories.
+
+## See how big it really is
+
+Open **System Settings ▸ General ▸ Storage** and look at **Photos**, or select **~/Pictures/Photos Library.photoslibrary** in Finder and press **⌘ I**. [MacDiskCleaner's Storage screen](/disk-space-analyzer-mac) also shows *Photos & Videos* as its own category.
+
+## 1. Let iCloud keep the originals
+
+In **Photos ▸ Settings ▸ iCloud**, turn on **iCloud Photos** and choose **Optimize Mac Storage**. Full-size originals stay in iCloud; the Mac keeps smaller versions. Make sure your iCloud plan is big enough first. Details: [Optimize Mac Storage explained](/blog/optimize-mac-storage).
+
+## 2. Empty Recently Deleted
+
+Deleted photos stay for 30 days. Open the **Recently Deleted** album and choose **Delete All**.
+
+## 3. Remove the big stuff first
+
+Videos and screen recordings are far bigger than photos. In Photos, open **Media Types ▸ Videos**, then delete or export the long ones you don't need.
+
+## 4. Merge duplicates
+
+Photos shows a **Duplicates** album when it finds copies. Review it and merge. For duplicate images *outside* Photos — in Downloads, Desktop or exports — use a duplicate finder: see [duplicate photos on Mac](/blog/duplicate-photos-mac).
+
+## 5. Stop importing copies
+
+If you import from folders, **Photos ▸ Settings ▸ General ▸ Copy items to the Photos library** makes a second copy of every file. Turn it off to reference the originals instead (or delete the source folder after importing).
+
+## 6. Move the library to an external SSD
+
+1. Quit Photos.
+2. Copy **Photos Library.photoslibrary** to an APFS-formatted external drive.
+3. Hold **Option**, open Photos and choose the library on the drive.
+4. When everything is there, delete the old copy from ~/Pictures.
+
+## Don't do this
+
+Never open the .photoslibrary package and delete files inside. It can corrupt the library.
+
+## Find other big media too
+
+Videos and exports often live outside Photos. In MacDiskCleaner, **Large Files** lists everything over 100 MB, and **Search** finds `videos over 1 GB` or `screen recordings over 500 MB` in plain words.
+
+![MacDiskCleaner Search with quick access for video files and large images](/real-app-search.png)
+
+## The short version
+
+iCloud with Optimize Mac Storage, empty Recently Deleted, delete big videos, merge duplicates. [Download MacDiskCleaner free](/downloads) to find the big media outside Photos.

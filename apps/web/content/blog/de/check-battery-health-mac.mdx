@@ -1,0 +1,61 @@
+---
+title: "Batteriezustand und Ladezyklen am Mac prüfen"
+description: "So prüfst du Batteriezustand, maximale Kapazität und Ladezyklen deines MacBook – was die Werte bedeuten und wann ein Austausch sinnvoll ist."
+date: "2026-12-14"
+keywords: ["batteriezustand mac prüfen", "macbook ladezyklen", "macbook batteriezustand", "maximale kapazität batterie mac", "batterie service empfohlen mac", "ladezyklen mac anzeigen", "macbook akku tauschen"]
+tldr: "Um den Batteriezustand eines MacBook zu prüfen, öffne Systemeinstellungen ▸ Batterie und klicke auf ⓘ neben Batteriezustand: Dort stehen maximale Kapazität und Zustand. Für die Ladezyklen halte die Wahltaste, klicke auf Apple-Menü ▸ Systeminformationen ▸ Stromversorgung. Aktuelle MacBook-Batterien sind so ausgelegt, dass sie nach 1.000 Zyklen etwa 80 % Kapazität behalten; „Service empfohlen“ heißt, ein Austausch ist zu überlegen. Der Monitor von MacDiskCleaner zeigt Ladung, Zyklen und Zustand zusammen."
+related: ["mac-menu-bar-system-monitor", "speed-up-mac", "kernel-task-high-cpu-mac"]
+faq:
+  - q: "Was ist ein guter Batteriezustand beim MacBook?"
+    a: "Über 80 % maximale Kapazität ist gut. Apple legt aktuelle MacBook-Batterien so aus, dass sie nach 1.000 Ladezyklen etwa 80 % ihrer ursprünglichen Kapazität behalten."
+  - q: "Was ist ein Ladezyklus?"
+    a: "Die Nutzung von 100 % der Batteriekapazität, auf einmal oder verteilt auf mehrere Ladungen. Zweimal 50 % zählen als ein Zyklus."
+  - q: "Was bedeutet „Service empfohlen“?"
+    a: "Die Batterie hält deutlich weniger Ladung als neu oder hat ein Problem. Sie funktioniert weiter, aber ein Austausch bei Apple oder einem autorisierten Anbieter kann sinnvoll sein."
+  - q: "Wie verlangsame ich den Verschleiß?"
+    a: "Optimiertes Laden eingeschaltet lassen, Hitze vermeiden, den Mac nicht tagelang bei 100 % an einem warmen Ort lassen und macOS aktuell halten."
+---
+
+Dein MacBook hält nicht mehr den ganzen Nachmittag durch? So prüfst du Batteriezustand und Ladezyklen – und was die Zahlen bedeuten.
+
+## Batteriezustand in den Systemeinstellungen
+
+1. Öffne **Systemeinstellungen ▸ Batterie**.
+2. Klicke auf **ⓘ** neben **Batteriezustand**.
+
+Du siehst den Zustand (**Normal** oder **Service empfohlen**) und die **maximale Kapazität** – wie viel Ladung sie im Vergleich zum Neuzustand hält.
+
+## Ladezyklen in den Systeminformationen
+
+1. Halte die **Wahltaste** und klicke auf **Apple-Menü ▸ Systeminformationen**.
+2. Wähle **Stromversorgung** in der Seitenleiste.
+3. Lies **Zyklusanzahl** unter Zustandsinformationen.
+
+## Beides auf einmal
+
+Der [Monitor von MacDiskCleaner](/mac-system-monitor) zeigt **Ladung, Ladestatus, Ladezyklen und Zustand** in einer Batterie-Karte, neben CPU, Speicher und Temperatur – kostenlos.
+
+![MacDiskCleaner-Monitor mit Batterie-Karte, Ladezyklen und Zustand](/real-app-monitor.png)
+
+## Was die Zahlen bedeuten
+
+| Wert | Bedeutung |
+|---|---|
+| 90–100 % Kapazität | Wie neu |
+| 80–90 % | Normaler Verschleiß |
+| Unter 80 % | Spürbar kürzere Laufzeit |
+| Unter 1.000 Zyklen | Innerhalb der Auslegung aktueller MacBooks |
+| „Service empfohlen“ | Austausch überlegen |
+
+Apple legt aktuelle MacBook-Batterien so aus, dass sie **nach 1.000 Zyklen etwa 80 % Kapazität** behalten.
+
+## So hält die Batterie länger
+
+- **Optimiertes Laden** eingeschaltet lassen (Systemeinstellungen ▸ Batterie ▸ ⓘ).
+- **Hitze vermeiden** – sie verschleißt Batterien mehr als alles andere. Wird der Mac heiß, siehe [kernel_task und Hitze](/blog/kernel-task-high-cpu-mac).
+- Apps beenden, die die CPU im Hintergrund beschäftigen. Die Top-Apps im Monitor zeigen sie.
+- macOS aktuell halten.
+
+## Kurz gesagt
+
+Systemeinstellungen ▸ Batterie für den Zustand, Systeminformationen ▸ Stromversorgung für die Zyklen – oder beides in einer Karte in [MacDiskCleaner](/downloads).

@@ -1,0 +1,58 @@
+---
+title: "Sin espacio para actualizar macOS: cuánto necesitas y cómo liberarlo"
+description: "¿La actualización de macOS dice que no hay almacenamiento suficiente? Cuánto espacio necesita, por qué y cómo liberar 20–40 GB rápido y sin riesgo."
+date: "2026-12-14"
+keywords: ["no hay espacio para actualizar macos", "actualizar mac no hay suficiente espacio", "cuánto espacio necesito para actualizar macos", "espacio necesario macos tahoe", "liberar espacio para actualizar mac", "actualización mac requiere más espacio"]
+tldr: "Una actualización importante de macOS suele necesitar mucho más espacio libre que su descarga —cuenta con 25–40 GB libres— porque el instalador descomprime archivos y guarda una copia del sistema anterior hasta terminar. Para liberar espacio rápido: vacía la Papelera, borra instaladores y zips antiguos de Descargas, quita copias antiguas del iPhone, limpia cachés y datos de Xcode y mueve vídeos grandes a un disco externo. Reinicia y vuelve a intentarlo."
+related: ["startup-disk-almost-full-mac", "mac-running-out-of-storage-fix-guide", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "¿Cuánto espacio necesito para actualizar macOS?"
+    a: "Las actualizaciones menores necesitan varios gigabytes; una versión nueva suele pedir 25–40 GB libres. Actualización de software indica la cifra exacta."
+  - q: "¿Por qué necesita más que lo que ocupa la descarga?"
+    a: "El instalador descarga, descomprime y prepara el sistema nuevo mientras el antiguo sigue en su sitio, y guarda una instantánea hasta que la actualización termina bien."
+  - q: "¿Puedo actualizar usando un disco externo?"
+    a: "No puedes instalar la actualización del sistema interno en un disco externo, pero sí mover allí archivos grandes para hacer sitio."
+  - q: "He liberado espacio y sigue diciendo que no hay suficiente."
+    a: "Vacía la Papelera, reinicia y revisa el espacio purgable: Disponible puede incluir espacio que macOS aún no ha liberado."
+---
+
+Pulsas **Actualizar ahora** y macOS dice que no hay suficiente almacenamiento. Esto es lo que realmente necesitas y la forma más rápida de conseguirlo.
+
+## ¿Cuánto espacio necesita una actualización?
+
+Más que la descarga. El instalador descarga la actualización, la descomprime, prepara el sistema nuevo junto al antiguo y guarda una copia de respaldo hasta terminar. Como referencia:
+
+- **Actualizaciones menores** (26.1 → 26.2): varios GB libres.
+- **Versiones nuevas** (por ejemplo, a macOS Tahoe): **25–40 GB libres** para ir holgado.
+
+Actualización de software muestra la cifra exacta que necesita.
+
+## Libera 20–40 GB rápido
+
+Sigue esta lista y mira Almacenamiento tras cada paso:
+
+1. **Vacía la Papelera.**
+2. **Descargas:** ordena por tamaño y borra instaladores .dmg/.pkg antiguos, zips y vídeos que ya viste.
+3. **Apps «Instalar macOS» antiguas** en Aplicaciones.
+4. **Copias de iPhone/iPad** de dispositivos antiguos: [dónde están](/blog/iphone-backups-location-mac).
+5. **Cachés y registros**: [qué se puede borrar](/blog/what-is-safe-to-delete-on-mac).
+6. **Datos de desarrollo**: DerivedData de Xcode, simuladores, node_modules.
+7. **Mueve vídeos grandes y exportaciones** a un disco externo.
+
+![Panel de MacDiskCleaner con el espacio listo para limpiar](/real-app-dashboard-v2.png)
+
+[MacDiskCleaner](/downloads) hace los pasos 2–6 en un solo análisis: el **Panel** muestra cuánto se puede limpiar, **Limpieza** lista cachés y restos, y **Archivos grandes** y **Descargas** muestran primero los más grandes. Todo va primero a la Papelera.
+
+## Después
+
+1. Vacía la Papelera.
+2. **Reinicia**: libera archivos temporales y espacio purgable.
+3. Vuelve a abrir Actualización de software.
+
+## ¿Sigue sin haber espacio?
+
+Comprueba si «Disponible» incluye espacio purgable que macOS aún no ha liberado: ver [el espacio purgable explicado](/blog/purgeable-space-mac). Y asegúrate de que las instantáneas locales de Time Machine no ocupan espacio: [instantáneas locales](/blog/time-machine-local-snapshots).
+
+## En resumen
+
+Cuenta con 25–40 GB libres para una versión nueva. Descargas, instaladores, copias, cachés y datos de desarrollo son lo más rápido. [Descarga MacDiskCleaner gratis](/downloads).

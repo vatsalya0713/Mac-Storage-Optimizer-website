@@ -1,0 +1,65 @@
+---
+title: "Was kann man auf dem Mac sicher löschen? Klare Liste"
+description: "Klare Liste der Dateien und Ordner, die du auf dem Mac sicher löschen kannst – Caches, Protokolle, Installer, alte Backups – und was du nie löschen solltest."
+date: "2026-12-14"
+keywords: ["was kann man auf dem mac löschen", "mac dateien sicher löschen", "welche dateien kann ich auf dem mac löschen", "mac ordner löschen sicher", "library caches löschen", "was nicht löschen mac", "mac speicher freigeben löschen"]
+tldr: "Sicher löschen kannst du auf dem Mac: den Inhalt von ~/Library/Caches und ~/Library/Logs, alte .dmg/.pkg-Installer und Zips in Downloads, „macOS installieren“-Apps nach dem Update, iPhone-Backups nicht mehr genutzter Geräte, Xcode-DerivedData und unnötige Simulatoren sowie Reste gelöschter Apps. Lösche nie /System, /Library/Extensions, ~/Library/Keychains, Einstellungen genutzter Apps oder etwas, das du nicht kennst. Leg alles zuerst in den Papierkorb, damit du es rückgängig machen kannst."
+related: ["is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac", "uninstall-apps-completely-mac"]
+faq:
+  - q: "Kann ich den Caches-Ordner in der Library löschen?"
+    a: "Die Dateien in ~/Library/Caches zu löschen ist sicher – Apps bauen sie neu auf. Lösche nicht den Ordner Caches selbst und beende vorher die Apps."
+  - q: "Kann ich alte iPhone-Backups löschen?"
+    a: "Ja, für Geräte, die du nicht mehr nutzt oder die in iCloud gesichert sind. Lösche sie über Finder ▸ dein Gerät ▸ Backups verwalten."
+  - q: "Kann ich „macOS installieren“ aus Programme löschen?"
+    a: "Ja, sobald das Update installiert ist. Du kannst es jederzeit aus dem App Store oder über Softwareupdate neu laden."
+  - q: "Was sollte ich auf dem Mac nie löschen?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, die Datenbanken von Mail und Nachrichten sowie Preferences- oder Application-Support-Ordner von Apps, die du noch nutzt."
+---
+
+Die falsche Datei zu löschen kann eine App kaputt machen oder Daten kosten. Die richtigen zu löschen kann Dutzende Gigabyte freigeben. Hier ist die klare Liste.
+
+## ✅ Sicher zu löschen
+
+| Was | Wo | Typische Größe |
+|---|---|---|
+| App-Caches | ~/Library/Caches (die Dateien darin) | 2–20 GB |
+| Protokolle | ~/Library/Logs | unter 1 GB |
+| Alte Installer (.dmg, .pkg) und Zips | ~/Downloads | 1–30 GB |
+| „macOS … installieren“-Apps | /Programme | je ca. 13 GB |
+| iPhone-/iPad-Backups alter Geräte | Finder ▸ Gerät ▸ Backups verwalten | 5–100 GB |
+| Xcode-DerivedData, alte Simulatoren | ~/Library/Developer | 10–100 GB |
+| node_modules alter Projekte | deine Projektordner | 1–20 GB |
+| Reste gelöschter Apps | ~/Library/Application Support, Containers | 1–10 GB |
+| Doppelte Dateien | überall | unterschiedlich |
+| Mail-Anhänge, die anderswo gesichert sind | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+Ratgeber: [Library-Caches](/blog/is-it-safe-to-delete-library-caches), [Xcode-Cache](/blog/clear-xcode-cache), [iPhone-Backups](/blog/iphone-backups-location-mac), [Apps vollständig deinstallieren](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Mit Vorsicht
+
+- **Lokale Time-Machine-Schnappschüsse** – macOS entfernt sie selbst; siehe [lokale Schnappschüsse](/blog/time-machine-local-snapshots).
+- **Fotos und Videos** – vorher prüfen, ob sie in iCloud oder in einem Backup sind.
+- **Anhänge in Nachrichten** – in Nachrichten löschen, damit der Verlauf stimmig bleibt.
+- **Docker-Images und VMs** – in Docker oder der VM-App entfernen.
+
+## ❌ Niemals löschen
+
+- **/System**, **/usr**, **/bin**, **/sbin** – macOS selbst.
+- **/Library/Extensions** und System-Startdienste.
+- **~/Library/Keychains** – deine Passwörter.
+- **Preferences** und **Application Support** von Apps, die du noch nutzt.
+- Alles in der Library, das du nicht kennst.
+
+## So geht es sicher
+
+1. **In den Papierkorb legen, nicht endgültig löschen.** So kannst du es zurücklegen.
+2. **Apps beenden**, bevor du ihre Caches löschst.
+3. **Danach neu starten**, damit Apps neu aufbauen, was sie brauchen.
+
+[MacDiskCleaner](/downloads) erledigt das für dich: **Bereinigen** listet nur Einträge aus der sicheren Liste, jeweils mit Begründung und Speicherort. Geschützte Orte wie Systemordner, Schlüsselbunde und Einstellungen sind gesperrt, und alles geht zuerst in den Papierkorb – mit **Zuletzt gelöscht** zum Rückgängigmachen.
+
+![Bereinigen-Bildschirm von MacDiskCleaner mit Caches und Begründung](/real-app-cleanup-v2.png)
+
+## Kurz gesagt
+
+Caches, Protokolle, Installer, alte Backups, Entwicklerdaten und App-Reste sind sicher. Systemordner, Schlüsselbunde und alles Unbekannte nicht. [Lade MacDiskCleaner kostenlos](/downloads), um die sichere Liste für deinen Mac zu sehen.

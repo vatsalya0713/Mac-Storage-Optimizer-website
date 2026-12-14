@@ -1,0 +1,62 @@
+---
+title: "Mac : « plus assez de mémoire pour les applications », la solution"
+description: "Ce que signifie l’alerte de mémoire d’application saturée sur Mac, ses deux vraies causes (disque presque plein, apps gourmandes) et comment l’éviter."
+date: "2026-12-14"
+keywords: ["votre système ne dispose plus d'assez de mémoire pour les applications", "mac mémoire d'application saturée", "mac plus de mémoire pour les applications", "forcer à quitter mémoire mac", "mac mémoire pleine solution", "erreur mémoire mac"]
+tldr: "L’alerte indiquant que le système ne dispose plus d’assez de mémoire pour les applications signifie que macOS ne trouve plus de place pour les apps, ni en RAM ni dans le swap du disque de démarrage. Les deux causes habituelles sont un disque presque plein et une app (souvent le navigateur) qui utilise énormément de mémoire. Forcez à quitter l’app indiquée en haut, redémarrez, puis libérez au moins 20 Go d’espace disque pour que macOS puisse utiliser le swap. Un moniteur comme celui de MacDiskCleaner montre la pression mémoire et l’app responsable."
+related: ["how-to-free-up-memory-on-mac", "startup-disk-almost-full-mac", "speed-up-mac"]
+faq:
+  - q: "Que signifie « plus assez de mémoire pour les applications » ?"
+    a: "macOS n’a plus de place pour la mémoire des apps, ni en RAM ni dans les fichiers de swap qu’il écrit sur le disque de démarrage. Il met des apps en pause et vous demande d’en quitter."
+  - q: "Pourquoi cela arrive-t-il même avec 16 Go de RAM ?"
+    a: "En général parce que le disque de démarrage est presque plein et que macOS ne peut pas agrandir le swap, ou parce qu’une app a une fuite de mémoire et ne cesse de grossir."
+  - q: "De combien d’espace libre ai-je besoin ?"
+    a: "Gardez au moins 10 à 15 % du disque libre, et jamais moins d’environ 20 Go, pour que macOS puisse utiliser le swap et installer les mises à jour."
+  - q: "Les nettoyeurs de RAM règlent-ils le problème ?"
+    a: "Pas vraiment. Purger la RAM vide des caches que macOS remplit de nouveau. Quitter l’app la plus gourmande et libérer de l’espace disque règle la cause."
+---
+
+Une fenêtre grise apparaît : votre système ne dispose plus d’assez de mémoire pour les applications, avec des apps marquées *En pause*. C’est impressionnant, mais la cause est presque toujours l’une de deux.
+
+## Pourquoi cela arrive
+
+macOS utilise la RAM pour les apps ouvertes et, quand elle est pleine, déplace la mémoire peu utilisée vers des **fichiers de swap sur le disque de démarrage**. L’alerte apparaît quand les deux sont épuisés :
+
+1. **Le disque de démarrage est presque plein.** Avec peu de place, macOS ne peut pas agrandir le swap. C’est la cause la plus fréquente.
+2. **Une app utilise beaucoup trop de mémoire.** Un navigateur avec des dizaines d’onglets, un logiciel de montage ou une app avec une fuite de mémoire peut atteindre des dizaines de gigaoctets.
+
+## Réglez-le maintenant
+
+1. Dans la fenêtre d’alerte, sélectionnez l’app qui utilise le plus de mémoire (sa taille est indiquée) et cliquez sur **Forcer à quitter**. Enregistrez d’abord votre travail dans les autres apps si possible.
+2. **Redémarrez** le Mac. Cela vide le swap et réinitialise la mémoire.
+3. Ne rouvrez que les apps dont vous avez besoin.
+
+## Réglez-le pour de bon
+
+### Libérez de l’espace disque
+
+Visez au moins 20 Go libres, ou 10 à 15 % du disque. Commencez par le guide [disque de démarrage presque plein](/blog/startup-disk-almost-full-mac) : anciens téléchargements et installeurs, sauvegardes d’iPhone, caches et gros fichiers sont les gains les plus rapides.
+
+### Trouvez l’app gourmande
+
+Ouvrez **Moniteur d’activité ▸ Mémoire** et triez par Mémoire, ou utilisez le [Moniteur de MacDiskCleaner](/mac-system-monitor), qui affiche sur un écran la pression mémoire, le swap utilisé et les apps les plus gourmandes.
+
+![Moniteur de MacDiskCleaner avec pression mémoire, swap et apps principales](/real-app-monitor.png)
+
+MacDiskCleaner envoie aussi l’alerte **« La mémoire est presque saturée »** avant d’en arriver là, pour que vous fermiez quelque chose à temps.
+
+### Allégez le démarrage
+
+Les éléments d’ouverture et processus d’arrière-plan occupent de la mémoire dès la connexion. Retirez ceux dont vous n’avez pas besoin dans **Réglages Système ▸ Général ▸ Ouverture**, ou avec Démarrage dans MacDiskCleaner (Pro). Voir [éléments de démarrage du Mac](/blog/mac-startup-items).
+
+### Vérifiez les extensions du navigateur
+
+Les extensions tournent dans chaque onglet. Retirez celles que vous n’utilisez pas.
+
+## Si cela revient
+
+Si la pression mémoire est jaune ou rouge chaque jour en usage normal, le Mac manque peut-être simplement de RAM pour votre travail. En attendant, garder plus d’espace disque libre aide beaucoup.
+
+## En bref
+
+Forcer à quitter, redémarrer, libérer du disque, trouver l’app qui grossit. [Téléchargez MacDiskCleaner gratuitement](/downloads) pour surveiller la pression mémoire depuis la barre des menus.

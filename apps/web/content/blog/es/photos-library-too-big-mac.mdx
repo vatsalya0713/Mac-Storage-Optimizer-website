@@ -1,0 +1,64 @@
+---
+title: "¿La fototeca ocupa demasiado en el Mac? Cómo reducirla con seguridad"
+description: "¿Tu fototeca ocupa 50, 100 o 200 GB en el Mac? Cómo ver su tamaño real, reducirla con iCloud, quitar duplicados y vídeos grandes, o moverla a un disco externo."
+date: "2026-12-14"
+keywords: ["fototeca ocupa mucho mac", "fotos ocupan espacio mac", "reducir tamaño fototeca mac", "mover fototeca a disco externo", "borrar fotos del mac pero no de icloud", "fotos duplicadas mac", "almacenamiento fotos mac"]
+tldr: "Para reducir la fototeca en Mac: activa Fotos en iCloud con Optimizar almacenamiento del Mac (los originales se quedan en iCloud), vacía el álbum Eliminado, borra o exporta vídeos y grabaciones de pantalla grandes, combina duplicados con el álbum Duplicados y desactiva «Copiar ítems en la fototeca» si importas desde carpetas. También puedes mover la fototeca entera a un SSD externo. Nunca borres archivos a mano dentro del paquete .photoslibrary."
+related: ["duplicate-photos-mac", "optimize-mac-storage", "what-is-taking-up-space-on-mac"]
+faq:
+  - q: "¿Dónde está la fototeca en un Mac?"
+    a: "En ~/Imágenes, con el nombre Fototeca.photoslibrary. Es un paquete: no lo abras para borrar archivos de dentro."
+  - q: "¿Puedo borrar fotos del Mac y mantenerlas en iCloud?"
+    a: "Con Fotos en iCloud activado, borrar una foto la borra en todas partes. Usa Optimizar almacenamiento del Mac: el Mac guarda versiones pequeñas e iCloud los originales."
+  - q: "¿Por qué borrar fotos no liberó espacio?"
+    a: "Se quedan 30 días en Eliminado. Abre ese álbum y elige Eliminar todo."
+  - q: "¿Puedo mover la fototeca a un disco externo?"
+    a: "Sí. Cierra Fotos, copia la fototeca a un disco con formato APFS, mantén pulsada Opción al abrir Fotos y elige la nueva fototeca."
+---
+
+Fotos suele ser lo que más ocupa en un Mac. Así puedes reducirla sin perder recuerdos.
+
+## Mira cuánto ocupa realmente
+
+Abre **Ajustes del Sistema ▸ General ▸ Almacenamiento** y mira **Fotos**, o selecciona **~/Imágenes/Fototeca.photoslibrary** en el Finder y pulsa **⌘ I**. La [pantalla Almacenamiento de MacDiskCleaner](/disk-space-analyzer-mac) también muestra *Fotos y vídeos* como categoría propia.
+
+## 1. Deja los originales en iCloud
+
+En **Fotos ▸ Ajustes ▸ iCloud**, activa **Fotos en iCloud** y elige **Optimizar almacenamiento del Mac**. Los originales a tamaño completo se quedan en iCloud y el Mac guarda versiones más pequeñas. Comprueba antes que tu plan de iCloud tiene sitio. Detalles: [Optimizar almacenamiento explicado](/blog/optimize-mac-storage).
+
+## 2. Vacía Eliminado
+
+Las fotos borradas se quedan 30 días. Abre el álbum **Eliminado** y elige **Eliminar todo**.
+
+## 3. Quita primero lo grande
+
+Los vídeos y grabaciones de pantalla ocupan mucho más que las fotos. En Fotos, abre **Tipos de contenido ▸ Vídeos** y borra o exporta los largos que no necesites.
+
+## 4. Combina duplicados
+
+Fotos muestra un álbum **Duplicados** cuando encuentra copias. Revísalo y combínalas. Para imágenes duplicadas *fuera* de Fotos —en Descargas, el Escritorio o exportaciones— usa un buscador de duplicados: ver [fotos duplicadas en Mac](/blog/duplicate-photos-mac).
+
+## 5. Deja de importar copias
+
+Si importas desde carpetas, **Fotos ▸ Ajustes ▸ General ▸ Copiar ítems en la fototeca** crea una segunda copia de cada archivo. Desactívalo para usar los originales (o borra la carpeta de origen tras importar).
+
+## 6. Mueve la fototeca a un SSD externo
+
+1. Cierra Fotos.
+2. Copia **Fototeca.photoslibrary** a un disco externo con formato APFS.
+3. Mantén pulsada **Opción**, abre Fotos y elige la fototeca del disco.
+4. Cuando esté todo, borra la copia antigua de ~/Imágenes.
+
+## No hagas esto
+
+Nunca abras el paquete .photoslibrary para borrar archivos de dentro. Puede dañar la fototeca.
+
+## Encuentra también otros archivos multimedia grandes
+
+Los vídeos y exportaciones suelen estar fuera de Fotos. En MacDiskCleaner, **Archivos grandes** lista todo lo que supera 100 MB, y **Buscar** encuentra `videos over 1 GB` o `screen recordings over 500 MB` con palabras normales.
+
+![Buscar de MacDiskCleaner con acceso rápido a vídeos e imágenes grandes](/real-app-search.png)
+
+## En resumen
+
+iCloud con Optimizar almacenamiento, vaciar Eliminado, borrar vídeos grandes y combinar duplicados. [Descarga MacDiskCleaner gratis](/downloads) para encontrar los archivos multimedia grandes fuera de Fotos.

@@ -1,0 +1,61 @@
+---
+title: "Vérifier la santé de la batterie et les cycles sur Mac"
+description: "Vérifiez la santé de la batterie, la capacité maximale et le nombre de cycles de votre MacBook : ce que signifient les chiffres et quand la remplacer."
+date: "2026-12-14"
+keywords: ["santé batterie mac", "nombre de cycles batterie macbook", "vérifier batterie macbook", "capacité maximale batterie mac", "batterie entretien recommandé mac", "cycles batterie mac", "remplacer batterie macbook"]
+tldr: "Pour vérifier la santé de la batterie d’un MacBook, ouvrez Réglages Système ▸ Batterie et cliquez sur ⓘ à côté de Santé de la batterie pour voir la capacité maximale et l’état. Pour le nombre de cycles, maintenez Option, cliquez sur menu Pomme ▸ Informations système ▸ Alimentation. Les batteries des MacBook récents sont conçues pour garder environ 80 % de leur capacité à 1 000 cycles ; « Entretien recommandé » signifie qu’il faut envisager un remplacement. Le Moniteur de MacDiskCleaner affiche charge, cycles et santé ensemble."
+related: ["mac-menu-bar-system-monitor", "speed-up-mac", "kernel-task-high-cpu-mac"]
+faq:
+  - q: "Quelle est une bonne santé de batterie sur MacBook ?"
+    a: "Plus de 80 % de capacité maximale, c’est bien. Apple conçoit les batteries des MacBook récents pour garder environ 80 % de leur capacité d’origine à 1 000 cycles."
+  - q: "Qu’est-ce qu’un cycle de batterie ?"
+    a: "L’utilisation de 100 % de la capacité de la batterie, en une fois ou en plusieurs charges. Utiliser 50 % deux fois compte pour un cycle."
+  - q: "Que signifie « Entretien recommandé » ?"
+    a: "La batterie tient nettement moins la charge qu’à neuf ou présente un problème. Elle fonctionne encore, mais un remplacement chez Apple ou un prestataire agréé peut être utile."
+  - q: "Comment ralentir l’usure ?"
+    a: "Gardez la Recharge optimisée activée, évitez la chaleur, ne laissez pas le Mac à 100 % dans un endroit chaud pendant des jours et tenez macOS à jour."
+---
+
+Votre MacBook ne tient plus l’après-midi comme avant ? Voici comment vérifier la santé de la batterie et son nombre de cycles, et ce que signifient les chiffres.
+
+## Santé de la batterie dans les Réglages Système
+
+1. Ouvrez **Réglages Système ▸ Batterie**.
+2. Cliquez sur **ⓘ** à côté de **Santé de la batterie**.
+
+Vous verrez l’état (**Normal** ou **Entretien recommandé**) et la **Capacité maximale** — la charge qu’elle garde par rapport à neuf.
+
+## Nombre de cycles dans Informations système
+
+1. Maintenez **Option** et cliquez sur **menu Pomme ▸ Informations système**.
+2. Choisissez **Alimentation** dans la barre latérale.
+3. Lisez **Nombre de cycles** sous Informations sur l’état.
+
+## Les deux à la fois
+
+Le [Moniteur de MacDiskCleaner](/mac-system-monitor) affiche **charge, état de charge, nombre de cycles et santé** dans une carte Batterie, à côté du processeur, de la mémoire et de la température — gratuitement.
+
+![Moniteur de MacDiskCleaner avec la carte Batterie, les cycles et la santé](/real-app-monitor.png)
+
+## Ce que signifient les chiffres
+
+| Chiffre | Signification |
+|---|---|
+| 90–100 % de capacité | Comme neuve |
+| 80–90 % | Usure normale |
+| Moins de 80 % | Autonomie nettement réduite |
+| Moins de 1 000 cycles | Dans la durée de vie prévue des MacBook récents |
+| « Entretien recommandé » | Envisagez un remplacement |
+
+Apple conçoit les batteries des MacBook récents pour garder **environ 80 % de leur capacité à 1 000 cycles**.
+
+## Faites durer la batterie
+
+- Gardez la **Recharge optimisée** activée (Réglages Système ▸ Batterie ▸ ⓘ).
+- **Évitez la chaleur** — elle use la batterie plus que tout. Si le Mac chauffe, voir [kernel_task et la chaleur](/blog/kernel-task-high-cpu-mac).
+- Quittez les apps qui occupent le processeur en arrière-plan. La liste des apps principales du Moniteur les montre.
+- Tenez macOS à jour.
+
+## En bref
+
+Réglages Système ▸ Batterie pour la santé, Informations système ▸ Alimentation pour les cycles — ou les deux dans une carte de [MacDiskCleaner](/downloads).

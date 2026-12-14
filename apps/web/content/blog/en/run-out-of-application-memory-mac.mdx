@@ -1,0 +1,62 @@
+---
+title: "“Your System Has Run Out of Application Memory” on Mac: How to Fix It"
+description: "What the “run out of application memory” warning means on a Mac, the two real causes (low disk space and memory-hungry apps) and how to fix it for good."
+date: "2026-12-14"
+keywords: ["your system has run out of application memory", "mac run out of application memory", "out of application memory mac fix", "mac application memory error", "force quit applications memory mac", "mac memory full"]
+tldr: "The “Your system has run out of application memory” warning means macOS can't find room for apps in RAM or in swap on the startup disk. The two usual causes are a nearly full startup disk and one app (often a browser) using huge amounts of memory. Force quit the app shown at the top of the dialog, restart, then free at least 20 GB of disk space so macOS can swap. A system monitor such as MacDiskCleaner's shows memory pressure and the app behind it."
+related: ["how-to-free-up-memory-on-mac", "startup-disk-almost-full-mac", "speed-up-mac"]
+faq:
+  - q: "What does “run out of application memory” mean?"
+    a: "macOS ran out of space for app memory — both in RAM and in the swap files it writes to the startup disk. It pauses apps and asks you to quit some."
+  - q: "Why does it happen even with 16 GB of RAM?"
+    a: "Usually because the startup disk is almost full, so macOS can't grow its swap files, or because one app has a memory leak and keeps growing."
+  - q: "How much free disk space do I need?"
+    a: "Keep at least 10–15% of the disk free, and never less than about 20 GB, so macOS can swap and install updates."
+  - q: "Do RAM cleaner apps fix it?"
+    a: "Not really. Purging RAM empties caches that macOS refills. Quitting the app that uses the most memory and freeing disk space fixes the cause."
+---
+
+A gray window pops up: *Your system has run out of application memory*, listing apps marked *Paused*. It looks alarming, but the cause is almost always one of two things.
+
+## Why it happens
+
+macOS uses RAM for running apps and, when RAM is full, moves less-used memory to **swap files on the startup disk**. The warning appears when both are exhausted:
+
+1. **The startup disk is nearly full.** With little free space, macOS can't grow swap. This is the most common cause.
+2. **One app is using far too much memory.** Browsers with dozens of tabs, video editors or an app with a memory leak can grow to tens of gigabytes.
+
+## Fix it now
+
+1. In the warning window, select the app using the most memory (it's listed with its size) and click **Force Quit**. Save work in other apps first if you can.
+2. **Restart** the Mac. This clears swap and resets memory.
+3. Reopen only the apps you need.
+
+## Fix it for good
+
+### Free up disk space
+
+Aim for at least 20 GB free, or 10–15% of the disk. Start with the [startup disk almost full guide](/blog/startup-disk-almost-full-mac): old downloads and installers, iPhone backups, caches and large files are the quick wins.
+
+### Find the memory hog
+
+Open **Activity Monitor ▸ Memory** and sort by Memory, or use [MacDiskCleaner's Monitor](/mac-system-monitor), which shows memory pressure, swap used and the apps using the most memory on one screen.
+
+![MacDiskCleaner Monitor showing memory pressure, swap and top apps](/real-app-monitor.png)
+
+MacDiskCleaner also sends a **“Memory is running low”** alert before things get this far, so you can close something early.
+
+### Trim what starts with your Mac
+
+Login items and background helpers use memory from the moment you log in. Remove the ones you don't need in **System Settings ▸ General ▸ Login Items**, or with the Startup Manager (Pro). See [Mac startup items](/blog/mac-startup-items).
+
+### Check browser extensions
+
+Extensions run in every tab. Remove the ones you don't use.
+
+## When it keeps coming back
+
+If memory pressure is yellow or red every day with normal use, the Mac may simply need more RAM for your work. Keeping more disk free helps a lot in the meantime.
+
+## The short version
+
+Force quit, restart, free disk space, find the app that grows. [Download MacDiskCleaner free](/downloads) to watch memory pressure from the menu bar.

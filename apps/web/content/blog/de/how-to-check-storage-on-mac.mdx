@@ -1,0 +1,62 @@
+---
+title: "Speicherplatz auf dem Mac prüfen (3 Wege – inklusive was ihn belegt)"
+description: "So siehst du, wie viel Speicher auf dem Mac frei ist und was ihn belegt – in den Systemeinstellungen, im Finder und mit einem Speicher-Analyzer."
+date: "2026-12-14"
+keywords: ["speicherplatz mac prüfen", "mac speicher anzeigen", "wie viel speicher hat mein mac", "mac speicherplatz anzeigen", "freier speicher macbook", "festplattenspeicher mac prüfen", "was belegt speicher mac"]
+tldr: "Um den Speicher auf dem Mac zu prüfen, öffne Apple-Menü ▸ Systemeinstellungen ▸ Allgemein ▸ Speicher: Der Balken zeigt belegten und verfügbaren Platz nach Kategorie. Für eine schnelle Zahl wähle im Finder dein Volume und drücke ⌘ I, oder aktiviere Darstellung ▸ Statusleiste einblenden. Welche Ordner den Platz belegen, zeigt ein Speicher-Analyzer wie die kostenlosen Bildschirme Speicher und Space Lens in MacDiskCleaner."
+related: ["what-is-taking-up-space-on-mac", "purgeable-space-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "Wo sehe ich den Speicher auf dem Mac?"
+    a: "Apple-Menü ▸ Systemeinstellungen ▸ Allgemein ▸ Speicher. In älteren macOS-Versionen: Apple-Menü ▸ Über diesen Mac ▸ Speicher."
+  - q: "Was bedeutet „Verfügbar“?"
+    a: "Freier Platz plus löschbarer Speicher, den macOS bei Bedarf freigeben kann, etwa zwischengespeicherte iCloud-Dateien. Der echte freie Platz kann geringer sein."
+  - q: "Warum steht bei Speicher so lange „Wird berechnet …“?"
+    a: "macOS misst jede Kategorie. Nach einem Update oder bei vollem Volume kann das Minuten dauern. Ein Speicher-Analyzer zeigt Ordnergrößen sofort."
+  - q: "Wie viel freien Speicher sollte ich lassen?"
+    a: "Mindestens 10–15 % des Volumes, nie weniger als etwa 20 GB, damit macOS auslagern und Updates installieren kann."
+---
+
+Ob du „Dein Startvolume ist fast voll“ siehst oder einfach neugierig bist: So prüfst du den Speicher auf dem Mac – und siehst, was ihn wirklich belegt.
+
+## 1. Systemeinstellungen: der Überblick
+
+Öffne **Apple-Menü ▸ Systemeinstellungen ▸ Allgemein ▸ Speicher**. Du siehst:
+
+- Einen Balken mit belegtem Platz nach Kategorie: Programme, Dokumente, Fotos, Nachrichten, iCloud Drive, macOS, Systemdaten.
+- **Verfügbar** oben rechts.
+- Empfehlungen wie In iCloud speichern und Speicher optimieren.
+
+Fahre mit dem Zeiger über eine Kategorie für ihre Größe oder klicke auf **ⓘ** daneben für Details.
+
+## 2. Finder: die schnelle Zahl
+
+- Wähle **Macintosh HD** in der Finder-Seitenleiste und drücke **⌘ I** für Kapazität, Verfügbar und Belegt.
+- Oder wähle **Darstellung ▸ Statusleiste einblenden** in einem Finder-Fenster, um den freien Platz immer unten zu sehen.
+
+## 3. Ein Speicher-Analyzer: welche Ordner ihn belegen
+
+macOS zeigt Kategorien, keine Ordner. Ein Speicher-Analyzer liest das Volume und zeigt genau, wohin der Platz geht. In [MacDiskCleaner](/disk-space-analyzer-mac) (kostenlos):
+
+- **Speicher** zeigt das Volume nach Kategorien – Dokumente & Schreibtisch, App-Daten, Entwicklung, macOS & Systemdaten, Caches & Protokolle, Programme, Downloads, Fotos und mehr – mit Größe, Dateianzahl und Prozent.
+- **Space Lens** stellt deinen Benutzerordner oder das ganze Volume als Blöcke nach Größe dar, damit die größten Ordner auffallen.
+
+![Speicher-Bildschirm von MacDiskCleaner mit Platz nach Kategorie](/real-app-storage.png)
+
+## Was die Kategorien bedeuten
+
+| Kategorie | Was drinsteckt |
+|---|---|
+| Programme | Apps in deinen Programme-Ordnern |
+| Dokumente | Dateien in deinem Benutzerordner, auf dem Schreibtisch und in Downloads |
+| Fotos | Deine Fotomediathek |
+| iCloud Drive | Dateien aus iCloud, die auf diesem Mac liegen |
+| macOS | Das System selbst – nicht verkleinerbar |
+| Systemdaten | Caches, Protokolle, Schnappschüsse, Backups, VM- und Entwicklerdateien – siehe [was Systemdaten sind](/blog/how-to-clear-system-data-mac) |
+
+## „Verfügbar“ vs. „frei“
+
+Verfügbar enthält **löschbaren** Speicher, den macOS bei Bedarf freigibt. Sagt eine App, es sei nicht genug Platz da, obwohl Verfügbar reicht, lies [löschbarer Speicher erklärt](/blog/purgeable-space-mac).
+
+## Kurz gesagt
+
+Systemeinstellungen für den Überblick, Finder für die Zahl, ein Speicher-Analyzer für die Ordner. [Lade MacDiskCleaner kostenlos](/downloads) und öffne **Speicher**.

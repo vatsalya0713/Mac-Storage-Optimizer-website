@@ -1,0 +1,62 @@
+---
+title: "„Programm-Arbeitsspeicher aufgebraucht“ auf dem Mac: So behebst du es"
+description: "Was „kein Programm-Arbeitsspeicher mehr“ auf dem Mac bedeutet, die zwei echten Ursachen (volles Startvolume, speicherhungrige Apps) und die dauerhafte Lösung."
+date: "2026-12-14"
+keywords: ["programm-arbeitsspeicher aufgebraucht mac", "dein system hat keinen programm-arbeitsspeicher mehr", "mac arbeitsspeicher voll", "mac zu wenig arbeitsspeicher", "programme sofort beenden mac speicher", "mac speicherfehler"]
+tldr: "Die Meldung, dass dein System keinen Programm-Arbeitsspeicher mehr hat, bedeutet: macOS findet weder im RAM noch im Auslagerungsspeicher auf dem Startvolume Platz für Apps. Die zwei üblichen Ursachen sind ein fast volles Startvolume und eine App (oft der Browser), die riesige Mengen Speicher nutzt. Beende die oben angezeigte App sofort, starte neu und schaffe mindestens 20 GB freien Speicher, damit macOS auslagern kann. Ein Monitor wie der von MacDiskCleaner zeigt den Speicherdruck und die App dahinter."
+related: ["how-to-free-up-memory-on-mac", "startup-disk-almost-full-mac", "speed-up-mac"]
+faq:
+  - q: "Was bedeutet „kein Programm-Arbeitsspeicher mehr“?"
+    a: "macOS hat keinen Platz mehr für App-Speicher – weder im RAM noch in den Auslagerungsdateien auf dem Startvolume. Es pausiert Apps und bittet dich, welche zu beenden."
+  - q: "Warum passiert das sogar mit 16 GB RAM?"
+    a: "Meist weil das Startvolume fast voll ist und macOS die Auslagerung nicht vergrößern kann, oder weil eine App ein Speicherleck hat und immer weiter wächst."
+  - q: "Wie viel freien Speicher brauche ich?"
+    a: "Halte mindestens 10–15 % des Volumes frei, nie weniger als etwa 20 GB, damit macOS auslagern und Updates installieren kann."
+  - q: "Helfen RAM-Cleaner?"
+    a: "Nicht wirklich. RAM zu „purgen“ leert Caches, die macOS wieder füllt. Die App mit dem meisten Speicher zu beenden und Platz zu schaffen, behebt die Ursache."
+---
+
+Ein graues Fenster erscheint: Dein System hat keinen Programm-Arbeitsspeicher mehr, mit Apps, die als *Angehalten* markiert sind. Das wirkt dramatisch, aber die Ursache ist fast immer eine von zwei.
+
+## Warum das passiert
+
+macOS nutzt RAM für laufende Apps und verschiebt selten genutzten Speicher, wenn der RAM voll ist, in **Auslagerungsdateien auf dem Startvolume**. Die Meldung erscheint, wenn beides erschöpft ist:
+
+1. **Das Startvolume ist fast voll.** Mit wenig Platz kann macOS die Auslagerung nicht vergrößern. Das ist die häufigste Ursache.
+2. **Eine App nutzt viel zu viel Speicher.** Browser mit Dutzenden Tabs, Videoschnitt oder eine App mit Speicherleck können auf Dutzende Gigabyte anwachsen.
+
+## Sofort beheben
+
+1. Wähle im Fenster die App mit dem meisten Speicher (sie steht mit ihrer Größe da) und klicke auf **Sofort beenden**. Sichere vorher, wenn möglich, die Arbeit in anderen Apps.
+2. **Starte den Mac neu.** Das leert die Auslagerung und setzt den Speicher zurück.
+3. Öffne nur die Apps, die du brauchst.
+
+## Dauerhaft beheben
+
+### Speicherplatz freigeben
+
+Ziel: mindestens 20 GB oder 10–15 % des Volumes frei. Beginne mit dem Ratgeber [Startvolume fast voll](/blog/startup-disk-almost-full-mac): alte Downloads und Installer, iPhone-Backups, Caches und große Dateien bringen am schnellsten Platz.
+
+### Den Speicherfresser finden
+
+Öffne **Aktivitätsanzeige ▸ Speicher** und sortiere nach Speicher, oder nutze den [Monitor von MacDiskCleaner](/mac-system-monitor), der Speicherdruck, genutzte Auslagerung und die Apps mit dem meisten Speicher auf einem Bildschirm zeigt.
+
+![MacDiskCleaner-Monitor mit Speicherdruck, Auslagerung und Top-Apps](/real-app-monitor.png)
+
+MacDiskCleaner schickt außerdem den Hinweis **„Der Arbeitsspeicher wird knapp“**, bevor es so weit kommt, damit du früh etwas schließen kannst.
+
+### Weniger beim Start laden
+
+Anmeldeobjekte und Hintergrundprozesse belegen Speicher ab der Anmeldung. Entferne unnötige unter **Systemeinstellungen ▸ Allgemein ▸ Anmeldeobjekte** oder mit den Anmeldeobjekten in MacDiskCleaner (Pro). Siehe [Startobjekte am Mac](/blog/mac-startup-items).
+
+### Browser-Erweiterungen prüfen
+
+Erweiterungen laufen in jedem Tab. Entferne die, die du nicht nutzt.
+
+## Wenn es immer wieder passiert
+
+Ist der Speicherdruck bei normaler Nutzung täglich gelb oder rot, braucht der Mac für deine Arbeit vielleicht einfach mehr RAM. Bis dahin hilft mehr freier Speicher enorm.
+
+## Kurz gesagt
+
+Sofort beenden, neu starten, Platz schaffen, die wachsende App finden. [Lade MacDiskCleaner kostenlos](/downloads), um den Speicherdruck in der Menüleiste im Blick zu behalten.

@@ -1,0 +1,58 @@
+---
+title: "Not Enough Space to Update macOS? How Much You Need and How to Free It"
+description: "macOS update says there isn't enough storage? How much free space an update needs, why, and the fastest safe ways to free 20–40 GB."
+date: "2026-12-14"
+keywords: ["not enough space to update macos", "macos update not enough storage", "how much space do i need to update macos", "macos tahoe storage required", "free space for mac update", "mac update requires more space"]
+tldr: "A major macOS update typically needs much more free space than its download size — plan on 25–40 GB free — because the installer unpacks files and keeps a copy of the old system until it finishes. To free space fast: empty the Trash, delete old installers and zips in Downloads, remove old iPhone backups, clear caches and Xcode data, and move large videos to an external drive. Restart and try again."
+related: ["startup-disk-almost-full-mac", "mac-running-out-of-storage-fix-guide", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "How much space do I need to update macOS?"
+    a: "Point updates need several gigabytes; a major version upgrade often needs 25–40 GB free. The Software Update screen tells you the exact amount it wants."
+  - q: "Why does an update need more than its download size?"
+    a: "The installer downloads, unpacks and prepares the new system while the old one is still in place, and keeps a snapshot until the update succeeds."
+  - q: "Can I update with an external drive?"
+    a: "You can't install macOS updates to an external drive for your internal system, but you can move large files there to make room."
+  - q: "I freed space but it still says not enough."
+    a: "Empty the Trash, restart, and check purgeable space: Available may include space macOS hasn't freed yet."
+---
+
+You click **Update Now** and macOS says there isn't enough storage. Here's how much you really need and the fastest way to get it.
+
+## How much space does an update need?
+
+More than the download. The installer downloads the update, unpacks it, prepares the new system next to the old one and keeps a fallback until it's done. As a rule of thumb:
+
+- **Point updates** (26.1 → 26.2): several GB free.
+- **Major upgrades** (for example to macOS Tahoe): **25–40 GB free** to be comfortable.
+
+Software Update shows the exact amount it needs.
+
+## Free 20–40 GB fast
+
+Work down this list and check Storage after each step:
+
+1. **Empty the Trash.**
+2. **Downloads:** sort by size, delete old .dmg/.pkg installers, zips and videos you've watched.
+3. **Old "Install macOS" apps** in Applications.
+4. **iPhone/iPad backups** for old devices — [where to find them](/blog/iphone-backups-location-mac).
+5. **Caches and logs** — [what's safe to delete](/blog/what-is-safe-to-delete-on-mac).
+6. **Developer data** — Xcode DerivedData, simulators, node_modules.
+7. **Move big videos and photo exports** to an external drive.
+
+![MacDiskCleaner Dashboard showing space ready to clean](/real-app-dashboard-v2.png)
+
+[MacDiskCleaner](/downloads) does steps 2–6 in one scan: the Dashboard shows how much is ready to clean, **Cleanup** lists caches and leftovers, and **Large Files** and **Downloads** show the biggest files first. Everything goes to the Trash first.
+
+## Then
+
+1. Empty the Trash.
+2. **Restart** — it releases temporary files and purgeable space.
+3. Run Software Update again.
+
+## Still not enough?
+
+Check whether "Available" includes purgeable space macOS hasn't released yet — see [purgeable space explained](/blog/purgeable-space-mac). And make sure Time Machine local snapshots aren't holding space: [local snapshots](/blog/time-machine-local-snapshots).
+
+## The short version
+
+Plan on 25–40 GB free for a major upgrade. Downloads, installers, backups, caches and developer data are the quickest wins. [Download MacDiskCleaner free](/downloads).

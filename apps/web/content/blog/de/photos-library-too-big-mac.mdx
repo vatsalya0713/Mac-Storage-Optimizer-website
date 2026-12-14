@@ -1,0 +1,64 @@
+---
+title: "Fotomediathek zu groß auf dem Mac? So verkleinerst du sie sicher"
+description: "Fotomediathek belegt 50–200 GB auf dem Mac? Echte Größe sehen, mit iCloud verkleinern, Duplikate und große Videos entfernen oder extern auslagern."
+date: "2026-12-14"
+keywords: ["fotomediathek zu groß mac", "fotos belegen speicher mac", "fotomediathek verkleinern", "fotomediathek auf externe festplatte", "fotos vom mac löschen nicht icloud", "doppelte fotos mac", "fotos speicherplatz mac"]
+tldr: "So verkleinerst du die Fotomediathek auf dem Mac: iCloud-Fotos mit Mac-Speicher optimieren einschalten (Originale bleiben in iCloud), das Album Zuletzt gelöscht leeren, große Videos und Bildschirmaufnahmen löschen oder exportieren, Duplikate über das Album Duplikate zusammenführen und „Objekte in die Fotomediathek kopieren“ ausschalten, wenn du aus Ordnern importierst. Du kannst die ganze Mediathek auch auf eine externe SSD verschieben. Lösche nie von Hand Dateien im .photoslibrary-Paket."
+related: ["duplicate-photos-mac", "optimize-mac-storage", "what-is-taking-up-space-on-mac"]
+faq:
+  - q: "Wo liegt die Fotomediathek auf dem Mac?"
+    a: "In ~/Bilder als Fotos-Mediathek.photoslibrary. Es ist ein Paket: Öffne es nicht, um darin Dateien zu löschen."
+  - q: "Kann ich Fotos vom Mac löschen, aber in iCloud behalten?"
+    a: "Mit iCloud-Fotos löscht das Löschen eines Fotos es überall. Nutze stattdessen Mac-Speicher optimieren: Der Mac behält kleine Versionen, iCloud die Originale."
+  - q: "Warum hat das Löschen von Fotos keinen Platz freigegeben?"
+    a: "Sie bleiben 30 Tage in Zuletzt gelöscht. Öffne das Album und wähle Alle löschen."
+  - q: "Kann ich die Fotomediathek auf ein externes Laufwerk verschieben?"
+    a: "Ja. Fotos beenden, die Mediathek auf ein APFS-Laufwerk kopieren, beim Öffnen von Fotos die Wahltaste halten und die neue Mediathek wählen."
+---
+
+Fotos ist oft das Größte auf einem Mac. So verkleinerst du die Mediathek, ohne Erinnerungen zu verlieren.
+
+## Die echte Größe sehen
+
+Öffne **Systemeinstellungen ▸ Allgemein ▸ Speicher** und schau bei **Fotos**, oder wähle **~/Bilder/Fotos-Mediathek.photoslibrary** im Finder und drücke **⌘ I**. Auch der [Speicher-Bildschirm von MacDiskCleaner](/disk-space-analyzer-mac) zeigt *Fotos & Videos* als eigene Kategorie.
+
+## 1. Originale in iCloud lassen
+
+Schalte unter **Fotos ▸ Einstellungen ▸ iCloud** die Option **iCloud-Fotos** ein und wähle **Mac-Speicher optimieren**. Die Originale in voller Größe bleiben in iCloud; der Mac behält kleinere Versionen. Prüfe vorher, ob dein iCloud-Tarif groß genug ist. Details: [Speicher optimieren erklärt](/blog/optimize-mac-storage).
+
+## 2. Zuletzt gelöscht leeren
+
+Gelöschte Fotos bleiben 30 Tage. Öffne das Album **Zuletzt gelöscht** und wähle **Alle löschen**.
+
+## 3. Zuerst das Große entfernen
+
+Videos und Bildschirmaufnahmen sind viel größer als Fotos. Öffne in Fotos **Medientypen ▸ Videos** und lösche oder exportiere lange Videos, die du nicht brauchst.
+
+## 4. Duplikate zusammenführen
+
+Fotos zeigt ein Album **Duplikate**, wenn es Kopien findet. Prüfe es und führe sie zusammen. Für doppelte Bilder *außerhalb* von Fotos – in Downloads, auf dem Schreibtisch oder in Exporten – nutze eine Duplikatsuche: siehe [doppelte Fotos am Mac](/blog/duplicate-photos-mac).
+
+## 5. Keine Kopien mehr importieren
+
+Wenn du aus Ordnern importierst, legt **Fotos ▸ Einstellungen ▸ Allgemein ▸ Objekte in die Fotomediathek kopieren** eine zweite Kopie jeder Datei an. Schalte es aus, um die Originale zu referenzieren (oder lösche den Quellordner nach dem Import).
+
+## 6. Mediathek auf eine externe SSD verschieben
+
+1. Fotos beenden.
+2. **Fotos-Mediathek.photoslibrary** auf ein APFS-formatiertes externes Laufwerk kopieren.
+3. Die **Wahltaste** halten, Fotos öffnen und die Mediathek auf dem Laufwerk wählen.
+4. Wenn alles da ist, die alte Kopie in ~/Bilder löschen.
+
+## Nicht tun
+
+Öffne nie das .photoslibrary-Paket, um darin Dateien zu löschen. Das kann die Mediathek beschädigen.
+
+## Auch andere große Medien finden
+
+Videos und Exporte liegen oft außerhalb von Fotos. In MacDiskCleaner listet **Große Dateien** alles über 100 MB, und **Suchen** findet `videos over 1 GB` oder `screen recordings over 500 MB` in normalen Worten.
+
+![MacDiskCleaner-Suche mit Schnellzugriff auf Videos und große Bilder](/real-app-search.png)
+
+## Kurz gesagt
+
+iCloud mit Speicher optimieren, Zuletzt gelöscht leeren, große Videos löschen, Duplikate zusammenführen. [Lade MacDiskCleaner kostenlos](/downloads), um große Medien außerhalb von Fotos zu finden.

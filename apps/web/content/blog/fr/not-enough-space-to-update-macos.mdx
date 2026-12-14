@@ -1,0 +1,58 @@
+---
+title: "Pas assez d’espace pour mettre à jour macOS ? La solution"
+description: "Mise à jour macOS bloquée faute de stockage ? Combien d’espace libre il faut, pourquoi, et comment libérer 20 à 40 Go rapidement et sans risque."
+date: "2026-12-14"
+keywords: ["pas assez d'espace pour mettre à jour macos", "mise à jour mac espace insuffisant", "combien d'espace pour mettre à jour macos", "espace requis macos tahoe", "libérer espace mise à jour mac", "mise à jour mac nécessite plus d'espace"]
+tldr: "Une mise à jour majeure de macOS demande en général bien plus d’espace libre que sa taille de téléchargement — prévoyez 25 à 40 Go libres — car l’installeur décompresse des fichiers et garde une copie de l’ancien système jusqu’à la fin. Pour libérer de l’espace vite : videz la Corbeille, supprimez anciens installeurs et zips des Téléchargements, retirez les vieilles sauvegardes d’iPhone, videz les caches et les données Xcode, et déplacez les grosses vidéos sur un disque externe. Redémarrez et réessayez."
+related: ["startup-disk-almost-full-mac", "mac-running-out-of-storage-fix-guide", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Combien d’espace faut-il pour mettre à jour macOS ?"
+    a: "Les mises à jour mineures demandent quelques gigaoctets ; une nouvelle version demande souvent 25 à 40 Go libres. Mise à jour de logiciels indique le chiffre exact."
+  - q: "Pourquoi faut-il plus que la taille du téléchargement ?"
+    a: "L’installeur télécharge, décompresse et prépare le nouveau système pendant que l’ancien est encore là, et garde un instantané jusqu’à la réussite de la mise à jour."
+  - q: "Puis-je mettre à jour avec un disque externe ?"
+    a: "On ne peut pas installer la mise à jour du système interne sur un disque externe, mais on peut y déplacer de gros fichiers pour faire de la place."
+  - q: "J’ai libéré de l’espace mais c’est toujours insuffisant."
+    a: "Videz la Corbeille, redémarrez et vérifiez l’espace purgeable : Disponible peut inclure de l’espace que macOS n’a pas encore libéré."
+---
+
+Vous cliquez sur **Mettre à jour maintenant** et macOS indique qu’il n’y a pas assez de stockage. Voici ce qu’il faut vraiment et le moyen le plus rapide de l’obtenir.
+
+## Combien d’espace faut-il ?
+
+Plus que le téléchargement. L’installeur télécharge la mise à jour, la décompresse, prépare le nouveau système à côté de l’ancien et garde une solution de repli jusqu’à la fin. En règle générale :
+
+- **Mises à jour mineures** (26.1 → 26.2) : quelques Go libres.
+- **Nouvelles versions** (par exemple vers macOS Tahoe) : **25 à 40 Go libres** pour être tranquille.
+
+Mise à jour de logiciels affiche le chiffre exact demandé.
+
+## Libérez 20 à 40 Go rapidement
+
+Suivez cette liste et vérifiez le Stockage après chaque étape :
+
+1. **Videz la Corbeille.**
+2. **Téléchargements :** triez par taille, supprimez anciens installeurs .dmg/.pkg, zips et vidéos déjà vues.
+3. **Anciennes apps « Installer macOS »** dans Applications.
+4. **Sauvegardes d’iPhone/iPad** d’anciens appareils — [où les trouver](/blog/iphone-backups-location-mac).
+5. **Caches et journaux** — [ce qu’on peut supprimer](/blog/what-is-safe-to-delete-on-mac).
+6. **Données de développement** — DerivedData de Xcode, simulateurs, node_modules.
+7. **Déplacez les grosses vidéos et exports** sur un disque externe.
+
+![Tableau de bord de MacDiskCleaner avec l’espace prêt à nettoyer](/real-app-dashboard-v2.png)
+
+[MacDiskCleaner](/downloads) fait les étapes 2 à 6 en une analyse : le **Tableau de bord** montre combien on peut nettoyer, **Nettoyage** liste caches et restes, et **Gros fichiers** et **Téléchargements** affichent les plus gros fichiers en premier. Tout passe d’abord par la Corbeille.
+
+## Ensuite
+
+1. Videz la Corbeille.
+2. **Redémarrez** — cela libère les fichiers temporaires et l’espace purgeable.
+3. Relancez Mise à jour de logiciels.
+
+## Toujours pas assez ?
+
+Vérifiez si « Disponible » inclut de l’espace purgeable que macOS n’a pas encore libéré — voir [l’espace purgeable expliqué](/blog/purgeable-space-mac). Et assurez-vous que les instantanés locaux de Time Machine ne retiennent pas d’espace : [instantanés locaux](/blog/time-machine-local-snapshots).
+
+## En bref
+
+Prévoyez 25 à 40 Go libres pour une nouvelle version. Téléchargements, installeurs, sauvegardes, caches et données de développement sont les gains les plus rapides. [Téléchargez MacDiskCleaner gratuitement](/downloads).

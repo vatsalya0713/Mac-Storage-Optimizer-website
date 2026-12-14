@@ -1,0 +1,49 @@
+---
+title: "kernel_task High CPU on Mac: What It Means and How to Fix It"
+description: "Why kernel_task (and WindowServer) can use lots of CPU on a Mac, why it's usually heat, and how to find and fix the real cause."
+date: "2026-12-14"
+keywords: ["kernel_task high cpu", "kernel_task mac", "windowserver high cpu mac", "mac fan loud high cpu", "mac running hot", "mac cpu usage high", "kernel_task 100% cpu"]
+tldr: "kernel_task is macOS itself. When the Mac gets hot, kernel_task deliberately takes CPU time so other apps can't, which cools the Mac down — so high kernel_task usually means heat, not a bug. Find what's heating the Mac (a busy app, blocked vents, a hot room, charging while working), quit it, and restart. WindowServer draws the screen; it gets busy with many displays, windows or visual effects. A monitor like MacDiskCleaner shows the top app and alerts you when the Mac runs hot."
+related: ["speed-up-mac", "mac-menu-bar-system-monitor", "how-to-free-up-memory-on-mac"]
+faq:
+  - q: "Can I quit kernel_task?"
+    a: "No. It's the core of macOS and can't be quit. Fix the cause of the heat or load and it goes back to normal."
+  - q: "Why does kernel_task use so much CPU?"
+    a: "Mostly to manage temperature: it occupies the CPU so hot-running apps get less time. It can also rise with faulty peripherals, old kernel extensions or a failing sensor."
+  - q: "What is WindowServer?"
+    a: "The macOS process that draws everything on screen. It uses more CPU and memory with several or high-resolution displays, many open windows and transparency effects."
+  - q: "How do I see what's making my Mac hot?"
+    a: "Open Activity Monitor ▸ CPU and sort by % CPU, or use a system monitor that shows the top app and the temperature state."
+---
+
+Your fan is roaring, the Mac is slow, and Activity Monitor shows **kernel_task** at 300% CPU. It looks like macOS is broken. It isn't — it's protecting itself.
+
+## What kernel_task is doing
+
+kernel_task is the macOS kernel. One of its jobs is **thermal management**: when the CPU gets too hot, kernel_task claims CPU time so busy apps get less of it. Less work means less heat. So high kernel_task is usually a *symptom* of heat.
+
+## Find what's heating your Mac
+
+1. Open **Activity Monitor ▸ CPU**, sort by **% CPU**, and look at what's under kernel_task — a browser tab, a video export, a sync app or a stuck helper.
+2. Or open [MacDiskCleaner's Monitor](/mac-system-monitor): it shows CPU use, the temperature state (Normal, Warm, Hot) and the top apps by CPU on one screen.
+
+![MacDiskCleaner Monitor showing CPU, temperature state and top apps](/real-app-monitor.png)
+
+## Fixes, in order
+
+1. **Quit the app using the most CPU.** Close heavy browser tabs.
+2. **Restart.** It clears stuck processes.
+3. **Cool it down.** Use the Mac on a hard surface, keep vents clear, move out of direct sun. Intel MacBooks also get hot when charging while busy.
+4. **Unplug accessories** one by one — a faulty USB hub or charger can trigger it.
+5. **Update macOS and your apps.**
+6. **Remove old system extensions** you no longer need.
+
+MacDiskCleaner can also send a **“Your Mac is running hot”** alert, so you notice before the fan does.
+
+## And WindowServer?
+
+WindowServer draws your screen. It uses more CPU with external or high-resolution displays, lots of open windows, and transparency effects. Close windows you don't need, and try **System Settings ▸ Accessibility ▸ Display ▸ Reduce transparency**. A restart helps if it stays high.
+
+## The short version
+
+High kernel_task means heat. Find the hot app, quit it, cool the Mac and restart. [Download MacDiskCleaner free](/downloads) to see the top app and temperature from the menu bar.

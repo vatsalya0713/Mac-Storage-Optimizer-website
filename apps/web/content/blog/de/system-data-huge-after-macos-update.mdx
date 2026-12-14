@@ -1,0 +1,68 @@
+---
+title: "Systemdaten riesig nach macOS-Update? Ursachen und Lösung"
+description: "Systemdaten nach dem Update auf macOS Tahoe auf 100 oder 300 GB gesprungen? Was dahintersteckt, was du sicher entfernen kannst und wie du Platz zurückholst."
+date: "2026-12-14"
+keywords: ["systemdaten riesig mac", "systemdaten nach update mac", "macos tahoe systemdaten", "mac speicher voll systemdaten", "systemdaten werden immer mehr", "systemdaten reduzieren mac", "macos 26 systemdaten"]
+tldr: "Wenn die Systemdaten nach einem macOS-Update explodieren, sind meist lokale Time-Machine-Schnappschüsse, Reste des Updates, eine neue Spotlight-Indizierung, App-Caches und iPhone-Backups schuld. Starte zuerst neu und lass den Mac eine Stunde am Strom. Prüfe dann die Schnappschüsse, lösche alte Backups und Installer und leere Caches. Installiere das neueste Update, denn einige Versionen haben Fehler bei der Anzeige der Systemdaten behoben. Lösche nie Dateien in /System."
+related: ["how-to-clear-system-data-mac", "time-machine-local-snapshots", "purgeable-space-mac"]
+faq:
+  - q: "Warum sind die Systemdaten nach dem Update so groß?"
+    a: "Nach einem großen Update hält der Mac oft lokale Time-Machine-Schnappschüsse, Installer-Reste und temporäre Daten, während Spotlight neu indiziert. Das meiste schrumpft innerhalb eines Tages von selbst; Schnappschüsse und alte Backups brauchen eventuell Hilfe."
+  - q: "Kann ich die Systemdaten löschen?"
+    a: "Nicht als Ganzes, und das solltest du auch nicht versuchen. Entfernen kannst du, was darin steckt und du nicht brauchst: lokale Schnappschüsse, alte iPhone-Backups, Caches, Protokolle und Installer. Lösche nie Dateien in /System oder beliebige versteckte Ordner."
+  - q: "Ist das ein Fehler von macOS Tahoe?"
+    a: "Manche Nutzer sahen nach Updates von macOS Tahoe Hunderte Gigabyte Systemdaten, und spätere Versionen haben einen Teil dieser Fälle behoben. Installiere das neueste Update, bevor du etwas Drastisches löschst."
+  - q: "Hilft ein Neustart?"
+    a: "Oft ja. Ein Neustart löscht temporäre Dateien und lässt macOS das Aufräumen nach dem Update abschließen. Warte etwa eine Stunde am Strom, bevor du den Wert beurteilst."
+---
+
+Du aktualisierst macOS, öffnest **Systemeinstellungen ▸ Allgemein ▸ Speicher** und die Systemdaten haben 150 GB geschluckt – oder, wie manche nach Updates von macOS Tahoe berichten, über 700 GB. Hier erfährst du, was los ist und wie du den Platz sicher zurückholst.
+
+## Schritt 1: Neu starten und eine Stunde warten
+
+Direkt nach einem Update arbeitet macOS noch: Spotlight indiziert neu, Caches werden neu aufgebaut, alte Update-Dateien aufgeräumt. Starte neu, lass den Mac etwa eine Stunde am Strom und schau dann wieder nach. Oft sind die Systemdaten danach deutlich kleiner.
+
+## Schritt 2: Das neueste Update installieren
+
+Manche riesigen Werte waren Anzeigefehler, keine echten Dateien, und spätere Updates haben sie behoben. Öffne **Systemeinstellungen ▸ Allgemein ▸ Softwareupdate** und installiere, was ansteht.
+
+## Schritt 3: Lokale Time-Machine-Schnappschüsse prüfen
+
+Wenn du Time Machine nutzt, speichert macOS lokale Schnappschüsse auf dem Startvolume. Sie zählen zu den Systemdaten und können Dutzende Gigabyte groß sein. macOS gibt sie frei, wenn Platz gebraucht wird, aber du kannst sie im Terminal ansehen:
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+Wie du sie sicher entfernst, steht in [lokale Time-Machine-Schnappschüsse](/blog/time-machine-local-snapshots).
+
+## Schritt 4: Entfernen, was sicher entfernt werden kann
+
+Das steckt auf den meisten Macs in den Systemdaten:
+
+| Was | Wo | Sicher zu entfernen? |
+|---|---|---|
+| Alte iPhone- und iPad-Backups | Finder ▸ dein Gerät ▸ Backups verwalten | Ja, für Geräte, die du nicht mehr nutzt |
+| App-Caches | ~/Library/Caches | Ja – Apps bauen sie neu auf |
+| Protokolle | ~/Library/Logs | Ja |
+| Alte macOS-Installer | Programme („macOS … installieren“) | Ja, nach dem Update |
+| Entwicklerdaten | ~/Library/Developer | Großteils – siehe [Xcode-Cache](/blog/clear-xcode-cache) |
+| Dateien in /System | — | **Nein, niemals** |
+
+## Schritt 5: Genau sehen, wohin der Platz ging
+
+Der Speicherbalken sagt nicht, welcher Ordner gewachsen ist. Ein Speicher-Analyzer schon. In [MacDiskCleaner](/disk-space-analyzer-mac) teilt **Speicher** das Volume in Kategorien auf, darunter *macOS & Systemdaten* und *Caches & Protokolle*, und **Space Lens** zeigt jeden Ordner als Block in der Größe seines Platzbedarfs.
+
+![Speicher-Bildschirm von MacDiskCleaner mit Platz nach Kategorie](/real-app-storage.png)
+
+Der Bildschirm **Bereinigen** listet dann Caches, Protokolle und Reste mit einer Begründung zu jedem Eintrag, und alles geht zuerst in den Papierkorb. Die Gratis-Version bereinigt bis zu 2 GB; Pro (einmalig 12,99 $) ohne Grenze.
+
+## Was du lassen solltest
+
+- Keine Ordner in /System, /private/var oder deinen Schlüsselbunden löschen.
+- Keine Terminal-Befehle aus Foren ausführen, die den Speicher „purgen“ sollen.
+- Den Mac nicht löschen, bevor du die Schritte oben probiert hast – Neuinstallation ist der letzte Ausweg.
+
+## Kurz gesagt
+
+Neu starten, warten, aktualisieren, dann Schnappschüsse, Backups, Caches und Installer angehen. [Lade MacDiskCleaner kostenlos](/downloads), um zu sehen, welcher Ordner wirklich gewachsen ist.

@@ -1,0 +1,64 @@
+---
+title: "Photothèque trop volumineuse sur Mac ? Comment la réduire"
+description: "Photothèque de 50 à 200 Go sur le Mac ? Voyez sa vraie taille, réduisez-la avec iCloud, retirez doublons et grosses vidéos ou déplacez-la sur un disque externe."
+date: "2026-12-14"
+keywords: ["photothèque trop volumineuse mac", "photos prennent de la place mac", "réduire taille photothèque mac", "déplacer photothèque disque externe", "supprimer photos du mac pas d'icloud", "photos en double mac", "stockage photos mac"]
+tldr: "Pour réduire la photothèque sur Mac : activez Photos iCloud avec Optimiser le stockage du Mac (les originaux restent dans iCloud), videz l’album Suppressions récentes, supprimez ou exportez les grosses vidéos et enregistrements d’écran, fusionnez les doublons avec l’album Doublons et désactivez « Copier les éléments dans la photothèque » si vous importez depuis des dossiers. Vous pouvez aussi déplacer toute la photothèque sur un SSD externe. Ne supprimez jamais à la main des fichiers dans le paquet .photoslibrary."
+related: ["duplicate-photos-mac", "optimize-mac-storage", "what-is-taking-up-space-on-mac"]
+faq:
+  - q: "Où se trouve la photothèque sur un Mac ?"
+    a: "Dans ~/Images, sous le nom Photothèque.photoslibrary. C’est un paquet : ne l’ouvrez pas pour y supprimer des fichiers."
+  - q: "Puis-je supprimer des photos du Mac et les garder dans iCloud ?"
+    a: "Avec Photos iCloud activé, supprimer une photo la supprime partout. Utilisez plutôt Optimiser le stockage du Mac : le Mac garde des versions légères et iCloud les originaux."
+  - q: "Pourquoi supprimer des photos n’a pas libéré d’espace ?"
+    a: "Elles restent 30 jours dans Suppressions récentes. Ouvrez cet album et choisissez Tout supprimer."
+  - q: "Puis-je déplacer la photothèque sur un disque externe ?"
+    a: "Oui. Quittez Photos, copiez la photothèque sur un disque au format APFS, maintenez Option en ouvrant Photos et choisissez la nouvelle photothèque."
+---
+
+Photos est souvent ce qui pèse le plus sur un Mac. Voici comment la réduire sans perdre vos souvenirs.
+
+## Voyez sa vraie taille
+
+Ouvrez **Réglages Système ▸ Général ▸ Stockage** et regardez **Photos**, ou sélectionnez **~/Images/Photothèque.photoslibrary** dans le Finder et appuyez sur **⌘ I**. L’[écran Stockage de MacDiskCleaner](/disk-space-analyzer-mac) affiche aussi *Photos et vidéos* comme catégorie à part.
+
+## 1. Laissez les originaux dans iCloud
+
+Dans **Photos ▸ Réglages ▸ iCloud**, activez **Photos iCloud** et choisissez **Optimiser le stockage du Mac**. Les originaux en pleine taille restent dans iCloud ; le Mac garde des versions plus légères. Vérifiez d’abord que votre forfait iCloud est assez grand. Détails : [Optimiser le stockage expliqué](/blog/optimize-mac-storage).
+
+## 2. Videz Suppressions récentes
+
+Les photos supprimées restent 30 jours. Ouvrez l’album **Suppressions récentes** et choisissez **Tout supprimer**.
+
+## 3. Retirez d’abord le plus lourd
+
+Les vidéos et enregistrements d’écran pèsent bien plus que les photos. Dans Photos, ouvrez **Types de média ▸ Vidéos** et supprimez ou exportez les longues vidéos inutiles.
+
+## 4. Fusionnez les doublons
+
+Photos affiche un album **Doublons** quand il trouve des copies. Passez-le en revue et fusionnez. Pour les images en double *hors* de Photos — dans Téléchargements, sur le Bureau ou dans des exports — utilisez un outil de doublons : voir [photos en double sur Mac](/blog/duplicate-photos-mac).
+
+## 5. Arrêtez d’importer des copies
+
+Si vous importez depuis des dossiers, **Photos ▸ Réglages ▸ Général ▸ Copier les éléments dans la photothèque** crée une deuxième copie de chaque fichier. Désactivez-le pour référencer les originaux (ou supprimez le dossier source après l’import).
+
+## 6. Déplacez la photothèque sur un SSD externe
+
+1. Quittez Photos.
+2. Copiez **Photothèque.photoslibrary** sur un disque externe au format APFS.
+3. Maintenez **Option**, ouvrez Photos et choisissez la photothèque sur le disque.
+4. Quand tout est là, supprimez l’ancienne copie de ~/Images.
+
+## À ne pas faire
+
+N’ouvrez jamais le paquet .photoslibrary pour y supprimer des fichiers. Cela peut endommager la photothèque.
+
+## Trouvez aussi les autres gros médias
+
+Vidéos et exports se trouvent souvent hors de Photos. Dans MacDiskCleaner, **Gros fichiers** liste tout ce qui dépasse 100 Mo, et **Rechercher** trouve `videos over 1 GB` ou `screen recordings over 500 MB` en mots simples.
+
+![Recherche de MacDiskCleaner avec accès rapide aux vidéos et grandes images](/real-app-search.png)
+
+## En bref
+
+iCloud avec Optimiser le stockage, vider Suppressions récentes, supprimer les grosses vidéos, fusionner les doublons. [Téléchargez MacDiskCleaner gratuitement](/downloads) pour trouver les gros médias hors de Photos.

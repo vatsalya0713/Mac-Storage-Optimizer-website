@@ -1,0 +1,58 @@
+---
+title: "Nicht genug Speicher für das macOS-Update? So schaffst du Platz"
+description: "Das macOS-Update meldet zu wenig Speicher? Wie viel freier Platz ein Update braucht, warum, und die schnellsten sicheren Wege, 20–40 GB freizugeben."
+date: "2026-12-14"
+keywords: ["nicht genug speicher für macos update", "macos update zu wenig speicher", "wie viel speicher für macos update", "macos tahoe speicherbedarf", "platz für mac update schaffen", "mac update benötigt mehr speicher"]
+tldr: "Ein großes macOS-Update braucht meist deutlich mehr freien Platz als die Downloadgröße – plane 25–40 GB frei ein –, weil der Installer Dateien entpackt und eine Kopie des alten Systems behält, bis er fertig ist. Schnell Platz schaffen: Papierkorb leeren, alte Installer und Zips in Downloads löschen, alte iPhone-Backups entfernen, Caches und Xcode-Daten leeren und große Videos auf ein externes Laufwerk verschieben. Neu starten und erneut versuchen."
+related: ["startup-disk-almost-full-mac", "mac-running-out-of-storage-fix-guide", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Wie viel Speicher brauche ich für ein macOS-Update?"
+    a: "Kleine Updates brauchen einige Gigabyte; ein neues macOS braucht oft 25–40 GB frei. Softwareupdate zeigt den genauen Wert."
+  - q: "Warum braucht ein Update mehr als seine Downloadgröße?"
+    a: "Der Installer lädt, entpackt und bereitet das neue System vor, während das alte noch da ist, und behält einen Schnappschuss, bis das Update erfolgreich ist."
+  - q: "Kann ich mit einem externen Laufwerk aktualisieren?"
+    a: "Das Update für das interne System lässt sich nicht auf ein externes Laufwerk installieren, aber du kannst große Dateien dorthin verschieben."
+  - q: "Ich habe Platz geschaffen, aber es reicht immer noch nicht."
+    a: "Papierkorb leeren, neu starten und löschbaren Speicher prüfen: Verfügbar kann Platz enthalten, den macOS noch nicht freigegeben hat."
+---
+
+Du klickst auf **Jetzt aktualisieren** und macOS meldet zu wenig Speicher. So viel brauchst du wirklich – und so bekommst du ihn am schnellsten.
+
+## Wie viel Platz braucht ein Update?
+
+Mehr als den Download. Der Installer lädt das Update, entpackt es, bereitet das neue System neben dem alten vor und behält eine Rückfalloption, bis alles fertig ist. Als Faustregel:
+
+- **Kleine Updates** (26.1 → 26.2): einige GB frei.
+- **Große Upgrades** (zum Beispiel auf macOS Tahoe): **25–40 GB frei**, um entspannt zu sein.
+
+Softwareupdate zeigt den genauen Bedarf.
+
+## Schnell 20–40 GB freigeben
+
+Arbeite diese Liste ab und prüfe nach jedem Schritt den Speicher:
+
+1. **Papierkorb leeren.**
+2. **Downloads:** nach Größe sortieren, alte .dmg/.pkg-Installer, Zips und gesehene Videos löschen.
+3. **Alte „macOS installieren“-Apps** in Programme.
+4. **iPhone-/iPad-Backups** alter Geräte – [wo sie liegen](/blog/iphone-backups-location-mac).
+5. **Caches und Protokolle** – [was sicher zu löschen ist](/blog/what-is-safe-to-delete-on-mac).
+6. **Entwicklerdaten** – Xcode-DerivedData, Simulatoren, node_modules.
+7. **Große Videos und Foto-Exporte** auf ein externes Laufwerk verschieben.
+
+![MacDiskCleaner-Übersicht mit Platz, der bereinigt werden kann](/real-app-dashboard-v2.png)
+
+[MacDiskCleaner](/downloads) erledigt die Schritte 2–6 in einem Scan: Die **Übersicht** zeigt, wie viel bereinigt werden kann, **Bereinigen** listet Caches und Reste, und **Große Dateien** und **Downloads** zeigen die größten Dateien zuerst. Alles geht zuerst in den Papierkorb.
+
+## Danach
+
+1. Papierkorb leeren.
+2. **Neu starten** – das gibt temporäre Dateien und löschbaren Speicher frei.
+3. Softwareupdate erneut starten.
+
+## Reicht es immer noch nicht?
+
+Prüfe, ob „Verfügbar“ löschbaren Speicher enthält, den macOS noch nicht freigegeben hat – siehe [löschbarer Speicher erklärt](/blog/purgeable-space-mac). Und stell sicher, dass lokale Time-Machine-Schnappschüsse keinen Platz blockieren: [lokale Schnappschüsse](/blog/time-machine-local-snapshots).
+
+## Kurz gesagt
+
+Für ein großes Upgrade 25–40 GB frei einplanen. Downloads, Installer, Backups, Caches und Entwicklerdaten bringen am schnellsten Platz. [Lade MacDiskCleaner kostenlos](/downloads).

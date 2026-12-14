@@ -24,6 +24,8 @@ export function Footer() {
             <Link href="/disk-space-analyzer-mac" className="hover:text-[#1D1D1F] transition-colors">{tLinks("diskAnalyzer")}</Link>
             <Link href="/mac-optimizer" className="hover:text-[#1D1D1F] transition-colors">{tLinks("macOptimizer")}</Link>
             <Link href="/mac-memory-cleaner" className="hover:text-[#1D1D1F] transition-colors">{tLinks("macMemoryCleaner")}</Link>
+            <Link href="/mac-system-monitor" className="hover:text-[#1D1D1F] transition-colors">{tLinks("systemMonitor")}</Link>
+            <Link href="/mac-file-search" className="hover:text-[#1D1D1F] transition-colors">{tLinks("fileSearch")}</Link>
             <Link href="/mac-uninstaller" className="hover:text-[#1D1D1F] transition-colors">{tLinks("uninstaller")}</Link>
             <Link href="/duplicate-file-finder-mac" className="hover:text-[#1D1D1F] transition-colors">{tLinks("duplicates")}</Link>
             <Link href="/large-file-finder-mac" className="hover:text-[#1D1D1F] transition-colors">{tLinks("largeFiles")}</Link>

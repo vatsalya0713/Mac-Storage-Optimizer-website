@@ -110,7 +110,7 @@ export async function revokeByOrder(orderId: string, reason: string) {
 
 const SUPPORT_EMAIL = 'support@macdiskcleaner.com'
 
-export async function sendLicenseEmail({ to, licenseKey, macs = 1 }: { to: string; licenseKey: string; macs?: number }) {
+export async function sendLicenseEmail({ to, licenseKey, macs = 1, test = false }: { to: string; licenseKey: string; macs?: number; test?: boolean }) {
   const macsText = macs > 1 ? `up to ${macs} Macs` : 'one Mac'
   const moveText = macs > 1 ? 'To free a slot for another Mac' : 'To move it to a new Mac'
   const apiKey = process.env.RESEND_API_KEY
@@ -145,7 +145,7 @@ export async function sendLicenseEmail({ to, licenseKey, macs = 1 }: { to: strin
     from,
     to,
     replyTo: SUPPORT_EMAIL,
-    subject: 'Your MacDiskCleaner Pro license key',
+    subject: test ? '[Test] Your MacDiskCleaner Pro license key' : 'Your MacDiskCleaner Pro license key',
     text,
     html: `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 480px; margin: 0 auto; padding: 32px 24px;">

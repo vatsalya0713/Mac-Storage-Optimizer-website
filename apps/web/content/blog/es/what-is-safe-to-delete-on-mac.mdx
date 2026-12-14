@@ -1,0 +1,65 @@
+---
+title: "Qué se puede borrar en un Mac sin riesgo (y qué nunca tocar)"
+description: "Lista clara de archivos y carpetas que puedes borrar en un Mac para liberar espacio —cachés, registros, instaladores, copias antiguas— y los que nunca debes borrar."
+date: "2026-12-14"
+keywords: ["qué se puede borrar en mac", "archivos que se pueden borrar mac", "qué archivos puedo eliminar de mi mac", "carpetas que se pueden borrar mac", "se puede borrar library caches", "qué no borrar en mac", "borrar archivos para liberar espacio mac"]
+tldr: "Se puede borrar sin riesgo en un Mac: el contenido de ~/Library/Caches y ~/Library/Logs, instaladores .dmg/.pkg y zips antiguos de Descargas, las apps «Instalar macOS» tras actualizar, copias del iPhone de dispositivos que ya no usas, DerivedData y simuladores de Xcode que no necesites, y restos de apps borradas. Nunca borres /System, /Library/Extensions, ~/Library/Keychains, las Preferencias de apps que usas ni nada que no reconozcas. Mueve todo primero a la Papelera para poder deshacerlo."
+related: ["is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac", "uninstall-apps-completely-mac"]
+faq:
+  - q: "¿Se puede borrar la carpeta Caches de Library?"
+    a: "Borrar los archivos de dentro de ~/Library/Caches es seguro: las apps los regeneran. No borres la carpeta Caches en sí y cierra antes las apps."
+  - q: "¿Puedo borrar copias antiguas del iPhone?"
+    a: "Sí, de dispositivos que ya no usas o que tienen copia en iCloud. Bórralas desde Finder ▸ tu dispositivo ▸ Gestionar copias de seguridad."
+  - q: "¿Se puede borrar «Instalar macOS» de Aplicaciones?"
+    a: "Sí, una vez instalada la actualización. Puedes volver a descargarlo desde la App Store o Actualización de software."
+  - q: "¿Qué no debo borrar nunca en un Mac?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, las bases de datos de Mail y Mensajes, y las carpetas Preferences o Application Support de apps que sigues usando."
+---
+
+Borrar el archivo equivocado en un Mac puede romper una app o perder datos. Borrar los correctos puede liberar decenas de gigabytes. Esta es la lista clara.
+
+## ✅ Se puede borrar
+
+| Qué | Dónde | Tamaño típico |
+|---|---|---|
+| Cachés de apps | ~/Library/Caches (los archivos de dentro) | 2–20 GB |
+| Registros | ~/Library/Logs | menos de 1 GB |
+| Instaladores (.dmg, .pkg) y zips antiguos | ~/Downloads | 1–30 GB |
+| Apps «Instalar macOS …» | /Applications | ~13 GB cada una |
+| Copias de iPhone/iPad de dispositivos antiguos | Finder ▸ dispositivo ▸ Gestionar copias | 5–100 GB |
+| DerivedData y simuladores antiguos de Xcode | ~/Library/Developer | 10–100 GB |
+| node_modules de proyectos antiguos | tus carpetas de proyectos | 1–20 GB |
+| Restos de apps borradas | ~/Library/Application Support, Containers | 1–10 GB |
+| Archivos duplicados | en cualquier parte | variable |
+| Adjuntos de Mail ya guardados en otro sitio | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+Guías: [cachés de Library](/blog/is-it-safe-to-delete-library-caches), [caché de Xcode](/blog/clear-xcode-cache), [copias del iPhone](/blog/iphone-backups-location-mac), [desinstalar apps por completo](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Con cuidado
+
+- **Instantáneas locales de Time Machine**: macOS las quita solo; ver [instantáneas locales](/blog/time-machine-local-snapshots).
+- **Fotos y vídeos**: comprueba antes que están en iCloud o en una copia.
+- **Adjuntos de Mensajes**: bórralos desde Mensajes para que la conversación siga coherente.
+- **Imágenes de Docker y máquinas virtuales**: quítalas desde Docker o la app de la máquina virtual.
+
+## ❌ Nunca borres
+
+- **/System**, **/usr**, **/bin**, **/sbin**: el propio macOS.
+- **/Library/Extensions** y los procesos de arranque del sistema.
+- **~/Library/Keychains**: tus contraseñas.
+- Las carpetas **Preferences** y **Application Support** de apps que sigues usando.
+- Cualquier cosa de Library que no reconozcas.
+
+## La forma segura de hacerlo
+
+1. **Mueve a la Papelera, no borres definitivamente.** Así puedes recuperarlo.
+2. **Cierra las apps** antes de borrar sus cachés.
+3. **Reinicia** después para que las apps regeneren lo que necesitan.
+
+[MacDiskCleaner](/downloads) lo hace por ti: **Limpieza** solo muestra elementos de la lista segura, cada uno con el motivo y su ubicación. Las ubicaciones protegidas, como las carpetas del sistema, los llaveros y las Preferencias, están bloqueadas, y todo va primero a la Papelera, con **Eliminados recientemente** para deshacer.
+
+![Pantalla Limpieza de MacDiskCleaner con cachés y el motivo de cada una](/real-app-cleanup-v2.png)
+
+## En resumen
+
+Cachés, registros, instaladores, copias antiguas, datos de desarrollo y restos de apps se pueden borrar. Las carpetas del sistema, los llaveros y lo que no reconozcas, no. [Descarga MacDiskCleaner gratis](/downloads) para ver la lista segura de tu Mac.

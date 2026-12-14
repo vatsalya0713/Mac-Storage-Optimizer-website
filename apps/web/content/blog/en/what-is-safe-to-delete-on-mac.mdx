@@ -1,0 +1,65 @@
+---
+title: "What Is Safe to Delete on a Mac? A Clear List (and What to Avoid)"
+description: "A plain list of files and folders you can safely delete on a Mac to free space — caches, logs, installers, old backups — and the ones you should never delete."
+date: "2026-12-14"
+keywords: ["what is safe to delete on mac", "safe to delete mac files", "what files can i delete on my mac", "mac folders safe to delete", "can i delete library caches", "what not to delete on mac", "mac delete to free space"]
+tldr: "Safe to delete on a Mac: the contents of ~/Library/Caches and ~/Library/Logs, old .dmg/.pkg installers and zips in Downloads, “Install macOS” apps after updating, iPhone backups for devices you no longer use, Xcode DerivedData and simulators you don't need, and leftovers of apps you've deleted. Never delete /System, /Library/Extensions, ~/Library/Keychains, Preferences of apps you use, or anything you don't recognize. Move things to the Trash first so you can undo."
+related: ["is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac", "uninstall-apps-completely-mac"]
+faq:
+  - q: "Is it safe to delete the Library Caches folder?"
+    a: "Deleting the files inside ~/Library/Caches is safe — apps rebuild them. Don't delete the Caches folder itself, and quit apps first."
+  - q: "Can I delete old iPhone backups?"
+    a: "Yes, for devices you no longer use or have backed up to iCloud. Delete them from Finder ▸ your device ▸ Manage Backups."
+  - q: "Is it safe to delete “Install macOS” from Applications?"
+    a: "Yes, once the update is installed. You can download it again from the App Store or Software Update."
+  - q: "What should I never delete on a Mac?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, Mail and Messages databases, and Preferences or Application Support folders of apps you still use."
+---
+
+Deleting the wrong file on a Mac can break an app or lose data. Deleting the right ones can free tens of gigabytes. Here's the clear list.
+
+## ✅ Safe to delete
+
+| What | Where | Typical size |
+|---|---|---|
+| App caches | ~/Library/Caches (the files inside) | 2–20 GB |
+| Logs | ~/Library/Logs | under 1 GB |
+| Old installers (.dmg, .pkg) and zips | ~/Downloads | 1–30 GB |
+| "Install macOS …" apps | /Applications | ~13 GB each |
+| iPhone/iPad backups of old devices | Finder ▸ device ▸ Manage Backups | 5–100 GB |
+| Xcode DerivedData, old simulators | ~/Library/Developer | 10–100 GB |
+| node_modules of old projects | your project folders | 1–20 GB |
+| Leftovers of deleted apps | ~/Library/Application Support, Containers | 1–10 GB |
+| Duplicate files | anywhere | varies |
+| Mail downloads already saved elsewhere | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+Guides: [Library caches](/blog/is-it-safe-to-delete-library-caches), [Xcode cache](/blog/clear-xcode-cache), [iPhone backups](/blog/iphone-backups-location-mac), [uninstalling apps completely](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Delete carefully
+
+- **Time Machine local snapshots** — macOS removes them itself; see [local snapshots](/blog/time-machine-local-snapshots).
+- **Photos and videos** — check they're in iCloud or backed up first.
+- **Messages attachments** — delete inside Messages so the conversation stays consistent.
+- **Docker images and VMs** — remove from inside Docker or the VM app.
+
+## ❌ Never delete
+
+- **/System**, **/usr**, **/bin**, **/sbin** — macOS itself.
+- **/Library/Extensions** and system launch daemons.
+- **~/Library/Keychains** — your passwords.
+- **Preferences** and **Application Support** folders of apps you still use.
+- Anything in Library you don't recognize.
+
+## The safe way to do it
+
+1. **Move to the Trash, don't erase.** You can put things back.
+2. **Quit apps** before clearing their caches.
+3. **Restart** afterwards so apps rebuild what they need.
+
+[MacDiskCleaner](/downloads) does this for you: **Cleanup** lists only items in the safe list, each with the reason it's safe and where it lives. Protected locations such as system folders, Keychains and Preferences are blocked, and everything goes to the Trash first — with **Recently Deleted** to undo.
+
+![MacDiskCleaner Cleanup screen listing caches with the reason each is safe](/real-app-cleanup-v2.png)
+
+## The short version
+
+Caches, logs, installers, old backups, developer data and app leftovers are safe. System folders, Keychains and anything you don't recognize are not. [Download MacDiskCleaner free](/downloads) to see the safe list for your Mac.

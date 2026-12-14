@@ -1,0 +1,62 @@
+---
+title: "Mac «sin memoria para aplicaciones»: causas y cómo solucionarlo"
+description: "Qué significa el aviso «sin memoria para aplicaciones» en un Mac, sus dos causas reales (disco casi lleno y apps que acaparan memoria) y cómo evitarlo."
+date: "2026-12-14"
+keywords: ["el sistema se ha quedado sin memoria para aplicaciones", "mac sin memoria para aplicaciones", "mac memoria de aplicaciones llena", "forzar salida aplicaciones memoria mac", "mac memoria llena solución", "error memoria mac"]
+tldr: "El aviso «El sistema se ha quedado sin memoria para aplicaciones» significa que macOS no encuentra sitio para las apps ni en la RAM ni en el intercambio del disco de arranque. Las dos causas habituales son un disco casi lleno y una app (a menudo el navegador) que usa muchísima memoria. Fuerza la salida de la app que aparece arriba, reinicia y libera al menos 20 GB de disco para que macOS pueda usar el intercambio. Un monitor como el de MacDiskCleaner muestra la presión de memoria y la app responsable."
+related: ["how-to-free-up-memory-on-mac", "startup-disk-almost-full-mac", "speed-up-mac"]
+faq:
+  - q: "¿Qué significa «sin memoria para aplicaciones»?"
+    a: "macOS se quedó sin espacio para la memoria de las apps, tanto en la RAM como en los archivos de intercambio que escribe en el disco de arranque. Pausa apps y te pide que cierres algunas."
+  - q: "¿Por qué pasa incluso con 16 GB de RAM?"
+    a: "Normalmente porque el disco de arranque está casi lleno y macOS no puede ampliar el intercambio, o porque una app tiene una fuga de memoria y no para de crecer."
+  - q: "¿Cuánto espacio libre necesito?"
+    a: "Mantén libre al menos un 10–15 % del disco, y nunca menos de unos 20 GB, para que macOS pueda usar el intercambio e instalar actualizaciones."
+  - q: "¿Los limpiadores de RAM lo solucionan?"
+    a: "En realidad no. Purgar la RAM vacía cachés que macOS vuelve a llenar. Cerrar la app que más memoria usa y liberar disco soluciona la causa."
+---
+
+Aparece una ventana gris: *El sistema se ha quedado sin memoria para aplicaciones*, con apps marcadas como *En pausa*. Asusta, pero la causa casi siempre es una de dos.
+
+## Por qué pasa
+
+macOS usa la RAM para las apps abiertas y, cuando se llena, mueve la memoria menos usada a **archivos de intercambio en el disco de arranque**. El aviso aparece cuando ambos se agotan:
+
+1. **El disco de arranque está casi lleno.** Con poco espacio, macOS no puede ampliar el intercambio. Es la causa más común.
+2. **Una app usa demasiada memoria.** Navegadores con decenas de pestañas, editores de vídeo o una app con una fuga de memoria pueden llegar a decenas de gigabytes.
+
+## Soluciónalo ahora
+
+1. En la ventana del aviso, selecciona la app que más memoria usa (aparece con su tamaño) y pulsa **Forzar salida**. Guarda antes el trabajo en otras apps si puedes.
+2. **Reinicia** el Mac. Esto vacía el intercambio y reinicia la memoria.
+3. Abre solo las apps que necesites.
+
+## Soluciónalo para siempre
+
+### Libera espacio en disco
+
+Apunta a tener al menos 20 GB libres, o un 10–15 % del disco. Empieza por la guía de [disco de arranque casi lleno](/blog/startup-disk-almost-full-mac): descargas e instaladores antiguos, copias del iPhone, cachés y archivos grandes son lo más rápido.
+
+### Encuentra la app que acapara memoria
+
+Abre **Monitor de Actividad ▸ Memoria** y ordena por Memoria, o usa el [Monitor de MacDiskCleaner](/mac-system-monitor), que muestra en una pantalla la presión de memoria, el intercambio usado y las apps que más memoria consumen.
+
+![Monitor de MacDiskCleaner con presión de memoria, intercambio y apps principales](/real-app-monitor.png)
+
+MacDiskCleaner también envía el aviso **«Queda poca memoria»** antes de llegar a este punto, para que cierres algo a tiempo.
+
+### Recorta lo que se abre al iniciar
+
+Los ítems de inicio y procesos en segundo plano usan memoria desde que inicias sesión. Quita los que no necesites en **Ajustes del Sistema ▸ General ▸ Ítems de inicio**, o con el Gestor de inicio (Pro). Ver [ítems de inicio del Mac](/blog/mac-startup-items).
+
+### Revisa las extensiones del navegador
+
+Las extensiones se ejecutan en cada pestaña. Quita las que no uses.
+
+## Si vuelve a pasar
+
+Si la presión de memoria está en amarillo o rojo cada día con un uso normal, puede que el Mac necesite más RAM para tu trabajo. Mientras tanto, tener más disco libre ayuda mucho.
+
+## En resumen
+
+Fuerza la salida, reinicia, libera disco y encuentra la app que crece. [Descarga MacDiskCleaner gratis](/downloads) para vigilar la presión de memoria desde la barra de menús.

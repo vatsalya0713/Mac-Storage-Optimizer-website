@@ -1,0 +1,62 @@
+---
+title: "How to Check Storage on a Mac (3 Ways, Including What's Using It)"
+description: "See how much storage is free on your Mac and what's using it — from the Apple menu, Finder and a storage analyzer — and what the categories really mean."
+date: "2026-12-14"
+keywords: ["how to check storage on mac", "check storage mac", "how much storage do i have mac", "mac storage settings", "see storage on macbook", "check disk space mac", "mac storage usage"]
+tldr: "To check storage on a Mac, open Apple menu ▸ System Settings ▸ General ▸ Storage: the bar shows used and available space by category. For a quick number, select your disk in Finder and press ⌘ I, or turn on View ▸ Show Status Bar. To see which folders use the space, use a storage analyzer such as MacDiskCleaner's Storage and Space Lens screens, which are free."
+related: ["what-is-taking-up-space-on-mac", "purgeable-space-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "Where do I see storage on a Mac?"
+    a: "Apple menu ▸ System Settings ▸ General ▸ Storage. On older macOS: Apple menu ▸ About This Mac ▸ Storage."
+  - q: "What does “Available” mean?"
+    a: "Free space plus purgeable space that macOS can clear when needed, such as cached iCloud files. Real free space can be lower."
+  - q: "Why does Storage say “Calculating…” for a long time?"
+    a: "macOS is measuring every category. It can take minutes after an update or on a full disk. A storage analyzer shows folder sizes right away."
+  - q: "How much free space should I keep?"
+    a: "At least 10–15% of the disk, and never less than about 20 GB, so macOS can swap memory and install updates."
+---
+
+Whether you're getting "Your disk is almost full" or just curious, here's how to check storage on a Mac — and how to see what's actually using it.
+
+## 1. System Settings: the overview
+
+Open **Apple menu ▸ System Settings ▸ General ▸ Storage**. You'll see:
+
+- A bar of used space by category: Applications, Documents, Photos, Messages, iCloud Drive, macOS, System Data.
+- **Available** space at the top right.
+- Recommendations such as Store in iCloud and Optimize Storage.
+
+Hover over a category for its size, or click **ⓘ** next to it for details.
+
+## 2. Finder: the quick number
+
+- Select **Macintosh HD** in Finder's sidebar and press **⌘ I** to see Capacity, Available and Used.
+- Or choose **View ▸ Show Status Bar** in any Finder window to always see free space at the bottom.
+
+## 3. A storage analyzer: which folders use it
+
+macOS shows categories, not folders. A storage analyzer reads the disk and shows exactly where space goes. In [MacDiskCleaner](/disk-space-analyzer-mac) (free):
+
+- **Storage** shows the disk by category — Documents & Desktop, App Data, Developer, macOS & System Data, Caches & Logs, Applications, Downloads, Photos and more — with sizes, file counts and percentages.
+- **Space Lens** draws your Home folder or the whole disk as blocks sized by space, so the biggest folders stand out.
+
+![MacDiskCleaner Storage screen with space by category](/real-app-storage.png)
+
+## What the categories mean
+
+| Category | What's in it |
+|---|---|
+| Applications | Apps in your Applications folders |
+| Documents | Files in your Home folder, Desktop and Downloads |
+| Photos | Your Photos library |
+| iCloud Drive | Files kept on this Mac from iCloud |
+| macOS | The system itself — can't be reduced |
+| System Data | Caches, logs, snapshots, backups, VM and developer files — see [what System Data is](/blog/how-to-clear-system-data-mac) |
+
+## "Available" vs "Free"
+
+Available includes **purgeable** space macOS can clear when needed. If an app says there isn't enough space even though Available looks fine, read [purgeable space explained](/blog/purgeable-space-mac).
+
+## The short version
+
+System Settings for the overview, Finder for the number, a storage analyzer for the folders. [Download MacDiskCleaner free](/downloads) and open **Storage**.
