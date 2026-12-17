@@ -1,0 +1,72 @@
+---
+title: "How Much Storage Does Apple Intelligence Use on Mac? (2026)"
+description: "Apple Intelligence keeps its AI models on your Mac. See how much space it really takes, how to check it, whether you can delete it, and what to clean instead."
+date: "2026-12-17"
+keywords: ["apple intelligence storage mac", "how much space does apple intelligence take", "delete apple intelligence mac", "apple intelligence taking up space", "turn off apple intelligence free space", "apple intelligence gb mac", "macos ai models storage"]
+tldr: "Apple Intelligence stores its on-device models on the Mac. Apple's stated requirement rose from about 4 GB at launch to about 7 GB, and on newer macOS versions many users see 10–15 GB. Check it in System Settings ▸ General ▸ Storage ▸ macOS. You can't delete the files by hand (they are protected system data), but turning Apple Intelligence off lets macOS remove most of them. To free space now, clean third-party AI models, caches and large files instead."
+related: ["delete-lm-studio-hugging-face-models-mac", "how-to-clear-system-data-mac", "system-data-huge-after-macos-update"]
+faq:
+  - q: "How many GB does Apple Intelligence take on a Mac?"
+    a: "Apple asked for about 4 GB of free space at launch and later about 7 GB. On newer macOS versions, with more features and languages, users commonly report 10 to 15 GB."
+  - q: "Can I delete Apple Intelligence files on my Mac?"
+    a: "Not by hand. The models live in protected system folders that only macOS can change. Deleting system files with Terminal tricks can break updates; don't do it."
+  - q: "Does turning off Apple Intelligence free up space?"
+    a: "Usually yes. When you turn it off in System Settings ▸ Apple Intelligence & Siri, macOS can remove the downloaded models. It may take a restart or some time before the space shows as free."
+  - q: "Why did my storage drop after a macOS update?"
+    a: "Updates can download new Apple Intelligence models and keep temporary update files and Time Machine snapshots. Most of the temporary part frees itself within a few days."
+  - q: "Can MacDiskCleaner remove Apple Intelligence?"
+    a: "No, and no third-party app should. MacDiskCleaner's AI Data tab shows Apple's own models for context but they can't be selected. It frees space elsewhere: third-party AI models, caches, logs, duplicates and large files."
+---
+
+You updated macOS, opened **Storage** and found that **macOS** or **System Data** grew by 10 GB or more. A big reason on Apple silicon Macs is **Apple Intelligence**: the writing tools, image generation, smarter Siri and notification summaries run on-device, so the models that power them live on your SSD. Here is how much space that is, how to check it and what you can do about it.
+
+## How much space Apple Intelligence uses
+
+| Period | Space Apple Intelligence needs |
+|---|---|
+| Launch (macOS Sequoia 15.1) | About 4 GB free space required |
+| Later macOS 15 releases | About 7 GB required |
+| Newer macOS versions (user reports) | Often 10–15 GB, depending on features and languages |
+
+The exact size depends on your Mac, the languages you use and which features are enabled. On a 256 GB MacBook Air, 10–15 GB is a noticeable slice.
+
+## Check it on your Mac
+
+1. Open **System Settings ▸ General ▸ Storage**.
+2. Wait for the bar to finish calculating.
+3. Click the **ⓘ** next to **macOS**. Newer versions list **Apple Intelligence** with its size.
+
+If you don't see it, the models may be counted inside **System Data**. See [how to clear System Data](/blog/how-to-clear-system-data-mac) for what else lives there.
+
+## Can you delete Apple Intelligence?
+
+Not directly. The models sit in protected system folders that only macOS can modify. Guides that suggest deleting them with Terminal commands or by turning off system protection put your Mac at risk of failed updates. The supported way is:
+
+1. Open **System Settings ▸ Apple Intelligence & Siri**.
+2. Turn **Apple Intelligence** off.
+3. Restart the Mac and check Storage again after a while.
+
+macOS removes most of the downloaded models once the feature is off. If you turn it on again, they download again.
+
+<DownloadCTA />
+
+## Free the same space somewhere else
+
+If you want to keep Apple Intelligence, free 10–15 GB from things that are actually yours to remove:
+
+- **Third-party AI models:** LM Studio, Ollama and Hugging Face models are 4–70 GB each. See [delete LM Studio and Hugging Face models](/blog/delete-lm-studio-hugging-face-models-mac).
+- **Caches and logs:** browsers and apps keep GBs of cache. See [how to clear cache on a Mac](/blog/clear-cache-mac).
+- **Old iPhone backups and Mail downloads:** often 5–50 GB.
+- **Large and duplicate files:** old videos, disk images and installers in Downloads.
+
+## How MacDiskCleaner helps
+
+[Download MacDiskCleaner](/downloads) and run a scan. The **AI Data** tab shows **Apple's own AI** first, with its models listed for context and marked **Removed only by macOS**: they can't be selected, so nothing system-critical is ever touched. Below it you see every third-party model folder, sorted by size, with a note on how each one comes back.
+
+**Cleanup** then finds caches, logs, temporary files, Mail downloads and old iPhone backups, and **Space Lens** shows where the rest of your space went. Everything goes to the Trash first. Scanning is unlimited and free; cleanup is free up to 2 GB, and [Pro](/pricing) ($12.99 once) removes the limit.
+
+## Summary
+
+Apple Intelligence takes roughly 7–15 GB on recent Macs, it can't be deleted by hand, and turning it off is the only safe way to reclaim that space. If you'd rather keep it, clearing third-party AI models, caches and old backups usually frees more than Apple Intelligence uses. More ways to win space back on the [Mac storage cleaner page](/mac-storage-cleaner).
+
+<DownloadCTA />

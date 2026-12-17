@@ -1,0 +1,99 @@
+---
+title: "Supprimer node_modules sur Mac et libérer des Go (sans risque)"
+description: "Trouvez tous les node_modules du Mac, voyez quels vieux projets prennent le plus de place et supprimez-les sans risque, puis videz les caches npm, Yarn et pnpm."
+date: "2026-12-17"
+keywords: ["supprimer node_modules mac", "trouver tous les node_modules mac", "node_modules prend de la place", "vider cache npm mac", "yarn cache clean mac", "pnpm store prune"]
+tldr: "Les dossiers node_modules se suppriment sans risque : npm install (ou yarn / pnpm install) les recrée à partir de package.json. Listez-les d’abord avec find ~/Projects -name node_modules -type d -prune -exec du -sh {} +, supprimez ceux des projets que vous ne touchez plus, puis videz les caches npm, Yarn et pnpm. L’onglet Développeur de MacDiskCleaner trouve chaque node_modules à côté d’un package.json, affiche taille et dernière utilisation, et laisse décochés les projets utilisés ces 14 derniers jours."
+related: ["mac-storage-for-developers", "clear-xcode-cache", "docker-disk-space-mac"]
+faq:
+  - q: "Est-il sûr de supprimer node_modules ?"
+    a: "Oui. node_modules ne contient que des paquets téléchargés. Lancer npm install, yarn ou pnpm install dans le dossier du projet les télécharge à nouveau à partir de package.json et du fichier lock. Votre code n’est jamais dans node_modules."
+  - q: "Combien de place prend node_modules ?"
+    a: "Un projet typique occupe entre 200 Mo et 1 Go. Avec des dizaines de vieux projets, on trouve souvent 10 à 30 Go de node_modules sur le Mac."
+  - q: "Supprimer node_modules casse-t-il mon projet ?"
+    a: "Seulement jusqu’à la réinstallation. Lancez npm install (ou la commande install de votre gestionnaire de paquets) avant de démarrer le projet et tout fonctionne comme avant."
+  - q: "npm cache clean --force est-il sûr ?"
+    a: "Oui. Il vide le cache de téléchargement de npm dans ~/.npm. La prochaine installation télécharge à nouveau les paquets, elle sera donc un peu plus lente une fois."
+  - q: "L’onglet Développeur de MacDiskCleaner est-il gratuit ?"
+    a: "L’analyse est gratuite et affiche chaque dossier node_modules avec sa taille. La suppression depuis Développeur fait partie de Pro (12,99 $ en un seul paiement). Le cache npm peut être vidé gratuitement depuis Nettoyage, dans la limite des 2 Go gratuits."
+---
+
+Chaque projet JavaScript que vous avez cloné possède son propre dossier **node_modules**, et aucun ne disparaît tout seul. Un projet, ce sont quelques centaines de Mo ; cinquante vieux projets peuvent occuper 20 Go sans qu’on s’en rende compte. Bonne nouvelle : node_modules est le gros dossier le plus sûr à supprimer pour un développeur.
+
+## Pourquoi node_modules peut être supprimé
+
+node_modules ne contient que des paquets téléchargés depuis le registre npm. Tout ce qu’il faut pour le recréer se trouve dans deux fichiers qui restent dans votre projet :
+
+- **package.json** liste les paquets.
+- **package-lock.json**, **yarn.lock** ou **pnpm-lock.yaml** fixe les versions exactes.
+
+Supprimez node_modules, lancez `npm install` (ou `yarn`, `pnpm install`) et vous retrouvez le même dossier. Votre code, le dossier `.git` et les fichiers `.env` ne sont jamais dans node_modules.
+
+## Étape 1 : trouver tous les dossiers node_modules
+
+Ouvrez le Terminal et listez-les avec leur taille (remplacez `~/Projects` par le dossier de votre code) :
+
+```bash
+find ~/Projects -name node_modules -type d -prune -exec du -sh {} +
+```
+
+`-prune` empêche `find` d’entrer dans chaque node_modules, vous ne voyez donc que les dossiers principaux. Triez-les par taille pour repérer les pires :
+
+```bash
+find ~/Projects -name node_modules -type d -prune -exec du -sh {} + | sort -hr | head -20
+```
+
+## Étape 2 : supprimer ceux dont vous n’avez pas besoin
+
+Pour supprimer node_modules dans les projets inchangés depuis 30 jours ou plus :
+
+```bash
+find ~/Projects -name node_modules -type d -prune -mtime +30 -exec rm -rf {} +
+```
+
+`rm -rf` ne passe pas par la Corbeille : lancez d’abord la commande de liste et vérifiez les chemins. Ne l’exécutez jamais sur tout votre dossier de départ.
+
+| Dossier | Supprimable ? | Comment il revient |
+|---|---|---|
+| node_modules | Oui | `npm install` / `yarn` / `pnpm install` |
+| .next (build Next.js) | Oui | `next dev` ou `next build` |
+| dist / sortie de build | En général | Votre commande de build |
+| package.json, fichier lock | **Non** | Nécessaires pour réinstaller |
+| src, .git, .env | **Non** | Votre travail |
+
+<DownloadCTA />
+
+## Étape 3 : vider les caches npm, Yarn et pnpm
+
+Les gestionnaires de paquets gardent aussi une copie de chaque paquet téléchargé :
+
+- **npm :** `npm cache clean --force` (cache dans `~/.npm/_cacache`)
+- **Yarn :** `yarn cache clean` (cache dans `~/Library/Caches/Yarn`)
+- **pnpm :** `pnpm store prune` retire les paquets qu’aucun projet n’utilise plus
+
+Ces caches ne font qu’accélérer la prochaine installation. Les vider est sans risque ; la prochaine installation télécharge simplement à nouveau.
+
+## La méthode simple : l’onglet Développeur de MacDiskCleaner
+
+Si vous préférez tout voir dans une liste, [téléchargez MacDiskCleaner](/downloads) et ouvrez **Développeur**. Il trouve :
+
+- chaque dossier **node_modules** et **.next** situé à côté d’un **package.json** (les autres sont ignorés),
+- le **cache npm**, le **cache Yarn** et le **stockage pnpm**,
+- ainsi que les données de Xcode, CocoaPods, Swift, Cargo, Gradle, pip, Go et Docker.
+
+Chaque ligne affiche le nom du projet, la taille et la dernière utilisation. Les projets modifiés ces **14 derniers jours** sont marqués **À vérifier** et laissés décochés, pour ne pas effacer les dépendances de l’app sur laquelle vous travaillez aujourd’hui. Tout ce que vous retirez va dans la Corbeille et peut être récupéré depuis **Supprimés récemment**.
+
+L’analyse est gratuite. La suppression depuis Développeur fait partie de [Pro](/pricing) (12,99 $ en un seul paiement, sans abonnement). Le cache npm apparaît aussi dans **Nettoyage**, où les utilisateurs gratuits peuvent le vider dans la limite des 2 Go gratuits.
+
+## Empêcher node_modules de revenir
+
+- Supprimez node_modules quand vous archivez un projet, pas des mois plus tard.
+- Utilisez **pnpm** : il stocke chaque version d’un paquet une seule fois et la lie dans les projets.
+- Gardez votre code dans un seul dossier (comme `~/Projects`) pour qu’une analyse trouve tout.
+- Consultez le [guide du stockage pour développeurs](/blog/mac-storage-for-developers) pour Xcode, Docker et Homebrew.
+
+<DownloadCTA />
+
+## En résumé
+
+node_modules, c’est du cache de téléchargement en forme de projet. Listez-le, supprimez-le dans les vieux projets, videz les caches des gestionnaires de paquets et ne réinstallez que lorsque vous rouvrez un projet. Pour une liste visuelle avec tailles et choix sûrs par défaut, voyez la [page de nettoyage pour développeurs](/developers).

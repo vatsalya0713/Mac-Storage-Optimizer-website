@@ -1,0 +1,97 @@
+---
+title: "Delete Old iOS Simulator Runtimes on Mac (Free 20+ GB)"
+description: "iOS Simulator runtimes and devices can take 20–60 GB. See which ones you have, delete old runtimes and unused simulators safely, and clear simulator caches."
+date: "2026-12-17"
+keywords: ["delete ios simulator runtimes", "xcode simulator taking up space", "coresimulator taking space mac", "xcrun simctl runtime delete", "remove old simulators xcode", "simulator storage mac", "delete unavailable simulators"]
+tldr: "Each iOS, watchOS, tvOS or visionOS Simulator runtime is several GB, and Xcode keeps old ones after updates. List them with `xcrun simctl runtime list`, delete the ones you don't test on in Xcode ▸ Settings ▸ Components (or with `xcrun simctl runtime delete`), remove broken simulators with `xcrun simctl delete unavailable`, then clear simulator caches and old iOS DeviceSupport. Keep the newest runtime for each platform you build for."
+related: ["clear-xcode-cache", "mac-storage-for-developers", "delete-node-modules-mac"]
+faq:
+  - q: "Where are iOS Simulator runtimes stored on a Mac?"
+    a: "Since Xcode 15 runtimes are disk images that macOS manages and mounts under /Library/Developer/CoreSimulator/Volumes. The simulators you create, and their apps and data, live in ~/Library/Developer/CoreSimulator/Devices."
+  - q: "Is it safe to delete old simulator runtimes?"
+    a: "Yes, for versions you no longer test on. You can download any runtime again from Xcode ▸ Settings ▸ Components. Keep the newest runtime for each platform you build for."
+  - q: "Why do deleted simulator runtimes come back?"
+    a: "Some Xcode versions re-mount a runtime after a restart if it was only removed from the Settings window. Deleting it with xcrun simctl runtime delete and then restarting usually makes it stick."
+  - q: "What does xcrun simctl delete unavailable do?"
+    a: "It removes simulators whose runtime is no longer installed. They can't be booted anyway, so nothing you use is lost."
+  - q: "Can MacDiskCleaner delete simulator runtimes?"
+    a: "No. Runtimes are managed by Xcode and macOS, so use Xcode or simctl for them. MacDiskCleaner clears the rebuildable parts around them: simulator caches, old iOS DeviceSupport, DerivedData and the Xcode cache."
+---
+
+You open **System Settings ▸ General ▸ Storage**, click **Developer** and see 40 GB. A big part of that is usually not your code or even DerivedData, but **simulator runtimes**: a full copy of iOS (or watchOS, tvOS, visionOS) for every version Xcode ever downloaded. Here is how to see them and remove the ones you don't need.
+
+## What takes the space
+
+| Item | Where | Typical size |
+|---|---|---|
+| Simulator runtimes | Managed by Xcode, mounted under `/Library/Developer/CoreSimulator/Volumes` | Several GB each |
+| Simulator devices and their data | `~/Library/Developer/CoreSimulator/Devices` | 100 MB – several GB |
+| Simulator caches | `~/Library/Developer/CoreSimulator/Caches` | 1 – 10 GB |
+| iOS DeviceSupport | `~/Library/Developer/Xcode/iOS DeviceSupport` | 2 – 5 GB per iOS version |
+
+After a few Xcode updates it is common to have three or four iOS runtimes, a watchOS runtime you never opened, and dozens of simulators for devices you don't test on.
+
+## Step 1: See which runtimes you have
+
+```bash
+xcrun simctl runtime list
+```
+
+You get each runtime with its version, build, size and an identifier. Write down the versions you still test on. A simple rule: **keep the newest runtime for each platform you build for**, plus your app's minimum supported version if you test on it.
+
+## Step 2: Delete old runtimes
+
+**In Xcode:** open **Xcode ▸ Settings ▸ Components** (called **Platforms** in older Xcode), select a runtime you don't need and click the **–** button.
+
+**In Terminal:** use the identifier from the list:
+
+```bash
+xcrun simctl runtime delete <identifier>
+```
+
+If a runtime reappears after a restart, delete it again with `simctl` and restart once more. You can always download it again from the same Components screen.
+
+<DownloadCTA />
+
+## Step 3: Remove broken and unused simulators
+
+Simulators whose runtime is gone can't boot anyway:
+
+```bash
+xcrun simctl delete unavailable
+```
+
+To remove a specific simulator, open **Window ▸ Devices and Simulators**, right-click it and choose **Delete**. To reset all simulators to a clean state (apps and data removed, devices kept), use `xcrun simctl erase all` with every simulator shut down.
+
+## Step 4: Clear simulator caches and old DeviceSupport
+
+These rebuild on their own:
+
+- **Simulator caches** in `~/Library/Developer/CoreSimulator/Caches` (dyld caches, regenerated on demand).
+- **iOS DeviceSupport** folders for iOS versions your test devices no longer run. Xcode copies the symbols again the next time that device connects.
+- **DerivedData**, see [how to clear Xcode cache](/blog/clear-xcode-cache).
+
+[MacDiskCleaner](/downloads) finds all of these in one scan. Open **Cleanup**: simulator caches, iOS DeviceSupport, DerivedData and the Xcode cache appear as developer cache you can move to the Trash, free within the 2 GB free cleanup allowance. The **Developer** tab lists each DeviceSupport version and each DerivedData project separately with its size and last use, and marks Xcode archives **Review first**, because you need archives of shipped builds to read crash reports. Removing items from Developer is part of [Pro](/pricing).
+
+MacDiskCleaner does not delete simulator runtimes themselves; Xcode manages those, so use Steps 1 and 2 for them.
+
+## How much you can expect to free
+
+| Situation | Typical space freed |
+|---|---|
+| One old iOS runtime removed | Several GB |
+| Old watchOS / tvOS / visionOS runtimes you never use | Several GB each |
+| Unavailable simulators deleted | 1 – 5 GB |
+| Simulator caches + old DeviceSupport | 5 – 15 GB |
+
+## Keep it under control
+
+- After each major Xcode update, check **Components** and remove the previous runtimes.
+- Don't install watchOS, tvOS or visionOS runtimes unless you build for them.
+- Run a scan monthly; see [Mac storage for developers](/blog/mac-storage-for-developers) for Docker, Homebrew and [node_modules](/blog/delete-node-modules-mac).
+
+<DownloadCTA />
+
+## Summary
+
+Simulator runtimes are often the largest single item in a developer's storage. List them with `simctl`, keep only the versions you test on, remove unavailable simulators, and let a cleaner handle the caches and DeviceSupport that build up around them. More on the [developer cleanup page](/developers).

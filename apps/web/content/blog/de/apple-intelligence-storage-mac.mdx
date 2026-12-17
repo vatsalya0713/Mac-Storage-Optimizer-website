@@ -1,0 +1,72 @@
+---
+title: "Wie viel Speicher braucht Apple Intelligence auf dem Mac? (2026)"
+description: "Apple Intelligence speichert seine KI-Modelle auf dem Mac. So viel Platz belegt es, so prüfst du es, ob du es löschen kannst und was du stattdessen leerst."
+date: "2026-12-17"
+keywords: ["apple intelligence speicher mac", "wie viel speicher braucht apple intelligence", "apple intelligence löschen mac", "apple intelligence belegt speicher", "apple intelligence ausschalten speicher", "apple intelligence gb mac", "macos ki modelle speicher"]
+tldr: "Apple Intelligence speichert seine Modelle direkt auf dem Mac. Apples Anforderung stieg von etwa 4 GB beim Start auf etwa 7 GB, und auf neueren macOS-Versionen sehen viele Nutzer 10–15 GB. Prüfe es unter Systemeinstellungen ▸ Allgemein ▸ Speicher ▸ macOS. Von Hand löschen kannst du die Dateien nicht (geschützte Systemdaten), aber wenn du Apple Intelligence ausschaltest, entfernt macOS den Großteil. Um sofort Platz zu schaffen, räume KI-Modelle anderer Anbieter, Caches und große Dateien auf."
+related: ["delete-lm-studio-hugging-face-models-mac", "how-to-clear-system-data-mac", "system-data-huge-after-macos-update"]
+faq:
+  - q: "Wie viele GB belegt Apple Intelligence auf dem Mac?"
+    a: "Beim Start verlangte Apple etwa 4 GB freien Speicher, später etwa 7 GB. Auf neueren macOS-Versionen mit mehr Funktionen und Sprachen berichten Nutzer häufig von 10 bis 15 GB."
+  - q: "Kann ich die Dateien von Apple Intelligence löschen?"
+    a: "Nicht von Hand. Die Modelle liegen in geschützten Systemordnern, die nur macOS ändern kann. Systemdateien per Terminal-Trick zu löschen kann Updates kaputt machen; lass es."
+  - q: "Gibt das Ausschalten von Apple Intelligence Speicher frei?"
+    a: "Meistens ja. Wenn du es unter Systemeinstellungen ▸ Apple Intelligence & Siri ausschaltest, kann macOS die geladenen Modelle entfernen. Es kann einen Neustart oder etwas Zeit dauern, bis der Platz als frei angezeigt wird."
+  - q: "Warum ist mein freier Speicher nach einem macOS-Update gesunken?"
+    a: "Updates können neue Apple-Intelligence-Modelle laden und temporäre Update-Dateien sowie Time-Machine-Snapshots behalten. Der temporäre Teil wird meist innerhalb weniger Tage von selbst frei."
+  - q: "Kann MacDiskCleaner Apple Intelligence entfernen?"
+    a: "Nein, und keine Drittanbieter-App sollte das. Der Tab KI-Daten zeigt Apples eigene Modelle als Kontext, sie sind aber nicht auswählbar. MacDiskCleaner schafft anderswo Platz: KI-Modelle anderer Anbieter, Caches, Protokolle, Duplikate und große Dateien."
+---
+
+Du hast macOS aktualisiert, **Speicher** geöffnet und gesehen, dass **macOS** oder **Systemdaten** um 10 GB oder mehr gewachsen sind. Auf Macs mit Apple Silicon ist ein großer Grund **Apple Intelligence**: Schreibwerkzeuge, Bilderzeugung, ein klügeres Siri und Mitteilungszusammenfassungen laufen direkt auf dem Gerät, also liegen die Modelle dafür auf deiner SSD. So viel Platz ist das, so prüfst du es und das kannst du tun.
+
+## Wie viel Speicher Apple Intelligence belegt
+
+| Zeitpunkt | Benötigter Speicher |
+|---|---|
+| Start (macOS Sequoia 15.1) | Etwa 4 GB frei |
+| Spätere macOS-15-Versionen | Etwa 7 GB |
+| Neuere macOS-Versionen (Nutzerberichte) | Oft 10–15 GB, je nach Funktionen und Sprachen |
+
+Die genaue Größe hängt von deinem Mac, deinen Sprachen und den aktiven Funktionen ab. Auf einem MacBook Air mit 256 GB sind 10–15 GB deutlich spürbar.
+
+## So prüfst du es auf deinem Mac
+
+1. Öffne **Systemeinstellungen ▸ Allgemein ▸ Speicher**.
+2. Warte, bis der Balken fertig berechnet ist.
+3. Klicke auf das **ⓘ** neben **macOS**. Neuere Versionen zeigen **Apple Intelligence** mit Größe an.
+
+Siehst du es nicht, werden die Modelle eventuell unter **Systemdaten** gezählt. Unter [Systemdaten löschen](/blog/how-to-clear-system-data-mac) erfährst du, was dort sonst noch liegt.
+
+## Kann man Apple Intelligence löschen?
+
+Nicht direkt. Die Modelle liegen in geschützten Systemordnern, die nur macOS ändern kann. Anleitungen, die sie per Terminal oder mit abgeschaltetem Systemschutz löschen, riskieren fehlschlagende Updates. Der unterstützte Weg:
+
+1. Öffne **Systemeinstellungen ▸ Apple Intelligence & Siri**.
+2. Schalte **Apple Intelligence** aus.
+3. Starte den Mac neu und prüfe den Speicher nach einer Weile erneut.
+
+macOS entfernt den Großteil der geladenen Modelle, sobald die Funktion aus ist. Schaltest du sie wieder ein, werden sie erneut geladen.
+
+<DownloadCTA />
+
+## Denselben Platz anderswo freigeben
+
+Wenn du Apple Intelligence behalten willst, gib 10–15 GB bei Dingen frei, die wirklich dir gehören:
+
+- **KI-Modelle anderer Anbieter:** Modelle von LM Studio, Ollama und Hugging Face belegen je 4–70 GB. Siehe [LM-Studio- und Hugging-Face-Modelle löschen](/blog/delete-lm-studio-hugging-face-models-mac).
+- **Caches und Protokolle:** Browser und Apps halten GB an Cache. Siehe [Cache auf dem Mac leeren](/blog/clear-cache-mac).
+- **Alte iPhone-Backups und Mail-Downloads:** oft 5–50 GB.
+- **Große Dateien und Duplikate:** alte Videos, Disk-Images und Installer in Downloads.
+
+## So hilft MacDiskCleaner
+
+[Lade MacDiskCleaner herunter](/downloads) und starte einen Scan. Der Tab **KI-Daten** zeigt zuerst **Apples eigene KI**, ihre Modelle als Kontext und mit dem Hinweis **Nur macOS entfernt sie**: Sie sind nicht auswählbar, also wird nie etwas Systemkritisches angefasst. Darunter siehst du jeden Modellordner anderer Anbieter, nach Größe sortiert, mit einem Hinweis, wie er zurückkommt.
+
+**Bereinigen** findet anschließend Caches, Protokolle, temporäre Dateien, Mail-Downloads und alte iPhone-Backups, und **Space Lens** zeigt, wohin der restliche Speicher gegangen ist. Alles landet zuerst im Papierkorb. Scannen ist unbegrenzt und kostenlos; die Bereinigung ist bis 2 GB kostenlos, [Pro](/pricing) (12,99 $ einmalig) hebt das Limit auf.
+
+## Fazit
+
+Apple Intelligence belegt auf aktuellen Macs grob 7–15 GB, lässt sich nicht von Hand löschen, und Ausschalten ist der einzige sichere Weg, diesen Platz zurückzuholen. Willst du es behalten, bringt das Aufräumen von KI-Modellen anderer Anbieter, Caches und alten Backups meist mehr, als Apple Intelligence belegt. Weitere Wege zu mehr Speicher auf der [Seite zum Mac Speicher-Cleaner](/mac-storage-cleaner).
+
+<DownloadCTA />

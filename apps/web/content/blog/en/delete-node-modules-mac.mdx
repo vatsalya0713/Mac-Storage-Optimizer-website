@@ -1,0 +1,99 @@
+---
+title: "How to Delete node_modules on Mac and Free Up GBs (Safely)"
+description: "Find every node_modules folder on your Mac, see which old projects waste the most space, and delete them safely, plus how to clear the npm, Yarn and pnpm caches."
+date: "2026-12-17"
+keywords: ["delete node_modules mac", "find all node_modules mac", "node_modules taking up space", "clear npm cache mac", "yarn cache clean mac", "pnpm store prune", "free up space developer mac"]
+tldr: "node_modules folders are safe to delete: `npm install` (or yarn / pnpm install) rebuilds them from package.json. List them first with `find ~/Projects -name node_modules -type d -prune -exec du -sh {} +`, delete the ones in projects you no longer work on, then clear the npm, Yarn and pnpm caches. MacDiskCleaner's Developer tab finds every node_modules next to a package.json, shows size and last use, and leaves projects used in the last 14 days unselected."
+related: ["mac-storage-for-developers", "clear-xcode-cache", "docker-disk-space-mac"]
+faq:
+  - q: "Is it safe to delete node_modules?"
+    a: "Yes. node_modules only holds downloaded packages. Running npm install, yarn or pnpm install in the project folder downloads them again from package.json and the lock file. Your own code is never inside node_modules."
+  - q: "How much space does node_modules use?"
+    a: "A typical project uses 200 MB to 1 GB. Developers with dozens of old projects often find 10 to 30 GB of node_modules across their Mac."
+  - q: "Does deleting node_modules break my project?"
+    a: "Only until you reinstall. Run npm install (or your package manager's install) before you start the project again and it works as before."
+  - q: "Is npm cache clean --force safe?"
+    a: "Yes. It empties npm's download cache in ~/.npm. The next install downloads packages from the registry again, so it is a little slower once."
+  - q: "Is the Developer tab in MacDiskCleaner free?"
+    a: "Scanning is free and shows every node_modules folder with its size. Removing items from the Developer tab is part of Pro ($12.99 once). The npm cache can be cleared free from Cleanup, within the 2 GB free allowance."
+---
+
+Every JavaScript project you ever cloned has its own **node_modules** folder, and they never go away on their own. One project is a few hundred MB; fifty old projects can quietly take 20 GB of your Mac. The good news: node_modules is the safest big folder a developer can delete.
+
+## Why node_modules is safe to delete
+
+node_modules only contains packages downloaded from the npm registry. Everything needed to rebuild it is in two files that stay in your project:
+
+- **package.json** lists the packages.
+- **package-lock.json**, **yarn.lock** or **pnpm-lock.yaml** pins the exact versions.
+
+Delete node_modules, run `npm install` (or `yarn`, `pnpm install`), and you get the same folder back. Your source code, `.git` folder and `.env` files are never inside node_modules.
+
+## Step 1: Find every node_modules folder
+
+Open Terminal and list them with their sizes (change `~/Projects` to the folder where you keep code):
+
+```bash
+find ~/Projects -name node_modules -type d -prune -exec du -sh {} +
+```
+
+`-prune` stops `find` from looking inside each node_modules, so you only see the top-level folders. Sort them by size to see the worst offenders:
+
+```bash
+find ~/Projects -name node_modules -type d -prune -exec du -sh {} + | sort -hr | head -20
+```
+
+## Step 2: Delete the ones you don't need
+
+To delete node_modules in projects untouched for 30 days or more:
+
+```bash
+find ~/Projects -name node_modules -type d -prune -mtime +30 -exec rm -rf {} +
+```
+
+`rm -rf` skips the Trash, so run the list command first and check the paths. Never run it on your home folder as a whole.
+
+| Folder | Safe to delete? | How it comes back |
+|---|---|---|
+| node_modules | Yes | `npm install` / `yarn` / `pnpm install` |
+| .next (Next.js build) | Yes | `next dev` or `next build` |
+| dist / build output | Usually | Your build command |
+| package.json, lock file | **No** | Needed to reinstall |
+| src, .git, .env | **No** | Your work |
+
+<DownloadCTA />
+
+## Step 3: Clear the npm, Yarn and pnpm caches
+
+Package managers also keep a copy of every package they ever downloaded:
+
+- **npm:** `npm cache clean --force` (cache in `~/.npm/_cacache`)
+- **Yarn:** `yarn cache clean` (cache in `~/Library/Caches/Yarn`)
+- **pnpm:** `pnpm store prune` removes packages no project uses any more
+
+These caches only make the next install faster. Clearing them is safe; the next install just downloads again.
+
+## The easier way: MacDiskCleaner's Developer tab
+
+If you'd rather see everything in one list, [download MacDiskCleaner](/downloads) and open **Developer**. It finds:
+
+- every **node_modules** and **.next** folder that sits next to a **package.json** (folders without one are ignored),
+- the **npm cache**, **Yarn cache** and **pnpm store**,
+- plus Xcode, CocoaPods, Swift, Cargo, Gradle, pip, Go and Docker data.
+
+Each row shows the project name, size and when the project was last used. Projects you touched in the last **14 days** are marked **Review first** and left unselected, so you don't wipe the dependencies of the app you're working on today. Everything you remove goes to the Trash and can be put back from **Recently Deleted**.
+
+Scanning is free. Removing items from Developer is part of [Pro](/pricing) ($12.99 once, no subscription). The npm cache also appears in **Cleanup**, where free users can clear it within the 2 GB free allowance.
+
+## Keep node_modules from coming back
+
+- Delete node_modules when you archive a project, not months later.
+- Use **pnpm**: it stores each package version once and links it into projects.
+- Keep code in one folder (like `~/Projects`) so a single scan finds everything.
+- Check the [developer storage guide](/blog/mac-storage-for-developers) for Xcode, Docker and Homebrew too.
+
+<DownloadCTA />
+
+## Summary
+
+node_modules is pure download cache with a project-shaped name. List it, delete it in old projects, clear the package-manager caches, and reinstall only when you open a project again. For a visual list with sizes and safe defaults, see the [Mac developer cleanup page](/developers).

@@ -1,0 +1,83 @@
+---
+title: "¿Cada cuánto limpiar el Mac? Un plan de mantenimiento sencillo"
+description: "Un plan realista de mantenimiento del Mac: qué revisar cada semana, cada mes y cada año, qué no hace falta hacer nunca y cómo automatizar la limpieza sin riesgos."
+date: "2026-12-17"
+keywords: ["cada cuánto limpiar el mac", "mantenimiento mac", "lista mantenimiento mac", "cada cuánto borrar caché mac", "rutina limpieza mac", "análisis programado mac"]
+tldr: "La mayoría de los Mac necesitan una revisión rápida al mes, no una limpieza diaria. Cada semana: reinicia y actualiza apps. Cada mes: vacía Descargas y Papelera, borra cachés y revisa el almacenamiento. Cada 3–6 meses: quita apps antiguas, duplicados, archivos grandes y datos de desarrollo. Cada año: revisa ítems de inicio, copias de seguridad y copias del iPhone. Olvídate de purgar RAM, desfragmentar y borrar cachés una y otra vez. MacDiskCleaner lo automatiza: la Limpieza automática borra cachés cada 7 días o cada mes, y los Análisis programados (Pro) revisan el Mac a diario o cada semana y te avisan."
+related: ["auto-clean-mac-automatically", "mac-storage-keeps-filling-up", "speed-up-mac"]
+faq:
+  - q: "¿Cada cuánto debo limpiar mi Mac?"
+    a: "Para la mayoría basta con una revisión ligera al mes. Quien trabaja con mucho contenido multimedia, desarrollo o proyectos de IA se beneficia de mirar el almacenamiento cada semana."
+  - q: "¿Es malo borrar la caché demasiado a menudo?"
+    a: "No daña nada, pero apps y navegadores reconstruyen la caché enseguida, así que borrarla a diario pierde tiempo y hace que las primeras cargas sean más lentas."
+  - q: "¿El Mac necesita desfragmentarse?"
+    a: "No. Los Mac con SSD y sistema de archivos APFS nunca necesitan desfragmentación, y puede desgastar el SSD. Consulta nuestra guía sobre desfragmentar el Mac."
+  - q: "¿Qué diferencia hay entre Limpieza automática y Análisis programados?"
+    a: "La Limpieza automática borra cachés, registros y archivos temporales antiguos por sí sola cada 7 días o cada mes (gratis dentro de los 2 GB). Los Análisis programados hacen un análisis completo a diario o cada semana y te avisan de lo que puedes recuperar, sin borrar nada; forman parte de Pro."
+  - q: "¿Cuándo debo limpiar el Mac de inmediato?"
+    a: "Cuando macOS avisa de que el disco de arranque está casi lleno, cuando una actualización dice que no hay espacio suficiente o cuando la presión de memoria sigue en rojo. Eso requiere actuar ya, no esperar al plan."
+---
+
+Hay dos malas formas de cuidar un Mac: no limpiarlo nunca hasta que el disco se llena, y «limpiarlo» a diario con herramientas que purgan la RAM y borran cachés. La primera provoca actualizaciones fallidas y lentitud; la segunda pierde tiempo y no cambia nada. Aquí tienes un plan realista que mantiene el Mac rápido con 10–15 minutos al mes.
+
+## El plan de un vistazo
+
+| Cada cuánto | Qué hacer | Tiempo |
+|---|---|---|
+| Cada semana | Reiniciar, instalar actualizaciones de apps y macOS | 2 min |
+| Cada mes | Revisar almacenamiento, vaciar Descargas y Papelera, borrar cachés | 10 min |
+| Cada 3–6 meses | Quitar apps antiguas, duplicados, archivos grandes, datos de desarrollo | 20–30 min |
+| Cada año | Revisar ítems de inicio, copias de seguridad, copias del iPhone, batería | 30 min |
+| Nunca | Purgar RAM, desfragmentar, borrar cachés a diario | 0 min |
+
+## Cada semana: reinicia y actualiza
+
+- **Reinicia** una vez por semana. Cierra apps que van usando cada vez más memoria y borra archivos temporales.
+- **Actualiza apps y macOS** en **Ajustes del Sistema ▸ General ▸ Actualización de software** y en el App Store.
+- Echa un vistazo a la **presión de memoria**: en verde todo va bien. Consulta [presión de memoria explicada](/blog/mac-memory-pressure-explained).
+
+## Cada mes: revisión del almacenamiento en 10 minutos
+
+1. Abre **Ajustes del Sistema ▸ General ▸ Almacenamiento** y anota el espacio libre. Intenta mantener libre un **15–20 %**.
+2. Ordena **Descargas** por tamaño y borra instaladores, ZIP y DMG que ya no necesitas.
+3. Vacía la **Papelera**.
+4. Borra las **cachés** de apps y navegadores si son grandes. Consulta [borrar la caché en el Mac](/blog/clear-cache-mac).
+
+<DownloadCTA />
+
+## Cada 3–6 meses: la limpieza a fondo
+
+- **Desinstala apps** que no abres desde hace meses, con sus restos. Consulta [desinstalar apps por completo](/blog/uninstall-apps-completely-mac).
+- **Busca duplicados** en Descargas, Documentos y Escritorio.
+- **Busca archivos grandes**: vídeos antiguos, imágenes de disco, proyectos exportados.
+- **Programadores:** quita [node_modules](/blog/delete-node-modules-mac), DerivedData y [runtimes del simulador](/blog/delete-ios-simulator-runtimes-mac) antiguos.
+- **Usuarios de IA:** borra los modelos locales que ya no usas. Consulta [borrar modelos de LM Studio y Hugging Face](/blog/delete-lm-studio-hugging-face-models-mac).
+
+## Cada año: revisa la configuración
+
+- **Ítems de inicio** en **Ajustes del Sistema ▸ General ▸ Ítems de inicio y extensiones**: quita apps que no necesitan arrancar con el Mac.
+- **Copias del iPhone** guardadas en el Mac: conserva la última de cada dispositivo. Consulta [dónde están las copias del iPhone](/blog/iphone-backups-location-mac).
+- **Time Machine**: comprueba que las copias siguen funcionando.
+- **Salud de la batería** en los MacBook. Consulta [comprobar la batería](/blog/check-battery-health-mac).
+
+## Lo que no hace falta hacer nunca
+
+- **Purgar la RAM:** macOS gestiona la memoria solo; «liberarla» únicamente tira caché útil.
+- **Desfragmentar:** los SSD con APFS no lo necesitan. Consulta [desfragmentar el Mac](/blog/defragment-mac).
+- **Borrar cachés cada día:** vuelven enseguida.
+- **Borrar archivos del sistema** que no reconoces.
+
+## Ponlo en piloto automático con MacDiskCleaner
+
+[Descarga MacDiskCleaner](/downloads) y abre **Ajustes ▸ Limpieza**:
+
+- La **Limpieza automática** borra cachés de apps y navegadores, registros y archivos temporales antiguos de tu carpeta de inicio **cada 7 días** o **cada mes**. Nunca toca tus documentos, descargas ni datos de desarrollo, y todo va a la Papelera. Gratis dentro de los 2 GB gratuitos; ilimitada con Pro.
+- Los **Análisis programados** hacen un análisis **diario** o **semanal** en segundo plano y envían un aviso con el espacio que puedes recuperar. No se borra nada hasta que lo revisas. Los Análisis programados forman parte de [Pro](/pricing) (12,99 $ en un solo pago).
+
+Añade el **monitor de la barra de menús** gratuito y los avisos de poco disco y poca memoria en **Ajustes ▸ Alertas y barra de menús**, y sabrás antes de quedarte sin espacio.
+
+<DownloadCTA />
+
+## Resumen
+
+Reinicia cada semana, revisa el almacenamiento cada mes, haz una limpieza a fondo dos veces al año y repasa la configuración una vez al año. Olvida los mitos. Si prefieres no acordarte de nada, deja que la Limpieza automática se ocupe de las cachés y que los Análisis programados te avisen cuando haya espacio que recuperar. Mira todo lo que hace la app en la [página del limpiador para Mac](/mac-cleaner).

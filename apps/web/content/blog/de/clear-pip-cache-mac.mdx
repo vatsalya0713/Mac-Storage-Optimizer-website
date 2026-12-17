@@ -1,0 +1,97 @@
+---
+title: "pip-, conda- und Python-Caches auf dem Mac leeren"
+description: "Python-Caches und alte virtuelle Umgebungen füllen den Mac. Leere den pip-Cache, räume conda auf, entferne alte venvs und finde PyTorch- und Hugging-Face-Downloads."
+date: "2026-12-17"
+keywords: ["pip cache leeren mac", "pip cache purge", "conda clean mac", "virtualenv löschen mac", "python belegt speicher mac", "alte venv entfernen", "pip cache speicherort mac"]
+tldr: "Auf dem Mac speichert pip Downloads in ~/Library/Caches/pip; pip cache purge leert ihn gefahrlos. conda clean --all entfernt alte Paket-Tarballs und ungenutzte Pakete (vorher --dry-run testen). Alte virtuelle Umgebungen (.venv, venv) lassen sich löschen und aus requirements.txt oder pyproject.toml neu erstellen. Modell-Downloads von PyTorch und Hugging Face liegen in ~/.cache. MacDiskCleaner findet den pip-Cache und jede venv im Tab Entwickler und KI-Modelle unter KI-Daten."
+related: ["mac-storage-for-developers", "delete-node-modules-mac", "homebrew-cache-cleanup"]
+faq:
+  - q: "Wo liegt der pip-Cache auf dem Mac?"
+    a: "In ~/Library/Caches/pip. Mit pip cache dir prüfst du den Pfad, mit pip cache info die Größe."
+  - q: "Ist es sicher, den pip-Cache zu leeren?"
+    a: "Ja. Er enthält nur heruntergeladene Wheels und Quelldateien. Installierte Pakete bleiben unberührt; pip lädt neu, wenn es ein Paket braucht."
+  - q: "Was entfernt conda clean --all?"
+    a: "Heruntergeladene Paket-Tarballs, Pakete, die keine Umgebung mehr nutzt, und den Index-Cache. Deine Umgebungen funktionieren weiter. Führe vorher conda clean --all --dry-run aus, um zu sehen, was gelöscht würde."
+  - q: "Kann ich eine virtuelle Python-Umgebung löschen?"
+    a: "Ja, wenn du sie neu erstellen kannst. Lösche den .venv-Ordner und führe python3 -m venv .venv und pip install -r requirements.txt (oder den Befehl deines Tools) aus. Lösche keine Umgebung, wenn sie die einzige Aufzeichnung der Pakete eines Projekts ist."
+  - q: "Räumt MacDiskCleaner conda auf?"
+    a: "Nicht direkt; nutze dafür conda clean. MacDiskCleaner findet im Tab Entwickler den pip-Cache und jede venv mit einer pyvenv.cfg-Datei und unter KI-Daten Downloads von PyTorch und Hugging Face."
+---
+
+Python ist leicht installiert und schwer sauber zu halten. Jedes `pip install` hinterlässt eine Kopie im Cache, jedes Projekt bekommt eine eigene virtuelle Umgebung, conda behält alte Paketversionen, und Machine-Learning-Bibliotheken laden Modelle in versteckte Ordner. Nach ein paar Jahren sind das auf vielen Macs 10–30 GB. Hier erfährst du, wo alles liegt und wie du es sicher leerst.
+
+## Wo Python Daten auf dem Mac speichert
+
+| Was | Wo | Leeren? |
+|---|---|---|
+| pip-Download-Cache | `~/Library/Caches/pip` | Ja, `pip cache purge` |
+| Virtuelle Umgebungen | `.venv`, `venv` oder `env` in jedem Projekt | Ja, wenn neu erstellbar |
+| conda-Pakete | Ordner `pkgs` deiner conda-Installation | Ungenutzte, `conda clean --all` |
+| PyTorch-Modell-Cache | `~/.cache/torch` | Ja, wird neu geladen |
+| Hugging-Face-Modelle und -Datasets | `~/.cache/huggingface` | Ja, wird neu geladen |
+
+## pip-Cache leeren
+
+```bash
+pip cache info
+pip cache purge
+```
+
+`pip cache info` zeigt zuerst die Größe. `purge` entfernt alle zwischengespeicherten Wheels; installierte Pakete bleiben. Nutzt du mehrere Python-Versionen, führe es mit jedem `pip` aus (etwa `python3.12 -m pip cache purge`).
+
+## conda sicher aufräumen
+
+Erst Vorschau, dann aufräumen:
+
+```bash
+conda clean --all --dry-run
+conda clean --all
+```
+
+Das entfernt alte Tarballs, ungenutzte Pakete und Caches. Eine ganze Umgebung, die du nicht mehr brauchst, entfernst du so:
+
+```bash
+conda env list
+conda env remove -n alte-umgebung
+```
+
+Exportiere sie vorher mit `conda env export -n alte-umgebung > alte-umgebung.yml`, falls du sie wieder brauchen könntest.
+
+<DownloadCTA />
+
+## Alte virtuelle Umgebungen löschen
+
+Eine venv ist eine Kopie von Python plus Paketen, bei Data-Science-Projekten oft 200 MB bis 2 GB. Hat das Projekt eine **requirements.txt** oder **pyproject.toml**, ist die venv entbehrlich:
+
+```bash
+rm -rf .venv
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Vergessene venvs findest du so (ersetze `~/Projects` durch deinen Code-Ordner):
+
+```bash
+find ~/Projects -name pyvenv.cfg -maxdepth 4 -exec dirname {} \;
+```
+
+## Alles auf einmal mit MacDiskCleaner finden
+
+[Lade MacDiskCleaner herunter](/downloads) und öffne **Entwickler**. Unter **Python** siehst du den **pip-Cache** und jede virtuelle Umgebung (ein `.venv`-, `venv`- oder `env`-Ordner mit `pyvenv.cfg`) mit Projektname, Größe und letzter Nutzung. Projekte der letzten 14 Tage sind mit **Erst prüfen** markiert und abgewählt. Derselbe Scan findet Cargo-Registry, Go-Build-Cache, Gradle-Cache, [node_modules](/blog/delete-node-modules-mac) und Xcode-Daten.
+
+Modell-Downloads von **PyTorch** und **Hugging Face** erscheinen unter **KI-Daten**, nach Größe sortiert, mit einem Hinweis, wie sie zurückkommen. Siehe [Hugging-Face- und LM-Studio-Modelle löschen](/blog/delete-lm-studio-hugging-face-models-mac).
+
+Das Scannen ist kostenlos. Das Entfernen im Tab Entwickler gehört zu [Pro](/pricing) (12,99 $ einmalig); KI-Daten zu bereinigen ist innerhalb der 2 GB Gratis-Bereinigung kostenlos. Alles landet zuerst im Papierkorb.
+
+## Weitere Sprach-Caches, die sich lohnen
+
+- **Rust:** `~/.cargo/registry` und der `target`-Ordner jedes Projekts (`cargo clean`).
+- **Go:** `go clean -cache` für den Build-Cache, `go clean -modcache` für heruntergeladene Module.
+- **Homebrew:** `brew cleanup`, siehe [Homebrew-Cache leeren](/blog/homebrew-cache-cleanup).
+
+<DownloadCTA />
+
+## Fazit
+
+Leere den pip-Cache, führe `conda clean --all` aus, lösche venvs, die du neu erstellen kannst, und prüfe `~/.cache` auf Modell-Downloads. Mach das alle paar Monate oder lass dir per Scan zuerst die größten Posten zeigen. Mehr Werkzeuge für Entwickler auf der [Seite für Entwickler-Bereinigung](/developers).

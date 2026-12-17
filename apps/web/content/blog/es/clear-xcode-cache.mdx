@@ -4,7 +4,7 @@ description: "Xcode puede ocupar 50 GB o más. Qué carpetas de Xcode se pueden 
 date: "2026-12-13"
 keywords: ["borrar caché xcode", "borrar deriveddata", "xcode ocupa mucho espacio", "borrar simuladores xcode", "ios devicesupport borrar", "clear xcode cache"]
 tldr: "Las carpetas de Xcode que se pueden limpiar son DerivedData (~/Library/Developer/Xcode/DerivedData), los simuladores sin usar (xcrun simctl delete unavailable), las carpetas antiguas de iOS DeviceSupport y los archivos (Archives) que ya no necesites. DerivedData se regenera en la siguiente compilación. No borres archivos que puedas necesitar para leer informes de fallos de apps publicadas."
-related: ["how-to-clear-system-data-mac", "docker-disk-space-mac", "homebrew-cache-cleanup"]
+related: ["delete-ios-simulator-runtimes-mac", "how-to-clear-system-data-mac", "docker-disk-space-mac"]
 faq:
   - q: "¿Es seguro borrar DerivedData?"
     a: "Sí. Contiene productos de compilación e índices. Xcode lo regenera en la siguiente compilación, que tardará más la primera vez."
@@ -44,7 +44,7 @@ O en Xcode: **Ajustes → Locations**, haz clic en la flecha junto a DerivedData
 xcrun simctl delete unavailable
 ```
 
-Elimina simuladores de entornos que ya no están instalados. Quita entornos completos que no uses en **Xcode → Ajustes → Platforms**.
+Elimina simuladores de entornos que ya no están instalados. Quita entornos completos que no uses en **Xcode → Ajustes → Components** (**Platforms** en versiones anteriores). Paso a paso: [borrar runtimes antiguos del simulador de iOS](/blog/delete-ios-simulator-runtimes-mac).
 
 <DownloadCTA />
 
@@ -54,4 +54,4 @@ Abre `~/Library/Developer/Xcode/iOS DeviceSupport` y borra las carpetas de versi
 
 ## Hazlo con etiquetas
 
-La [pestaña Desarrollo de MacDiskCleaner](/developers) encuentra DerivedData, simuladores, node_modules, cachés de paquetes y más, marca cada elemento como **Se puede regenerar** o **Revisar primero** y lo envía todo a la Papelera. Mira también [espacio de Docker](/blog/docker-disk-space-mac) y [limpiar la caché de Homebrew](/blog/homebrew-cache-cleanup).
+La [pestaña Desarrollo de MacDiskCleaner](/developers) encuentra DerivedData, cachés del simulador, iOS DeviceSupport, node_modules, cachés de paquetes y más, marca cada elemento como **Seguro de recrear** o **Revisar antes** y lo envía todo a la Papelera. Mira también [espacio de Docker](/blog/docker-disk-space-mac) y [limpiar la caché de Homebrew](/blog/homebrew-cache-cleanup).

@@ -1,0 +1,97 @@
+---
+title: "Supprimer les anciens runtimes du simulateur iOS sur Mac"
+description: "Les runtimes du simulateur iOS peuvent occuper 20 à 60 Go. Voyez lesquels vous avez, supprimez les anciens et les simulateurs inutiles, puis videz leurs caches."
+date: "2026-12-17"
+keywords: ["supprimer runtimes simulateur ios", "simulateur xcode prend de la place", "coresimulator prend de la place mac", "xcrun simctl runtime delete", "supprimer anciens simulateurs xcode", "stockage simulateur mac", "supprimer simulateurs indisponibles"]
+tldr: "Chaque runtime du simulateur iOS, watchOS, tvOS ou visionOS pèse plusieurs Go, et Xcode garde les anciens après les mises à jour. Listez-les avec xcrun simctl runtime list, supprimez ceux que vous ne testez plus dans Xcode ▸ Réglages ▸ Components (ou avec xcrun simctl runtime delete), retirez les simulateurs cassés avec xcrun simctl delete unavailable, puis videz les caches du simulateur et l’ancien iOS DeviceSupport. Gardez le runtime le plus récent de chaque plateforme que vous ciblez."
+related: ["clear-xcode-cache", "mac-storage-for-developers", "delete-node-modules-mac"]
+faq:
+  - q: "Où sont stockés les runtimes du simulateur iOS sur Mac ?"
+    a: "Depuis Xcode 15, les runtimes sont des images disque gérées par macOS et montées sous /Library/Developer/CoreSimulator/Volumes. Les simulateurs que vous créez, avec leurs apps et données, sont dans ~/Library/Developer/CoreSimulator/Devices."
+  - q: "Est-il sûr de supprimer d’anciens runtimes du simulateur ?"
+    a: "Oui, pour les versions que vous ne testez plus. Vous pouvez retélécharger n’importe quel runtime depuis Xcode ▸ Réglages ▸ Components. Gardez le runtime le plus récent de chaque plateforme que vous ciblez."
+  - q: "Pourquoi les runtimes supprimés reviennent-ils ?"
+    a: "Certaines versions de Xcode remontent un runtime après un redémarrage s’il a seulement été retiré depuis la fenêtre des réglages. Le supprimer avec xcrun simctl runtime delete puis redémarrer règle généralement le problème."
+  - q: "Que fait xcrun simctl delete unavailable ?"
+    a: "Il supprime les simulateurs dont le runtime n’est plus installé. Ils ne peuvent de toute façon pas démarrer, vous ne perdez donc rien d’utile."
+  - q: "MacDiskCleaner peut-il supprimer les runtimes du simulateur ?"
+    a: "Non. Les runtimes sont gérés par Xcode et macOS, utilisez donc Xcode ou simctl. MacDiskCleaner nettoie ce qui se reconstruit autour : caches du simulateur, ancien iOS DeviceSupport, DerivedData et cache Xcode."
+---
+
+Vous ouvrez **Réglages Système ▸ Général ▸ Stockage**, cliquez sur **Développeur** et voyez 40 Go. Une grande partie n’est ni votre code ni même DerivedData, mais les **runtimes du simulateur** : une copie complète d’iOS (ou watchOS, tvOS, visionOS) pour chaque version que Xcode a téléchargée. Voici comment les voir et retirer ceux dont vous n’avez pas besoin.
+
+## Ce qui prend la place
+
+| Élément | Où | Taille typique |
+|---|---|---|
+| Runtimes du simulateur | Gérés par Xcode, montés sous `/Library/Developer/CoreSimulator/Volumes` | Plusieurs Go chacun |
+| Simulateurs et leurs données | `~/Library/Developer/CoreSimulator/Devices` | 100 Mo – plusieurs Go |
+| Caches du simulateur | `~/Library/Developer/CoreSimulator/Caches` | 1 – 10 Go |
+| iOS DeviceSupport | `~/Library/Developer/Xcode/iOS DeviceSupport` | 2 – 5 Go par version d’iOS |
+
+Après quelques mises à jour de Xcode, il est courant d’avoir trois ou quatre runtimes iOS, un runtime watchOS jamais ouvert et des dizaines de simulateurs d’appareils que vous ne testez pas.
+
+## Étape 1 : voir les runtimes installés
+
+```bash
+xcrun simctl runtime list
+```
+
+Vous obtenez chaque runtime avec sa version, son build, sa taille et un identifiant. Notez les versions que vous testez encore. Règle simple : **gardez le runtime le plus récent de chaque plateforme que vous ciblez**, plus la version minimale de votre app si vous la testez.
+
+## Étape 2 : supprimer les anciens runtimes
+
+**Dans Xcode :** ouvrez **Xcode ▸ Réglages ▸ Components** (**Platforms** dans les anciennes versions), sélectionnez un runtime inutile et cliquez sur **–**.
+
+**Dans le Terminal :** utilisez l’identifiant de la liste :
+
+```bash
+xcrun simctl runtime delete <identifiant>
+```
+
+Si un runtime réapparaît après un redémarrage, supprimez-le de nouveau avec `simctl` et redémarrez une fois de plus. Vous pouvez toujours le retélécharger depuis le même écran Components.
+
+<DownloadCTA />
+
+## Étape 3 : retirer les simulateurs cassés et inutilisés
+
+Les simulateurs dont le runtime a disparu ne peuvent pas démarrer :
+
+```bash
+xcrun simctl delete unavailable
+```
+
+Pour retirer un simulateur précis, ouvrez **Window ▸ Devices and Simulators**, faites un clic droit dessus et choisissez **Delete**. Pour remettre tous les simulateurs à zéro (apps et données effacées, appareils conservés), utilisez `xcrun simctl erase all` avec tous les simulateurs éteints.
+
+## Étape 4 : vider les caches du simulateur et l’ancien DeviceSupport
+
+Ils se reconstruisent tout seuls :
+
+- **Caches du simulateur** dans `~/Library/Developer/CoreSimulator/Caches` (caches dyld, recréés à la demande).
+- Dossiers **iOS DeviceSupport** des versions d’iOS que vos appareils de test n’utilisent plus. Xcode recopie les symboles à la prochaine connexion de l’appareil.
+- **DerivedData** : voir [vider le cache de Xcode](/blog/clear-xcode-cache).
+
+[MacDiskCleaner](/downloads) les trouve tous en une analyse. Ouvrez **Nettoyage** : caches du simulateur, iOS DeviceSupport, DerivedData et cache Xcode apparaissent comme cache de développement à placer dans la Corbeille, gratuitement dans la limite des 2 Go gratuits. L’onglet **Développeur** liste chaque version de DeviceSupport et chaque projet DerivedData séparément, avec taille et dernière utilisation, et marque les archives Xcode **À vérifier**, car il vous faut les archives des versions publiées pour lire les rapports de plantage. La suppression depuis Développeur fait partie de [Pro](/pricing).
+
+MacDiskCleaner ne supprime pas les runtimes eux-mêmes ; Xcode les gère, utilisez donc les étapes 1 et 2.
+
+## Combien vous pouvez libérer
+
+| Situation | Espace libéré typique |
+|---|---|
+| Un ancien runtime iOS supprimé | Plusieurs Go |
+| Runtimes watchOS / tvOS / visionOS jamais utilisés | Plusieurs Go chacun |
+| Simulateurs indisponibles supprimés | 1 – 5 Go |
+| Caches du simulateur + ancien DeviceSupport | 5 – 15 Go |
+
+## Garder le contrôle
+
+- Après chaque grosse mise à jour de Xcode, vérifiez **Components** et retirez les runtimes précédents.
+- N’installez pas de runtimes watchOS, tvOS ou visionOS si vous ne développez pas pour eux.
+- Analysez une fois par mois ; voyez le [stockage Mac pour développeurs](/blog/mac-storage-for-developers) pour Docker, Homebrew et [node_modules](/blog/delete-node-modules-mac).
+
+<DownloadCTA />
+
+## En résumé
+
+Les runtimes du simulateur sont souvent le plus gros élément du stockage d’un développeur. Listez-les avec `simctl`, ne gardez que les versions testées, retirez les simulateurs indisponibles et laissez un nettoyeur gérer les caches et le DeviceSupport qui s’accumulent autour. Plus d’infos sur la [page de nettoyage pour développeurs](/developers).

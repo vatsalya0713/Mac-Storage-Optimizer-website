@@ -1,0 +1,93 @@
+---
+title: "¿Android Studio ocupa mucho en el Mac? Limpia Gradle, AVD y SDK"
+description: "Android Studio, Gradle y los emuladores pueden ocupar 30–80 GB en el Mac. Vacía la caché de Gradle, borra emuladores y paquetes del SDK antiguos y carpetas build."
+date: "2026-12-17"
+keywords: ["android studio ocupa espacio mac", "borrar caché gradle mac", "borrar emulador android mac", "tamaño sdk android mac", "carpeta gradle caches", "eliminar avd antiguo mac", "liberar espacio programador android mac"]
+tldr: "En el Mac, los datos de Android están en ~/.gradle/caches (descargas y caché de compilación de Gradle), ~/.android/avd (emuladores), ~/Library/Android/sdk (plataformas e imágenes del sistema) y las carpetas build de cada proyecto. Detén Gradle con ./gradlew --stop, borra ~/.gradle/caches, quita los emuladores que no usas en Device Manager y las imágenes antiguas en SDK Manager. MacDiskCleaner encuentra la caché de Gradle y las carpetas build de Gradle en Desarrollo."
+related: ["mac-storage-for-developers", "delete-ios-simulator-runtimes-mac", "delete-node-modules-mac"]
+faq:
+  - q: "¿Es seguro borrar la carpeta .gradle/caches?"
+    a: "Sí. Contiene dependencias descargadas y caché de compilación. Detén antes los daemons de Gradle con ./gradlew --stop; la siguiente compilación descarga lo que necesita, así que tardará más una vez."
+  - q: "¿Dónde se guardan los emuladores de Android en el Mac?"
+    a: "En ~/.android/avd. Cada emulador tiene una carpeta .avd que puede ocupar varios GB porque contiene el disco y las instantáneas del emulador."
+  - q: "¿Cuánto ocupa el SDK de Android en el Mac?"
+    a: "Depende de cuántas plataformas e imágenes del sistema hayas instalado. Con unas cuantas imágenes del sistema es habitual superar los 20 GB en ~/Library/Android/sdk."
+  - q: "¿Borrar la carpeta build de un proyecto lo rompe?"
+    a: "No. Gradle recrea las carpetas build en la siguiente compilación. Tu código está en src y nunca dentro de build."
+  - q: "¿MacDiskCleaner borra emuladores de Android?"
+    a: "No. Quita los emuladores desde el Device Manager de Android Studio para que su configuración siga coherente. MacDiskCleaner encuentra la caché de Gradle y cada carpeta build de Gradle junto a un archivo build.gradle o settings.gradle."
+---
+
+Android Studio es generoso con el disco. Cada sincronización de Gradle descarga dependencias, cada emulador tiene su propio disco virtual y el SDK conserva cada versión de Android e imagen del sistema que hayas instalado. En un MacBook de 256 o 512 GB eso se nota pronto. Esto es lo que contiene cada carpeta y cómo reducirla.
+
+## Dónde están los datos de desarrollo Android en el Mac
+
+| Carpeta | Qué contiene | ¿Se puede vaciar? |
+|---|---|---|
+| `~/.gradle/caches` | Librerías descargadas, caché de compilación | Sí, se descarga de nuevo |
+| `~/.gradle/wrapper/dists` | Versiones de Gradle usadas por proyectos | Las antiguas |
+| `~/.android/avd` | Emuladores (disco + instantáneas) | Los que no usas |
+| `~/Library/Android/sdk` | Plataformas, build tools, imágenes del sistema | Versiones antiguas |
+| Carpetas `build` de cada proyecto | Resultado compilado | Sí, se recompila |
+| `~/Library/Caches` (Android Studio) | Cachés e índices del IDE | Sí, se regeneran |
+
+## Paso 1: vacía la caché de Gradle
+
+Detén Gradle primero para que nada escriba en la caché:
+
+```bash
+./gradlew --stop
+du -sh ~/.gradle/caches
+rm -rf ~/.gradle/caches
+```
+
+La siguiente compilación vuelve a descargar las dependencias. En `~/.gradle/wrapper/dists` también puedes borrar versiones de Gradle que ya no usa ninguno de tus proyectos.
+
+## Paso 2: borra los emuladores que no usas
+
+En Android Studio abre **Device Manager**, pulsa el menú junto a un emulador y elige **Delete**. En los que conservas, **Wipe Data** borra las apps y datos de dentro y reduce el disco. Las instantáneas también ocupan; desactiva el guardado **Quick Boot** en emuladores que casi no arrancas.
+
+<DownloadCTA />
+
+## Paso 3: quita paquetes antiguos del SDK
+
+Abre **Settings ▸ Languages & Frameworks ▸ Android SDK** (SDK Manager):
+
+- En **SDK Platforms**, activa **Show Package Details** y desmarca las imágenes del sistema de versiones de Android que ya no pruebas.
+- En **SDK Tools**, quita versiones antiguas de build tools que tus proyectos no usan.
+
+Las imágenes del sistema son lo más grande aquí, a menudo más de 1 GB cada una.
+
+## Paso 4: limpia las carpetas build de los proyectos
+
+Cada módulo tiene una carpeta `build`. Ejecuta `./gradlew clean` en un proyecto o borra las carpetas de los proyectos en los que no trabajas. Vuelven con la siguiente compilación.
+
+## Encuéntralo todo con MacDiskCleaner
+
+[Descarga MacDiskCleaner](/downloads) y abre **Desarrollo**. En **Java / Gradle / Android** ves la **caché de Gradle** y cada carpeta **build** de Gradle que está junto a un archivo `build.gradle`, `build.gradle.kts`, `settings.gradle` o `settings.gradle.kts`, con el nombre del proyecto, el tamaño y el último uso. Los proyectos que tocaste en los últimos 14 días aparecen como **Revisar antes** y sin marcar.
+
+La misma lista incluye [node_modules](/blog/delete-node-modules-mac), DerivedData de Xcode, CocoaPods, Cargo, pip y Docker, para que compares todo en un solo sitio. Las cachés del IDE en tu Librería aparecen en **Limpieza** junto con las de otras apps.
+
+Analizar es gratis. Eliminar elementos desde Desarrollo forma parte de [Pro](/pricing) (12,99 $ en un solo pago, sin suscripción). Todo va primero a la Papelera. Los emuladores y paquetes del SDK se gestionan con las herramientas de Android Studio (pasos 2 y 3).
+
+## Cuánto puedes liberar
+
+| Elemento | Tamaño típico |
+|---|---|
+| `~/.gradle/caches` | 5 – 20 GB |
+| Un emulador | 2 – 10 GB |
+| Una imagen del sistema | 1 – 3 GB |
+| Carpetas build de todos los proyectos | 1 – 10 GB |
+
+## Mantenlo ligero
+
+- Conserva uno o dos emuladores por tipo de dispositivo, no uno por versión de Android.
+- Quita la plataforma del SDK anterior cuando cambies el `targetSdk` de un proyecto.
+- Ejecuta `./gradlew clean` al archivar un proyecto.
+- ¿También compilas para iOS? Consulta [borrar runtimes antiguos del simulador de iOS](/blog/delete-ios-simulator-runtimes-mac).
+
+<DownloadCTA />
+
+## Resumen
+
+Las cachés de Gradle y las carpetas build se pueden borrar sin miedo; los emuladores y paquetes del SDK es mejor quitarlos desde Android Studio. Haz ambas cosas tras las grandes actualizaciones y tu Mac mantendrá decenas de GB libres. Más para programadores en la [página de limpieza para programadores](/developers).

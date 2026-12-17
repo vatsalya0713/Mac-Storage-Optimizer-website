@@ -1,0 +1,99 @@
+---
+title: "node_modules auf dem Mac löschen und GB freigeben (sicher)"
+description: "Finde jeden node_modules-Ordner auf dem Mac, sieh, welche alten Projekte am meisten belegen, und lösche sie sicher – plus npm-, Yarn- und pnpm-Cache leeren."
+date: "2026-12-17"
+keywords: ["node_modules löschen mac", "alle node_modules finden mac", "node_modules belegt speicher", "npm cache leeren mac", "yarn cache clean mac", "pnpm store prune", "speicher freigeben entwickler mac"]
+tldr: "node_modules-Ordner kannst du bedenkenlos löschen: npm install (oder yarn / pnpm install) baut sie aus package.json wieder auf. Liste sie zuerst mit find ~/Projects -name node_modules -type d -prune -exec du -sh {} + auf, lösche sie in Projekten, an denen du nicht mehr arbeitest, und leere dann die Caches von npm, Yarn und pnpm. Der Tab Entwickler in MacDiskCleaner findet jeden node_modules-Ordner neben einer package.json, zeigt Größe und letzte Nutzung und lässt Projekte der letzten 14 Tage abgewählt."
+related: ["mac-storage-for-developers", "clear-xcode-cache", "docker-disk-space-mac"]
+faq:
+  - q: "Ist es sicher, node_modules zu löschen?"
+    a: "Ja. node_modules enthält nur heruntergeladene Pakete. npm install, yarn oder pnpm install im Projektordner lädt sie anhand von package.json und Lock-Datei neu. Dein eigener Code liegt nie in node_modules."
+  - q: "Wie viel Platz belegt node_modules?"
+    a: "Ein typisches Projekt belegt 200 MB bis 1 GB. Wer Dutzende alte Projekte hat, findet oft 10 bis 30 GB node_modules auf dem Mac."
+  - q: "Macht das Löschen von node_modules mein Projekt kaputt?"
+    a: "Nur bis zur Neuinstallation. Führe npm install (oder den Install-Befehl deines Paketmanagers) aus, bevor du das Projekt startest, und es läuft wie vorher."
+  - q: "Ist npm cache clean --force sicher?"
+    a: "Ja. Es leert den Download-Cache von npm in ~/.npm. Die nächste Installation lädt die Pakete erneut aus der Registry und dauert einmal etwas länger."
+  - q: "Ist der Tab Entwickler in MacDiskCleaner kostenlos?"
+    a: "Das Scannen ist kostenlos und zeigt jeden node_modules-Ordner mit Größe. Das Entfernen im Tab Entwickler gehört zu Pro (12,99 $ einmalig). Den npm-Cache kannst du kostenlos unter Bereinigen leeren, innerhalb der 2 GB Gratis-Bereinigung."
+---
+
+Jedes JavaScript-Projekt, das du je geklont hast, hat seinen eigenen **node_modules**-Ordner, und keiner verschwindet von selbst. Ein Projekt sind ein paar hundert MB; fünfzig alte Projekte können still und leise 20 GB belegen. Die gute Nachricht: node_modules ist der sicherste große Ordner, den ein Entwickler löschen kann.
+
+## Warum node_modules sicher gelöscht werden kann
+
+node_modules enthält nur Pakete aus der npm-Registry. Alles, was zum Wiederaufbau nötig ist, steht in zwei Dateien, die in deinem Projekt bleiben:
+
+- **package.json** listet die Pakete auf.
+- **package-lock.json**, **yarn.lock** oder **pnpm-lock.yaml** legt die genauen Versionen fest.
+
+Lösche node_modules, führe `npm install` (oder `yarn`, `pnpm install`) aus, und du bekommst denselben Ordner zurück. Dein Code, der `.git`-Ordner und `.env`-Dateien liegen nie in node_modules.
+
+## Schritt 1: Alle node_modules-Ordner finden
+
+Öffne das Terminal und liste sie mit Größe auf (ersetze `~/Projects` durch deinen Code-Ordner):
+
+```bash
+find ~/Projects -name node_modules -type d -prune -exec du -sh {} +
+```
+
+`-prune` verhindert, dass `find` in jeden node_modules-Ordner hineinschaut, sodass du nur die obersten Ordner siehst. Nach Größe sortiert siehst du die größten:
+
+```bash
+find ~/Projects -name node_modules -type d -prune -exec du -sh {} + | sort -hr | head -20
+```
+
+## Schritt 2: Die unnötigen löschen
+
+So löschst du node_modules in Projekten, die seit mindestens 30 Tagen unverändert sind:
+
+```bash
+find ~/Projects -name node_modules -type d -prune -mtime +30 -exec rm -rf {} +
+```
+
+`rm -rf` umgeht den Papierkorb – führe also zuerst den Listenbefehl aus und prüfe die Pfade. Führe ihn nie auf deinen ganzen Benutzerordner aus.
+
+| Ordner | Löschen? | Wie er zurückkommt |
+|---|---|---|
+| node_modules | Ja | `npm install` / `yarn` / `pnpm install` |
+| .next (Next.js-Build) | Ja | `next dev` oder `next build` |
+| dist / Build-Ausgabe | Meistens | Dein Build-Befehl |
+| package.json, Lock-Datei | **Nein** | Für die Neuinstallation nötig |
+| src, .git, .env | **Nein** | Deine Arbeit |
+
+<DownloadCTA />
+
+## Schritt 3: npm-, Yarn- und pnpm-Cache leeren
+
+Paketmanager behalten außerdem eine Kopie jedes heruntergeladenen Pakets:
+
+- **npm:** `npm cache clean --force` (Cache in `~/.npm/_cacache`)
+- **Yarn:** `yarn cache clean` (Cache in `~/Library/Caches/Yarn`)
+- **pnpm:** `pnpm store prune` entfernt Pakete, die kein Projekt mehr nutzt
+
+Diese Caches beschleunigen nur die nächste Installation. Sie zu leeren ist sicher; die nächste Installation lädt einfach neu.
+
+## Der einfache Weg: Tab Entwickler in MacDiskCleaner
+
+Wenn du lieber alles in einer Liste siehst, [lade MacDiskCleaner herunter](/downloads) und öffne **Entwickler**. Er findet:
+
+- jeden **node_modules**- und **.next**-Ordner, der neben einer **package.json** liegt (Ordner ohne sie werden ignoriert),
+- den **npm-Cache**, den **Yarn-Cache** und den **pnpm-Speicher**,
+- dazu Daten von Xcode, CocoaPods, Swift, Cargo, Gradle, pip, Go und Docker.
+
+Jede Zeile zeigt Projektname, Größe und letzte Nutzung. Projekte, die du in den letzten **14 Tagen** bearbeitet hast, sind mit **Erst prüfen** markiert und abgewählt, damit du nicht die Abhängigkeiten der App löschst, an der du heute arbeitest. Alles Entfernte landet im Papierkorb und lässt sich unter **Zuletzt gelöscht** zurückholen.
+
+Das Scannen ist kostenlos. Das Entfernen im Tab Entwickler gehört zu [Pro](/pricing) (12,99 $ einmalig, kein Abo). Der npm-Cache erscheint auch unter **Bereinigen**, wo kostenlose Nutzer ihn innerhalb der 2 GB Gratis-Bereinigung leeren können.
+
+## Damit node_modules nicht wiederkommt
+
+- Lösche node_modules, wenn du ein Projekt archivierst, nicht Monate später.
+- Nutze **pnpm**: Es speichert jede Paketversion nur einmal und verlinkt sie in die Projekte.
+- Halte deinen Code in einem Ordner (etwa `~/Projects`), damit ein Scan alles findet.
+- Sieh dir den [Speicher-Leitfaden für Entwickler](/blog/mac-storage-for-developers) für Xcode, Docker und Homebrew an.
+
+<DownloadCTA />
+
+## Fazit
+
+node_modules ist Download-Cache in Projektform. Liste ihn auf, lösche ihn in alten Projekten, leere die Paketmanager-Caches und installiere erst neu, wenn du ein Projekt wieder öffnest. Eine übersichtliche Liste mit Größen und sicheren Voreinstellungen findest du auf der [Seite für Entwickler-Bereinigung](/developers).

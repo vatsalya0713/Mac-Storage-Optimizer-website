@@ -1,0 +1,87 @@
+---
+title: "Peut-on supprimer les fichiers journaux sur Mac ? (logs, plantages)"
+description: "Où le Mac stocke journaux et rapports de plantage, lesquels se suppriment sans risque, comment lire un rapport avant, et comment vider les logs sans rien casser."
+date: "2026-12-17"
+keywords: ["supprimer fichiers journaux mac", "supprimer logs mac sans risque", "supprimer diagnosticreports mac", "~/library/logs", "supprimer rapports de plantage mac", "journaux système prennent de la place mac", "effacer logs mac"]
+tldr: "Oui, les journaux d’apps et les rapports de plantage se suppriment sans risque ; les apps en créent de nouveaux au besoin. Les journaux utilisateur sont dans ~/Library/Logs, les rapports de plantage dans ~/Library/Logs/DiagnosticReports et ceux de tout le système dans /Library/Logs. Si vous cherchez la cause d’un problème, lisez d’abord le rapport dans l’app Console. Ne touchez pas au journal unifié de macOS dans /private/var/db ; macOS le fait tourner seul. MacDiskCleaner liste journaux d’apps, journaux système et rapports de plantage dans Nettoyage, gratuitement dans la limite de 2 Go."
+related: ["clear-cache-mac", "how-to-clear-system-data-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Est-il sûr de supprimer les fichiers journaux sur Mac ?"
+    a: "Oui, pour les journaux d’apps et les rapports de plantage de ~/Library/Logs et /Library/Logs. Ils racontent ce qui s’est passé ; les apps en écrivent de nouveaux dès qu’elles en ont besoin. Gardez-les seulement si vous enquêtez sur un problème."
+  - q: "Où sont stockés les rapports de plantage sur Mac ?"
+    a: "Dans ~/Library/Logs/DiagnosticReports pour vos apps et dans /Library/Logs/DiagnosticReports pour les processus système. Vous les trouvez aussi dans l’app Console, rubrique Rapports de plantage."
+  - q: "Combien de place prennent les fichiers journaux ?"
+    a: "En général quelques centaines de Mo, mais une app défaillante peut écrire plusieurs Go de journaux, et des plantages répétés laissent des centaines de rapports."
+  - q: "Puis-je supprimer /private/var/log ou le journal unifié ?"
+    a: "Évitez. macOS gère et fait tourner ses propres journaux ; les supprimer à la main demande des droits d’administrateur et peut masquer des informations utiles pour régler un problème. Ils restent petits tout seuls."
+  - q: "Supprimer les journaux accélère-t-il le Mac ?"
+    a: "Non. Cela libère seulement de l’espace disque. Si une app écrit d’énormes journaux, mettez-la à jour ou réinstallez-la ; les journaux arrêteront de grossir."
+---
+
+Les journaux sont le carnet de bord d’une app : ce qu’elle a fait, ce qui a échoué et quand. Les rapports de plantage sont la même chose pour le moment où une app s’est fermée de façon inattendue. Ils servent quelques jours quand vous réglez un problème, puis restent là. C’est en général quelques centaines de Mo, mais une app boguée peut écrire des Go. Voici ce qui se supprime sans risque.
+
+## Où sont stockés les fichiers journaux sur Mac
+
+| Dossier | Contenu | Supprimable ? |
+|---|---|---|
+| `~/Library/Logs` | Journaux écrits par vos apps | Oui |
+| `~/Library/Logs/DiagnosticReports` | Rapports de plantage et de blocage de vos apps | Oui |
+| `/Library/Logs` | Journaux des apps système et des installeurs | Oui, mot de passe administrateur requis |
+| `/Library/Logs/DiagnosticReports` | Rapports de plantage des processus système | Oui, mot de passe administrateur requis |
+| `/private/var/log`, `/private/var/db/diagnostics` | Journaux propres à macOS | **Non**, gérés par macOS |
+
+Ouvrez un dossier avec **Maj-Commande-G** dans le Finder en collant le chemin.
+
+## Étape 1 : regarder avant de supprimer (en cas de problème)
+
+Si une app plante sans cesse, lisez d’abord le rapport le plus récent :
+
+1. Ouvrez **Console** (Applications ▸ Utilitaires).
+2. Cliquez sur **Rapports de plantage** dans la barre latérale.
+3. Sélectionnez l’app ; le rapport montre ce qui a planté et quand.
+
+Envoyez-le au développeur de l’app si vous avez besoin d’aide. Ensuite, les rapports ne servent plus.
+
+## Étape 2 : trouver les plus gros dossiers de journaux
+
+```bash
+du -sh ~/Library/Logs/* | sort -hr | head -15
+```
+
+Un seul dossier d’app avec des Go de journaux signifie généralement que cette app a un bug. Mettez-la à jour ou réinstallez-la pour que les journaux arrêtent de grossir.
+
+<DownloadCTA />
+
+## Étape 3 : les supprimer
+
+Dans le Finder, sélectionnez les fichiers journaux ou les dossiers d’apps dans `~/Library/Logs` et appuyez sur **Commande-Supprimer** pour les placer dans la Corbeille. Faites de même dans `DiagnosticReports`. Pour `/Library/Logs`, macOS demande votre mot de passe administrateur.
+
+Quittez l’app avant de supprimer ses journaux ; si elle tourne, elle peut recréer le fichier aussitôt.
+
+## Vider journaux et rapports de plantage avec MacDiskCleaner
+
+[Téléchargez MacDiskCleaner](/downloads), cliquez sur **Analyser** et ouvrez **Nettoyage**. Les journaux apparaissent par app, une ligne par dossier, sous :
+
+- **Journaux d’apps** (`~/Library/Logs`)
+- **Journaux système** (`/Library/Logs`)
+- **Rapports de plantage** et **Rapports de plantage du système**
+
+Chaque ligne affiche la taille. Sélectionnez ce que vous voulez et placez-le dans la Corbeille ; tout se récupère depuis **Supprimés récemment**. Le journal unifié de macOS n’est jamais touché. Nettoyage est gratuit dans la limite des 2 Go gratuits, et [Pro](/pricing) (12,99 $ en un seul paiement) supprime la limite.
+
+Pour que les journaux ne s’accumulent pas, activez le **Nettoyage auto** dans **Réglages ▸ Nettoyage**. Il vide journaux d’apps, caches et anciens fichiers temporaires de votre dossier de départ tous les 7 jours ou chaque mois. Voir [à quelle fréquence nettoyer son Mac](/blog/how-often-to-clean-mac).
+
+## Journaux, caches et Données système
+
+| Type | Recréé ? | Taille typique |
+|---|---|---|
+| Journaux et rapports de plantage | De nouveaux sont écrits au besoin | 100 Mo – quelques Go |
+| [Caches](/blog/clear-cache-mac) | Oui, à l’usage des apps | 1 – 20 Go |
+| [Données système](/blog/how-to-clear-system-data-mac) | En partie, contiennent bien plus que des journaux | 10 – 100 Go |
+
+Si les **Données système** sont énormes, les journaux en sont rarement la cause principale ; ce sont plutôt les caches, les instantanés et les sauvegardes.
+
+<DownloadCTA />
+
+## En résumé
+
+Les journaux d’apps et les rapports de plantage se suppriment sans risque : lisez le dernier rapport si vous enquêtez, puis videz `~/Library/Logs` et `DiagnosticReports`. Laissez tranquilles les journaux propres à macOS. Pour une liste avec tailles en un clic, utilisez Nettoyage, ou laissez le Nettoyage auto garder les journaux légers. Voir [ce qu’on peut supprimer sur Mac](/blog/what-is-safe-to-delete-on-mac) pour la liste complète.

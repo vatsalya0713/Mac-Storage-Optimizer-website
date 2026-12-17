@@ -1,0 +1,93 @@
+---
+title: "Supprimer les modèles LM Studio et Hugging Face sur Mac"
+description: "Les modèles d’IA locaux pèsent 4 à 70 Go. Où LM Studio, Hugging Face, GPT4All, Jan et Whisper stockent leurs modèles sur Mac, et comment supprimer les inutiles."
+date: "2026-12-17"
+keywords: ["supprimer modèles lm studio mac", "cache hugging face mac", "où lm studio stocke les modèles", "supprimer modèles hugging face", "emplacement modèles gpt4all mac", "modèles ia locaux prennent de la place mac", "~/.cache/huggingface"]
+tldr: "Les apps d’IA locale téléchargent leurs modèles dans des dossiers cachés : LM Studio utilise ~/.lmstudio/models (ou ~/.cache/lm-studio/models), Hugging Face ~/.cache/huggingface, et GPT4All, Jan, MacWhisper et DiffusionBee des dossiers dans ~/Library/Application Support ou votre dossier de départ. Supprimez d’abord les modèles dans chaque app, ou quittez l’app et retirez le dossier. Tout modèle peut être retéléchargé. L’onglet Données IA de MacDiskCleaner les trouve tous, groupés par app et triés par taille."
+related: ["delete-ollama-models-mac", "apple-intelligence-storage-mac", "clear-pip-cache-mac"]
+faq:
+  - q: "Où LM Studio stocke-t-il les modèles sur Mac ?"
+    a: "Par défaut dans ~/.lmstudio/models ; les anciennes versions utilisaient ~/.cache/lm-studio/models. Si vous avez changé le dossier, le chemin actuel est affiché dans My Models dans LM Studio."
+  - q: "Où se trouve le cache Hugging Face sur Mac ?"
+    a: "Dans ~/.cache/huggingface. Les modèles sont dans le dossier hub sous le nom models--auteur--nom, et les datasets sous datasets--auteur--nom."
+  - q: "Est-il sûr de supprimer des modèles d’IA ?"
+    a: "Oui. Les modèles sont des téléchargements, pas votre travail. Chaque app peut retélécharger un modèle. Gardez-en un seulement si votre connexion est lente ou si vous l’utilisez souvent."
+  - q: "Puis-je supprimer les modèles d’Apple Intelligence ?"
+    a: "Non. macOS gère les modèles d’Apple et lui seul peut les retirer. Désactiver Apple Intelligence dans Réglages Système libère l’essentiel de l’espace."
+  - q: "L’onglet Données IA de MacDiskCleaner est-il gratuit ?"
+    a: "Oui. L’analyse est gratuite et la suppression de modèles compte dans les 2 Go de nettoyage gratuit. Pro (12,99 $ en un seul paiement) supprime la limite."
+---
+
+Un modèle de langage local pèse 4 Go au minimum et 40 à 70 Go pour les plus gros. Essayez LM Studio un week-end, testez quelques modèles Hugging Face en Python, ajoutez une app de transcription, et 100 Go peuvent disparaître sans laisser de trace dans le Finder, car presque tous les outils d’IA rangent leurs modèles dans un **dossier caché**. Voici où ils sont et comment faire le ménage.
+
+## Où sont stockés les modèles d’IA locaux sur Mac
+
+| App ou bibliothèque | Dossier par défaut |
+|---|---|
+| LM Studio | `~/.lmstudio/models` (ancien : `~/.cache/lm-studio/models`) |
+| Hugging Face (transformers, diffusers) | `~/.cache/huggingface` |
+| Ollama | `~/.ollama/models` |
+| GPT4All | `~/Library/Application Support/nomic.ai/GPT4All` |
+| Jan | `~/jan/models` ou `~/Library/Application Support/Jan/data/models` |
+| Whisper (Python) | `~/.cache/whisper` |
+| MacWhisper | `~/Library/Application Support/MacWhisper/models` |
+| DiffusionBee | `~/.diffusionbee` |
+| llama.cpp | `~/Library/Caches/llama.cpp` |
+| PyTorch | `~/.cache/torch` |
+
+Pour ouvrir un dossier caché, appuyez sur **Maj-Commande-G** dans le Finder et collez le chemin. **Commande-Majuscule-Point** (⌘⇧.) affiche les fichiers cachés.
+
+## Supprimer les modèles LM Studio
+
+1. Ouvrez LM Studio et allez dans **My Models**.
+2. Trouvez le modèle, ouvrez son menu et choisissez **Delete**.
+3. Vérifiez le chemin du dossier affiché si vous avez changé celui par défaut.
+
+Si LM Studio est déjà désinstallé, quittez-le et supprimez les dossiers de modèles ci-dessus.
+
+## Vider le cache Hugging Face
+
+Chaque modèle est un dossier nommé `models--auteur--nom` dans `~/.cache/huggingface/hub`. Pour voir les tailles :
+
+```bash
+du -sh ~/.cache/huggingface/hub/* | sort -hr | head -20
+```
+
+Ou utilisez l’outil de la bibliothèque : `huggingface-cli scan-cache` liste le contenu du cache et `huggingface-cli delete-cache` vous laisse choisir les révisions à retirer. Évitez de supprimer tout le dossier `hub` si vous utilisez certains modèles tous les jours ; ils seraient tous retéléchargés.
+
+<DownloadCTA />
+
+## GPT4All, Jan, Whisper et DiffusionBee
+
+- **GPT4All :** supprimez un modèle dans sa page **Models** ou retirez le fichier `.gguf` de son dossier.
+- **Jan :** retirez les modèles depuis sa liste de modèles ; vous pouvez les retélécharger depuis le **Hub**.
+- **MacWhisper / Whisper :** gardez la taille de modèle que vous utilisez (par exemple *small* ou *medium*) et supprimez les autres.
+- **DiffusionBee :** son dossier de modèles contient des checkpoints Stable Diffusion de 2 à 7 Go chacun.
+
+Quittez l’app avant de supprimer ses fichiers, sinon la suppression peut échouer.
+
+## La méthode simple : l’onglet Données IA de MacDiskCleaner
+
+[Téléchargez MacDiskCleaner](/downloads) et ouvrez **Données IA**. Il ne regarde que les dossiers de modèles connus de Hugging Face, Ollama, LM Studio, Whisper, MacWhisper, GPT4All, Jan, DiffusionBee, Draw Things, llama.cpp et PyTorch : rien d’étranger n’apparaît. Vous voyez :
+
+- une carte par app, triée par taille, avec une note sur **la façon dont le modèle revient** si vous le retirez,
+- des filtres **Modèles**, **Caches** et **Autres** (datasets), ainsi que les **téléchargements inachevés** qui ne font que prendre de la place,
+- un badge **Ouverte — quittez-la d’abord** quand l’app tourne, pour ne pas casser un modèle en cours d’utilisation,
+- les modèles de l’**IA d’Apple** pour le contexte, non sélectionnables car seul macOS peut les retirer.
+
+Tout va dans la Corbeille, vous pouvez donc récupérer un modèle depuis **Supprimés récemment**. Données IA est gratuit dans la limite des 2 Go de nettoyage gratuit ; [Pro](/pricing) (12,99 $ en un seul paiement) supprime la limite. Vous utilisez Ollama ? Voir [supprimer les modèles Ollama](/blog/delete-ollama-models-mac).
+
+## Quels modèles garder
+
+| Garder | Supprimer |
+|---|---|
+| Un ou deux modèles utilisés chaque semaine | Les modèles essayés une seule fois |
+| Une quantification par modèle (par exemple Q4) | Les quantifications en trop du même modèle |
+| Les modèles d’embeddings dont dépendent vos apps | Les datasets dont vous avez fini |
+| | Les téléchargements inachevés ou échoués |
+
+<DownloadCTA />
+
+## En résumé
+
+Les modèles d’IA sont ce qui grossit le plus vite sur les Mac récents, et ils se cachent dans des dossiers à point. Vérifiez les chemins ci-dessus, supprimez dans chaque app quand c’est possible et ne gardez que les modèles vraiment utilisés. Combien pèse l’IA d’Apple ? Lisez [le stockage d’Apple Intelligence sur Mac](/blog/apple-intelligence-storage-mac).

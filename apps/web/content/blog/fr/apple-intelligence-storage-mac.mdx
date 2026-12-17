@@ -1,0 +1,72 @@
+---
+title: "Combien de stockage Apple Intelligence prend-il sur Mac ? (2026)"
+description: "Apple Intelligence garde ses modèles d’IA sur votre Mac. Combien de place il prend vraiment, comment le vérifier, peut-on le supprimer et quoi nettoyer à la place."
+date: "2026-12-17"
+keywords: ["apple intelligence stockage mac", "combien de place prend apple intelligence", "supprimer apple intelligence mac", "apple intelligence prend de la place", "désactiver apple intelligence libérer espace", "apple intelligence go mac", "modèles ia macos stockage"]
+tldr: "Apple Intelligence stocke ses modèles sur le Mac. L’exigence d’Apple est passée d’environ 4 Go au lancement à environ 7 Go, et sur les versions récentes de macOS beaucoup d’utilisateurs voient 10 à 15 Go. Vérifiez dans Réglages Système ▸ Général ▸ Stockage ▸ macOS. On ne peut pas supprimer les fichiers à la main (données système protégées), mais désactiver Apple Intelligence permet à macOS d’en retirer l’essentiel. Pour libérer de l’espace tout de suite, nettoyez les modèles d’IA tiers, les caches et les gros fichiers."
+related: ["delete-lm-studio-hugging-face-models-mac", "how-to-clear-system-data-mac", "system-data-huge-after-macos-update"]
+faq:
+  - q: "Combien de Go Apple Intelligence occupe-t-il sur Mac ?"
+    a: "Apple demandait environ 4 Go libres au lancement, puis environ 7 Go. Sur les versions récentes de macOS, avec plus de fonctions et de langues, les utilisateurs signalent souvent 10 à 15 Go."
+  - q: "Puis-je supprimer les fichiers d’Apple Intelligence ?"
+    a: "Pas à la main. Les modèles sont dans des dossiers système protégés que seul macOS peut modifier. Supprimer des fichiers système avec des astuces dans le Terminal peut casser les mises à jour ; ne le faites pas."
+  - q: "Désactiver Apple Intelligence libère-t-il de l’espace ?"
+    a: "En général oui. Quand vous le désactivez dans Réglages Système ▸ Apple Intelligence et Siri, macOS peut retirer les modèles téléchargés. Il faut parfois redémarrer ou patienter avant que l’espace apparaisse comme libre."
+  - q: "Pourquoi mon espace libre a-t-il baissé après une mise à jour de macOS ?"
+    a: "Les mises à jour peuvent télécharger de nouveaux modèles Apple Intelligence et garder des fichiers temporaires et des instantanés Time Machine. La partie temporaire se libère d’elle-même en quelques jours."
+  - q: "MacDiskCleaner peut-il retirer Apple Intelligence ?"
+    a: "Non, et aucune app tierce ne devrait le faire. L’onglet Données IA affiche les modèles d’Apple pour le contexte, mais ils ne sont pas sélectionnables. MacDiskCleaner libère de l’espace ailleurs : modèles d’IA tiers, caches, journaux, doublons et gros fichiers."
+---
+
+Vous avez mis à jour macOS, ouvert **Stockage** et constaté que **macOS** ou **Données système** a grossi de 10 Go ou plus. Sur les Mac Apple silicon, une grande raison est **Apple Intelligence** : les outils d’écriture, la génération d’images, une Siri plus maline et les résumés de notifications fonctionnent sur l’appareil, donc les modèles qui les font tourner vivent sur votre SSD. Voici combien d’espace cela représente, comment le vérifier et ce que vous pouvez faire.
+
+## Combien d’espace utilise Apple Intelligence
+
+| Période | Espace nécessaire |
+|---|---|
+| Lancement (macOS Sequoia 15.1) | Environ 4 Go libres |
+| Versions suivantes de macOS 15 | Environ 7 Go |
+| Versions récentes de macOS (retours d’utilisateurs) | Souvent 10 à 15 Go, selon les fonctions et les langues |
+
+La taille exacte dépend de votre Mac, des langues utilisées et des fonctions activées. Sur un MacBook Air de 256 Go, 10 à 15 Go, ça se remarque.
+
+## Vérifier sur votre Mac
+
+1. Ouvrez **Réglages Système ▸ Général ▸ Stockage**.
+2. Attendez que la barre ait fini de calculer.
+3. Cliquez sur le **ⓘ** à côté de **macOS**. Les versions récentes affichent **Apple Intelligence** avec sa taille.
+
+Si vous ne le voyez pas, les modèles sont peut-être comptés dans **Données système**. Voir [comment vider les Données système](/blog/how-to-clear-system-data-mac) pour le reste de ce qui s’y trouve.
+
+## Peut-on supprimer Apple Intelligence ?
+
+Pas directement. Les modèles sont dans des dossiers système protégés que seul macOS peut modifier. Les guides qui proposent de les supprimer via le Terminal ou en désactivant la protection du système exposent votre Mac à des mises à jour ratées. La méthode prise en charge :
+
+1. Ouvrez **Réglages Système ▸ Apple Intelligence et Siri**.
+2. Désactivez **Apple Intelligence**.
+3. Redémarrez le Mac et revérifiez le stockage un peu plus tard.
+
+macOS retire l’essentiel des modèles téléchargés une fois la fonction désactivée. Si vous la réactivez, ils sont retéléchargés.
+
+<DownloadCTA />
+
+## Libérer le même espace ailleurs
+
+Si vous voulez garder Apple Intelligence, libérez 10 à 15 Go sur des éléments qui vous appartiennent vraiment :
+
+- **Modèles d’IA tiers :** les modèles LM Studio, Ollama et Hugging Face pèsent 4 à 70 Go chacun. Voir [supprimer les modèles LM Studio et Hugging Face](/blog/delete-lm-studio-hugging-face-models-mac).
+- **Caches et journaux :** navigateurs et apps gardent des Go de cache. Voir [vider le cache sur Mac](/blog/clear-cache-mac).
+- **Anciennes sauvegardes d’iPhone et téléchargements de Mail :** souvent 5 à 50 Go.
+- **Gros fichiers et doublons :** vieilles vidéos, images disque et installeurs dans Téléchargements.
+
+## Comment MacDiskCleaner aide
+
+[Téléchargez MacDiskCleaner](/downloads) et lancez une analyse. L’onglet **Données IA** affiche d’abord l’**IA d’Apple**, avec ses modèles pour le contexte et la mention **Supprimé seulement par macOS** : ils ne sont pas sélectionnables, donc rien de critique pour le système n’est jamais touché. En dessous, vous voyez chaque dossier de modèles tiers, trié par taille, avec une note sur la façon dont il revient.
+
+**Nettoyage** trouve ensuite caches, journaux, fichiers temporaires, téléchargements de Mail et anciennes sauvegardes d’iPhone, et **Space Lens** montre où est passé le reste de l’espace. Tout passe d’abord par la Corbeille. L’analyse est illimitée et gratuite ; le nettoyage est gratuit jusqu’à 2 Go et [Pro](/pricing) (12,99 $ en un seul paiement) supprime la limite.
+
+## En résumé
+
+Apple Intelligence occupe environ 7 à 15 Go sur les Mac récents, ne peut pas être supprimé à la main, et le désactiver est le seul moyen sûr de récupérer cet espace. Si vous préférez le garder, nettoyer les modèles d’IA tiers, les caches et les vieilles sauvegardes libère souvent plus que ce qu’occupe Apple Intelligence. D’autres façons de récupérer de l’espace sur la [page du nettoyeur de stockage](/mac-storage-cleaner).
+
+<DownloadCTA />

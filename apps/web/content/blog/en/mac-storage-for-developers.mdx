@@ -2,9 +2,9 @@
 title: "Developer Mac Cleanup: Xcode, Simulators, node_modules and Docker"
 description: "Reclaim disk space on a developer Mac: Xcode DerivedData and archives, iOS simulators, node_modules, package caches, Docker images and local AI models."
 date: "2026-12-14"
-keywords: ["developer mac disk space", "clean xcode derived data", "delete ios simulators", "node_modules taking space mac", "docker using too much disk space mac", "free up space mac developer", "clear npm cache mac"]
+keywords: ["developer mac disk space", "clean xcode derived data", "delete ios simulators", "node_modules taking space mac", "docker using too much disk space mac", "free up space mac developer"]
 tldr: "On a developer Mac the biggest wins are Xcode DerivedData, old Archives and iOS DeviceSupport, unavailable simulators (xcrun simctl delete unavailable), node_modules in old projects, package manager caches (npm, Yarn, pnpm, pip, Homebrew, CocoaPods), unused Docker images and volumes, and local AI models. All of these can be rebuilt or re-downloaded."
-related: ["clear-xcode-cache", "docker-disk-space-mac", "homebrew-cache-cleanup"]
+related: ["delete-node-modules-mac", "clear-xcode-cache", "docker-disk-space-mac"]
 faq:
   - q: "Is it safe to delete Xcode DerivedData?"
     a: "Yes. It's build output; Xcode rebuilds it on the next build. The first build afterwards is slower."

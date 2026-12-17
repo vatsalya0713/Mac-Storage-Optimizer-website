@@ -4,7 +4,7 @@ description: "Xcode can use 50 GB or more. Learn which Xcode folders are safe to
 date: "2026-12-13"
 keywords: ["clear xcode cache", "delete deriveddata", "xcode taking up space", "delete xcode simulators", "ios devicesupport delete", "xcode storage mac", "xcrun simctl delete unavailable"]
 tldr: "The safe Xcode folders to clear are DerivedData (~/Library/Developer/Xcode/DerivedData), unused simulators (xcrun simctl delete unavailable), old iOS DeviceSupport folders and archives you no longer need. DerivedData rebuilds on the next build. Don’t delete archives you may need to symbolicate crash reports for apps you shipped."
-related: ["how-to-clear-system-data-mac", "docker-disk-space-mac", "homebrew-cache-cleanup"]
+related: ["delete-ios-simulator-runtimes-mac", "how-to-clear-system-data-mac", "docker-disk-space-mac"]
 faq:
   - q: "Is it safe to delete DerivedData?"
     a: "Yes. It holds build products and indexes. Xcode rebuilds it on the next build, which takes longer the first time."
@@ -44,7 +44,7 @@ Or in Xcode: **Settings → Locations**, click the arrow next to DerivedData and
 xcrun simctl delete unavailable
 ```
 
-This removes simulators for runtimes that are no longer installed. Remove whole simulator runtimes you don’t use in **Xcode → Settings → Platforms**.
+This removes simulators for runtimes that are no longer installed. Remove whole simulator runtimes you don’t use in **Xcode → Settings → Components** (**Platforms** in older Xcode). Step by step: [delete old iOS Simulator runtimes](/blog/delete-ios-simulator-runtimes-mac).
 
 <DownloadCTA />
 
@@ -54,4 +54,4 @@ Open `~/Library/Developer/Xcode/iOS DeviceSupport` and delete folders for iOS ve
 
 ## Do it with labels
 
-[MacDiskCleaner’s Developer tab](/developers) finds DerivedData, simulators, node_modules, package caches and more, labels each item **Safe to rebuild** or **Review first**, and moves everything to the Trash. See also [Docker disk space](/blog/docker-disk-space-mac) and [Homebrew cache cleanup](/blog/homebrew-cache-cleanup).
+[MacDiskCleaner’s Developer tab](/developers) finds DerivedData, simulator caches, iOS DeviceSupport, node_modules, package caches and more, labels each item **Safe to rebuild** or **Review first**, and moves everything to the Trash. See also [Docker disk space](/blog/docker-disk-space-mac) and [Homebrew cache cleanup](/blog/homebrew-cache-cleanup).

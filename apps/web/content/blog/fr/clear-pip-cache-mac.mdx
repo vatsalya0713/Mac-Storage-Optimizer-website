@@ -1,0 +1,97 @@
+---
+title: "Vider le cache pip, conda et Python sur Mac"
+description: "Les caches Python et les vieux venvs remplissent le Mac. Videz le cache pip, nettoyez conda, supprimez les environnements inutiles et trouvez les modèles PyTorch."
+date: "2026-12-17"
+keywords: ["vider cache pip mac", "pip cache purge", "conda clean mac", "supprimer virtualenv mac", "python prend de la place mac", "supprimer ancien venv", "emplacement cache pip mac"]
+tldr: "Sur Mac, pip garde ses téléchargements dans ~/Library/Caches/pip ; pip cache purge le vide sans risque. conda clean --all retire les anciens tarballs et paquets inutilisés (testez d’abord avec --dry-run). Les vieux environnements virtuels (.venv, venv) se suppriment et se recréent depuis requirements.txt ou pyproject.toml. Les modèles téléchargés par PyTorch et Hugging Face sont dans ~/.cache. MacDiskCleaner trouve le cache pip et chaque venv dans Développeur, et les modèles d’IA dans Données IA."
+related: ["mac-storage-for-developers", "delete-node-modules-mac", "homebrew-cache-cleanup"]
+faq:
+  - q: "Où se trouve le cache pip sur Mac ?"
+    a: "Dans ~/Library/Caches/pip. Lancez pip cache dir pour confirmer le chemin et pip cache info pour voir sa taille."
+  - q: "Est-il sûr de vider le cache pip ?"
+    a: "Oui. Il ne contient que des wheels et fichiers sources téléchargés. Les paquets installés ne sont pas touchés ; pip retélécharge quand il a besoin d’un paquet."
+  - q: "Que supprime conda clean --all ?"
+    a: "Les tarballs de paquets téléchargés, les paquets qu’aucun environnement n’utilise plus et le cache d’index. Vos environnements continuent de fonctionner. Lancez d’abord conda clean --all --dry-run pour voir ce qui serait supprimé."
+  - q: "Puis-je supprimer un environnement virtuel Python ?"
+    a: "Oui, si vous pouvez le recréer. Supprimez le dossier .venv puis lancez python3 -m venv .venv et pip install -r requirements.txt (ou la commande de votre outil). Ne supprimez pas un environnement s’il est la seule trace des paquets dont un projet a besoin."
+  - q: "MacDiskCleaner nettoie-t-il conda ?"
+    a: "Pas directement ; utilisez conda clean pour cela. MacDiskCleaner trouve dans Développeur le cache pip et chaque venv contenant un fichier pyvenv.cfg, et dans Données IA les téléchargements de PyTorch et Hugging Face."
+---
+
+Python s’installe facilement mais reste difficile à garder propre. Chaque `pip install` laisse une copie en cache, chaque projet a son propre environnement virtuel, conda conserve d’anciennes versions de paquets et les bibliothèques de machine learning téléchargent des modèles dans des dossiers cachés. Au bout de quelques années, cela fait 10 à 30 Go sur beaucoup de Mac. Voici où tout se trouve et comment le vider sans risque.
+
+## Où Python stocke ses données sur Mac
+
+| Quoi | Où | Vidable ? |
+|---|---|---|
+| Cache de téléchargement pip | `~/Library/Caches/pip` | Oui, `pip cache purge` |
+| Environnements virtuels | `.venv`, `venv` ou `env` dans chaque projet | Oui, si vous pouvez les recréer |
+| Paquets conda | Dossier `pkgs` de votre installation conda | Ceux inutilisés, `conda clean --all` |
+| Cache de modèles PyTorch | `~/.cache/torch` | Oui, retéléchargé |
+| Modèles et datasets Hugging Face | `~/.cache/huggingface` | Oui, retéléchargé |
+
+## Vider le cache pip
+
+```bash
+pip cache info
+pip cache purge
+```
+
+`pip cache info` affiche d’abord la taille. `purge` supprime tous les wheels en cache ; vos paquets installés restent. Si vous utilisez plusieurs versions de Python, lancez-le avec chaque `pip` (par exemple `python3.12 -m pip cache purge`).
+
+## Nettoyer conda sans risque
+
+Aperçu d’abord, nettoyage ensuite :
+
+```bash
+conda clean --all --dry-run
+conda clean --all
+```
+
+Cela retire les anciens tarballs, les paquets inutilisés et les caches. Pour supprimer un environnement entier dont vous n’avez plus besoin :
+
+```bash
+conda env list
+conda env remove -n ancien-env
+```
+
+Exportez-le avant avec `conda env export -n ancien-env > ancien-env.yml` si vous pourriez en avoir besoin.
+
+<DownloadCTA />
+
+## Supprimer les vieux environnements virtuels
+
+Un venv est une copie de Python plus des paquets, souvent 200 Mo à 2 Go pour les projets de data science. Si le projet a un **requirements.txt** ou un **pyproject.toml**, le venv est jetable :
+
+```bash
+rm -rf .venv
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Retrouvez les venvs oubliés (remplacez `~/Projects` par votre dossier de code) :
+
+```bash
+find ~/Projects -name pyvenv.cfg -maxdepth 4 -exec dirname {} \;
+```
+
+## Tout trouver d’un coup avec MacDiskCleaner
+
+[Téléchargez MacDiskCleaner](/downloads) et ouvrez **Développeur**. Sous **Python**, il affiche le **cache pip** et chaque environnement virtuel (un dossier `.venv`, `venv` ou `env` contenant `pyvenv.cfg`) avec le nom du projet, la taille et la dernière utilisation. Les projets utilisés ces 14 derniers jours sont marqués **À vérifier** et décochés. La même analyse trouve le registre Cargo, le cache de build Go, le cache Gradle, [node_modules](/blog/delete-node-modules-mac) et les données Xcode.
+
+Les modèles téléchargés par **PyTorch** et **Hugging Face** apparaissent dans **Données IA**, triés par taille, avec une note sur la façon dont chacun revient. Voir [supprimer les modèles Hugging Face et LM Studio](/blog/delete-lm-studio-hugging-face-models-mac).
+
+L’analyse est gratuite. La suppression depuis Développeur fait partie de [Pro](/pricing) (12,99 $ en un seul paiement) ; le nettoyage de Données IA est gratuit dans la limite des 2 Go gratuits. Tout passe d’abord par la Corbeille.
+
+## Autres caches de langages à vérifier
+
+- **Rust :** `~/.cargo/registry` et le dossier `target` de chaque projet (`cargo clean`).
+- **Go :** `go clean -cache` pour le cache de build, `go clean -modcache` pour les modules téléchargés.
+- **Homebrew :** `brew cleanup`, voir [vider le cache Homebrew](/blog/homebrew-cache-cleanup).
+
+<DownloadCTA />
+
+## En résumé
+
+Videz le cache pip, lancez `conda clean --all`, supprimez les venvs que vous pouvez recréer et vérifiez `~/.cache` pour les modèles téléchargés. Faites-le tous les quelques mois, ou laissez une analyse vous montrer d’abord les plus gros éléments. Plus d’outils pour les développeurs sur la [page de nettoyage pour développeurs](/developers).

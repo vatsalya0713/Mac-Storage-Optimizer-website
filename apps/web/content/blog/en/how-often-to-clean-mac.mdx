@@ -1,0 +1,83 @@
+---
+title: "How Often Should You Clean Your Mac? A Simple Maintenance Schedule"
+description: "A realistic Mac maintenance schedule: what to check weekly, monthly and yearly, what you never need to do, and how to automate cleanup and scans safely."
+date: "2026-12-17"
+keywords: ["how often should i clean my mac", "mac maintenance schedule", "mac maintenance checklist", "how often to clear cache mac", "mac cleaning routine", "scheduled scan mac"]
+tldr: "Most Macs need a quick check once a month, not daily cleaning. Weekly: restart and update apps. Monthly: empty Downloads and Trash, clear caches, check storage. Every 3–6 months: remove old apps, duplicates, large files and developer data. Yearly: review login items, backups and iPhone backups. Skip RAM purging, defragmenting and repeated cache wipes. MacDiskCleaner can automate it: Auto-Clean clears caches every 7 days or every month, and Scheduled Scans (Pro) check your Mac daily or weekly and notify you."
+related: ["auto-clean-mac-automatically", "mac-storage-keeps-filling-up", "speed-up-mac"]
+faq:
+  - q: "How often should I clean my Mac?"
+    a: "A light check once a month is enough for most people. Heavy users with big media, development or AI projects benefit from a weekly look at storage."
+  - q: "Is it bad to clear the cache too often?"
+    a: "It doesn't damage anything, but apps and browsers rebuild their cache right away, so clearing it daily wastes time and makes the first loads slower."
+  - q: "Does a Mac need defragmenting?"
+    a: "No. Macs with SSDs and the APFS file system never need defragmenting, and it can wear the SSD. See our guide on defragmenting a Mac for details."
+  - q: "What's the difference between Auto-Clean and Scheduled Scans?"
+    a: "Auto-Clean clears caches, logs and old temporary files on its own every 7 days or every month (free within the 2 GB allowance). Scheduled Scans run a full scan daily or weekly and notify you what can be recovered, without deleting anything; they are part of Pro."
+  - q: "When should I clean my Mac right away?"
+    a: "When macOS warns that the startup disk is almost full, when an update says there isn't enough space, or when memory pressure stays red. Those need action now, not on a schedule."
+---
+
+There are two bad ways to look after a Mac: never cleaning it until the disk is full, and "cleaning" it every day with tools that purge RAM and wipe caches. The first leads to update failures and slowdowns; the second wastes time and changes nothing. Here is a realistic schedule that keeps a Mac fast with 10–15 minutes a month.
+
+## The schedule at a glance
+
+| How often | What to do | Time |
+|---|---|---|
+| Weekly | Restart, install app and macOS updates | 2 min |
+| Monthly | Check storage, empty Downloads and Trash, clear caches | 10 min |
+| Every 3–6 months | Remove old apps, duplicates, large files, developer data | 20–30 min |
+| Yearly | Review login items, backups, iPhone backups, battery health | 30 min |
+| Never | RAM purging, defragmenting, daily cache wipes | 0 min |
+
+## Weekly: restart and update
+
+- **Restart** once a week. It closes apps that slowly use more memory and clears temporary files.
+- **Update apps and macOS** in **System Settings ▸ General ▸ Software Update** and the App Store.
+- Glance at **memory pressure**: green is fine. See [memory pressure explained](/blog/mac-memory-pressure-explained).
+
+## Monthly: a 10-minute storage check
+
+1. Open **System Settings ▸ General ▸ Storage** and note the free space. Aim to keep **15–20%** free.
+2. Sort **Downloads** by size and delete installers, ZIPs and DMGs you no longer need.
+3. Empty the **Trash**.
+4. Clear app and browser **caches** if they are large. See [clear cache on Mac](/blog/clear-cache-mac).
+
+<DownloadCTA />
+
+## Every 3–6 months: the deeper clean
+
+- **Uninstall apps** you haven't opened in months, with their leftovers. See [uninstall apps completely](/blog/uninstall-apps-completely-mac).
+- **Find duplicates** in Downloads, Documents and Desktop.
+- **Find large files**: old videos, disk images, exported projects.
+- **Developers:** remove old [node_modules](/blog/delete-node-modules-mac), DerivedData and [simulator runtimes](/blog/delete-ios-simulator-runtimes-mac).
+- **AI users:** delete local models you stopped using. See [delete LM Studio and Hugging Face models](/blog/delete-lm-studio-hugging-face-models-mac).
+
+## Yearly: review the setup
+
+- **Login items** in **System Settings ▸ General ▸ Login Items & Extensions**: remove apps that don't need to start with the Mac.
+- **iPhone backups** stored on the Mac: keep the latest per device. See [iPhone backup location](/blog/iphone-backups-location-mac).
+- **Time Machine**: check that backups still run.
+- **Battery health** on MacBooks. See [check battery health](/blog/check-battery-health-mac).
+
+## What you never need to do
+
+- **Purge RAM:** macOS manages memory itself; "freeing" it only throws away useful cache.
+- **Defragment:** SSDs with APFS don't need it. See [defragment a Mac](/blog/defragment-mac).
+- **Wipe caches every day:** they come straight back.
+- **Delete system files** you don't recognise.
+
+## Put it on autopilot with MacDiskCleaner
+
+[Download MacDiskCleaner](/downloads) and open **Settings ▸ Cleaning**:
+
+- **Auto-Clean** clears app and browser caches, logs and old temporary files in your home folder **every 7 days** or **every month**. It never touches your documents, downloads or developer data, and everything goes to the Trash. Free within the 2 GB free allowance; unlimited with Pro.
+- **Scheduled Scans** run a scan **daily** or **weekly** in the background and send a notification like "Found 6.2 GB you can recover". Nothing is deleted until you review it. Scheduled Scans are part of [Pro](/pricing) ($12.99 once).
+
+Add the free **menu bar monitor** and low-disk and low-memory alerts in **Settings ▸ Alerts & Menu Bar**, and you'll know before space runs out.
+
+<DownloadCTA />
+
+## Summary
+
+Restart weekly, check storage monthly, do a deeper clean twice a year and review your setup yearly. Skip the myths. If you'd rather not remember any of it, let Auto-Clean handle caches and Scheduled Scans tell you when there's space to recover. See everything the app does on the [Mac cleaner page](/mac-cleaner).

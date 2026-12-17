@@ -1,0 +1,97 @@
+---
+title: "Cómo vaciar la caché de pip, conda y Python en el Mac"
+description: "Las cachés de Python y los venvs antiguos llenan el Mac. Vacía la caché de pip, limpia conda, borra entornos sin uso y encuentra modelos de PyTorch y Hugging Face."
+date: "2026-12-17"
+keywords: ["vaciar caché pip mac", "pip cache purge", "conda clean mac", "borrar virtualenv mac", "python ocupa espacio mac", "borrar venv antiguo", "ubicación caché pip mac"]
+tldr: "En el Mac, pip guarda las descargas en ~/Library/Caches/pip; pip cache purge la vacía sin riesgo. conda clean --all quita tarballs antiguos y paquetes sin uso (prueba antes con --dry-run). Los entornos virtuales antiguos (.venv, venv) se pueden borrar y recrear desde requirements.txt o pyproject.toml. Las descargas de modelos de PyTorch y Hugging Face están en ~/.cache. MacDiskCleaner encuentra la caché de pip y cada venv en Desarrollo, y los modelos de IA en Datos de IA."
+related: ["mac-storage-for-developers", "delete-node-modules-mac", "homebrew-cache-cleanup"]
+faq:
+  - q: "¿Dónde está la caché de pip en el Mac?"
+    a: "En ~/Library/Caches/pip. Ejecuta pip cache dir para confirmar la ruta y pip cache info para ver cuánto ocupa."
+  - q: "¿Es seguro vaciar la caché de pip?"
+    a: "Sí. Solo contiene wheels y archivos fuente descargados. Los paquetes instalados no se tocan; pip descarga de nuevo cuando necesita un paquete."
+  - q: "¿Qué borra conda clean --all?"
+    a: "Tarballs de paquetes descargados, paquetes que ningún entorno usa ya y la caché del índice. Tus entornos siguen funcionando. Ejecuta antes conda clean --all --dry-run para ver qué borraría."
+  - q: "¿Puedo borrar un entorno virtual de Python?"
+    a: "Sí, si puedes recrearlo. Borra la carpeta .venv y ejecuta python3 -m venv .venv y pip install -r requirements.txt (o el comando de tu herramienta). No borres un entorno si es el único registro de los paquetes que necesita un proyecto."
+  - q: "¿MacDiskCleaner limpia conda?"
+    a: "No directamente; usa conda clean para eso. MacDiskCleaner encuentra en Desarrollo la caché de pip y cada venv con un archivo pyvenv.cfg, y en Datos de IA las descargas de PyTorch y Hugging Face."
+---
+
+Python es fácil de instalar y difícil de mantener ordenado. Cada `pip install` deja una copia en caché, cada proyecto tiene su propio entorno virtual, conda guarda versiones antiguas de paquetes y las librerías de machine learning descargan modelos en carpetas ocultas. Tras unos años, en muchos Mac son 10–30 GB. Aquí tienes dónde está todo y cómo limpiarlo sin riesgos.
+
+## Dónde guarda Python los datos en el Mac
+
+| Qué | Dónde | ¿Se puede vaciar? |
+|---|---|---|
+| Caché de descargas de pip | `~/Library/Caches/pip` | Sí, `pip cache purge` |
+| Entornos virtuales | `.venv`, `venv` o `env` dentro de cada proyecto | Sí, si puedes recrearlos |
+| Paquetes de conda | Carpeta `pkgs` de tu instalación de conda | Los que no se usan, `conda clean --all` |
+| Caché de modelos de PyTorch | `~/.cache/torch` | Sí, se descarga de nuevo |
+| Modelos y datasets de Hugging Face | `~/.cache/huggingface` | Sí, se descarga de nuevo |
+
+## Vacía la caché de pip
+
+```bash
+pip cache info
+pip cache purge
+```
+
+`pip cache info` muestra antes el tamaño. `purge` elimina todos los wheels en caché; tus paquetes instalados se quedan. Si usas varias versiones de Python, ejecútalo con cada `pip` (por ejemplo `python3.12 -m pip cache purge`).
+
+## Limpia conda con seguridad
+
+Primero una vista previa, luego la limpieza:
+
+```bash
+conda clean --all --dry-run
+conda clean --all
+```
+
+Esto quita tarballs antiguos, paquetes sin uso y cachés. Para eliminar un entorno completo que ya no usas:
+
+```bash
+conda env list
+conda env remove -n entorno-viejo
+```
+
+Expórtalo antes con `conda env export -n entorno-viejo > entorno-viejo.yml` si puede que lo necesites otra vez.
+
+<DownloadCTA />
+
+## Borra entornos virtuales antiguos
+
+Un venv es una copia de Python más paquetes, a menudo de 200 MB a 2 GB en proyectos de ciencia de datos. Si el proyecto tiene **requirements.txt** o **pyproject.toml**, el venv es desechable:
+
+```bash
+rm -rf .venv
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Encuentra venvs olvidados (cambia `~/Projects` por tu carpeta de código):
+
+```bash
+find ~/Projects -name pyvenv.cfg -maxdepth 4 -exec dirname {} \;
+```
+
+## Encuéntralo todo con MacDiskCleaner
+
+[Descarga MacDiskCleaner](/downloads) y abre **Desarrollo**. En **Python** muestra la **caché de pip** y cada entorno virtual (una carpeta `.venv`, `venv` o `env` que contiene `pyvenv.cfg`) con el nombre del proyecto, el tamaño y el último uso. Los proyectos usados en los últimos 14 días aparecen como **Revisar antes** y sin marcar. El mismo análisis encuentra el registro de Cargo, la caché de compilación de Go, la caché de Gradle, [node_modules](/blog/delete-node-modules-mac) y los datos de Xcode.
+
+Las descargas de modelos de **PyTorch** y **Hugging Face** aparecen en **Datos de IA**, ordenadas por tamaño y con una nota sobre cómo vuelve cada una. Consulta [cómo borrar modelos de Hugging Face y LM Studio](/blog/delete-lm-studio-hugging-face-models-mac).
+
+Analizar es gratis. Eliminar elementos desde Desarrollo forma parte de [Pro](/pricing) (12,99 $ en un solo pago); la limpieza de Datos de IA es gratis dentro de los 2 GB gratuitos. Todo va primero a la Papelera.
+
+## Otras cachés de lenguajes que conviene revisar
+
+- **Rust:** `~/.cargo/registry` y la carpeta `target` de cada proyecto (`cargo clean`).
+- **Go:** `go clean -cache` para la caché de compilación, `go clean -modcache` para los módulos descargados.
+- **Homebrew:** `brew cleanup`, consulta [limpiar la caché de Homebrew](/blog/homebrew-cache-cleanup).
+
+<DownloadCTA />
+
+## Resumen
+
+Vacía la caché de pip, ejecuta `conda clean --all`, borra los venvs que puedes recrear y revisa `~/.cache` en busca de descargas de modelos. Hazlo cada pocos meses o deja que un análisis te muestre primero lo más grande. Más herramientas para programadores en la [página de limpieza para programadores](/developers).

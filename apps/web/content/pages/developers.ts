@@ -18,6 +18,7 @@ export type DevelopersCopy = {
   safety: { title: string; text: string }[]
   safetyLink: string
   pricingTitle: string
+  guidesTitle: string
   pricingPoints: string[]
   faq: FaqItem[]
 }
@@ -53,6 +54,7 @@ export const developersCopy: Localized<DevelopersCopy> = {
       { title: 'Fast and local', text: 'Scanning runs entirely on your Mac. No file names or paths are uploaded anywhere.' },
     ],
     safetyLink: 'How MacDiskCleaner keeps your files safe',
+    guidesTitle: 'Developer cleanup guides',
     pricingTitle: 'Free to scan, fair to keep',
     pricingPoints: ['Scan everything — always free', 'Developer cleanup is Pro: $12.99 once, no subscription', 'Every removal goes to the Trash first', 'Universal app: Apple Silicon and Intel'],
     faq: [
@@ -94,6 +96,7 @@ export const developersCopy: Localized<DevelopersCopy> = {
       { title: 'Rápido y local', text: 'El análisis se hace íntegramente en tu Mac. No se sube ningún nombre de archivo ni ruta.' },
     ],
     safetyLink: 'Cómo protege MacDiskCleaner tus archivos',
+    guidesTitle: 'Guías de limpieza para programadores',
     pricingTitle: 'Analizar es gratis, el precio es justo',
     pricingPoints: ['Analiza todo, siempre gratis', 'La limpieza para desarrolladores es Pro: 12,99 $ una vez, sin suscripción', 'Todo va primero a la Papelera', 'App universal: Apple Silicon e Intel'],
     faq: [
@@ -135,6 +138,7 @@ export const developersCopy: Localized<DevelopersCopy> = {
       { title: 'Schnell und lokal', text: 'Der Scan läuft komplett auf deinem Mac. Keine Dateinamen oder Pfade werden hochgeladen.' },
     ],
     safetyLink: 'So schützt MacDiskCleaner deine Dateien',
+    guidesTitle: 'Bereinigungs-Anleitungen für Entwickler',
     pricingTitle: 'Gratis scannen, fair behalten',
     pricingPoints: ['Alles scannen – immer kostenlos', 'Entwickler-Bereinigung ist Pro: einmalig 12,99 $, kein Abo', 'Alles landet zuerst im Papierkorb', 'Universelle App: Apple Silicon und Intel'],
     faq: [
@@ -176,6 +180,7 @@ export const developersCopy: Localized<DevelopersCopy> = {
       { title: 'Rapide et local', text: 'L’analyse se fait entièrement sur votre Mac. Aucun nom de fichier ni chemin n’est envoyé.' },
     ],
     safetyLink: 'Comment MacDiskCleaner protège vos fichiers',
+    guidesTitle: 'Guides de nettoyage pour développeurs',
     pricingTitle: 'Analyse gratuite, prix honnête',
     pricingPoints: ['Tout analyser — toujours gratuit', 'Le nettoyage développeur est Pro : 12,99 $ une fois, sans abonnement', 'Tout passe d’abord par la Corbeille', 'App universelle : Apple Silicon et Intel'],
     faq: [

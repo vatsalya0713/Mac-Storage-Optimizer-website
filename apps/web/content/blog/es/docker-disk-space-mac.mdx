@@ -4,7 +4,7 @@ description: "Docker Desktop guarda imágenes, contenedores, volúmenes y caché
 date: "2026-12-13"
 keywords: ["docker ocupa espacio mac", "espacio docker mac", "docker.raw mac", "docker system prune", "liberar espacio docker mac"]
 tldr: "Ejecuta docker system df para ver cuánto ocupan imágenes, contenedores, volúmenes y caché de compilación. docker system prune quita contenedores detenidos, redes sin usar, imágenes colgantes y caché; con -a quita también todas las imágenes sin usar. Los volúmenes solo se borran con --volumes, revísalos antes. Docker Desktop lo guarda todo en un único archivo Docker.raw cuyo límite puedes bajar en Settings → Resources."
-related: ["clear-xcode-cache", "homebrew-cache-cleanup", "how-to-clear-system-data-mac"]
+related: ["delete-node-modules-mac", "clear-xcode-cache", "homebrew-cache-cleanup"]
 faq:
   - q: "¿Dónde guarda Docker los datos en el Mac?"
     a: "Docker Desktop guarda imágenes, contenedores y volúmenes dentro de un disco virtual, Docker.raw, en ~/Library/Containers/com.docker.docker/Data/vms/0/data/."

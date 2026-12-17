@@ -1,0 +1,87 @@
+---
+title: "¿Es seguro borrar los archivos de registro del Mac? (logs y fallos)"
+description: "Dónde guarda el Mac los registros y los informes de fallos, cuáles se pueden borrar, cómo leer un informe de fallo antes y cómo limpiar los logs sin romper nada."
+date: "2026-12-17"
+keywords: ["borrar archivos de registro mac", "es seguro borrar logs mac", "borrar diagnosticreports mac", "~/library/logs", "borrar informes de fallos mac", "registros del sistema ocupan espacio mac", "borrar logs mac"]
+tldr: "Sí, los registros de apps y los informes de fallos se pueden borrar; las apps crean nuevos cuando los necesitan. Los registros de usuario están en ~/Library/Logs, los informes de fallos en ~/Library/Logs/DiagnosticReports y los de todo el sistema en /Library/Logs. Si estás resolviendo un problema, lee antes el informe en la app Consola. No toques el registro unificado de macOS en /private/var/db; macOS lo rota solo. MacDiskCleaner muestra registros de apps, del sistema e informes de fallos en Limpieza, gratis dentro de 2 GB."
+related: ["clear-cache-mac", "how-to-clear-system-data-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "¿Es seguro borrar los archivos de registro en el Mac?"
+    a: "Sí, para los registros de apps y los informes de fallos de ~/Library/Logs y /Library/Logs. Recogen lo que pasó; las apps escriben registros nuevos en cuanto los necesitan. Consérvalos solo si estás resolviendo un problema."
+  - q: "¿Dónde se guardan los informes de fallos en el Mac?"
+    a: "En ~/Library/Logs/DiagnosticReports para tus apps y en /Library/Logs/DiagnosticReports para procesos del sistema. También puedes verlos en la app Consola, en Informes de fallos."
+  - q: "¿Cuánto ocupan los archivos de registro?"
+    a: "Normalmente unos cientos de MB, pero una app con fallos puede escribir varios GB de registros, y los cierres repetidos dejan cientos de informes."
+  - q: "¿Puedo borrar /private/var/log o el registro unificado?"
+    a: "No lo hagas. macOS gestiona y rota sus propios registros, y borrarlos a mano requiere permisos de administrador y puede ocultar información que necesitarías para arreglar un problema. Se mantienen pequeños solos."
+  - q: "¿Borrar registros hace más rápido el Mac?"
+    a: "No. Solo libera espacio en disco. Si una app escribe registros enormes, actualízala o reinstálala; así dejarán de crecer."
+---
+
+Los registros son el diario de una app: qué hizo, qué falló y cuándo. Los informes de fallos son lo mismo para el momento en que una app se cerró inesperadamente. Son útiles unos días cuando estás arreglando algo, y después simplemente se quedan ahí. Suelen ser unos cientos de MB, pero una app con errores puede escribir GB. Esto es lo que se puede borrar.
+
+## Dónde se guardan los registros en el Mac
+
+| Carpeta | Qué contiene | ¿Se puede borrar? |
+|---|---|---|
+| `~/Library/Logs` | Registros que escriben tus apps | Sí |
+| `~/Library/Logs/DiagnosticReports` | Informes de fallos y bloqueos de tus apps | Sí |
+| `/Library/Logs` | Registros de apps del sistema e instaladores | Sí, pide contraseña de administrador |
+| `/Library/Logs/DiagnosticReports` | Informes de fallos de procesos del sistema | Sí, pide contraseña de administrador |
+| `/private/var/log`, `/private/var/db/diagnostics` | Registros propios de macOS | **No**, los gestiona macOS |
+
+Abre una carpeta con **Mayúsculas-Comando-G** en el Finder y pega la ruta.
+
+## Paso 1: mira antes de borrar (si estás resolviendo algo)
+
+Si una app se cierra una y otra vez, lee primero el informe más reciente:
+
+1. Abre **Consola** (Aplicaciones ▸ Utilidades).
+2. Pulsa **Informes de fallos** en la barra lateral.
+3. Selecciona la app; el informe muestra qué falló y cuándo.
+
+Envíalo al desarrollador de la app si necesitas ayuda. Después, los informes ya no hacen falta.
+
+## Paso 2: encuentra las carpetas de registros más grandes
+
+```bash
+du -sh ~/Library/Logs/* | sort -hr | head -15
+```
+
+Una sola carpeta de app con GB de registros suele indicar que esa app tiene un error. Actualízala o reinstálala para que los registros dejen de crecer.
+
+<DownloadCTA />
+
+## Paso 3: bórralos
+
+En el Finder, selecciona los archivos de registro o las carpetas de apps dentro de `~/Library/Logs` y pulsa **Comando-Eliminar** para moverlos a la Papelera. Haz lo mismo en `DiagnosticReports`. Para `/Library/Logs`, macOS te pedirá la contraseña de administrador.
+
+Cierra la app antes de borrar sus registros; si sigue abierta, puede volver a crear el archivo.
+
+## Borra registros e informes de fallos con MacDiskCleaner
+
+[Descarga MacDiskCleaner](/downloads), pulsa **Analizar** y abre **Limpieza**. Los registros aparecen por app, una fila por carpeta, en:
+
+- **Registros de apps** (`~/Library/Logs`)
+- **Registros del sistema** (`/Library/Logs`)
+- **Informes de diagnóstico de fallos** e **Informes de fallos del sistema**
+
+Cada fila muestra el tamaño. Selecciona lo que quieras y muévelo a la Papelera; puedes recuperar cualquier cosa desde **Eliminados recientemente**. El registro unificado de macOS nunca se toca. Limpieza es gratis dentro de los 2 GB gratuitos, y [Pro](/pricing) (12,99 $ en un solo pago) quita el límite.
+
+Para que los registros no se acumulen, activa la **Limpieza automática** en **Ajustes ▸ Limpieza**. Borra registros de apps, cachés y archivos temporales antiguos de tu carpeta de inicio cada 7 días o cada mes. Consulta [cada cuánto limpiar el Mac](/blog/how-often-to-clean-mac).
+
+## Registros, cachés y Datos del sistema
+
+| Tipo | ¿Se regenera? | Tamaño típico |
+|---|---|---|
+| Registros e informes de fallos | Se escriben nuevos cuando hace falta | 100 MB – unos GB |
+| [Cachés](/blog/clear-cache-mac) | Sí, al usar las apps | 1 – 20 GB |
+| [Datos del sistema](/blog/how-to-clear-system-data-mac) | En parte, contiene mucho más que registros | 10 – 100 GB |
+
+Si **Datos del sistema** es enorme, los registros casi nunca son la causa principal; suelen serlo las cachés, las instantáneas y las copias de seguridad.
+
+<DownloadCTA />
+
+## Resumen
+
+Los registros de apps y los informes de fallos se pueden borrar: lee el último informe si estás resolviendo un problema y luego vacía `~/Library/Logs` y `DiagnosticReports`. Deja en paz los registros propios de macOS. Para una lista con tamaños en un clic, usa Limpieza, o deja que la Limpieza automática mantenga los registros pequeños. Consulta [qué se puede borrar en el Mac](/blog/what-is-safe-to-delete-on-mac) para la lista completa.

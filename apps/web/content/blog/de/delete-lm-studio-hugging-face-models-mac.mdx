@@ -1,0 +1,93 @@
+---
+title: "LM-Studio- und Hugging-Face-Modelle auf dem Mac löschen"
+description: "Lokale KI-Modelle belegen je 4–70 GB. Wo LM Studio, Hugging Face, GPT4All, Jan und Whisper Modelle auf dem Mac speichern und wie du ungenutzte löschst."
+date: "2026-12-17"
+keywords: ["lm studio modelle löschen mac", "hugging face cache mac", "wo speichert lm studio modelle", "hugging face modelle löschen", "gpt4all modelle speicherort mac", "lokale ki modelle belegen speicher mac", "~/.cache/huggingface"]
+tldr: "Lokale KI-Apps laden Modelle in versteckte Ordner: LM Studio nutzt ~/.lmstudio/models (oder ~/.cache/lm-studio/models), Hugging Face ~/.cache/huggingface, und GPT4All, Jan, MacWhisper und DiffusionBee Ordner in ~/Library/Application Support oder deinem Benutzerordner. Lösche Modelle zuerst in der jeweiligen App oder beende die App und entferne den Ordner. Jedes Modell lässt sich neu laden. Der Tab KI-Daten in MacDiskCleaner findet sie alle, nach App gruppiert und nach Größe sortiert."
+related: ["delete-ollama-models-mac", "apple-intelligence-storage-mac", "clear-pip-cache-mac"]
+faq:
+  - q: "Wo speichert LM Studio Modelle auf dem Mac?"
+    a: "Standardmäßig in ~/.lmstudio/models; ältere Versionen nutzten ~/.cache/lm-studio/models. Wenn du den Ordner geändert hast, siehst du den aktuellen Pfad unter My Models in LM Studio."
+  - q: "Wo liegt der Hugging-Face-Cache auf dem Mac?"
+    a: "In ~/.cache/huggingface. Modelle liegen im Ordner hub unter models--Anbieter--Name, Datasets unter datasets--Anbieter--Name."
+  - q: "Ist es sicher, KI-Modelle zu löschen?"
+    a: "Ja. Modelle sind Downloads, nicht deine Arbeit. Jede App kann ein Modell neu laden. Behalte ein Modell nur, wenn dein Internet langsam ist oder du es oft nutzt."
+  - q: "Kann ich Apple-Intelligence-Modelle löschen?"
+    a: "Nein. macOS verwaltet Apples eigene Modelle, und nur macOS kann sie entfernen. Wenn du Apple Intelligence in den Systemeinstellungen ausschaltest, wird der Großteil frei."
+  - q: "Ist der Tab KI-Daten in MacDiskCleaner kostenlos?"
+    a: "Ja. Das Scannen ist kostenlos, und das Entfernen von Modellen zählt zur 2 GB Gratis-Bereinigung. Pro (12,99 $ einmalig) hebt das Limit auf."
+---
+
+Ein lokales Sprachmodell belegt im kleinsten Fall 4 GB und im größten 40–70 GB. Probiere an einem Wochenende LM Studio aus, teste ein paar Hugging-Face-Modelle in Python, installiere eine Transkriptions-App – und 100 GB verschwinden spurlos aus dem Finder, weil fast jedes KI-Tool seine Modelle in einem **versteckten Ordner** speichert. Hier erfährst du, wo sie liegen und wie du aufräumst.
+
+## Wo lokale KI-Modelle auf dem Mac liegen
+
+| App oder Bibliothek | Standardordner |
+|---|---|
+| LM Studio | `~/.lmstudio/models` (älter: `~/.cache/lm-studio/models`) |
+| Hugging Face (transformers, diffusers) | `~/.cache/huggingface` |
+| Ollama | `~/.ollama/models` |
+| GPT4All | `~/Library/Application Support/nomic.ai/GPT4All` |
+| Jan | `~/jan/models` oder `~/Library/Application Support/Jan/data/models` |
+| Whisper (Python) | `~/.cache/whisper` |
+| MacWhisper | `~/Library/Application Support/MacWhisper/models` |
+| DiffusionBee | `~/.diffusionbee` |
+| llama.cpp | `~/Library/Caches/llama.cpp` |
+| PyTorch | `~/.cache/torch` |
+
+Einen versteckten Ordner öffnest du mit **Umschalt-Befehl-G** im Finder und dem eingefügten Pfad. **Befehl-Umschalt-Punkt** (⌘⇧.) blendet versteckte Dateien ein.
+
+## LM-Studio-Modelle löschen
+
+1. Öffne LM Studio und gehe zu **My Models**.
+2. Suche das Modell, öffne sein Menü und wähle **Delete**.
+3. Prüfe dort den Ordnerpfad, falls du den Standard geändert hast.
+
+Ist LM Studio bereits deinstalliert, beende es und lösche die oben genannten Modellordner.
+
+## Hugging-Face-Cache leeren
+
+Jedes Modell ist ein Ordner namens `models--Anbieter--Name` in `~/.cache/huggingface/hub`. Größen anzeigen:
+
+```bash
+du -sh ~/.cache/huggingface/hub/* | sort -hr | head -20
+```
+
+Oder nutze das Werkzeug der Bibliothek: `huggingface-cli scan-cache` zeigt, was im Cache liegt, und mit `huggingface-cli delete-cache` wählst du Revisionen zum Entfernen aus. Lösche nicht den ganzen `hub`-Ordner, wenn du manche Modelle täglich nutzt; sonst werden alle neu geladen.
+
+<DownloadCTA />
+
+## GPT4All, Jan, Whisper und DiffusionBee
+
+- **GPT4All:** Lösche ein Modell auf seiner Seite **Models** oder entferne die `.gguf`-Datei aus dem Ordner.
+- **Jan:** Entferne Modelle aus der Modellliste; aus dem **Hub** kannst du sie neu laden.
+- **MacWhisper / Whisper:** Behalte die Modellgröße, die du nutzt (etwa *small* oder *medium*), und lösche die anderen.
+- **DiffusionBee:** Der Modellordner enthält Stable-Diffusion-Checkpoints mit je 2–7 GB.
+
+Beende die App, bevor du ihre Dateien löschst, sonst kann das Löschen fehlschlagen.
+
+## Der einfache Weg: Tab KI-Daten in MacDiskCleaner
+
+[Lade MacDiskCleaner herunter](/downloads) und öffne **KI-Daten**. Er sieht nur in die bekannten Modellordner von Hugging Face, Ollama, LM Studio, Whisper, MacWhisper, GPT4All, Jan, DiffusionBee, Draw Things, llama.cpp und PyTorch, sodass nichts Fremdes auftaucht. Du siehst:
+
+- eine Karte pro App, nach Größe sortiert, mit einem Hinweis, **wie das Modell zurückkommt**, wenn du es entfernst,
+- Filter für **Modelle**, **Caches** und **Sonstiges** (Datasets) sowie **unvollständige Downloads**, die nur Platz verschwenden,
+- den Hinweis **Geöffnet – zuerst beenden**, wenn die App läuft, damit du kein Modell in Benutzung beschädigst,
+- **Apples eigene KI** als Kontext – nicht auswählbar, weil nur macOS sie entfernen kann.
+
+Alles landet im Papierkorb, sodass du ein Modell unter **Zuletzt gelöscht** zurückholen kannst. KI-Daten ist innerhalb der 2 GB Gratis-Bereinigung kostenlos; [Pro](/pricing) (12,99 $ einmalig) hebt das Limit auf. Nutzt du Ollama? Siehe [Ollama-Modelle löschen](/blog/delete-ollama-models-mac).
+
+## Welche Modelle du behalten solltest
+
+| Behalten | Löschen |
+|---|---|
+| Die ein, zwei Modelle, die du jede Woche nutzt | Einmal ausprobierte Modelle |
+| Eine Quantisierung pro Modell (etwa Q4) | Weitere Quantisierungen desselben Modells |
+| Embedding-Modelle, auf die deine Apps angewiesen sind | Abgeschlossene Datasets |
+| | Unvollständige oder fehlgeschlagene Downloads |
+
+<DownloadCTA />
+
+## Fazit
+
+KI-Modelle wachsen auf modernen Macs am schnellsten und verstecken sich in Punkt-Ordnern. Prüfe die Pfade oben, lösche wenn möglich in der jeweiligen App und behalte nur die Modelle, die du wirklich nutzt. Wie viel Apples eigene KI belegt, liest du unter [Apple Intelligence Speicher auf dem Mac](/blog/apple-intelligence-storage-mac).

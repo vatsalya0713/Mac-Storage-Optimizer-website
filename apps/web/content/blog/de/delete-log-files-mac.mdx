@@ -1,0 +1,87 @@
+---
+title: "Protokolldateien auf dem Mac löschen: sicher? (Logs & Abstürze)"
+description: "Wo der Mac Protokolle und Absturzberichte speichert, welche du löschen kannst, wie du vorher einen Bericht liest und wie du Logs leerst, ohne etwas zu beschädigen."
+date: "2026-12-17"
+keywords: ["protokolldateien löschen mac", "logs löschen mac sicher", "diagnosticreports löschen mac", "~/library/logs", "absturzberichte löschen mac", "systemprotokolle belegen speicher mac", "mac logs löschen"]
+tldr: "Ja, App-Protokolle und Absturzberichte kannst du löschen; Apps legen bei Bedarf neue an. Benutzer-Protokolle liegen in ~/Library/Logs, Absturzberichte in ~/Library/Logs/DiagnosticReports und systemweite in /Library/Logs. Wenn du ein Problem suchst, lies den Bericht vorher in der App Konsole. Das einheitliche Protokoll von macOS in /private/var/db lässt du in Ruhe; macOS rotiert es selbst. MacDiskCleaner zeigt App-Protokolle, Systemprotokolle und Absturzberichte unter Bereinigen, kostenlos innerhalb von 2 GB."
+related: ["clear-cache-mac", "how-to-clear-system-data-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Ist es sicher, Protokolldateien auf dem Mac zu löschen?"
+    a: "Ja, für App-Protokolle und Absturzberichte in ~/Library/Logs und /Library/Logs. Sie halten fest, was passiert ist; Apps schreiben neue, sobald sie sie brauchen. Behalte sie nur, wenn du gerade ein Problem untersuchst."
+  - q: "Wo liegen Absturzberichte auf dem Mac?"
+    a: "In ~/Library/Logs/DiagnosticReports für deine Apps und in /Library/Logs/DiagnosticReports für Systemprozesse. In der App Konsole findest du sie unter Absturzberichte."
+  - q: "Wie viel Platz belegen Protokolldateien?"
+    a: "Meist ein paar hundert MB, aber eine fehlerhafte App kann mehrere GB Protokolle schreiben, und wiederholte Abstürze hinterlassen Hunderte Berichte."
+  - q: "Kann ich /private/var/log oder das einheitliche Protokoll löschen?"
+    a: "Lieber nicht. macOS verwaltet und rotiert seine eigenen Protokolle, manuelles Löschen braucht Administratorrechte und kann Informationen verbergen, die du zur Fehlersuche brauchst. Sie bleiben von selbst klein."
+  - q: "Macht das Löschen von Protokollen den Mac schneller?"
+    a: "Nein. Es gibt nur Speicherplatz frei. Schreibt eine App riesige Protokolle, aktualisiere oder installiere sie neu; dann hören die Logs auf zu wachsen."
+---
+
+Protokolle sind das Tagebuch einer App: was sie getan hat, was schiefging und wann. Absturzberichte sind dasselbe für den Moment, in dem eine App unerwartet beendet wurde. Sie sind ein paar Tage lang nützlich, wenn du ein Problem behebst, danach liegen sie einfach herum. Meist sind das ein paar hundert MB, eine fehlerhafte App kann aber GB schreiben. Das kannst du gefahrlos löschen.
+
+## Wo Protokolldateien auf dem Mac liegen
+
+| Ordner | Inhalt | Löschen? |
+|---|---|---|
+| `~/Library/Logs` | Protokolle deiner Apps | Ja |
+| `~/Library/Logs/DiagnosticReports` | Absturz- und Hängeberichte deiner Apps | Ja |
+| `/Library/Logs` | Protokolle systemweiter Apps und Installer | Ja, Administratorpasswort nötig |
+| `/Library/Logs/DiagnosticReports` | Absturzberichte von Systemprozessen | Ja, Administratorpasswort nötig |
+| `/private/var/log`, `/private/var/db/diagnostics` | Eigene Protokolle von macOS | **Nein**, verwaltet macOS |
+
+Einen Ordner öffnest du mit **Umschalt-Befehl-G** im Finder und dem eingefügten Pfad.
+
+## Schritt 1: Vor dem Löschen hinsehen (bei Fehlersuche)
+
+Stürzt eine App immer wieder ab, lies zuerst den neuesten Bericht:
+
+1. Öffne **Konsole** (Programme ▸ Dienstprogramme).
+2. Klicke in der Seitenleiste auf **Absturzberichte**.
+3. Wähle die App; der Bericht zeigt, was abgestürzt ist und wann.
+
+Schick ihn bei Bedarf an den Entwickler der App. Danach brauchst du die Berichte nicht mehr.
+
+## Schritt 2: Die größten Protokollordner finden
+
+```bash
+du -sh ~/Library/Logs/* | sort -hr | head -15
+```
+
+Ein einzelner App-Ordner mit mehreren GB Protokollen bedeutet meist, dass diese App einen Fehler hat. Aktualisiere oder installiere sie neu, damit die Logs nicht weiter wachsen.
+
+<DownloadCTA />
+
+## Schritt 3: Löschen
+
+Wähle im Finder die Protokolldateien oder App-Ordner in `~/Library/Logs` aus und drücke **Befehl-Rückschritt**, um sie in den Papierkorb zu legen. Genauso in `DiagnosticReports`. Für `/Library/Logs` fragt macOS nach deinem Administratorpasswort.
+
+Beende eine App, bevor du ihre Protokolle löschst; läuft sie noch, legt sie die Datei womöglich gleich neu an.
+
+## Protokolle und Absturzberichte mit MacDiskCleaner leeren
+
+[Lade MacDiskCleaner herunter](/downloads), klicke auf **Scannen** und öffne **Bereinigen**. Protokolle erscheinen pro App, eine Zeile je Ordner, unter:
+
+- **App-Protokolle** (`~/Library/Logs`)
+- **Systemprotokolle** (`/Library/Logs`)
+- **Absturzberichte** und **System-Absturzberichte**
+
+Jede Zeile zeigt die Größe. Wähle aus, was du willst, und lege es in den Papierkorb; unter **Zuletzt gelöscht** holst du alles zurück. Das einheitliche Protokoll von macOS wird nie angefasst. Bereinigen ist innerhalb der 2 GB Gratis-Bereinigung kostenlos, [Pro](/pricing) (12,99 $ einmalig) hebt das Limit auf.
+
+Damit sich Protokolle nicht ansammeln, schalte **Auto-Clean** unter **Einstellungen ▸ Bereinigung** ein. Es leert App-Protokolle, Caches und alte temporäre Dateien in deinem Benutzerordner alle 7 Tage oder jeden Monat. Siehe [wie oft man den Mac reinigen sollte](/blog/how-often-to-clean-mac).
+
+## Protokolle, Caches und Systemdaten
+
+| Typ | Wird neu angelegt? | Typische Größe |
+|---|---|---|
+| Protokolle und Absturzberichte | Neue entstehen bei Bedarf | 100 MB – einige GB |
+| [Caches](/blog/clear-cache-mac) | Ja, bei der Nutzung von Apps | 1 – 20 GB |
+| [Systemdaten](/blog/how-to-clear-system-data-mac) | Teilweise, enthalten viel mehr als Protokolle | 10 – 100 GB |
+
+Sind die **Systemdaten** riesig, sind Protokolle selten der Hauptgrund; meist sind es Caches, Snapshots und Backups.
+
+<DownloadCTA />
+
+## Fazit
+
+App-Protokolle und Absturzberichte kannst du löschen: Lies den neuesten Bericht, wenn du einen Fehler suchst, und leere dann `~/Library/Logs` und `DiagnosticReports`. Die eigenen Protokolle von macOS lässt du in Ruhe. Für eine Liste mit Größen per Klick nutze Bereinigen oder lass Auto-Clean die Protokolle klein halten. Die vollständige Liste findest du unter [was man auf dem Mac sicher löschen kann](/blog/what-is-safe-to-delete-on-mac).

@@ -2,9 +2,9 @@
 title: "Nettoyer un Mac de développeur : Xcode, simulateurs, node_modules"
 description: "Récupérez de l’espace sur un Mac de développeur : DerivedData Xcode, simulateurs iOS, node_modules, caches de paquets, Docker et modèles d’IA locaux."
 date: "2026-12-14"
-keywords: ["espace disque mac développeur", "supprimer derived data xcode", "supprimer simulateurs ios", "node_modules prend de la place mac", "docker prend trop de place mac", "libérer espace mac développeur", "vider cache npm mac"]
+keywords: ["espace disque mac développeur", "supprimer derived data xcode", "supprimer simulateurs ios", "node_modules prend de la place mac", "docker prend trop de place mac", "libérer espace mac développeur"]
 tldr: "Sur un Mac de développeur, les plus gros gains sont DerivedData de Xcode, les anciennes Archives et iOS DeviceSupport, les simulateurs indisponibles (xcrun simctl delete unavailable), les node_modules des vieux projets, les caches des gestionnaires de paquets (npm, Yarn, pnpm, pip, Homebrew, CocoaPods), les images et volumes Docker inutilisés et les modèles d’IA locaux. Tout peut être recréé ou retéléchargé."
-related: ["clear-xcode-cache", "docker-disk-space-mac", "homebrew-cache-cleanup"]
+related: ["delete-node-modules-mac", "clear-xcode-cache", "docker-disk-space-mac"]
 faq:
   - q: "Peut-on supprimer DerivedData de Xcode ?"
     a: "Oui. Ce sont des produits de compilation ; Xcode les recrée à la compilation suivante, qui sera un peu plus lente."

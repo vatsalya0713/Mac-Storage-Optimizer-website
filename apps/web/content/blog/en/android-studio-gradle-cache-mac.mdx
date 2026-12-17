@@ -1,0 +1,93 @@
+---
+title: "Android Studio Taking Up Space on Mac? Clear Gradle, AVDs & SDK"
+description: "Android Studio, Gradle and emulators can use 30–80 GB on a Mac. Clear the Gradle cache, delete old emulators and SDK packages, and remove build folders safely."
+date: "2026-12-17"
+keywords: ["android studio taking up space mac", "clear gradle cache mac", "delete android emulator mac", "android sdk size mac", "gradle caches folder", "remove old avd mac", "free up space android developer mac"]
+tldr: "On a Mac, Android development data sits in ~/.gradle/caches (Gradle downloads and build cache), ~/.android/avd (emulators), ~/Library/Android/sdk (SDK platforms and system images) and each project's build folders. Stop Gradle with `./gradlew --stop`, delete ~/.gradle/caches, remove emulators you don't use in Device Manager and old system images in SDK Manager. MacDiskCleaner finds the Gradle cache and Gradle build folders in its Developer tab."
+related: ["mac-storage-for-developers", "delete-ios-simulator-runtimes-mac", "delete-node-modules-mac"]
+faq:
+  - q: "Is it safe to delete the .gradle/caches folder?"
+    a: "Yes. It holds downloaded dependencies and build cache. Stop running Gradle daemons first with ./gradlew --stop; the next build downloads what it needs again, so it takes longer once."
+  - q: "Where are Android emulators stored on a Mac?"
+    a: "In ~/.android/avd. Each emulator has a .avd folder that can be several GB because it holds the emulator's disk and snapshots."
+  - q: "How big is the Android SDK on a Mac?"
+    a: "It depends on how many platforms and system images you installed. A setup with a few system images often reaches 20 GB or more in ~/Library/Android/sdk."
+  - q: "Will deleting a project's build folder break it?"
+    a: "No. Gradle recreates build folders on the next build. Your source code lives in src and is never inside build."
+  - q: "Does MacDiskCleaner delete Android emulators?"
+    a: "No. Remove emulators in Android Studio's Device Manager so its settings stay consistent. MacDiskCleaner finds the Gradle cache and every Gradle build folder next to a build.gradle or settings.gradle file."
+---
+
+Android Studio is generous with disk space. Every Gradle sync downloads dependencies, every emulator gets its own virtual disk, and the SDK keeps each Android version and system image you ever installed. On a 256 GB or 512 GB MacBook that adds up fast. Here is what each folder is and how to trim it.
+
+## Where Android development data lives on a Mac
+
+| Folder | What it holds | Safe to clear? |
+|---|---|---|
+| `~/.gradle/caches` | Downloaded libraries, build cache | Yes, re-downloads |
+| `~/.gradle/wrapper/dists` | Gradle versions used by projects | Old versions |
+| `~/.android/avd` | Emulators (disk + snapshots) | Ones you don't use |
+| `~/Library/Android/sdk` | Platforms, build tools, system images | Old versions |
+| `build` folders in each project | Compiled output | Yes, rebuilds |
+| `~/Library/Caches` (Android Studio) | IDE caches and indexes | Yes, rebuilds |
+
+## Step 1: Clear the Gradle cache
+
+Stop Gradle first so nothing is writing to the cache:
+
+```bash
+./gradlew --stop
+du -sh ~/.gradle/caches
+rm -rf ~/.gradle/caches
+```
+
+The next build re-downloads dependencies. Under `~/.gradle/wrapper/dists` you can also delete Gradle versions that none of your projects use any more.
+
+## Step 2: Delete emulators you don't use
+
+In Android Studio open **Device Manager**, click the menu next to an emulator and choose **Delete**. For emulators you keep, **Wipe Data** removes the apps and data inside and shrinks the disk. Snapshots also take space; turn off **Quick Boot** saving for emulators you rarely start.
+
+<DownloadCTA />
+
+## Step 3: Remove old SDK packages
+
+Open **Settings ▸ Languages & Frameworks ▸ Android SDK** (SDK Manager):
+
+- On **SDK Platforms**, enable **Show Package Details** and uncheck system images for Android versions you no longer test.
+- On **SDK Tools**, remove old build tools versions your projects don't reference.
+
+System images are the biggest items here, often more than 1 GB each.
+
+## Step 4: Clean project build folders
+
+Each module has a `build` folder. Run `./gradlew clean` in a project, or delete the folders of projects you are not working on. They come back on the next build.
+
+## Find it all with MacDiskCleaner
+
+[Download MacDiskCleaner](/downloads) and open **Developer**. Under **Java / Gradle / Android** you see the **Gradle cache** and every Gradle **build** folder that sits next to a `build.gradle`, `build.gradle.kts`, `settings.gradle` or `settings.gradle.kts` file, with the project name, size and last use. Projects you touched in the last 14 days are marked **Review first** and left unselected.
+
+The same list includes [node_modules](/blog/delete-node-modules-mac), Xcode DerivedData, CocoaPods, Cargo, pip and Docker data, so you can compare everything in one place. IDE caches in your Library show up in **Cleanup** with other app caches.
+
+Scanning is free. Removing items from Developer is part of [Pro](/pricing) ($12.99 once, no subscription). Everything goes to the Trash first. Emulators and SDK packages stay with Android Studio's own tools (Steps 2 and 3).
+
+## How much you can free
+
+| Item | Typical size |
+|---|---|
+| `~/.gradle/caches` | 5 – 20 GB |
+| One emulator | 2 – 10 GB |
+| One system image | 1 – 3 GB |
+| Build folders across projects | 1 – 10 GB |
+
+## Keep it lean
+
+- Keep one or two emulators per form factor, not one per Android version.
+- Remove the previous SDK platform after you move a project's `targetSdk`.
+- Run `./gradlew clean` when you archive a project.
+- Building for iOS too? See [delete old iOS Simulator runtimes](/blog/delete-ios-simulator-runtimes-mac).
+
+<DownloadCTA />
+
+## Summary
+
+Gradle caches and build folders are safe to delete; emulators and SDK packages are best removed inside Android Studio. Do both after big updates and your Mac keeps tens of GB free. More for coders on the [developer cleanup page](/developers).

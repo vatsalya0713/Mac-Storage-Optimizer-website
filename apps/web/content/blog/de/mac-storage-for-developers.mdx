@@ -2,9 +2,9 @@
 title: "Entwickler-Mac aufräumen: Xcode, Simulatoren, node_modules, Docker"
 description: "Speicher auf dem Entwickler-Mac zurückholen: Xcode DerivedData und Archive, iOS-Simulatoren, node_modules, Paket-Caches, Docker-Images und lokale KI-Modelle."
 date: "2026-12-14"
-keywords: ["entwickler mac speicherplatz", "xcode derived data löschen", "ios simulatoren löschen", "node_modules belegt speicher mac", "docker belegt viel speicher mac", "speicher freigeben mac entwickler", "npm cache leeren mac"]
+keywords: ["entwickler mac speicherplatz", "xcode derived data löschen", "ios simulatoren löschen", "node_modules belegt speicher mac", "docker belegt viel speicher mac", "speicher freigeben mac entwickler"]
 tldr: "Auf einem Entwickler-Mac bringen am meisten: Xcode DerivedData, alte Archives und iOS DeviceSupport, nicht verfügbare Simulatoren (xcrun simctl delete unavailable), node_modules alter Projekte, Paketmanager-Caches (npm, Yarn, pnpm, pip, Homebrew, CocoaPods), ungenutzte Docker-Images und -Volumes sowie lokale KI-Modelle. Alles lässt sich neu erzeugen oder erneut laden."
-related: ["clear-xcode-cache", "docker-disk-space-mac", "homebrew-cache-cleanup"]
+related: ["delete-node-modules-mac", "clear-xcode-cache", "docker-disk-space-mac"]
 faq:
   - q: "Darf ich Xcode DerivedData löschen?"
     a: "Ja. Das sind Build-Ergebnisse; Xcode erzeugt sie beim nächsten Build neu, der dann etwas länger dauert."

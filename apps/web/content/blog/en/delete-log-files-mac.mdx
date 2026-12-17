@@ -1,0 +1,87 @@
+---
+title: "Is It Safe to Delete Log Files on Mac? (Logs & Crash Reports)"
+description: "Where Mac log files and crash reports are stored, which ones are safe to delete, how to read a crash report first, and how to clear logs without breaking anything."
+date: "2026-12-17"
+keywords: ["delete log files mac", "is it safe to delete log files mac", "mac diagnostic reports delete", "~/library/logs", "clear crash reports mac", "mac system logs taking space", "delete diagnosticreports"]
+tldr: "Yes, app log files and crash reports are safe to delete; apps create new ones as needed. User logs are in ~/Library/Logs, crash reports in ~/Library/Logs/DiagnosticReports, and system-wide ones in /Library/Logs. Read a crash report in the Console app first if you're troubleshooting. Don't touch macOS's own unified log in /private/var/db; macOS rotates it itself. MacDiskCleaner lists app logs, system logs and crash reports in Cleanup, free within 2 GB."
+related: ["clear-cache-mac", "how-to-clear-system-data-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Is it safe to delete log files on a Mac?"
+    a: "Yes, for app logs and crash reports in ~/Library/Logs and /Library/Logs. They record what happened in the past; apps write new logs as soon as they need to. Keep them only if you are troubleshooting a problem."
+  - q: "Where are crash reports stored on a Mac?"
+    a: "In ~/Library/Logs/DiagnosticReports for your apps and /Library/Logs/DiagnosticReports for system processes. You can also see them in the Console app under Crash Reports."
+  - q: "How much space do log files use?"
+    a: "Usually a few hundred MB, but a misbehaving app can write several GB of logs, and repeated crashes leave hundreds of reports."
+  - q: "Can I delete /private/var/log or the unified log?"
+    a: "Don't. macOS manages and rotates its own system logs, and deleting them by hand needs admin rights and can hide information you'd need to fix a problem. They stay small on their own."
+  - q: "Does deleting logs make my Mac faster?"
+    a: "No. It only frees disk space. If one app writes huge logs, update or reinstall that app; that stops the logs from growing again."
+---
+
+Logs are an app's diary: what it did, what went wrong and when. Crash reports are the same for the moment an app quit unexpectedly. They're useful for a few days when you're fixing a problem, and then they just sit there. Usually that's a few hundred MB, but a buggy app can write GBs. Here is what's safe to delete.
+
+## Where Mac log files are stored
+
+| Folder | What's in it | Safe to delete? |
+|---|---|---|
+| `~/Library/Logs` | Logs written by your apps | Yes |
+| `~/Library/Logs/DiagnosticReports` | Crash and hang reports for your apps | Yes |
+| `/Library/Logs` | Logs from system-wide apps and installers | Yes, needs admin password |
+| `/Library/Logs/DiagnosticReports` | Crash reports for system processes | Yes, needs admin password |
+| `/private/var/log`, `/private/var/db/diagnostics` | macOS's own logs | **No**, macOS manages them |
+
+Open a folder with **Shift-Command-G** in Finder and paste the path.
+
+## Step 1: Look before you delete (if troubleshooting)
+
+If an app keeps crashing, read the newest report first:
+
+1. Open **Console** (Applications ▸ Utilities).
+2. Click **Crash Reports** in the sidebar.
+3. Select the app; the report shows what crashed and when.
+
+Send it to the app's developer if you need help. After that, the reports aren't needed.
+
+## Step 2: Find the biggest log folders
+
+```bash
+du -sh ~/Library/Logs/* | sort -hr | head -15
+```
+
+A single app folder with GBs of logs usually means that app has a bug. Update it, or reinstall it, so the logs stop growing.
+
+<DownloadCTA />
+
+## Step 3: Delete them
+
+In Finder, select the log files or app folders inside `~/Library/Logs` and press **Command-Delete** to move them to the Trash. Do the same in `DiagnosticReports`. For `/Library/Logs`, macOS asks for your administrator password.
+
+Quit an app before deleting its logs; an app that is running may simply recreate the file.
+
+## Clear logs and crash reports with MacDiskCleaner
+
+[Download MacDiskCleaner](/downloads), click **Scan** and open **Cleanup**. Logs are listed by app, one row per folder, under:
+
+- **App log files** (`~/Library/Logs`)
+- **System log files** (`/Library/Logs`)
+- **Crash diagnostic reports** and **System crash diagnostic reports**
+
+Each row shows the size. Select what you want and move it to the Trash; you can put anything back from **Recently Deleted**. macOS's own unified log is never touched. Cleanup is free within the 2 GB free allowance, and [Pro](/pricing) ($12.99 once) removes the limit.
+
+To keep logs from piling up, turn on **Auto-Clean** in **Settings ▸ Cleaning**. It clears app logs, caches and old temporary files in your home folder every 7 days or every month. See [how often to clean your Mac](/blog/how-often-to-clean-mac).
+
+## Logs vs caches vs System Data
+
+| Type | Rebuilt? | Typical size |
+|---|---|---|
+| Logs and crash reports | New ones are written as needed | 100 MB – a few GB |
+| [Caches](/blog/clear-cache-mac) | Yes, as you use apps | 1 – 20 GB |
+| [System Data](/blog/how-to-clear-system-data-mac) | Partly, contains much more than logs | 10 – 100 GB |
+
+If **System Data** is huge, logs are rarely the main reason; caches, snapshots and backups usually are.
+
+<DownloadCTA />
+
+## Summary
+
+App logs and crash reports are safe to delete: read the latest report if you're troubleshooting, then clear `~/Library/Logs` and `DiagnosticReports`. Leave macOS's own logs alone. For a one-click list with sizes, use Cleanup, or let Auto-Clean keep logs small. See [what is safe to delete on a Mac](/blog/what-is-safe-to-delete-on-mac) for the full list.

@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation'
 import { pick } from '@/lib/localized'
 import { pageMetadata } from '@/lib/seo'
 import { developersCopy } from '@/content/pages/developers'
+import { getPostFrontmatter } from '@/lib/blog'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
 import { PageHero } from '@/components/site/PageHero'
@@ -12,6 +13,16 @@ import { FaqSection } from '@/components/site/FaqSection'
 import { DownloadCTA } from '@/components/site/DownloadCTA'
 
 const PATH = '/developers'
+const GUIDES = [
+  'delete-node-modules-mac',
+  'delete-ios-simulator-runtimes-mac',
+  'clear-xcode-cache',
+  'android-studio-gradle-cache-mac',
+  'clear-pip-cache-mac',
+  'docker-disk-space-mac',
+  'homebrew-cache-cleanup',
+  'delete-lm-studio-hugging-face-models-mac',
+]
 const SAFETY_ICONS = [FolderGit2, Shield, RotateCcw, Hammer]
 type Params = { locale: string }
 
@@ -26,6 +37,10 @@ export default async function DevelopersPage({ params }: { params: Promise<Param
   setRequestLocale(locale)
   const t = await getTranslations('common')
   const c = pick(developersCopy, locale)
+  const guides = GUIDES.flatMap((slug) => {
+    const fm = getPostFrontmatter(locale, slug)
+    return fm ? [{ slug, title: fm.title }] : []
+  })
 
   return (
     <>
@@ -101,7 +116,27 @@ export default async function DevelopersPage({ params }: { params: Promise<Param
           </div>
         </section>
 
-        <section className="py-20 px-6">
+        {guides.length > 0 && (
+          <section className="py-20 px-6">
+            <div className="max-w-[900px] mx-auto">
+              <h2 className="text-[28px] font-extrabold tracking-tight text-[#1D1D1F] mb-10 text-center">{c.guidesTitle}</h2>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {guides.map((g) => (
+                  <li key={g.slug}>
+                    <Link
+                      href={`/blog/${g.slug}`}
+                      className="bento-card p-5 flex items-center justify-between gap-3 text-[15px] font-semibold text-[#1D1D1F] hover:text-[#007AFF]"
+                    >
+                      {g.title} <ChevronRight size={16} className="flex-shrink-0 text-[#007AFF]" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        <section className="py-20 bg-[#F5F5F7] px-6">
           <div className="max-w-[720px] mx-auto">
             <FaqSection items={c.faq} title={t('faqTitle')} />
             <DownloadCTA className="mt-16" />

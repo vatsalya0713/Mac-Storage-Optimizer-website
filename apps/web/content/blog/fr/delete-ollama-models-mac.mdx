@@ -2,9 +2,9 @@
 title: "Supprimer les modèles Ollama et d’IA locale sur Mac"
 description: "Les modèles d’IA locaux pèsent 4 à 40 Go chacun. Où Ollama, LM Studio et Hugging Face stockent les modèles sur Mac, et comment supprimer ceux inutilisés."
 date: "2026-12-13"
-keywords: ["supprimer modèles ollama mac", "emplacement modèles ollama mac", "ollama rm", "modèles lm studio mac", "cache hugging face mac", "modèles ia prennent de la place mac"]
+keywords: ["supprimer modèles ollama mac", "emplacement modèles ollama mac", "ollama rm", "modèles lm studio mac", "modèles ia prennent de la place mac"]
 tldr: "Lancez ollama list pour voir vos modèles et ollama rm suivi du nom pour en supprimer un ; Ollama les stocke dans ~/.ollama/models. Les modèles LM Studio sont dans son dossier de modèles (visible dans l’onglet My Models), et les téléchargements Hugging Face dans ~/.cache/huggingface/hub. Un modèle supprimé peut toujours être retéléchargé."
-related: ["clear-xcode-cache", "docker-disk-space-mac", "find-delete-large-files-mac"]
+related: ["delete-lm-studio-hugging-face-models-mac", "clear-xcode-cache", "docker-disk-space-mac"]
 faq:
   - q: "Où Ollama stocke-t-il les modèles sur Mac ?"
     a: "Dans ~/.ollama/models, sauf si la variable d’environnement OLLAMA_MODELS pointe vers un autre dossier."

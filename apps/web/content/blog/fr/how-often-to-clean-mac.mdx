@@ -1,0 +1,83 @@
+---
+title: "À quelle fréquence nettoyer son Mac ? Un plan d’entretien simple"
+description: "Un plan d’entretien réaliste pour le Mac : quoi vérifier chaque semaine, chaque mois et chaque année, ce qui est inutile et comment automatiser le nettoyage."
+date: "2026-12-17"
+keywords: ["à quelle fréquence nettoyer son mac", "entretien mac", "checklist entretien mac", "fréquence vider cache mac", "routine nettoyage mac", "analyse programmée mac"]
+tldr: "La plupart des Mac ont besoin d’un contrôle rapide une fois par mois, pas d’un nettoyage quotidien. Chaque semaine : redémarrer et mettre à jour les apps. Chaque mois : vider Téléchargements et Corbeille, vider les caches, vérifier le stockage. Tous les 3 à 6 mois : retirer vieilles apps, doublons, gros fichiers et données de développement. Chaque année : revoir les éléments d’ouverture, les sauvegardes et celles de l’iPhone. Oubliez la purge de RAM, la défragmentation et les vidages de cache à répétition. MacDiskCleaner automatise tout : le Nettoyage auto vide les caches tous les 7 jours ou chaque mois, et les Analyses programmées (Pro) vérifient le Mac chaque jour ou chaque semaine et vous préviennent."
+related: ["auto-clean-mac-automatically", "mac-storage-keeps-filling-up", "speed-up-mac"]
+faq:
+  - q: "À quelle fréquence dois-je nettoyer mon Mac ?"
+    a: "Pour la plupart des gens, un contrôle léger une fois par mois suffit. Ceux qui travaillent avec beaucoup de médias, du développement ou des projets d’IA gagnent à regarder le stockage chaque semaine."
+  - q: "Est-ce mauvais de vider le cache trop souvent ?"
+    a: "Cela n’abîme rien, mais apps et navigateurs reconstruisent aussitôt leur cache ; le vider chaque jour fait perdre du temps et ralentit les premiers chargements."
+  - q: "Faut-il défragmenter un Mac ?"
+    a: "Non. Les Mac avec SSD et système de fichiers APFS n’ont jamais besoin de défragmentation, et cela peut user le SSD. Voir notre guide sur la défragmentation du Mac."
+  - q: "Quelle différence entre Nettoyage auto et Analyses programmées ?"
+    a: "Le Nettoyage auto vide tout seul caches, journaux et anciens fichiers temporaires tous les 7 jours ou chaque mois (gratuit dans la limite des 2 Go). Les Analyses programmées lancent une analyse complète chaque jour ou chaque semaine et vous indiquent ce qui peut être récupéré, sans rien supprimer ; elles font partie de Pro."
+  - q: "Quand faut-il nettoyer son Mac tout de suite ?"
+    a: "Quand macOS avertit que le disque de démarrage est presque plein, qu’une mise à jour manque d’espace ou que la pression mémoire reste au rouge. Il faut alors agir immédiatement, pas attendre le plan."
+---
+
+Il y a deux mauvaises façons d’entretenir un Mac : ne jamais le nettoyer jusqu’à ce que le disque soit plein, et le « nettoyer » chaque jour avec des outils qui purgent la RAM et effacent les caches. La première mène à des mises à jour ratées et à des lenteurs ; la seconde fait perdre du temps sans rien changer. Voici un plan réaliste qui garde le Mac rapide avec 10 à 15 minutes par mois.
+
+## Le plan en un coup d’œil
+
+| Fréquence | Quoi faire | Temps |
+|---|---|---|
+| Chaque semaine | Redémarrer, installer les mises à jour d’apps et de macOS | 2 min |
+| Chaque mois | Vérifier le stockage, vider Téléchargements et Corbeille, vider les caches | 10 min |
+| Tous les 3 à 6 mois | Retirer vieilles apps, doublons, gros fichiers, données de développement | 20 à 30 min |
+| Chaque année | Revoir éléments d’ouverture, sauvegardes, sauvegardes d’iPhone, batterie | 30 min |
+| Jamais | Purge de RAM, défragmentation, vidage quotidien des caches | 0 min |
+
+## Chaque semaine : redémarrer et mettre à jour
+
+- **Redémarrez** une fois par semaine. Cela ferme les apps qui consomment de plus en plus de mémoire et efface les fichiers temporaires.
+- **Mettez à jour apps et macOS** dans **Réglages Système ▸ Général ▸ Mise à jour de logiciels** et dans l’App Store.
+- Jetez un œil à la **pression mémoire** : en vert, tout va bien. Voir [la pression mémoire expliquée](/blog/mac-memory-pressure-explained).
+
+## Chaque mois : un contrôle du stockage en 10 minutes
+
+1. Ouvrez **Réglages Système ▸ Général ▸ Stockage** et notez l’espace libre. Visez **15 à 20 %** libres.
+2. Triez **Téléchargements** par taille et supprimez installeurs, ZIP et DMG devenus inutiles.
+3. Videz la **Corbeille**.
+4. Videz les **caches** des apps et navigateurs s’ils sont gros. Voir [vider le cache sur Mac](/blog/clear-cache-mac).
+
+<DownloadCTA />
+
+## Tous les 3 à 6 mois : le grand nettoyage
+
+- **Désinstallez les apps** que vous n’avez pas ouvertes depuis des mois, avec leurs restes. Voir [désinstaller complètement une app](/blog/uninstall-apps-completely-mac).
+- **Cherchez les doublons** dans Téléchargements, Documents et Bureau.
+- **Cherchez les gros fichiers** : vieilles vidéos, images disque, projets exportés.
+- **Développeurs :** retirez les anciens [node_modules](/blog/delete-node-modules-mac), DerivedData et [runtimes du simulateur](/blog/delete-ios-simulator-runtimes-mac).
+- **Utilisateurs d’IA :** supprimez les modèles locaux que vous n’utilisez plus. Voir [supprimer les modèles LM Studio et Hugging Face](/blog/delete-lm-studio-hugging-face-models-mac).
+
+## Chaque année : revoir la configuration
+
+- **Éléments d’ouverture** dans **Réglages Système ▸ Général ▸ Éléments de connexion et extensions** : retirez les apps qui n’ont pas besoin de démarrer avec le Mac.
+- **Sauvegardes d’iPhone** sur le Mac : gardez la dernière par appareil. Voir [où sont les sauvegardes d’iPhone](/blog/iphone-backups-location-mac).
+- **Time Machine** : vérifiez que les sauvegardes fonctionnent toujours.
+- **État de la batterie** sur les MacBook. Voir [vérifier la batterie](/blog/check-battery-health-mac).
+
+## Ce que vous n’avez jamais besoin de faire
+
+- **Purger la RAM :** macOS gère la mémoire tout seul ; la « libérer » ne fait que jeter du cache utile.
+- **Défragmenter :** les SSD en APFS n’en ont pas besoin. Voir [défragmenter un Mac](/blog/defragment-mac).
+- **Vider les caches chaque jour :** ils reviennent aussitôt.
+- **Supprimer des fichiers système** que vous ne connaissez pas.
+
+## Le pilote automatique avec MacDiskCleaner
+
+[Téléchargez MacDiskCleaner](/downloads) et ouvrez **Réglages ▸ Nettoyage** :
+
+- Le **Nettoyage auto** vide les caches d’apps et de navigateurs, les journaux et les anciens fichiers temporaires de votre dossier de départ **tous les 7 jours** ou **chaque mois**. Il ne touche jamais vos documents, téléchargements ni données de développement, et tout va dans la Corbeille. Gratuit dans la limite des 2 Go gratuits ; illimité avec Pro.
+- Les **Analyses programmées** lancent une analyse **tous les jours** ou **toutes les semaines** en arrière-plan et envoient une notification indiquant l’espace récupérable. Rien n’est supprimé avant votre vérification. Les Analyses programmées font partie de [Pro](/pricing) (12,99 $ en un seul paiement).
+
+Ajoutez le **moniteur de la barre des menus** gratuit et les alertes de disque et de mémoire faibles dans **Réglages ▸ Alertes et barre des menus**, et vous saurez avant de manquer d’espace.
+
+<DownloadCTA />
+
+## En résumé
+
+Redémarrez chaque semaine, vérifiez le stockage chaque mois, faites un grand nettoyage deux fois par an et revoyez votre configuration une fois par an. Oubliez les mythes. Si vous préférez ne penser à rien, laissez le Nettoyage auto gérer les caches et les Analyses programmées vous prévenir quand il y a de l’espace à récupérer. Tout ce que fait l’app sur la [page du nettoyeur Mac](/mac-cleaner).

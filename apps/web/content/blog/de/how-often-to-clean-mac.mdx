@@ -1,0 +1,83 @@
+---
+title: "Wie oft sollte man den Mac reinigen? Ein einfacher Wartungsplan"
+description: "Ein realistischer Wartungsplan für den Mac: was du wöchentlich, monatlich und jährlich prüfst, was nie nötig ist und wie du die Bereinigung sicher automatisierst."
+date: "2026-12-17"
+keywords: ["wie oft mac reinigen", "mac wartungsplan", "mac wartung checkliste", "wie oft cache leeren mac", "mac reinigungsroutine", "geplanter scan mac"]
+tldr: "Die meisten Macs brauchen einmal im Monat einen kurzen Check, keine tägliche Reinigung. Wöchentlich: neu starten und Apps aktualisieren. Monatlich: Downloads und Papierkorb leeren, Caches leeren, Speicher prüfen. Alle 3–6 Monate: alte Apps, Duplikate, große Dateien und Entwicklerdaten entfernen. Jährlich: Anmeldeobjekte, Backups und iPhone-Backups prüfen. Lass RAM-Purging, Defragmentieren und ständiges Cache-Leeren weg. MacDiskCleaner automatisiert das: Auto-Clean leert Caches alle 7 Tage oder jeden Monat, Geplante Scans (Pro) prüfen den Mac täglich oder wöchentlich und melden sich."
+related: ["auto-clean-mac-automatically", "mac-storage-keeps-filling-up", "speed-up-mac"]
+faq:
+  - q: "Wie oft sollte ich meinen Mac reinigen?"
+    a: "Für die meisten reicht ein kurzer Check einmal im Monat. Wer viel mit Medien, Entwicklung oder KI-Projekten arbeitet, profitiert von einem wöchentlichen Blick auf den Speicher."
+  - q: "Ist es schlecht, den Cache zu oft zu leeren?"
+    a: "Es schadet nichts, aber Apps und Browser bauen den Cache sofort neu auf. Tägliches Leeren kostet also Zeit und macht die ersten Ladevorgänge langsamer."
+  - q: "Muss ein Mac defragmentiert werden?"
+    a: "Nein. Macs mit SSD und APFS-Dateisystem brauchen nie eine Defragmentierung, und sie kann die SSD abnutzen. Mehr dazu in unserem Artikel zum Defragmentieren."
+  - q: "Was ist der Unterschied zwischen Auto-Clean und Geplanten Scans?"
+    a: "Auto-Clean leert Caches, Protokolle und alte temporäre Dateien selbstständig alle 7 Tage oder jeden Monat (kostenlos innerhalb der 2 GB). Geplante Scans führen täglich oder wöchentlich einen vollständigen Scan aus und melden, was sich freigeben lässt, ohne etwas zu löschen; sie gehören zu Pro."
+  - q: "Wann sollte ich den Mac sofort reinigen?"
+    a: "Wenn macOS warnt, dass das Startvolume fast voll ist, ein Update nicht genug Platz findet oder der Speicherdruck dauerhaft rot ist. Dann musst du sofort handeln, nicht nach Plan."
+---
+
+Es gibt zwei schlechte Arten, einen Mac zu pflegen: ihn nie zu reinigen, bis die Festplatte voll ist, und ihn täglich mit Tools zu „reinigen“, die RAM leeren und Caches löschen. Das Erste führt zu fehlgeschlagenen Updates und Verlangsamung, das Zweite kostet Zeit und ändert nichts. Hier ist ein realistischer Plan, der deinen Mac mit 10–15 Minuten im Monat schnell hält.
+
+## Der Plan auf einen Blick
+
+| Wie oft | Was zu tun ist | Zeit |
+|---|---|---|
+| Wöchentlich | Neu starten, App- und macOS-Updates installieren | 2 Min. |
+| Monatlich | Speicher prüfen, Downloads und Papierkorb leeren, Caches leeren | 10 Min. |
+| Alle 3–6 Monate | Alte Apps, Duplikate, große Dateien, Entwicklerdaten entfernen | 20–30 Min. |
+| Jährlich | Anmeldeobjekte, Backups, iPhone-Backups, Batterie prüfen | 30 Min. |
+| Nie | RAM-Purging, Defragmentieren, tägliches Cache-Leeren | 0 Min. |
+
+## Wöchentlich: neu starten und aktualisieren
+
+- **Starte** einmal pro Woche **neu**. Das schließt Apps, die immer mehr Speicher brauchen, und entfernt temporäre Dateien.
+- **Aktualisiere Apps und macOS** unter **Systemeinstellungen ▸ Allgemein ▸ Softwareupdate** und im App Store.
+- Wirf einen Blick auf den **Speicherdruck**: Grün ist in Ordnung. Siehe [Speicherdruck erklärt](/blog/mac-memory-pressure-explained).
+
+## Monatlich: 10-Minuten-Speichercheck
+
+1. Öffne **Systemeinstellungen ▸ Allgemein ▸ Speicher** und notiere den freien Platz. Halte **15–20 %** frei.
+2. Sortiere **Downloads** nach Größe und lösche Installer, ZIPs und DMGs, die du nicht mehr brauchst.
+3. Leere den **Papierkorb**.
+4. Leere App- und Browser-**Caches**, wenn sie groß sind. Siehe [Cache auf dem Mac leeren](/blog/clear-cache-mac).
+
+<DownloadCTA />
+
+## Alle 3–6 Monate: die Grundreinigung
+
+- **Deinstalliere Apps**, die du seit Monaten nicht geöffnet hast, samt Resten. Siehe [Apps vollständig deinstallieren](/blog/uninstall-apps-completely-mac).
+- **Suche Duplikate** in Downloads, Dokumente und Schreibtisch.
+- **Suche große Dateien**: alte Videos, Disk-Images, exportierte Projekte.
+- **Entwickler:** Entferne alte [node_modules](/blog/delete-node-modules-mac), DerivedData und [Simulator-Runtimes](/blog/delete-ios-simulator-runtimes-mac).
+- **KI-Nutzer:** Lösche lokale Modelle, die du nicht mehr nutzt. Siehe [LM-Studio- und Hugging-Face-Modelle löschen](/blog/delete-lm-studio-hugging-face-models-mac).
+
+## Jährlich: die Einrichtung prüfen
+
+- **Anmeldeobjekte** unter **Systemeinstellungen ▸ Allgemein ▸ Anmeldeobjekte & Erweiterungen**: Entferne Apps, die nicht mit dem Mac starten müssen.
+- **iPhone-Backups** auf dem Mac: Behalte das neueste pro Gerät. Siehe [Speicherort von iPhone-Backups](/blog/iphone-backups-location-mac).
+- **Time Machine**: Prüfe, ob die Backups noch laufen.
+- **Batteriezustand** bei MacBooks. Siehe [Batteriezustand prüfen](/blog/check-battery-health-mac).
+
+## Was du nie tun musst
+
+- **RAM leeren:** macOS verwaltet Speicher selbst; „Freigeben“ wirft nur nützlichen Cache weg.
+- **Defragmentieren:** SSDs mit APFS brauchen das nicht. Siehe [Mac defragmentieren](/blog/defragment-mac).
+- **Caches täglich löschen:** Sie kommen sofort zurück.
+- **Systemdateien löschen**, die du nicht kennst.
+
+## Mit MacDiskCleaner auf Autopilot
+
+[Lade MacDiskCleaner herunter](/downloads) und öffne **Einstellungen ▸ Bereinigung**:
+
+- **Auto-Clean** leert App- und Browser-Caches, Protokolle und alte temporäre Dateien in deinem Benutzerordner **alle 7 Tage** oder **jeden Monat**. Dokumente, Downloads und Entwicklerdaten bleiben unberührt, und alles landet im Papierkorb. Kostenlos innerhalb der 2 GB Gratis-Bereinigung; unbegrenzt mit Pro.
+- **Geplante Scans** laufen **täglich** oder **wöchentlich** im Hintergrund und schicken eine Mitteilung, wie viel Platz du freigeben kannst. Gelöscht wird nichts, bevor du es prüfst. Geplante Scans gehören zu [Pro](/pricing) (12,99 $ einmalig).
+
+Dazu der kostenlose **Menüleisten-Monitor** und Warnungen bei wenig Speicher und Arbeitsspeicher unter **Einstellungen ▸ Hinweise & Menüleiste** – so weißt du Bescheid, bevor der Platz ausgeht.
+
+<DownloadCTA />
+
+## Fazit
+
+Wöchentlich neu starten, monatlich den Speicher prüfen, zweimal im Jahr gründlich aufräumen und einmal im Jahr die Einrichtung prüfen. Lass die Mythen weg. Willst du an nichts davon denken, übernimmt Auto-Clean die Caches und Geplante Scans melden, wenn sich Platz freigeben lässt. Alles, was die App kann, auf der [Mac-Cleaner-Seite](/mac-cleaner).

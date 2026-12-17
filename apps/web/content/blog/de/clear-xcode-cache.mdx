@@ -4,7 +4,7 @@ description: "Xcode kann 50 GB und mehr belegen. Welche Xcode-Ordner du löschen
 date: "2026-12-13"
 keywords: ["xcode cache löschen", "deriveddata löschen", "xcode belegt viel speicher", "xcode simulatoren löschen", "ios devicesupport löschen", "clear xcode cache"]
 tldr: "Sicher leeren lassen sich DerivedData (~/Library/Developer/Xcode/DerivedData), ungenutzte Simulatoren (xcrun simctl delete unavailable), alte iOS-DeviceSupport-Ordner und Archive, die du nicht mehr brauchst. DerivedData wird beim nächsten Build neu erstellt. Lösche keine Archive, die du zum Lesen von Absturzberichten veröffentlichter Apps brauchst."
-related: ["how-to-clear-system-data-mac", "docker-disk-space-mac", "homebrew-cache-cleanup"]
+related: ["delete-ios-simulator-runtimes-mac", "how-to-clear-system-data-mac", "docker-disk-space-mac"]
 faq:
   - q: "Kann ich DerivedData gefahrlos löschen?"
     a: "Ja. Darin liegen Build-Produkte und Indizes. Xcode baut sie beim nächsten Build neu auf, der dann einmal länger dauert."
@@ -44,7 +44,7 @@ Oder in Xcode: **Einstellungen → Locations**, auf den Pfeil neben DerivedData 
 xcrun simctl delete unavailable
 ```
 
-Das entfernt Simulatoren für nicht mehr installierte Laufzeiten. Ganze Laufzeiten entfernst du unter **Xcode → Einstellungen → Platforms**.
+Das entfernt Simulatoren für nicht mehr installierte Laufzeiten. Ganze Laufzeiten entfernst du unter **Xcode → Einstellungen → Components** (in älteren Versionen **Platforms**). Schritt für Schritt: [alte iOS-Simulator-Runtimes löschen](/blog/delete-ios-simulator-runtimes-mac).
 
 <DownloadCTA />
 
@@ -54,4 +54,4 @@ Das entfernt Simulatoren für nicht mehr installierte Laufzeiten. Ganze Laufzeit
 
 ## Mit Hinweisen aufräumen
 
-Der [Entwickler-Tab von MacDiskCleaner](/developers) findet DerivedData, Simulatoren, node_modules, Paket-Caches und mehr, markiert alles als **Sicher neu erstellbar** oder **Erst prüfen** und legt es in den Papierkorb. Siehe auch [Docker-Speicherplatz](/blog/docker-disk-space-mac) und [Homebrew-Cache aufräumen](/blog/homebrew-cache-cleanup).
+Der [Entwickler-Tab von MacDiskCleaner](/developers) findet DerivedData, Simulator-Caches, iOS DeviceSupport, node_modules, Paket-Caches und mehr, markiert alles als **Sicher neu erstellbar** oder **Erst prüfen** und legt es in den Papierkorb. Siehe auch [Docker-Speicherplatz](/blog/docker-disk-space-mac) und [Homebrew-Cache aufräumen](/blog/homebrew-cache-cleanup).

@@ -1,0 +1,93 @@
+---
+title: "Delete LM Studio & Hugging Face Models on Mac (Find Them All)"
+description: "Local AI models take 4–70 GB each. Find where LM Studio, Hugging Face, GPT4All, Jan and Whisper store models on a Mac and delete the ones you don’t use."
+date: "2026-12-17"
+keywords: ["delete lm studio models mac", "hugging face cache mac", "where are lm studio models stored", "delete hugging face models", "gpt4all models location mac", "local ai models taking space mac", "~/.cache/huggingface"]
+tldr: "Local AI apps download models into hidden folders: LM Studio uses ~/.lmstudio/models (or ~/.cache/lm-studio/models), Hugging Face uses ~/.cache/huggingface, and GPT4All, Jan, MacWhisper and DiffusionBee use folders in ~/Library/Application Support or your home folder. Delete models inside each app first, or quit the app and remove the folder. Every model can be downloaded again. MacDiskCleaner's AI Data tab finds them all, grouped by app and sorted by size."
+related: ["delete-ollama-models-mac", "apple-intelligence-storage-mac", "clear-pip-cache-mac"]
+faq:
+  - q: "Where does LM Studio store models on a Mac?"
+    a: "By default in ~/.lmstudio/models; older versions used ~/.cache/lm-studio/models. If you changed the folder, check My Models in LM Studio for the current path."
+  - q: "Where is the Hugging Face cache on a Mac?"
+    a: "In ~/.cache/huggingface. Models are in the hub folder, named models--owner--name, and datasets are named datasets--owner--name."
+  - q: "Is it safe to delete AI models?"
+    a: "Yes. Models are downloads, not your work. Each app can download a model again. Only keep a model if your internet is slow or you use it often."
+  - q: "Can I delete Apple Intelligence models?"
+    a: "No. macOS manages Apple's on-device models and only macOS can remove them. Turning off Apple Intelligence in System Settings frees most of the space."
+  - q: "Is the AI Data tab in MacDiskCleaner free?"
+    a: "Yes. Scanning is free, and removing models counts toward the 2 GB free cleanup allowance. Pro ($12.99 once) removes the limit."
+---
+
+A single local language model is 4 GB at the small end and 40–70 GB at the large end. Try LM Studio for a weekend, test a few Hugging Face models in Python, add a transcription app, and 100 GB can disappear without a trace in Finder, because almost every AI tool saves its models in a **hidden folder**. Here is where they are and how to clean them up.
+
+## Where local AI models are stored on a Mac
+
+| App or library | Default folder |
+|---|---|
+| LM Studio | `~/.lmstudio/models` (older: `~/.cache/lm-studio/models`) |
+| Hugging Face (transformers, diffusers) | `~/.cache/huggingface` |
+| Ollama | `~/.ollama/models` |
+| GPT4All | `~/Library/Application Support/nomic.ai/GPT4All` |
+| Jan | `~/jan/models` or `~/Library/Application Support/Jan/data/models` |
+| Whisper (Python) | `~/.cache/whisper` |
+| MacWhisper | `~/Library/Application Support/MacWhisper/models` |
+| DiffusionBee | `~/.diffusionbee` |
+| llama.cpp | `~/Library/Caches/llama.cpp` |
+| PyTorch | `~/.cache/torch` |
+
+To open a hidden folder, press **Shift-Command-G** in Finder and paste the path. Press **Shift-Command-.** to show hidden files.
+
+## Delete LM Studio models
+
+1. Open LM Studio and go to **My Models**.
+2. Find the model, open its menu and choose **Delete**.
+3. Check the folder path shown there if you changed the default.
+
+If LM Studio is uninstalled, quit it and delete the model folders above.
+
+## Clear the Hugging Face cache
+
+Each model is a folder named `models--owner--name` inside `~/.cache/huggingface/hub`. To see sizes:
+
+```bash
+du -sh ~/.cache/huggingface/hub/* | sort -hr | head -20
+```
+
+Or use the library's own tool: `huggingface-cli scan-cache` lists what is cached, and `huggingface-cli delete-cache` lets you pick revisions to remove. Avoid deleting the whole `hub` folder if you use some models daily; they would all download again.
+
+<DownloadCTA />
+
+## GPT4All, Jan, Whisper and DiffusionBee
+
+- **GPT4All:** delete a model on its **Models** page, or remove the `.gguf` file from its folder.
+- **Jan:** remove models from its model list; you can download them again from the **Hub**.
+- **MacWhisper / Whisper:** keep the one model size you use (for example *small* or *medium*) and delete the others.
+- **DiffusionBee:** its model folder holds Stable Diffusion checkpoints of 2–7 GB each.
+
+Quit the app before you delete its files, or the delete may fail.
+
+## The easier way: MacDiskCleaner's AI Data tab
+
+[Download MacDiskCleaner](/downloads) and open **AI Data**. It looks only in the known model folders of Hugging Face, Ollama, LM Studio, Whisper, MacWhisper, GPT4All, Jan, DiffusionBee, Draw Things, llama.cpp and PyTorch, so nothing unrelated is listed. You see:
+
+- one card per app, sorted by size, with a note on **how the model comes back** if you remove it,
+- filters for **Models**, **Caches** and **Other** (datasets), plus **unfinished downloads** that only waste space,
+- an **Open now — quit it first** badge when the app is running, so you don't break a model in use,
+- Apple's own AI models for context, which can't be selected because only macOS can remove them.
+
+Everything goes to the Trash, so you can put a model back from **Recently Deleted**. AI Data is free within the 2 GB free cleanup allowance; [Pro](/pricing) ($12.99 once) removes the limit. Using Ollama? See [delete Ollama models](/blog/delete-ollama-models-mac).
+
+## Which models to keep
+
+| Keep | Delete |
+|---|---|
+| The one or two models you use every week | Models you tried once |
+| One quantization per model (for example Q4) | Extra quantizations of the same model |
+| Embedding models your apps depend on | Datasets you finished with |
+| | Unfinished or failed downloads |
+
+<DownloadCTA />
+
+## Summary
+
+AI models are the fastest-growing storage user on modern Macs, and they hide in dot-folders. Check the paths above, delete inside each app when you can, and keep only the models you actually use. Curious how much Apple's own AI takes? Read [Apple Intelligence storage on Mac](/blog/apple-intelligence-storage-mac).
