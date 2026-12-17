@@ -77,14 +77,18 @@ export function licenseEmail({ licenseKey, macs = 1, test = false }: { licenseKe
       <td align="center" style="padding: 32px 16px;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 520px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
           <tr>
-            <td align="center" style="padding: 0 0 20px 0;">
-              <a href="${SITE}" style="text-decoration: none;">
-                <img src="${SITE}/apple-touch-icon-180.png" width="56" height="56" alt="MacDiskCleaner" style="display: block; border: 0; border-radius: 13px;">
-              </a>
-            </td>
-          </tr>
-          <tr>
-            <td style="background: #FFFFFF; border-radius: 18px; padding: 36px 32px 28px 32px; border: 1px solid #E8E8ED;">
+            <td style="background: #FFFFFF; border-radius: 18px; padding: 24px 32px 28px 32px; border: 1px solid #E8E8ED;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 24px 0;">
+                <tr>
+                  <td valign="middle" style="padding: 0 10px 0 0;">
+                    <a href="${SITE}" style="text-decoration: none;"><img src="${SITE}/logo.jpg" width="36" height="36" alt="" style="display: block; border: 0; border-radius: 9px;"></a>
+                  </td>
+                  <td valign="middle">
+                    <a href="${SITE}" style="font-size: 17px; font-weight: 700; color: #1D1D1F; text-decoration: none; letter-spacing: -0.01em;">MacDiskCleaner</a>
+                  </td>
+                </tr>
+              </table>
+              <div style="height: 1px; background: #E8E8ED; margin: 0 0 28px 0; line-height: 1px; font-size: 1px;">&nbsp;</div>
               ${test ? '<p style="margin: 0 0 16px 0; font-size: 12px; font-weight: 600; color: #B25000;">TEST EMAIL · this sample key activates nothing</p>' : ''}
               <h1 style="margin: 0 0 8px 0; font-size: 24px; line-height: 1.25; font-weight: 700; color: #1D1D1F; letter-spacing: -0.01em;">Thanks for going Pro!</h1>
               <p style="margin: 0 0 24px 0; font-size: 15px; line-height: 1.55; color: #6E6E73;">Your license key is below. Keep this email: you'll need the key if you reinstall the app or move to a new Mac.</p>
