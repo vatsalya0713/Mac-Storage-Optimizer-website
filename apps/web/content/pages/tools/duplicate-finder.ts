@@ -71,7 +71,7 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
   },
 
   es: {
-    metaTitle: 'Buscador de duplicados para Mac: encuentra y borra copias | MacDiskCleaner',
+    metaTitle: 'Buscador de duplicados para Mac: borra copias | MacDiskCleaner',
     metaDescription:
       'Encuentra archivos duplicados en tu Mac comparando su contenido, no solo el nombre. Siempre se conserva una copia; el resto va a la Papelera. Análisis gratis.',
     keywords: [
@@ -136,7 +136,7 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
   },
 
   de: {
-    metaTitle: 'Duplikate finden auf dem Mac – doppelte Dateien entfernen | MacDiskCleaner',
+    metaTitle: 'Duplikate auf dem Mac finden und entfernen | MacDiskCleaner',
     metaDescription:
       'Doppelte Dateien auf dem Mac nach Inhalt finden, nicht nur nach Namen. Eine Kopie bleibt immer erhalten, der Rest kommt in den Papierkorb. Kostenlos scannen.',
     keywords: [
@@ -201,9 +201,9 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
   },
 
   fr: {
-    metaTitle: 'Recherche de doublons sur Mac : trouvez et supprimez les copies | MacDiskCleaner',
+    metaTitle: 'Doublons sur Mac : trouvez et supprimez les copies | MacDiskCleaner',
     metaDescription:
-      'Trouvez les fichiers en double sur votre Mac en comparant leur contenu, pas seulement leur nom. Une copie est toujours gardée, le reste va à la Corbeille. Analyse gratuite.',
+      'Trouvez les fichiers en double sur votre Mac en comparant leur contenu, pas leur nom. Une copie est toujours gardée, le reste va à la Corbeille. Analyse gratuite.',
     keywords: [
       'trouver fichiers en double mac',
       'supprimer doublons mac',

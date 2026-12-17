@@ -11,9 +11,9 @@ import type { ToolCopy } from './types'
 // free) and disk filling up fast (Pro).
 export const macSystemMonitorCopy: Localized<ToolCopy> = {
   en: {
-    metaTitle: 'Mac System Monitor — CPU, Memory, Battery & Menu Bar (Free) | MacDiskCleaner',
+    metaTitle: 'Mac System Monitor: CPU, Memory & Menu Bar (Free) | MacDiskCleaner',
     metaDescription:
-      'A free Mac system monitor: live CPU, memory pressure, disk, network, battery health and temperature, the apps using the most, and a menu bar widget with smart alerts.',
+      'A free Mac system monitor: live CPU, memory pressure, disk, network, battery health and temperature, the busiest apps, and a menu bar widget with smart alerts.',
     keywords: [
       'mac system monitor',
       'mac cpu monitor',
@@ -66,6 +66,10 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
       { q: 'Does the monitor slow my Mac down?', a: 'No. It samples system counters every 2 seconds, which uses a tiny fraction of the CPU.' },
     ],
     related: [
+      { href: '/blog/see-ram-usage-mac-menu-bar', label: 'See RAM usage in the menu bar' },
+      { href: '/blog/find-app-slowing-down-mac', label: 'Which app is slowing down my Mac?' },
+      { href: '/blog/what-is-draining-battery-mac', label: 'What is draining my MacBook battery?' },
+      { href: '/blog/activity-monitor-alternative-mac', label: 'Activity Monitor alternative' },
       { href: '/blog/mac-menu-bar-system-monitor', label: 'Menu bar system monitor guide' },
       { href: '/mac-memory-cleaner', label: 'Mac memory cleaner' },
       { href: '/blog/speed-up-mac', label: 'How to speed up a slow Mac' },
@@ -78,7 +82,7 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
   es: {
     metaTitle: 'Monitor del sistema para Mac gratis: CPU, memoria y batería',
     metaDescription:
-      'Monitor del sistema gratis para Mac: CPU, presión de memoria, disco, red, salud de la batería y temperatura en directo, las apps que más usan y alertas en la barra de menús.',
+      'Monitor del sistema gratis para Mac: CPU, presión de memoria, disco, red, batería y temperatura en directo, las apps que más usan y alertas en la barra de menús.',
     keywords: ['monitor del sistema mac', 'monitor cpu mac', 'monitor barra de menús mac', 'alternativa monitor de actividad mac', 'salud de la batería mac', 'temperatura mac'],
     breadcrumb: 'Monitor del sistema para Mac',
     h1: 'Mira qué está haciendo tu Mac,',
@@ -122,6 +126,10 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
       { q: '¿El monitor ralentiza el Mac?', a: 'No. Lee los contadores del sistema cada 2 segundos y usa una fracción mínima de la CPU.' },
     ],
     related: [
+      { href: '/blog/see-ram-usage-mac-menu-bar', label: 'Ver la RAM en la barra de menús' },
+      { href: '/blog/find-app-slowing-down-mac', label: '¿Qué app ralentiza mi Mac?' },
+      { href: '/blog/what-is-draining-battery-mac', label: '¿Qué gasta la batería de mi MacBook?' },
+      { href: '/blog/activity-monitor-alternative-mac', label: 'Alternativa al Monitor de Actividad' },
       { href: '/blog/mac-menu-bar-system-monitor', label: 'Guía del monitor en la barra de menús' },
       { href: '/mac-memory-cleaner', label: 'Limpiador de memoria para Mac' },
       { href: '/blog/speed-up-mac', label: 'Cómo acelerar un Mac lento' },
@@ -132,9 +140,9 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
   },
 
   de: {
-    metaTitle: 'Mac Systemmonitor — CPU, Speicher, Batterie & Menüleiste (gratis) | MacDiskCleaner',
+    metaTitle: 'Mac-Systemmonitor: CPU, RAM & Menüleiste (gratis) | MacDiskCleaner',
     metaDescription:
-      'Kostenloser Systemmonitor für den Mac: CPU, Speicherdruck, Volume, Netzwerk, Batteriezustand und Temperatur live, die aktivsten Apps und ein Menüleisten-Widget mit Hinweisen.',
+      'Kostenloser Systemmonitor für den Mac: CPU, Speicherdruck, Festplatte, Netzwerk, Akku und Temperatur live, die aktivsten Apps und Hinweise in der Menüleiste.',
     keywords: ['mac systemmonitor', 'mac cpu monitor', 'mac menüleiste monitor', 'aktivitätsanzeige alternative', 'batteriezustand mac prüfen', 'mac temperatur anzeigen'],
     breadcrumb: 'Mac Systemmonitor',
     h1: 'Sieh auf einen Blick,',
@@ -178,6 +186,10 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
       { q: 'Bremst der Monitor den Mac?', a: 'Nein. Er liest alle 2 Sekunden Systemzähler und braucht nur einen winzigen Teil der CPU.' },
     ],
     related: [
+      { href: '/blog/see-ram-usage-mac-menu-bar', label: 'RAM in der Menüleiste anzeigen' },
+      { href: '/blog/find-app-slowing-down-mac', label: 'Welche App bremst meinen Mac?' },
+      { href: '/blog/what-is-draining-battery-mac', label: 'Was leert den MacBook-Akku?' },
+      { href: '/blog/activity-monitor-alternative-mac', label: 'Alternative zur Aktivitätsanzeige' },
       { href: '/blog/mac-menu-bar-system-monitor', label: 'Systemmonitor in der Menüleiste' },
       { href: '/mac-memory-cleaner', label: 'Mac Memory Cleaner' },
       { href: '/blog/speed-up-mac', label: 'Einen langsamen Mac beschleunigen' },
@@ -190,7 +202,7 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
   fr: {
     metaTitle: 'Moniteur système Mac gratuit : processeur, mémoire, batterie',
     metaDescription:
-      'Moniteur système gratuit pour Mac : processeur, pression mémoire, disque, réseau, santé de la batterie et température en direct, les apps les plus gourmandes et des alertes.',
+      'Moniteur système gratuit pour Mac : processeur, pression mémoire, disque, réseau, batterie et température en direct, les apps les plus actives et des alertes.',
     keywords: ['moniteur système mac', 'moniteur processeur mac', 'moniteur barre des menus mac', 'alternative moniteur d’activité', 'santé batterie mac', 'température mac'],
     breadcrumb: 'Moniteur système Mac',
     h1: 'Voyez ce que fait votre Mac,',
@@ -234,6 +246,10 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
       { q: 'Le moniteur ralentit-il le Mac ?', a: 'Non. Il lit les compteurs système toutes les 2 secondes et n’utilise qu’une infime part du processeur.' },
     ],
     related: [
+      { href: '/blog/see-ram-usage-mac-menu-bar', label: 'Voir la RAM dans la barre des menus' },
+      { href: '/blog/find-app-slowing-down-mac', label: 'Quelle app ralentit mon Mac ?' },
+      { href: '/blog/what-is-draining-battery-mac', label: 'Qu’est-ce qui vide la batterie du MacBook ?' },
+      { href: '/blog/activity-monitor-alternative-mac', label: 'Alternative au Moniteur d’activité' },
       { href: '/blog/mac-menu-bar-system-monitor', label: 'Moniteur dans la barre des menus' },
       { href: '/mac-memory-cleaner', label: 'Nettoyeur de mémoire Mac' },
       { href: '/blog/speed-up-mac', label: 'Accélérer un Mac lent' },

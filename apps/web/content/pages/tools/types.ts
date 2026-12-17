@@ -28,6 +28,18 @@ export type ToolCopy = {
   related: { href: string; label: string }[]
   ctaTitle: string
   ctaText: string
+  /** Optional homepage-style numbers shown under the screenshot. */
+  stats?: { value: string; label: string }[]
+  /** Optional "what it finds" cards with a typical size for each item. */
+  highlights?: { title: string; lead: string; items: { title: string; size: string; text: string }[] }
+  /** Optional long-form guide (several H2 sections) for in-depth pages. */
+  guide?: {
+    title: string
+    lead: string
+    sections: { h: string; p: string[]; list?: string[]; after?: string[] }[]
+    ctaTitle: string
+    ctaText: string
+  }
 }
 
 export type ToolImage = { src: string; width: number; height: number }

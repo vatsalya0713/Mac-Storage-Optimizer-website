@@ -1,0 +1,89 @@
+---
+title: "Limpiador de almacenamiento para MacBook: libera espacio (2026)"
+description: "Guía práctica para limpiar el almacenamiento de un MacBook Air o Pro: qué lo llena, qué se puede borrar con seguridad y cómo liberar espacio sin perder archivos."
+date: "2026-12-17"
+keywords: ["limpiador de almacenamiento macbook", "limpiador de almacenamiento mac", "macbook storage cleaner", "liberar espacio macbook", "almacenamiento macbook lleno", "limpiar almacenamiento macbook air", "limpiador macbook pro gratis"]
+tldr: "Un limpiador de almacenamiento para MacBook encuentra cachés, descargas antiguas, duplicados, copias olvidadas del iPhone, adjuntos de Mail y archivos grandes, y quita los que tú eliges. Mira primero Ajustes del Sistema → General → Almacenamiento para ver los totales y luego usa un limpiador como MacDiskCleaner para ver cada archivo: analizar es gratis, limpia hasta 2 GB sin pagar y todo pasa a la Papelera. Deja libre al menos un 10–15 % del disco."
+related: ["is-256gb-enough-macbook", "how-to-check-storage-on-mac", "best-mac-storage-cleaner-apps-2026"]
+faq:
+  - q: "¿Cuál es el mejor limpiador de almacenamiento para MacBook?"
+    a: "El que muestra cada archivo antes de quitar nada, lo mueve a la Papelera, respeta los archivos del sistema y tiene un precio claro. MacDiskCleaner analiza gratis y limpia hasta 2 GB sin pagar, con Pro por 12,99 $ en un solo pago para limpiar sin límite."
+  - q: "¿Es seguro limpiar el almacenamiento de un MacBook?"
+    a: "Sí, si limpias cachés, registros, duplicados, descargas antiguas y copias que ya no necesitas, y el limpiador mueve los archivos a la Papelera primero. Evita herramientas que borren archivos del sistema o carpetas dentro de la fototeca."
+  - q: "¿Cómo libero espacio en un MacBook Air de 256 GB?"
+    a: "Vacía las cachés y descargas antiguas, borra copias antiguas del iPhone, quita duplicados y lleva los vídeos grandes a un disco externo o a iCloud. Intenta dejar unos 20 GB libres para las actualizaciones y el intercambio de memoria."
+  - q: "¿Por qué el MacBook dice que el almacenamiento está lleno si ya borré archivos?"
+    a: "Los archivos borrados siguen en la Papelera hasta que la vacías, y las instantáneas de Time Machine pueden ocupar espacio un tiempo. Vacía la Papelera y espera unos minutos; las instantáneas se reducen solas."
+  - q: "¿Un limpiador de almacenamiento hace más rápido el MacBook?"
+    a: "Ayuda cuando el disco está casi lleno, porque macOS necesita espacio para el intercambio, las actualizaciones y los temporales. Si ya tienes mucho espacio libre, revisa mejor la memoria."
+---
+
+Tu MacBook dice **«Tu disco está casi lleno»**, las actualizaciones no se instalan y todo va más lento. Un buen limpiador de almacenamiento para MacBook lo arregla en minutos, siempre que quite los archivos correctos. Esta guía muestra adónde va el espacio en un MacBook Air o MacBook Pro, qué puedes borrar con seguridad y cómo limpiarlo paso a paso.
+
+## Paso 1: mira qué llena tu MacBook
+
+Abre **Ajustes del Sistema → General → Almacenamiento**. La barra superior divide el disco en Aplicaciones, Documentos, Fotos, Datos del sistema y más. Te dice *qué tipo* de archivo ocupa mucho, pero no *qué archivos*.
+
+Para el detalle, un limpiador lista cada elemento. En [MacDiskCleaner](/mac-storage-cleaner), pulsa **Analizar** y abre **Space Lens**: un mapa de colores muestra tus carpetas más grandes, así ves una carpeta de 40 GB en segundos.
+
+## Dónde se esconde el espacio en un MacBook
+
+| Dónde | Tamaño habitual | ¿Se puede quitar? |
+|---|---|---|
+| Cachés de apps (`~/Library/Caches`) | 2–10 GB | Sí, las apps las regeneran |
+| Carpeta Descargas | 5–30 GB | Tras echar un vistazo |
+| Copias de iPhone y iPad | Pueden ser decenas de GB | Las antiguas, sí |
+| Archivos duplicados | 1–15 GB | Sí, conservando una copia |
+| Adjuntos de Mail | 1–5 GB | Sí, siguen en Mail |
+| Archivos grandes antiguos | Varía | Tras revisarlos |
+| Xcode, node_modules, simuladores | 20–100 GB en Macs de programación | Sí, se regeneran |
+
+Tus cifras serán distintas. Lo importante es que casi todo el espacio está en pocos sitios, así que limpiarlos primero da el mayor resultado.
+
+## Paso 2: limpia primero lo seguro
+
+Empieza por los archivos seguros por naturaleza:
+
+1. **Cachés y registros.** En MacDiskCleaner, abre **Limpieza**. Las cachés aparecen agrupadas por app. Selecciona y limpia; todo va a la Papelera.
+2. **Copias antiguas del iPhone.** Están en `~/Library/Application Support/MobileSync/Backup`. Si tienes la copia de un teléfono que ya no usas, puedes quitarla. Mira [dónde se guardan las copias del iPhone](/blog/iphone-backups-location-mac).
+3. **Duplicados.** Abre **Duplicados**. Se comparan por contenido, no por nombre, y siempre se conserva una copia.
+4. **Descargas.** Abre **Descargas** y ordena por tamaño. Los instaladores antiguos (`.dmg`, `.pkg`) y los ZIP ya descomprimidos pueden irse.
+
+<DownloadCTA />
+
+## Paso 3: revisa los archivos grandes
+
+Los archivos grandes son donde más espacio recuperas, pero requieren tu decisión: un vídeo de 6 GB puede ser basura o la única copia de una boda.
+
+Abre **Archivos grandes** y filtra por **1 GB** o **5 GB**, y luego **Archivos antiguos** para ver lo que no abres desde hace meses. Lleva lo que quieras conservar a un disco externo o a iCloud Drive y quita el resto. Encontrar archivos grandes es gratis; quitarlos desde la lista forma parte de Pro. La guía para [encontrar archivos grandes en Mac](/blog/find-delete-large-files-mac) también explica cómo hacerlo a mano con el Finder.
+
+## Paso 4: vacía la Papelera y comprueba
+
+Todo lo que limpia MacDiskCleaner va primero a la Papelera, así que no pierdes nada si cambias de idea. Cuando estés seguro, vacía la Papelera. En **Ajustes del Sistema → General → Almacenamiento**, la barra mostrará el nuevo espacio libre en uno o dos minutos.
+
+Si **Datos del sistema** sigue enorme, lee [cómo borrar Datos del sistema en Mac](/clear-system-data-mac): a menudo son instantáneas de Time Machine, que macOS borra solo cuando necesita espacio.
+
+## MacBook Air y MacBook Pro: qué cambia
+
+- **MacBook Air (256 o 512 GB):** el espacio se acaba con archivos del día a día: fotos, descargas, apps de chat y copias del iPhone. Dejar unos 20 GB libres es clave. Lee [¿bastan 256 GB en un MacBook?](/blog/is-256gb-enough-macbook)
+- **MacBook Pro:** suele usarse para vídeo, música o programación, así que los proyectos, las cachés de render y los datos de desarrollo son lo más grande. La sección Desarrollo encuentra DerivedData de Xcode y carpetas `node_modules` e indica cuáles se pueden regenerar.
+
+<DownloadCTA />
+
+## Lo que un limpiador de almacenamiento nunca debe hacer
+
+- Borrar archivos de macOS o cualquier cosa en `/System`
+- Quitar archivos sin enseñarte antes la lista
+- Vaciar carpetas dentro de la fototeca
+- Subir tus archivos o sus nombres a un servidor
+
+MacDiskCleaner analiza en tu Mac, omite las carpetas protegidas del sistema y mueve todo a la Papelera. Por eso es seguro incluso en un MacBook de trabajo.
+
+## Evita que el MacBook se vuelva a llenar
+
+- Activa la **Limpieza automática** de MacDiskCleaner para vaciar cachés y temporales antiguos cada 7 días o cada mes.
+- Activa el **aviso de almacenamiento** para enterarte antes de que macOS se queje.
+- Borra las copias antiguas del iPhone después de configurar un teléfono nuevo.
+- Vacía Descargas una vez al mes.
+
+Un disco lleno también afecta a la memoria: cuando falta RAM, macOS usa el disco como intercambio. Si tu MacBook va lento aunque tenga espacio, lee después la [guía del limpiador de memoria para MacBook](/blog/macbook-memory-cleaner).

@@ -21,7 +21,7 @@
     "badge": "macOS 12+ · Native on Apple Silicon & Intel",
     "titleLine1": "The Mac cleaner",
     "titleAccent": "built for Mac.",
-    "subtitle": "Free up gigabytes of storage, remove hidden junk, find duplicates, and keep your Mac running like the day you unboxed it.",
+    "subtitle": "Free up gigabytes of storage, remove hidden junk and duplicates, find any file by describing it, and see CPU, memory and battery right in the menu bar.",
     "ctaPrimary": "Download Free",
     "ctaSecondary": "See how it works",
     "trust": [
@@ -100,15 +100,27 @@
       },
       {
         "title": "Smart Search",
-        "desc": "Type what you want in plain words, like “videos over 1 GB older than 6 months”, and get the matching files in a moment."
+        "desc": "Describe what you want, like “pdfs from gmail” or “videos over 1 GB older than 6 months”, in English, Spanish, German or French. Matches names, text inside files and where they came from."
+      },
+      {
+        "title": "Menu Bar & Smart Alerts",
+        "desc": "Free space, CPU, memory, network or battery next to the clock. Get a heads-up when an app hogs the processor, memory runs low, the Mac gets hot or the disk fills up."
       },
       {
         "title": "Live System Monitor",
-        "desc": "CPU, memory, disk, network and battery health in real time, plus which apps use the most. Also in the menu bar."
+        "desc": "CPU, memory pressure, disk, network, battery health and temperature in real time, plus the apps using the most. Updated every 2 seconds."
       },
       {
         "title": "Undo & Safe Delete",
         "desc": "Everything goes to the Trash first. Put it back with one click, or delete it for good when you are sure."
+      },
+      {
+        "title": "App Uninstaller",
+        "desc": "Remove an app together with its hidden support files, caches and preferences, so nothing is left behind."
+      },
+      {
+        "title": "Startup Manager",
+        "desc": "See every app and helper that starts at login or runs in the background, and switch off what slows your Mac down."
       }
     ]
   },
@@ -131,7 +143,7 @@
       {
         "num": "01",
         "title": "Download & Install",
-        "desc": "A lightweight, 5MB download. Drag to Applications and you're up and running in seconds."
+        "desc": "One small download (under 10 MB) that runs natively on Apple Silicon and Intel, macOS 12 or later. Drag it to Applications and you're ready."
       },
       {
         "num": "02",
@@ -210,10 +222,12 @@
       "price": "$0",
       "sub": "Forever free, always.",
       "features": [
-        "Scan your whole Mac — nothing hidden",
-        "Duplicates, large & old files, downloads, junk",
-        "Free cleanup up to 2 GB in total",
-        "Unlimited scans"
+        "Scan your whole Mac — nothing hidden or blurred",
+        "Duplicates, large & old files, downloads and junk, all visible",
+        "Free cleanup up to 2 GB in total (lifetime allowance)",
+        "Unlimited scans",
+        "Auto-Clean, smart alerts & menu bar widget",
+        "Live System Monitor"
       ],
       "cta": "Download Free"
     },
@@ -224,14 +238,14 @@
       "sub": "One-time. No subscription ever.",
       "features": [
         "Unlimited cleanup — no 2 GB cap",
-        "App Uninstaller (removes leftover files)",
-        "Privacy Cleaner",
-        "Startup Manager",
-        "Unlimited Auto-Clean",
-        "Full System Monitor",
-        "Auto-scheduled scans",
-        "Lifetime updates",
-        "Priority support"
+        "Remove large files & developer junk (Xcode, node_modules)",
+        "App Uninstaller — removes leftover support files",
+        "Privacy Cleaner — browser history, cache, cookies, Recent Items",
+        "Unlimited Auto-Clean — every 7 days or every month",
+        "Startup Manager — remove login items and background helpers",
+        "Full Monitor — 15-minute history, every app, quit heavy apps",
+        "Scheduled Scans — automatic background scanning",
+        "Lifetime updates"
       ],
       "cta": "Get Pro — $12.99",
       "macs": "For 1 Mac"
@@ -264,12 +278,24 @@
         "a": "Yes. MacDiskCleaner supports macOS 12 Monterey and later, including the latest macOS release, on both Apple Silicon (M1, M2, M3, M4) and Intel Macs — no Rosetta required."
       },
       {
+        "q": "Can I see CPU and RAM usage in the menu bar?",
+        "a": "Yes, for free. In Settings → Alerts & Menu Bar, choose Free space, CPU, Memory, Network or Battery to show next to the icon. One click opens CPU, memory, disk, network, battery and the three apps using the most."
+      },
+      {
+        "q": "Can it find PDF, ZIP or Word files?",
+        "a": "Yes. Search finds files by name, by the text inside them, by size, by date and by where they were downloaded from: try “pdfs from gmail”, “zips bigger than 500 MB” or “excel from last year”. Search is free."
+      },
+      {
         "q": "Is the free version really free?",
         "a": "Yes. There is no trial period and nothing expires: scanning and browsing every result are free forever, and you can clean up 2 GB in total at no cost. After 2 GB, the app asks for Pro or a license key before deleting more."
       },
       {
         "q": "What exactly does Pro unlock?",
-        "a": "Pro removes the 2 GB free cleanup cap and adds the tools the free tier doesn't include: the App Uninstaller (removes leftover support files, not just the app), Privacy Cleaner, Startup Manager, Scheduled Scans, unlimited Auto-Clean and the full System Monitor — plus lifetime updates and priority support, all for a single $12.99 payment."
+        "a": "Pro removes the 2 GB free cleanup cap and unlocks large file and developer cleanup, the App Uninstaller, Privacy Cleaner, Startup Manager, scheduled scans, unlimited Auto-Clean and the full Monitor (every app, 15-minute history, quit heavy apps), plus lifetime updates and priority support. One payment: $12.99 for 1 Mac, or $24.99 for up to 5 Macs."
+      },
+      {
+        "q": "Does it work on older Macs?",
+        "a": "MacDiskCleaner needs macOS 12 Monterey or later, on Intel or Apple Silicon, and one universal download works on every supported Mac. On macOS 11 Big Sur or older it won't open; our guides show how to check if your Mac can update and how to free space by hand."
       },
       {
         "q": "Is it a subscription?",
@@ -277,7 +303,7 @@
       },
       {
         "q": "How many Macs can I use one license on?",
-        "a": "Each Pro license activates on one Mac. Getting a new Mac? Choose Deactivate License in the old app (or contact support) and activate it on the new one. Need more Macs? Contact support."
+        "a": "Pro activates on 1 Mac. The Family plan ($24.99, one-time) activates on up to 5 Macs with the same key. Getting a new Mac? Choose Deactivate License on the old one and activate the key on the new one."
       },
       {
         "q": "Can I get a refund?",
@@ -289,7 +315,7 @@
       },
       {
         "q": "Does it collect or upload my data?",
-        "a": "No. All scanning, duplicate detection, and cleanup analysis happen entirely on your Mac. No file contents, file names, or folder paths are ever sent to a server — the license check is the only thing that talks to our servers, and it only sends your license key, nothing about your files."
+        "a": "No. Scanning, duplicate detection and cleanup all happen on your Mac; file contents, names and folder paths are never sent anywhere. The app only goes online to activate your license, check for updates, keep the free 2 GB counter, and send an anonymous daily usage count (app version, macOS, language, Free or Pro) that you can turn off in Settings."
       },
       {
         "q": "Is pricing the same for US customers?",
@@ -303,7 +329,10 @@
         "q": "Do I need an internet connection to use it?",
         "a": "Only briefly, to activate your Pro license the first time and to check for updates. Scanning and cleaning both work fully offline."
       }
-    ]
+    ],
+    "moreTitle": "Still have a question?",
+    "moreText": "We read every message and reply within 1–2 business days.",
+    "moreCta": "Contact us"
   },
   "footer": {
     "privacy": "Privacy Policy",
@@ -359,6 +388,7 @@
     "macCleaner": "Mac Cleaner",
     "diskAnalyzer": "Disk Analyzer",
     "macOptimizer": "Mac Optimizer",
+    "macStorageCleaner": "Mac Storage Cleaner",
     "macMemoryCleaner": "Mac Memory Cleaner",
     "systemMonitor": "Mac System Monitor",
     "fileSearch": "Mac File Search",
@@ -420,5 +450,91 @@
     "unknown": "Works on macOS 12 Monterey or later, on Apple Silicon and Intel. To check yours: Apple menu → About This Mac.",
     "otherTitle": "MacDiskCleaner is a Mac app",
     "otherText": "Open this page on your Mac to download it: macdiskcleaner.com/downloads"
+  },
+  "homeMore": {
+    "menubar": {
+      "label": "Menu bar monitor",
+      "title": "Your Mac's vitals,",
+      "titleAccent": "one click away.",
+      "body": "See what your Mac is doing without opening a single window. MacDiskCleaner lives next to the clock and tells you before small problems turn into slowdowns.",
+      "points": [
+        "CPU, memory, free space, network or battery next to the icon",
+        "Top 3 apps by CPU, memory or disk in one click",
+        "Alerts for a busy app, low memory, heat and a full disk",
+        "Opens at login and keeps watching, even with the window closed"
+      ],
+      "cta": "Explore the system monitor",
+      "alt": "MacDiskCleaner Monitor with CPU, memory, disk, network and battery"
+    },
+    "search": {
+      "label": "Smart Search",
+      "title": "Find any file.",
+      "titleAccent": "Just describe it.",
+      "body": "Forget folder hunting. Type what you remember – a kind of file, a size, a date or where it came from – and MacDiskCleaner finds it in a moment, including words inside PDFs and documents.",
+      "examples": [
+        "videos over 1 GB older than 6 months",
+        "zips bigger than 500 MB",
+        "dmgs older than a month",
+        "pdfs from gmail",
+        "screenshots from last year",
+        "screen recordings over 500 MB"
+      ],
+      "cta": "See everything Search can do",
+      "alt": "MacDiskCleaner Search with example queries and quick access"
+    },
+    "pros": {
+      "label": "For every kind of work",
+      "title": "Made for the way you work.",
+      "subtitle": "Practical guides for keeping your Mac fast and roomy, whatever you do on it.",
+      "items": [
+        {
+          "title": "Developers",
+          "desc": "Spot runaway builds, watchers and Docker, and clear Xcode and npm caches.",
+          "href": "/blog/mac-performance-for-developers"
+        },
+        {
+          "title": "Video editors",
+          "desc": "Watch heat and free space during exports, and archive old footage.",
+          "href": "/blog/mac-performance-for-video-editors"
+        },
+        {
+          "title": "Music producers",
+          "desc": "Catch background apps before they cause clicks and dropouts.",
+          "href": "/blog/mac-performance-for-music-producers"
+        },
+        {
+          "title": "Designers",
+          "desc": "Keep memory and scratch disk space free for Photoshop and Figma.",
+          "href": "/blog/mac-performance-for-designers"
+        },
+        {
+          "title": "Remote workers",
+          "desc": "Tell in seconds whether a choppy call is your Mac or the network.",
+          "href": "/blog/mac-performance-for-remote-workers"
+        },
+        {
+          "title": "Photographers",
+          "desc": "Find duplicate photos and huge RAW files eating your disk.",
+          "href": "/blog/mac-storage-for-photographers"
+        },
+        {
+          "title": "Students",
+          "desc": "Free up a small MacBook SSD without losing coursework.",
+          "href": "/blog/mac-storage-for-students"
+        },
+        {
+          "title": "Older Macs",
+          "desc": "Make an older Mac feel faster again, step by step.",
+          "href": "/blog/speed-up-old-mac"
+        }
+      ]
+    },
+    "guides": {
+      "label": "Guides",
+      "title": "Popular Mac guides.",
+      "all": "Browse all guides",
+      "compare": "Comparing apps?",
+      "vs": "MacDiskCleaner vs"
+    }
   }
 }

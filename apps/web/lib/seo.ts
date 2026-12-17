@@ -39,6 +39,8 @@ export function localeAlternates(
 }
 
 /** Full metadata for a translated page: title, description, hreflang, OG and Twitter. */
+const BRAND_SUFFIX = ' | MacDiskCleaner'
+
 export function pageMetadata({
   locale,
   pathname,
@@ -63,8 +65,9 @@ export function pageMetadata({
   const ogLocale = isLocale(locale) ? OG_LOCALE[locale] : OG_LOCALE.en
   return {
     // Titles that already name the brand skip the "| MacDiskCleaner" suffix
-    // from the layout template, so they don't repeat it.
-    title: title.includes('MacDiskCleaner') ? { absolute: title } : title,
+    // from the layout template, so they don't repeat it. So do titles the
+    // suffix would push past ~70 characters, where search results cut them.
+    title: title.includes('MacDiskCleaner') || title.length + BRAND_SUFFIX.length > 70 ? { absolute: title } : title,
     description,
     keywords,
     alternates: localeAlternates(locale, pathname, available),

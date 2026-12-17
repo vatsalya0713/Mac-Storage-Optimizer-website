@@ -28,7 +28,7 @@ export type ComparisonCopy = {
 
 export const vsCleanMyMac: Localized<ComparisonCopy> = {
   en: {
-    metaTitle: 'MacDiskCleaner vs CleanMyMac (2026): One-Time $12.99 vs Subscription — Full Comparison',
+    metaTitle: 'MacDiskCleaner vs CleanMyMac (2026): $12.99 Once vs Subscription',
     metaDescription:
       'MacDiskCleaner vs CleanMyMac, with OnyX for reference: subscription vs one-time price, free tiers, features, malware tools and safety compared.',
     breadcrumb: 'vs. CleanMyMac',
@@ -76,7 +76,7 @@ export const vsCleanMyMac: Localized<ComparisonCopy> = {
     ],
   },
   es: {
-    metaTitle: 'MacDiskCleaner vs CleanMyMac (2026): 12,99 $ una vez o suscripción — comparativa completa',
+    metaTitle: 'MacDiskCleaner vs CleanMyMac (2026): 12,99 $ una vez o suscripción',
     metaDescription:
       'MacDiskCleaner vs CleanMyMac, con OnyX como referencia: suscripción o pago único, planes gratuitos, funciones, antimalware y seguridad.',
     breadcrumb: 'vs. CleanMyMac',
@@ -124,7 +124,7 @@ export const vsCleanMyMac: Localized<ComparisonCopy> = {
     ],
   },
   de: {
-    metaTitle: 'MacDiskCleaner vs CleanMyMac (2026): einmalig 12,99 $ oder Abo – der komplette Vergleich',
+    metaTitle: 'MacDiskCleaner vs CleanMyMac (2026): einmalig 12,99 $ oder Abo',
     metaDescription:
       'MacDiskCleaner vs CleanMyMac, mit OnyX als Referenz: Abo oder Einmalkauf, Gratis-Versionen, Funktionen, Malware-Schutz und Sicherheit.',
     breadcrumb: 'vs. CleanMyMac',
@@ -172,7 +172,7 @@ export const vsCleanMyMac: Localized<ComparisonCopy> = {
     ],
   },
   fr: {
-    metaTitle: 'MacDiskCleaner vs CleanMyMac (2026) : 12,99 $ une fois ou abonnement — comparatif complet',
+    metaTitle: 'MacDiskCleaner vs CleanMyMac (2026) : 12,99 $ ou abonnement',
     metaDescription:
       'MacDiskCleaner vs CleanMyMac, avec OnyX en référence : abonnement ou paiement unique, offres gratuites, fonctions, antimalware et sécurité.',
     breadcrumb: 'vs. CleanMyMac',
@@ -223,7 +223,7 @@ export const vsCleanMyMac: Localized<ComparisonCopy> = {
 
 export const vsOnyx: Localized<ComparisonCopy> = {
   en: {
-    metaTitle: 'OnyX Mac Cleaner vs MacDiskCleaner (2026): Which Free Tool Is Right for You?',
+    metaTitle: 'MacDiskCleaner vs OnyX (2026): Which Free Mac Cleaner Fits You?',
     metaDescription:
       'OnyX vs MacDiskCleaner: a free maintenance toolbox for advanced users vs a guided cleaner with duplicate and large-file finders and a free tier.',
     breadcrumb: 'vs. OnyX',
@@ -271,7 +271,7 @@ export const vsOnyx: Localized<ComparisonCopy> = {
     ],
   },
   es: {
-    metaTitle: 'MacDiskCleaner vs OnyX (2026): ¿qué limpiador de Mac gratis te conviene?',
+    metaTitle: 'MacDiskCleaner vs OnyX (2026): ¿qué limpiador gratis te conviene?',
     metaDescription:
       'OnyX vs MacDiskCleaner: herramientas de mantenimiento gratis para expertos frente a un limpiador guiado con buscador de duplicados y plan gratuito.',
     breadcrumb: 'vs. OnyX',
@@ -319,7 +319,7 @@ export const vsOnyx: Localized<ComparisonCopy> = {
     ],
   },
   de: {
-    metaTitle: 'MacDiskCleaner vs OnyX (2026): Welcher kostenlose Mac Cleaner passt zu dir?',
+    metaTitle: 'MacDiskCleaner vs OnyX (2026): Welcher Gratis-Cleaner passt zu dir?',
     metaDescription:
       'OnyX vs MacDiskCleaner: kostenloser Wartungs-Werkzeugkasten für Profis gegen geführten Cleaner mit Duplikat-Finder und Gratis-Version.',
     breadcrumb: 'vs. OnyX',
@@ -510,7 +510,7 @@ export const vsDaisyDisk: Localized<ComparisonCopy> = {
     ],
   },
   de: {
-    metaTitle: 'MacDiskCleaner vs DaisyDisk (2026): Speicher-Karte vs geführter Cleaner',
+    metaTitle: 'MacDiskCleaner vs DaisyDisk (2026): Speicherkarte oder Cleaner?',
     metaDescription:
       'DaisyDisk (9,99 $) zeigt eine Speicherkarte, gelöscht wird von Hand; MacDiskCleaner findet Datenmüll, Duplikate und große Dateien – auch gratis.',
     breadcrumb: 'vs. DaisyDisk',
@@ -556,7 +556,7 @@ export const vsDaisyDisk: Localized<ComparisonCopy> = {
     ],
   },
   fr: {
-    metaTitle: 'MacDiskCleaner vs DaisyDisk (2026) : carte du disque ou nettoyeur guidé',
+    metaTitle: 'MacDiskCleaner vs DaisyDisk (2026) : carte ou nettoyeur guidé ?',
     metaDescription:
       'DaisyDisk (9,99 $) cartographie le disque et vous supprimez à la main ; MacDiskCleaner trouve fichiers inutiles, doublons et gros fichiers, gratuitement.',
     breadcrumb: 'vs. DaisyDisk',

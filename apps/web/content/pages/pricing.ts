@@ -29,7 +29,7 @@ export type PricingCopy = {
 
 export const pricingCopy: Localized<PricingCopy> = {
   en: {
-    metaTitle: 'MacDiskCleaner Pricing — Free Tier & $12.99 One-Time Pro (No Subscription)',
+    metaTitle: 'MacDiskCleaner Pricing: Free & $12.99 One-Time Pro, No Subscription',
     metaDescription:
       'MacDiskCleaner pricing: scan free and clean up to 2 GB at no cost, then unlimited cleanup with Pro for $12.99 once. No subscription, 30-day refund.',
     breadcrumb: 'Pricing',
@@ -94,7 +94,7 @@ export const pricingCopy: Localized<PricingCopy> = {
     ],
   },
   es: {
-    metaTitle: 'Precios de MacDiskCleaner: plan gratuito y Pro por 12,99 $ (pago único, sin suscripción)',
+    metaTitle: 'Precios de MacDiskCleaner: gratis y Pro por 12,99 $ sin suscripción',
     metaDescription:
       'Precios de MacDiskCleaner: analiza gratis y limpia hasta 2 GB; después, Pro por 12,99 $ una sola vez. Sin suscripción y con reembolso de 30 días.',
     breadcrumb: 'Precios',
@@ -159,7 +159,7 @@ export const pricingCopy: Localized<PricingCopy> = {
     ],
   },
   de: {
-    metaTitle: 'MacDiskCleaner Preise: Gratis-Version & Pro für einmalig 12,99 $ (kein Abo)',
+    metaTitle: 'MacDiskCleaner Preise: Gratis & Pro für einmalig 12,99 $, kein Abo',
     metaDescription:
       'MacDiskCleaner Preise: gratis scannen und bis zu 2 GB aufräumen, danach Pro für einmalig 12,99 $. Kein Abo, 30 Tage Geld-zurück-Garantie.',
     breadcrumb: 'Preise',
@@ -224,7 +224,7 @@ export const pricingCopy: Localized<PricingCopy> = {
     ],
   },
   fr: {
-    metaTitle: 'Tarifs MacDiskCleaner : offre gratuite et Pro à 12,99 $ en paiement unique (sans abonnement)',
+    metaTitle: 'Tarifs MacDiskCleaner : gratuit et Pro à 12,99 $, sans abonnement',
     metaDescription:
       'Tarifs MacDiskCleaner : analyse gratuite et 2 Go nettoyés sans frais, puis Pro à 12,99 $ une seule fois. Sans abonnement, remboursé sous 30 jours.',
     breadcrumb: 'Tarifs',

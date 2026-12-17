@@ -24,7 +24,7 @@ export type DevelopersCopy = {
 
 export const developersCopy: Localized<DevelopersCopy> = {
   en: {
-    metaTitle: 'Mac Cleaner for Developers — Clear Xcode DerivedData, node_modules & Caches Safely',
+    metaTitle: 'Mac Cleaner for Developers: Xcode DerivedData, node_modules & Caches',
     metaDescription:
       'Safely clear Xcode DerivedData, node_modules, CocoaPods, Cargo, Gradle and package caches on Mac — project-aware, never touching source or .git.',
     breadcrumb: 'For developers',
@@ -65,7 +65,7 @@ export const developersCopy: Localized<DevelopersCopy> = {
     ],
   },
   es: {
-    metaTitle: 'Limpiador de Mac para desarrolladores: borra DerivedData de Xcode, node_modules y cachés con seguridad',
+    metaTitle: 'Limpiador de Mac para desarrolladores: Xcode, node_modules y cachés',
     metaDescription:
       'Borra con seguridad DerivedData de Xcode, node_modules, CocoaPods, Cargo, Gradle y cachés de paquetes, sin tocar tu código ni .git.',
     breadcrumb: 'Para desarrolladores',
@@ -106,7 +106,7 @@ export const developersCopy: Localized<DevelopersCopy> = {
     ],
   },
   de: {
-    metaTitle: 'Mac Cleaner für Entwickler: Xcode DerivedData, node_modules & Caches sicher löschen',
+    metaTitle: 'Mac Cleaner für Entwickler: Xcode, node_modules & Caches löschen',
     metaDescription:
       'Xcode DerivedData, node_modules, CocoaPods, Cargo, Gradle und Paket-Caches auf dem Mac sicher löschen – Quellcode und .git bleiben unberührt.',
     breadcrumb: 'Für Entwickler',
@@ -147,7 +147,7 @@ export const developersCopy: Localized<DevelopersCopy> = {
     ],
   },
   fr: {
-    metaTitle: 'Nettoyeur Mac pour développeurs : supprimer DerivedData Xcode, node_modules et caches en toute sécurité',
+    metaTitle: 'Nettoyeur Mac pour développeurs : Xcode, node_modules et caches',
     metaDescription:
       'Supprimez sans risque DerivedData de Xcode, node_modules, CocoaPods, Cargo, Gradle et les caches de paquets, sans toucher au code ni à .git.',
     breadcrumb: 'Pour les développeurs',

@@ -5,7 +5,7 @@ import type { ToolCopy } from './types'
 // leftovers mac".
 export const macUninstallerCopy: Localized<ToolCopy> = {
   en: {
-    metaTitle: 'Mac Uninstaller — Remove Apps and Their Leftover Files | MacDiskCleaner',
+    metaTitle: 'Mac Uninstaller: Remove Apps and Leftover Files | MacDiskCleaner',
     metaDescription:
       'Uninstall Mac apps completely: MacDiskCleaner finds the caches, preferences, containers and support files an app leaves behind and removes them with it.',
     keywords: [
@@ -136,7 +136,7 @@ export const macUninstallerCopy: Localized<ToolCopy> = {
   },
 
   de: {
-    metaTitle: 'Mac Deinstallationsprogramm – Apps samt Resten entfernen | MacDiskCleaner',
+    metaTitle: 'Mac-Deinstallation: Apps samt Resten entfernen | MacDiskCleaner',
     metaDescription:
       'Mac-Apps vollständig deinstallieren: MacDiskCleaner findet Caches, Einstellungen, Container und Supportdateien, die eine App hinterlässt, und entfernt sie mit.',
     keywords: [
@@ -201,9 +201,9 @@ export const macUninstallerCopy: Localized<ToolCopy> = {
   },
 
   fr: {
-    metaTitle: 'Désinstalleur Mac : supprimez les apps et leurs restes | MacDiskCleaner',
+    metaTitle: 'Désinstalleur Mac : apps et restes supprimés | MacDiskCleaner',
     metaDescription:
-      'Désinstallez complètement les apps Mac : MacDiskCleaner trouve les caches, préférences, conteneurs et fichiers de support laissés par une app et les supprime avec elle.',
+      'Désinstallez complètement les apps Mac : MacDiskCleaner trouve les caches, préférences, conteneurs et fichiers de support d’une app et les supprime avec elle.',
     keywords: [
       'désinstalleur mac',
       'désinstaller complètement une app mac',

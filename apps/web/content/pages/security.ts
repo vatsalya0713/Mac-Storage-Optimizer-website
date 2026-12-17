@@ -79,7 +79,7 @@ export const securityCopy: Localized<SecurityCopy> = {
     ],
   },
   de: {
-    metaTitle: 'Ist MacDiskCleaner sicher? So schützt die App deine Dateien & Privatsphäre',
+    metaTitle: 'Ist MacDiskCleaner sicher? So schützt die App deine Dateien',
     metaDescription:
       'MacDiskCleaner nutzt den Papierkorb, sperrt geschützte Systempfade, scannt lokal ohne Uploads und veröffentlicht für jede Version eine Prüfsumme.',
     breadcrumb: 'Sicherheit & Datenschutz',
@@ -109,7 +109,7 @@ export const securityCopy: Localized<SecurityCopy> = {
     ],
   },
   fr: {
-    metaTitle: 'MacDiskCleaner est-il sûr ? Comment il protège vos fichiers et votre vie privée',
+    metaTitle: 'MacDiskCleaner est-il sûr ? Comment il protège vos fichiers',
     metaDescription:
       'MacDiskCleaner passe par la Corbeille, bloque les chemins protégés, analyse en local sans rien envoyer et publie une somme SHA-256 par version.',
     breadcrumb: 'Sécurité et confidentialité',

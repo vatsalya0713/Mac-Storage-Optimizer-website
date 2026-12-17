@@ -18,6 +18,7 @@ const TRANSLATED_PAGES: { path: string; priority: number; changeFrequency: 'week
   { path: '/free-mac-cleaner', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/disk-space-analyzer-mac', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/mac-optimizer', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/mac-storage-cleaner', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/mac-memory-cleaner', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/mac-file-search', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/mac-system-monitor', priority: 0.8, changeFrequency: 'monthly' },

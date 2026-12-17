@@ -138,7 +138,7 @@ export const clearSystemDataCopy: Localized<ClearSystemDataCopy> = {
     ctaTitle: 'Descubre qué hay de verdad en tus Datos del sistema',
   },
   de: {
-    metaTitle: 'Systemdaten auf dem Mac löschen (sichere Schritt-für-Schritt-Anleitung, 2026)',
+    metaTitle: 'Systemdaten auf dem Mac löschen: sichere Anleitung (2026)',
     metaDescription:
       'Was in den Systemdaten deines Macs steckt und wie du sie sicher verkleinerst: Snapshots, Caches, Protokolle, iPhone-Backups, Xcode – mit Befehlen.',
     breadcrumb: 'Systemdaten löschen',
@@ -194,7 +194,7 @@ export const clearSystemDataCopy: Localized<ClearSystemDataCopy> = {
     ctaTitle: 'Sieh, was wirklich in deinen Systemdaten steckt',
   },
   fr: {
-    metaTitle: 'Comment supprimer les Données système sur Mac (guide sûr étape par étape, 2026)',
+    metaTitle: 'Supprimer les Données système sur Mac : guide sûr (2026)',
     metaDescription:
       'Ce que contiennent les Données système du Mac et comment les réduire sans risque : instantanés, caches, journaux, sauvegardes, Xcode — avec commandes.',
     breadcrumb: 'Supprimer les Données système',

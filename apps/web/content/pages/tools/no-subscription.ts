@@ -70,7 +70,7 @@ export const noSubscriptionCopy: Localized<ToolCopy> = {
   },
 
   es: {
-    metaTitle: 'Limpiador de Mac sin suscripción: paga una vez, 12,99 $ | MacDiskCleaner',
+    metaTitle: 'Limpiador de Mac sin suscripción: 12,99 $ una vez | MacDiskCleaner',
     metaDescription:
       'Un limpiador de Mac que compras una vez: 12,99 $ por limpieza ilimitada, actualizaciones de por vida y reembolso en 30 días. Sin plan anual ni renovación.',
     keywords: [
@@ -198,9 +198,9 @@ export const noSubscriptionCopy: Localized<ToolCopy> = {
   },
 
   fr: {
-    metaTitle: 'Nettoyeur Mac sans abonnement : payez une fois, 12,99 $ | MacDiskCleaner',
+    metaTitle: 'Nettoyeur Mac sans abonnement : 12,99 $ une fois | MacDiskCleaner',
     metaDescription:
-      'Un nettoyeur Mac acheté une fois : 12,99 $ pour un nettoyage illimité, des mises à jour à vie et un remboursement sous 30 jours. Ni formule annuelle, ni renouvellement.',
+      'Un nettoyeur Mac acheté une fois : 12,99 $ pour un nettoyage illimité, des mises à jour à vie et un remboursement sous 30 jours. Sans abonnement annuel.',
     keywords: [
       'nettoyeur mac sans abonnement',
       'nettoyeur mac paiement unique',

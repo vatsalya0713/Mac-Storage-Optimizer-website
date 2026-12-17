@@ -103,7 +103,7 @@ export const downloadsCopy: Localized<DownloadsCopy> = {
     ],
   },
   de: {
-    metaTitle: 'MacDiskCleaner für Mac herunterladen – kostenlos, Apple Silicon & Intel',
+    metaTitle: 'MacDiskCleaner herunterladen – kostenlos, Apple Silicon & Intel',
     metaDescription:
       'Neueste Version von MacDiskCleaner laden: eine kostenlose, universelle App für Apple-Silicon- und Intel-Macs ab macOS 12. Ohne Konto, mit SHA-256.',
     breadcrumb: 'Download',

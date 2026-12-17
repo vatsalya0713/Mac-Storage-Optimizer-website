@@ -15,6 +15,14 @@ const nextConfig = {
   images: {
     remotePatterns: [],
   },
+  // English lives at the root. Send /en URLs there with a permanent (308)
+  // redirect; the locale middleware alone would answer 307 (temporary).
+  async redirects() {
+    return [
+      { source: '/en', destination: '/', permanent: true },
+      { source: '/en/:path*', destination: '/:path*', permanent: true },
+    ]
+  },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { downloadHref } from "@/components/site/DownloadButton";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Trash2, Copy, HardDrive, Shield, Zap, Cpu, Activity, Undo2, Star, ChevronRight, Download, Check, Search, Globe, Lock, BarChart2, Clock, ArrowRight } from "lucide-react";
+import { Trash2, Copy, HardDrive, Shield, Zap, Cpu, Activity, Undo2, Star, ChevronRight, Download, Check, Search, Globe, Lock, BarChart2, Clock, ArrowRight, Bell, PackageX, Power, Code, Film, Music, Palette, Video, Camera, GraduationCap, Laptop, BookOpen } from "lucide-react";
 import { AppleLogo } from "@/components/AppleLogo"
 
 const FEATURE_ICONS = [
@@ -18,9 +18,16 @@ const FEATURE_ICONS = [
   { icon: Cpu, color: "#FF9500", bg: "#FFF5E6" },
   { icon: Search, color: "#30B0C7", bg: "#EDF9FB" },
   { icon: Search, color: "#AF52DE", bg: "#F7EEFC" },
+  { icon: Bell, color: "#FF9500", bg: "#FFF5E6" },
   { icon: Activity, color: "#34C759", bg: "#EDFAF0" },
   { icon: Undo2, color: "#FF2D55", bg: "#FFEEF2" },
+  { icon: PackageX, color: "#FF3B30", bg: "#FFF1F0" },
+  { icon: Power, color: "#A2845E", bg: "#F7F1EA" },
 ];
+
+const PRO_ICONS = [Code, Film, Music, Palette, Video, Camera, GraduationCap, Laptop];
+
+export type HomeGuide = { slug: string; title: string; description: string };
 
 const LIFESTYLE_ICONS = [AppleLogo, Zap, Lock, Clock];
 
@@ -114,9 +121,14 @@ function Hero() {
           transition={{ delay: 0.3, duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="relative mx-auto max-w-[900px] rounded-[24px] overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.14),0_8px_24px_rgba(0,0,0,0.08)]"
         >
-          <img
+          <Image
             src="/hero-macbook.jpg"
             alt="MacDiskCleaner running on a MacBook Pro"
+            width={1376}
+            height={768}
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 948px) 100vw, 900px"
             className="w-full h-auto object-cover"
           />
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -256,7 +268,7 @@ function LifestyleSection() {
           className="lg:w-1/2"
         >
           <div className="rounded-[24px] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.1)]">
-            <img src="/lifestyle-desk.jpg" alt="MacBook Pro on a desk" className="w-full h-auto object-cover" />
+            <Image src="/lifestyle-desk.jpg" alt="MacBook Pro on a desk" width={1200} height={896} sizes="(max-width: 1024px) 100vw, 600px" className="w-full h-auto object-cover" />
           </div>
         </motion.div>
       </div>
@@ -412,11 +424,11 @@ function FAQ() {
           className="mt-10 bento-card p-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left"
         >
           <div>
-            <p className="text-[16px] font-bold text-[#1D1D1F] mb-1">Still have a question?</p>
-            <p className="text-[14px] text-[#6E6E73]">We read every message and reply within 1-2 business days.</p>
+            <p className="text-[16px] font-bold text-[#1D1D1F] mb-1">{t("moreTitle")}</p>
+            <p className="text-[14px] text-[#6E6E73]">{t("moreText")}</p>
           </div>
           <Link href="/contact" className="btn-primary text-[14px] py-2.5 px-6 flex-shrink-0">
-            Contact us
+            {t("moreCta")}
           </Link>
         </motion.div>
       </div>
@@ -592,7 +604,6 @@ function AppScreenshots() {
                   alt={`MacDiskCleaner ${active.label} screen`}
                   width={activeMeta.width}
                   height={activeMeta.height}
-                  priority={activeTab === 0}
                   className="w-full h-auto block"
                   style={{ display: "block", background: "#1a1a1f" }}
                   sizes="(max-width: 1024px) 100vw, 960px"
@@ -621,7 +632,135 @@ function AppScreenshots() {
   );
 }
 
-export default function HomeContent({ familyEnabled = false }: { familyEnabled?: boolean }) {
+function ShowcaseSection({ ns, image, width, height, href, reverse = false, grey = false }: {
+  ns: "menubar" | "search"; image: string; width: number; height: number; href: string; reverse?: boolean; grey?: boolean;
+}) {
+  const t = useTranslations(`homeMore.${ns}`);
+  const points = ns === "menubar" ? (t.raw("points") as string[]) : [];
+  const examples = ns === "search" ? (t.raw("examples") as string[]) : [];
+  return (
+    <section className={`py-28 px-6 overflow-x-clip ${grey ? "bg-[#F5F5F7]" : "bg-white"}`}>
+      <div className={`max-w-[1200px] mx-auto flex flex-col ${reverse ? "lg:flex-row-reverse" : "lg:flex-row"} items-center gap-14`}>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="lg:w-[42%]">
+          <motion.span variants={fadeUp} className="section-label">{t("label")}</motion.span>
+          <motion.h2 variants={fadeUp} className="text-[38px] md:text-[46px] font-extrabold tracking-[-0.03em] text-[#1D1D1F] leading-tight mb-5">
+            {t("title")}<br /><span className="text-[#007AFF]">{t("titleAccent")}</span>
+          </motion.h2>
+          <motion.p variants={fadeUp} className="text-[17px] text-[#6E6E73] leading-relaxed mb-6">{t("body")}</motion.p>
+          {points.length > 0 && (
+            <motion.ul variants={fadeUp} className="space-y-3 mb-7">
+              {points.map((p) => (
+                <li key={p} className="flex items-start gap-3 text-[15px] text-[#1D1D1F]">
+                  <Check size={17} className="text-[#34C759] flex-shrink-0 mt-0.5" strokeWidth={2.5} /> {p}
+                </li>
+              ))}
+            </motion.ul>
+          )}
+          {examples.length > 0 && (
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-2 mb-7">
+              {examples.map((e) => (
+                <span key={e} className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] border border-[rgba(0,0,0,0.06)] px-3.5 py-2 text-[13px] font-medium text-[#1D1D1F]">
+                  <Search size={13} className="text-[#007AFF]" /> {e}
+                </span>
+              ))}
+            </motion.div>
+          )}
+          <motion.div variants={fadeUp}>
+            <Link href={href} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#007AFF] hover:gap-2.5 transition-all">
+              {t("cta")} <ArrowRight size={16} />
+            </Link>
+          </motion.div>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="lg:w-[58%] w-full"
+        >
+          <div className="rounded-[18px] overflow-hidden" style={{ boxShadow: "0 32px 80px rgba(0,0,0,0.16), 0 8px 24px rgba(0,0,0,0.08)", border: "1px solid rgba(0,0,0,0.08)" }}>
+            <Image src={image} alt={t("alt")} width={width} height={height} className="w-full h-auto block" sizes="(max-width: 1024px) 100vw, 700px" />
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function Professionals() {
+  const t = useTranslations("homeMore.pros");
+  const items = t.raw("items") as { title: string; desc: string; href: string }[];
+  return (
+    <section className="py-28 px-6 bg-white">
+      <div className="max-w-[1200px] mx-auto">
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-14">
+          <motion.span variants={fadeUp} className="section-label">{t("label")}</motion.span>
+          <motion.h2 variants={fadeUp} className="text-[40px] md:text-[48px] font-extrabold tracking-[-0.03em] text-[#1D1D1F]">{t("title")}</motion.h2>
+          <motion.p variants={fadeUp} className="text-[18px] text-[#6E6E73] mt-4 max-w-[560px] mx-auto">{t("subtitle")}</motion.p>
+        </motion.div>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {items.map((it, i) => {
+            const Icon = PRO_ICONS[i % PRO_ICONS.length];
+            return (
+              <motion.div key={it.href} variants={fadeUp}>
+                <Link href={it.href} className="bento-card p-6 h-full flex flex-col group">
+                  <div className="icon-wrap bg-[#EBF4FF] mb-4"><Icon size={22} color="#007AFF" strokeWidth={1.8} /></div>
+                  <h3 className="text-[17px] font-bold text-[#1D1D1F] mb-1.5">{it.title}</h3>
+                  <p className="text-[14px] text-[#6E6E73] leading-relaxed flex-1">{it.desc}</p>
+                  <ArrowRight size={16} className="text-[#007AFF] mt-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </motion.div>
+            );
+          })}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function Guides({ guides }: { guides: HomeGuide[] }) {
+  const t = useTranslations("homeMore.guides");
+  if (guides.length === 0) return null;
+  return (
+    <section className="py-28 px-6 bg-[#F5F5F7]">
+      <div className="max-w-[1200px] mx-auto">
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <motion.span variants={fadeUp} className="section-label">{t("label")}</motion.span>
+            <motion.h2 variants={fadeUp} className="text-[38px] md:text-[44px] font-extrabold tracking-[-0.03em] text-[#1D1D1F]">{t("title")}</motion.h2>
+          </div>
+          <motion.div variants={fadeUp}>
+            <Link href="/blog" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#007AFF]">
+              {t("all")} <ArrowRight size={16} />
+            </Link>
+          </motion.div>
+        </motion.div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {guides.map((g) => (
+            <Link key={g.slug} href={`/blog/${g.slug}`} className="bento-card p-6 flex gap-4 items-start group">
+              <BookOpen size={20} className="text-[#007AFF] flex-shrink-0 mt-1" />
+              <span className="min-w-0">
+                <span className="block text-[16px] font-bold text-[#1D1D1F] mb-1 group-hover:text-[#007AFF] transition-colors">{g.title}</span>
+                <span className="block text-[14px] text-[#6E6E73] leading-relaxed line-clamp-2">{g.description}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+        <p className="text-[14px] text-[#6E6E73] mt-8 text-center">
+          {t("compare")}{" "}
+          {[["/vs/cleanmymac", "CleanMyMac"], ["/vs/daisydisk", "DaisyDisk"], ["/vs/onyx", "OnyX"]].map(([href, name], i) => (
+            <span key={href}>
+              {i > 0 && " · "}
+              <Link href={href} className="text-[#007AFF] font-semibold">{t("vs")} {name}</Link>
+            </span>
+          ))}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export default function HomeContent({ familyEnabled = false, guides = [] }: { familyEnabled?: boolean; guides?: HomeGuide[] }) {
   return (
     <>
       <Navbar />
@@ -629,10 +768,14 @@ export default function HomeContent({ familyEnabled = false }: { familyEnabled?:
         <Hero />
         <StatsBar />
         <Features />
+        <ShowcaseSection ns="menubar" image="/real-app-monitor.png" width={1414} height={840} href="/mac-system-monitor" grey />
+        <ShowcaseSection ns="search" image="/real-app-search.png" width={1414} height={840} href="/mac-file-search" reverse />
         <LifestyleSection />
         <HowItWorks />
         <AppScreenshots />
+        <Professionals />
         <Pricing familyEnabled={familyEnabled} />
+        <Guides guides={guides} />
         <FAQ />
       </main>
       <Footer />

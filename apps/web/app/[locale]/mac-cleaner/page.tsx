@@ -76,7 +76,8 @@ export default async function MacCleanerPage({ params }: { params: Promise<Param
               alt={c.heroImageAlt}
               width={1500}
               height={1049}
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(max-width: 1040px) 100vw, 1000px"
               className="w-full h-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.12)] border border-[rgba(0,0,0,0.06)]"
             />

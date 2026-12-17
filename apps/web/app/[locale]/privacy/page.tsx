@@ -7,7 +7,7 @@ import { Footer } from '@/components/Footer'
 // advertised as duplicate content.
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'How MacDiskCleaner collects, uses, and protects your data.',
+  description: 'How MacDiskCleaner handles your data: on-device scanning, what the license check and the anonymous usage count send, and how to ask for deletion.',
   alternates: { canonical: '/privacy' },
 }
 

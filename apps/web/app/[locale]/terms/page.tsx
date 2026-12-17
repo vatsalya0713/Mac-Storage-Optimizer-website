@@ -8,7 +8,7 @@ import { Footer } from '@/components/Footer'
 // advertised as duplicate content.
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'Terms of Service for MacDiskCleaner.',
+  description: 'Terms of Service for MacDiskCleaner: the free tier, one-time Pro licenses, the 30-day refund, acceptable use and warranty.',
   alternates: { canonical: '/terms' },
 }
 

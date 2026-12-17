@@ -1,0 +1,89 @@
+---
+title: "MacBook Storage Cleaner: Free Up Space on MacBook Air & Pro (2026)"
+description: "A practical MacBook storage cleaner guide: see what fills a MacBook Air or Pro, what is safe to delete, and how to clean storage in minutes without losing files."
+date: "2026-12-17"
+keywords: ["macbook storage cleaner", "mac storage cleaner", "macbook storage cleaner free", "macbook air storage cleaner", "macbook pro storage cleaner", "free up storage on macbook", "clean macbook storage", "macbook storage full"]
+tldr: "A MacBook storage cleaner finds caches, old downloads, duplicate files, forgotten iPhone backups, Mail attachments and large files, then removes the ones you pick. Start with System Settings → General → Storage to see the totals, then use a cleaner such as MacDiskCleaner to see every file: it is free to scan, cleans up to 2 GB free, and moves everything to the Trash so nothing is lost by mistake. Keep at least 10–15% of the disk free."
+related: ["is-256gb-enough-macbook", "how-to-check-storage-on-mac", "best-mac-storage-cleaner-apps-2026"]
+faq:
+  - q: "What is the best storage cleaner for a MacBook?"
+    a: "One that shows every file before it removes anything, moves files to the Trash, leaves macOS system files alone and has a clear price. MacDiskCleaner is free to scan and clean up to 2 GB, with a one-time $12.99 Pro for unlimited cleanup."
+  - q: "Is it safe to clean storage on a MacBook?"
+    a: "Yes, when you clean caches, logs, duplicates, old downloads and backups you no longer need, and when the cleaner moves files to the Trash first. Avoid tools that delete system files or empty folders inside the Photos library."
+  - q: "How do I free up storage on a MacBook Air with 256 GB?"
+    a: "Clear app caches and old downloads, delete old iPhone backups, remove duplicate files, and move large videos to an external drive or iCloud. Aim to keep about 20 GB free so updates and memory swap keep working."
+  - q: "Why does my MacBook say storage is full when I deleted files?"
+    a: "Deleted files stay in the Trash until you empty it, and Time Machine snapshots can hold space for a while. Empty the Trash and give macOS a few minutes; snapshots shrink on their own when space is needed."
+  - q: "Does a storage cleaner make a MacBook faster?"
+    a: "It helps when the disk is nearly full, because macOS needs free space for swap, updates and temporary files. On a MacBook with plenty of free space, cleaning storage won’t change speed much; check memory instead."
+---
+
+Your MacBook says **“Your disk is almost full”**, updates refuse to install and everything feels slower. A good MacBook storage cleaner fixes that in minutes, as long as it removes the right files. This guide shows where the space goes on a MacBook Air or MacBook Pro, what you can delete safely and how to clean it step by step.
+
+## Step 1: See what fills your MacBook
+
+Open **System Settings → General → Storage**. The bar at the top splits your disk into Applications, Documents, Photos, System Data and more. It tells you *which kind* of file is big, but not *which files*.
+
+For the detail, a storage cleaner lists every item. In [MacDiskCleaner](/mac-storage-cleaner), press **Scan** and open **Space Lens**: a color map shows your biggest folders, so you can spot a 40 GB folder in seconds.
+
+## Where storage hides on a MacBook
+
+| Where | Typical size | Safe to remove? |
+|---|---|---|
+| App caches (`~/Library/Caches`) | 2–10 GB | Yes, apps rebuild them |
+| Downloads folder | 5–30 GB | After a quick look |
+| iPhone and iPad backups | Can be tens of GB | Old ones, yes |
+| Duplicate files | 1–15 GB | Yes, keep one copy |
+| Mail attachments | 1–5 GB | Yes, they stay in Mail |
+| Large old files (videos, disk images) | Varies | After you review them |
+| Xcode, node_modules, simulators | 20–100 GB on coding Macs | Yes, they rebuild |
+
+Your numbers will differ. The point is that most of the space is in a few places, so cleaning them first gives you the biggest win.
+
+## Step 2: Clean the safe things first
+
+Start with files that are safe by design:
+
+1. **Caches and logs.** In MacDiskCleaner, open **Cleanup**. Caches are grouped by app, so you can see that Spotify keeps 3 GB and your browser 2 GB. Select and clean; everything goes to the Trash.
+2. **Old iPhone backups.** Backups live in `~/Library/Application Support/MobileSync/Backup`. If you have a backup of a phone you no longer own, it is safe to remove. See [where iPhone backups are stored](/blog/iphone-backups-location-mac).
+3. **Duplicates.** Open **Duplicates**. Files are matched by content, not by name, and one copy of each is always kept.
+4. **Downloads.** Open **Downloads** and sort by size. Old installers (`.dmg`, `.pkg`) and ZIP files you already unpacked can go.
+
+<DownloadCTA />
+
+## Step 3: Review the big files
+
+Large files are where you get the most space back, but they need a human decision: a 6 GB video might be junk, or the only copy of a wedding.
+
+Open **Large Files** and filter by **1 GB** or **5 GB**, then **Old Files** to see what you haven’t opened in months. Move what you want to keep to an external drive or iCloud Drive, and remove the rest. Finding large files is free; removing them from the list is part of Pro. Our guide on [finding large files on a Mac](/blog/find-delete-large-files-mac) also shows the manual way with Finder.
+
+## Step 4: Empty the Trash and check the result
+
+Everything MacDiskCleaner cleans goes to the Trash first, so nothing is lost if you change your mind. When you are sure, empty the Trash. Back in **System Settings → General → Storage**, the bar should show the new free space within a minute or two.
+
+If **System Data** is still huge, read [how to clear System Data on a Mac](/clear-system-data-mac): it is often Time Machine snapshots, which macOS clears by itself when it needs room.
+
+## MacBook Air vs MacBook Pro: what changes
+
+- **MacBook Air (256 GB or 512 GB):** space runs out from everyday files: photos, downloads, chat apps and iPhone backups. Keeping about 20 GB free matters a lot. Read [is 256 GB enough for a MacBook?](/blog/is-256gb-enough-macbook)
+- **MacBook Pro:** often used for video, music or code, so project files, render caches and developer data are the big ones. The Developer section finds Xcode DerivedData and `node_modules` folders and marks which are safe to rebuild.
+
+<DownloadCTA />
+
+## What a MacBook storage cleaner should never do
+
+- Delete macOS system files or anything in `/System`
+- Remove files without showing you the list first
+- Empty folders inside your Photos library
+- Upload your files or file names to a server
+
+MacDiskCleaner scans on your Mac, skips protected system folders and moves everything to the Trash. That is why it is safe to use even on a work MacBook.
+
+## Keep your MacBook from filling up again
+
+- Turn on **Auto-Clean** in MacDiskCleaner to clear caches and old temporary files every 7 days or every month.
+- Turn on the **storage alert** so you hear about a full disk before macOS complains.
+- Delete old iPhone backups after you set up a new phone.
+- Empty Downloads once a month.
+
+A full disk also hurts memory: when RAM runs short, macOS swaps to the disk. If your MacBook is slow even with free space, read the [MacBook memory cleaner guide](/blog/macbook-memory-cleaner) next.

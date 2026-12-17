@@ -89,10 +89,24 @@ export async function ToolLanding({
               alt={c.imageAlt}
               width={image.width}
               height={image.height}
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(max-width: 1040px) 100vw, 1000px"
               className="w-full h-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.12)] border border-[rgba(0,0,0,0.06)]"
             />
+            {c.stats && (
+              <dl className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">
+                {c.stats.map((s) => (
+                  <div key={s.label} className="bento-card p-5 text-center">
+                    <dt className="sr-only">{s.label}</dt>
+                    <dd>
+                      <span className="block text-[26px] sm:text-[30px] font-extrabold tracking-tight text-[#007AFF]">{s.value}</span>
+                      <span className="block text-[13px] text-[#6E6E73] mt-1 leading-snug">{s.label}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
         </section>
 
@@ -122,7 +136,25 @@ export async function ToolLanding({
           </div>
         </section>
 
-        <section className="py-24 px-6">
+        {c.highlights && (
+          <section className="py-24 px-6">
+            <div className="max-w-[1000px] mx-auto">
+              <h2 className="text-[30px] sm:text-[36px] font-extrabold tracking-tight text-[#1D1D1F] mb-3 text-center">{c.highlights.title}</h2>
+              <p className="text-[16px] text-[#6E6E73] text-center mb-12 max-w-[640px] mx-auto">{c.highlights.lead}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {c.highlights.items.map((item) => (
+                  <div key={item.title} className="bento-card p-7">
+                    <p className="text-[13px] font-semibold text-[#007AFF] mb-1">{item.size}</p>
+                    <h3 className="text-[17px] font-bold text-[#1D1D1F] mb-2">{item.title}</h3>
+                    <p className="text-[14px] text-[#6E6E73] leading-relaxed">{item.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <section className={`py-24 px-6 ${c.highlights ? 'bg-[#F5F5F7]' : ''}`}>
           <div className="max-w-[1000px] mx-auto">
             <h2 className="text-[30px] sm:text-[36px] font-extrabold tracking-tight text-[#1D1D1F] mb-12 text-center">{c.stepsTitle}</h2>
             <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -139,6 +171,36 @@ export async function ToolLanding({
             </div>
           </div>
         </section>
+
+        {c.guide && (
+          <section className="py-24 px-6">
+            <article className="max-w-[760px] mx-auto">
+              <h2 className="text-[30px] sm:text-[36px] font-extrabold tracking-tight text-[#1D1D1F] mb-4">{c.guide.title}</h2>
+              <p className="text-[17px] text-[#3A3A3C] leading-relaxed mb-10">{c.guide.lead}</p>
+              {c.guide.sections.map((sec) => (
+                <div key={sec.h} className="mb-10">
+                  <h3 className="text-[22px] font-bold text-[#1D1D1F] mb-3">{sec.h}</h3>
+                  {sec.p.map((para) => (
+                    <p key={para} className="text-[16px] text-[#3A3A3C] leading-relaxed mb-3">{para}</p>
+                  ))}
+                  {sec.list && (
+                    <ul className="mt-2 space-y-2">
+                      {sec.list.map((li) => (
+                        <li key={li} className="flex items-start gap-3 text-[15px] text-[#3A3A3C] leading-relaxed">
+                          <Check size={16} className="text-[#34C759] flex-shrink-0 mt-1" strokeWidth={2.5} /> <span>{li}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {sec.after?.map((para) => (
+                    <p key={para} className="text-[16px] text-[#3A3A3C] leading-relaxed mt-4">{para}</p>
+                  ))}
+                </div>
+              ))}
+              <DownloadCTA title={c.guide.ctaTitle} text={c.guide.ctaText} variant="highlight" />
+            </article>
+          </section>
+        )}
 
         <section className="py-24 bg-[#F5F5F7] px-6">
           <div className="max-w-[1000px] mx-auto">

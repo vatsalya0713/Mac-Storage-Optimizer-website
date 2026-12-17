@@ -63,6 +63,7 @@ export const diskAnalyzerCopy: Localized<ToolCopy> = {
       { q: 'Does it work on external drives?', a: 'Yes. You can scan any folder or connected drive that macOS lets the app read. For full results on your home folder, allow Full Disk Access when asked.' },
     ],
     related: [
+      { href: '/mac-storage-cleaner', label: 'Mac storage cleaner' },
       { href: '/large-file-finder-mac', label: 'Find large files on a Mac' },
       { href: '/clear-system-data-mac', label: 'How to clear System Data on a Mac' },
       { href: '/blog/mac-running-out-of-storage-fix-guide', label: 'Mac running out of storage? How to fix it' },
@@ -129,6 +130,7 @@ export const diskAnalyzerCopy: Localized<ToolCopy> = {
       { q: '¿Funciona con discos externos?', a: 'Sí. Puedes analizar cualquier carpeta o disco conectado que macOS deje leer a la app. Para ver todo tu carpeta de inicio, concede Acceso total al disco cuando te lo pida.' },
     ],
     related: [
+      { href: '/mac-storage-cleaner', label: 'Limpiador de almacenamiento para Mac' },
       { href: '/large-file-finder-mac', label: 'Encontrar archivos grandes en el Mac' },
       { href: '/clear-system-data-mac', label: 'Cómo borrar Datos del sistema en el Mac' },
       { href: '/blog/mac-running-out-of-storage-fix-guide', label: '¿Mac sin espacio? Cómo solucionarlo' },
@@ -139,7 +141,7 @@ export const diskAnalyzerCopy: Localized<ToolCopy> = {
   },
 
   de: {
-    metaTitle: 'Speicherplatz-Analyse für den Mac – was belegt den Speicher? | MacDiskCleaner',
+    metaTitle: 'Speicherplatz-Analyse für den Mac: Was belegt Platz? | MacDiskCleaner',
     metaDescription:
       'Kostenlose Festplatten-Analyse für den Mac: Sieh als Farbkarte, was Speicher belegt, finde große Dateien schnell und entferne sie sicher.',
     keywords: [
@@ -195,6 +197,7 @@ export const diskAnalyzerCopy: Localized<ToolCopy> = {
       { q: 'Funktioniert es mit externen Laufwerken?', a: 'Ja. Du kannst jeden Ordner und jedes angeschlossene Laufwerk scannen, das macOS die App lesen lässt. Für vollständige Ergebnisse im Benutzerordner erlaube den Festplattenvollzugriff, wenn danach gefragt wird.' },
     ],
     related: [
+      { href: '/mac-storage-cleaner', label: 'Mac Speicher-Cleaner' },
       { href: '/large-file-finder-mac', label: 'Große Dateien auf dem Mac finden' },
       { href: '/clear-system-data-mac', label: 'Systemdaten auf dem Mac löschen' },
       { href: '/blog/mac-running-out-of-storage-fix-guide', label: 'Mac-Speicher voll? So löst du es' },
@@ -205,7 +208,7 @@ export const diskAnalyzerCopy: Localized<ToolCopy> = {
   },
 
   fr: {
-    metaTitle: 'Analyseur d’espace disque pour Mac : ce qui prend de la place | MacDiskCleaner',
+    metaTitle: 'Analyseur d’espace disque Mac : ce qui prend la place | MacDiskCleaner',
     metaDescription:
       'Analyseur de disque gratuit pour Mac : voyez ce qui prend de la place sous forme de carte, trouvez vite les gros fichiers et supprimez-les en sécurité.',
     keywords: [
@@ -261,6 +264,7 @@ export const diskAnalyzerCopy: Localized<ToolCopy> = {
       { q: 'Fonctionne-t-il avec les disques externes ?', a: 'Oui. Vous pouvez analyser tout dossier ou disque connecté que macOS autorise l’app à lire. Pour des résultats complets dans votre dossier personnel, autorisez l’accès complet au disque lorsqu’il est demandé.' },
     ],
     related: [
+      { href: '/mac-storage-cleaner', label: 'Nettoyeur de stockage Mac' },
       { href: '/large-file-finder-mac', label: 'Trouver les gros fichiers sur Mac' },
       { href: '/clear-system-data-mac', label: 'Supprimer les Données système sur Mac' },
       { href: '/blog/mac-running-out-of-storage-fix-guide', label: 'Mac à court d’espace ? Les solutions' },

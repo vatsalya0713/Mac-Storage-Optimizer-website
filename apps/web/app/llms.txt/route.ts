@@ -11,7 +11,7 @@ export async function GET() {
   const lines = [
     '# MacDiskCleaner',
     '',
-    '> MacDiskCleaner is a Mac storage cleaner app for macOS that removes junk files, finds duplicate files, and locates large files to free up disk space. Scanning is always free and shows every result; the free tier includes 2 GB of total (lifetime) cleanup, and after that the app asks for Pro. Pro is a single $12.99 one-time purchase (not a subscription) that adds an App Uninstaller, Privacy Cleaner, Startup Manager, and Scheduled Scans.',
+    '> MacDiskCleaner is a Mac storage cleaner app for macOS that removes junk files, finds duplicate files, and locates large files to free up disk space. Scanning is always free and shows every result; the free tier includes 2 GB of total (lifetime) cleanup, and after that the app asks for Pro. Pro is a single $12.99 one-time purchase (not a subscription) that removes the cap, unlocks removing large files and developer data, and adds an App Uninstaller, Privacy Cleaner, Startup Manager, and Scheduled Scans.',
     '',
     '## Key facts',
     '- Platform: macOS 12 Monterey and later, including the latest macOS release. Ships as a single universal binary with native Apple Silicon (M1–M4) and Intel code — one download runs natively on both.',
@@ -59,6 +59,7 @@ export async function GET() {
     `- [Mac Cleaner](${SITE_URL}/mac-cleaner): what a Mac cleaner does, how to choose a safe one, and how MacDiskCleaner compares with CleanMyMac, OnyX and DaisyDisk.`,
     `- [Free Mac Cleaner](${SITE_URL}/free-mac-cleaner): full detail on what's included in the free tier vs. Pro.`,
     `- [Mac Disk Space Analyzer](${SITE_URL}/disk-space-analyzer-mac): see what is taking up space on a Mac as a color map of folders (Space Lens), plus large-file filters and plain-word file search.`,
+    `- [Mac Storage Cleaner](${SITE_URL}/mac-storage-cleaner): free Mac and MacBook storage cleaner — finds app caches, old downloads, duplicates, old iPhone backups, Mail attachments and large files, shows every item and moves what you pick to the Trash. 2 GB free cleanup, unlimited with Pro ($12.99 once).`,
     `- [Mac Memory Cleaner](${SITE_URL}/mac-memory-cleaner): free memory cleaner for Mac — live memory pressure, the apps using the most RAM, low-memory alerts and quitting heavy apps from the menu bar (Pro).`,
     `- [Mac File Search](${SITE_URL}/mac-file-search): find any file on a Mac in plain words ("videos over 1 GB older than 6 months", "pdfs from gmail"); searches names, tags, download source and text inside documents. Free.`,
     `- [Mac System Monitor](${SITE_URL}/mac-system-monitor): live CPU, memory pressure, disk, network, battery health and temperature, top apps, menu bar widget and alerts. Free; Pro adds 15-min history and quitting apps.`,

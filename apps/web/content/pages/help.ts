@@ -102,7 +102,7 @@ export const helpCopy: Localized<HelpCopy> = {
   es: {
     metaTitle: 'Ayuda de MacDiskCleaner — Instalación, limpieza, licencias y soporte',
     metaDescription:
-      'Cómo configurar MacDiskCleaner, limpiar con seguridad, usar la limpieza automática, las alertas y el widget de la barra de menús, activar o mover una licencia Pro y obtener soporte.',
+      'Cómo configurar MacDiskCleaner, limpiar con seguridad, usar la limpieza automática, las alertas y la barra de menús, activar o mover una licencia Pro y pedir ayuda.',
     breadcrumb: 'Ayuda',
     h1: 'Centro de ayuda de',
     h1Accent: 'MacDiskCleaner',
@@ -182,7 +182,7 @@ export const helpCopy: Localized<HelpCopy> = {
   de: {
     metaTitle: 'MacDiskCleaner Hilfe — Einrichtung, Aufräumen, Lizenzen & Support',
     metaDescription:
-      'So richtest du MacDiskCleaner ein, räumst sicher auf, nutzt Auto-Clean, Hinweise und das Menüleisten-Widget, aktivierst oder überträgst eine Pro-Lizenz und erhältst Support.',
+      'So richtest du MacDiskCleaner ein, räumst sicher auf, nutzt Auto-Clean, Hinweise und die Menüleiste, aktivierst oder überträgst eine Pro-Lizenz und erhältst Hilfe.',
     breadcrumb: 'Hilfe',
     h1: 'MacDiskCleaner',
     h1Accent: 'Hilfe-Center',
@@ -262,7 +262,7 @@ export const helpCopy: Localized<HelpCopy> = {
   fr: {
     metaTitle: 'Aide MacDiskCleaner — Installation, nettoyage, licences et support',
     metaDescription:
-      'Comment configurer MacDiskCleaner, nettoyer en sécurité, utiliser le nettoyage auto, les alertes et le widget de barre des menus, activer ou transférer une licence Pro et obtenir de l’aide.',
+      'Configurer MacDiskCleaner, nettoyer sans risque, utiliser le nettoyage auto, les alertes et la barre des menus, activer ou transférer une licence Pro.',
     breadcrumb: 'Aide',
     h1: 'Centre d’aide',
     h1Accent: 'MacDiskCleaner',

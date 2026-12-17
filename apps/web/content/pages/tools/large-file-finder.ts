@@ -136,7 +136,7 @@ export const largeFileFinderCopy: Localized<ToolCopy> = {
   de: {
     metaTitle: 'Große Dateien auf dem Mac finden | MacDiskCleaner',
     metaDescription:
-      'Die größten Dateien auf dem Mac in Sekunden finden: nach 100 MB, 500 MB, 1 GB oder 5 GB filtern, lange ungenutzte Dateien erkennen und sicher in den Papierkorb legen.',
+      'Die größten Dateien auf dem Mac in Sekunden finden: nach 100 MB, 500 MB, 1 GB oder 5 GB filtern, lange ungenutzte Dateien erkennen und sicher wegräumen.',
     keywords: [
       'große dateien finden mac',
       'große dateien mac',
@@ -200,7 +200,7 @@ export const largeFileFinderCopy: Localized<ToolCopy> = {
   fr: {
     metaTitle: 'Trouver les gros fichiers sur Mac | MacDiskCleaner',
     metaDescription:
-      'Trouvez les plus gros fichiers de votre Mac en quelques secondes : filtrez par 100 Mo, 500 Mo, 1 Go ou 5 Go, repérez ceux jamais ouverts et placez-les dans la Corbeille en sécurité.',
+      'Trouvez les plus gros fichiers de votre Mac en quelques secondes : filtrez par 100 Mo, 500 Mo, 1 Go ou 5 Go, repérez les fichiers oubliés et rangez-les.',
     keywords: [
       'trouver gros fichiers mac',
       'gros fichiers mac',

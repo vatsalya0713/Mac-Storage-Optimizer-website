@@ -11,6 +11,7 @@ import { Footer } from '@/components/Footer'
 import { AppleLogo } from '@/components/AppleLogo'
 import { DownloadStarter } from '@/components/DownloadStarter'
 import { MacCompatNote } from '@/components/MacCompatNote'
+import { GuardedDownloadLink } from '@/components/GuardedDownloadLink'
 import { PageHero } from '@/components/site/PageHero'
 import { FaqSection } from '@/components/site/FaqSection'
 import { Rich } from '@/components/site/Rich'
@@ -63,9 +64,9 @@ export default async function DownloadsPage({ params }: { params: Promise<Params
             <p className="text-[12px] font-bold text-[#007AFF] tracking-wide mb-2">{c.recommended}</p>
             <h2 className="text-[24px] font-bold text-[#1D1D1F] mb-2">{c.dmgTitle}</h2>
             <p className="text-[14px] text-[#6E6E73] leading-relaxed mb-6 max-w-[540px] mx-auto">{c.dmgText}</p>
-            <a href="/api/download?src=downloads-page" className="btn-primary text-[15px] py-3 px-7 inline-flex">
+            <GuardedDownloadLink href="/api/download?src=downloads-page" className="btn-primary text-[15px] py-3 px-7 inline-flex">
               <AppleLogo size={15} /> {c.dmgButton} <Download size={15} />
-            </a>
+            </GuardedDownloadLink>
             <MacCompatNote />
             <p className="text-[13px] text-[#6E6E73] max-w-[560px] mx-auto mt-5 flex items-start justify-center gap-2">
               <ShieldCheck size={16} className="text-[#34C759] flex-shrink-0 mt-0.5" />

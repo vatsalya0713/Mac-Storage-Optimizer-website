@@ -1,0 +1,89 @@
+---
+title: "Nettoyeur de stockage MacBook : libérer de l’espace (2026)"
+description: "Guide pratique pour nettoyer le stockage d’un MacBook Air ou Pro : ce qui le remplit, ce qu’on peut supprimer sans risque et comment libérer de l’espace en minutes."
+date: "2026-12-17"
+keywords: ["nettoyeur stockage macbook", "nettoyeur stockage mac", "macbook storage cleaner", "libérer espace macbook", "stockage macbook plein", "nettoyer stockage macbook air", "nettoyeur macbook pro gratuit"]
+tldr: "Un nettoyeur de stockage pour MacBook trouve caches, vieux téléchargements, doublons, sauvegardes d’iPhone oubliées, pièces jointes de Mail et gros fichiers, puis retire ceux que vous choisissez. Regardez d’abord Réglages Système → Général → Stockage pour les totaux, puis utilisez un nettoyeur comme MacDiskCleaner pour voir chaque fichier : l’analyse est gratuite, 2 Go de nettoyage sont offerts et tout passe par la Corbeille. Gardez au moins 10–15 % du disque libre."
+related: ["is-256gb-enough-macbook", "how-to-check-storage-on-mac", "best-mac-storage-cleaner-apps-2026"]
+faq:
+  - q: "Quel est le meilleur nettoyeur de stockage pour MacBook ?"
+    a: "Celui qui montre chaque fichier avant de retirer quoi que ce soit, le place dans la Corbeille, respecte les fichiers système et affiche un prix clair. MacDiskCleaner analyse gratuitement et nettoie jusqu’à 2 Go sans payer ; le Pro à 12,99 $ en un seul paiement rend le nettoyage illimité."
+  - q: "Est-il sûr de nettoyer le stockage d’un MacBook ?"
+    a: "Oui, si vous retirez caches, journaux, doublons, vieux téléchargements et sauvegardes inutiles, et si le nettoyeur passe d’abord par la Corbeille. Évitez les outils qui suppriment des fichiers système ou vident des dossiers de la photothèque."
+  - q: "Comment libérer de l’espace sur un MacBook Air de 256 Go ?"
+    a: "Videz caches et vieux téléchargements, supprimez les anciennes sauvegardes d’iPhone, retirez les doublons et déplacez les grosses vidéos vers un disque externe ou iCloud. Gardez environ 20 Go libres pour les mises à jour et le swap."
+  - q: "Pourquoi mon MacBook dit-il que le stockage est plein alors que j’ai supprimé des fichiers ?"
+    a: "Les fichiers supprimés restent dans la Corbeille tant que vous ne la videz pas, et les instantanés Time Machine peuvent garder de la place un moment. Videz la Corbeille et attendez quelques minutes ; les instantanés diminuent seuls."
+  - q: "Un nettoyeur de stockage rend-il le MacBook plus rapide ?"
+    a: "Oui quand le disque est presque plein, car macOS a besoin d’espace pour le swap, les mises à jour et les fichiers temporaires. S’il reste beaucoup d’espace, regardez plutôt la mémoire."
+---
+
+Votre MacBook affiche **« Votre disque est presque plein »**, les mises à jour refusent de s’installer et tout semble plus lent. Un bon nettoyeur de stockage pour MacBook règle cela en quelques minutes, à condition de retirer les bons fichiers. Ce guide montre où part l’espace sur un MacBook Air ou un MacBook Pro, ce que vous pouvez supprimer sans risque et comment nettoyer étape par étape.
+
+## Étape 1 : voyez ce qui remplit votre MacBook
+
+Ouvrez **Réglages Système → Général → Stockage**. La barre du haut répartit le disque entre Applications, Documents, Photos, Données système, etc. Elle dit *quel type* de fichier est gros, mais pas *quels fichiers*.
+
+Pour le détail, un nettoyeur liste chaque élément. Dans [MacDiskCleaner](/mac-storage-cleaner), cliquez sur **Analyser** puis ouvrez **Space Lens** : une carte en couleurs montre vos plus gros dossiers, et un dossier de 40 Go saute aux yeux en quelques secondes.
+
+## Où se cache l’espace sur un MacBook
+
+| Où | Taille courante | Peut-on le retirer ? |
+|---|---|---|
+| Caches d’apps (`~/Library/Caches`) | 2–10 Go | Oui, les apps les recréent |
+| Dossier Téléchargements | 5–30 Go | Après un coup d’œil |
+| Sauvegardes d’iPhone et d’iPad | Parfois des dizaines de Go | Les anciennes, oui |
+| Fichiers en double | 1–15 Go | Oui, une copie est gardée |
+| Pièces jointes de Mail | 1–5 Go | Oui, elles restent dans Mail |
+| Gros fichiers anciens | Variable | Après vérification |
+| Xcode, node_modules, simulateurs | 20–100 Go sur les Mac de dev | Oui, ils se recréent |
+
+Vos chiffres seront différents. L’essentiel : la plupart de l’espace se trouve à quelques endroits, donc les nettoyer d’abord donne le meilleur résultat.
+
+## Étape 2 : nettoyez d’abord ce qui est sûr
+
+Commencez par les fichiers sûrs par nature :
+
+1. **Caches et journaux.** Dans MacDiskCleaner, ouvrez **Nettoyage**. Les caches sont regroupés par app. Sélectionnez et nettoyez ; tout va dans la Corbeille.
+2. **Anciennes sauvegardes d’iPhone.** Elles sont dans `~/Library/Application Support/MobileSync/Backup`. La sauvegarde d’un téléphone que vous n’avez plus peut partir. Voir [où sont stockées les sauvegardes d’iPhone](/blog/iphone-backups-location-mac).
+3. **Doublons.** Ouvrez **Doublons**. Les fichiers sont comparés par contenu, pas par nom, et une copie est toujours gardée.
+4. **Téléchargements.** Ouvrez **Téléchargements** et triez par taille. Les vieux installateurs (`.dmg`, `.pkg`) et les ZIP déjà décompressés peuvent partir.
+
+<DownloadCTA />
+
+## Étape 3 : vérifiez les gros fichiers
+
+Les gros fichiers rendent le plus d’espace, mais ils demandent votre décision : une vidéo de 6 Go peut être inutile ou la seule copie d’un mariage.
+
+Ouvrez **Gros fichiers**, filtrez sur **1 Go** ou **5 Go**, puis **Anciens fichiers** pour voir ce que vous n’ouvrez plus depuis des mois. Déplacez ce que vous gardez vers un disque externe ou iCloud Drive, et retirez le reste. Trouver les gros fichiers est gratuit ; les retirer depuis la liste fait partie du Pro. Le guide pour [trouver les gros fichiers sur Mac](/blog/find-delete-large-files-mac) montre aussi la méthode manuelle avec le Finder.
+
+## Étape 4 : videz la Corbeille et vérifiez
+
+Tout ce que MacDiskCleaner nettoie passe d’abord par la Corbeille, donc rien n’est perdu si vous changez d’avis. Quand vous êtes sûr, videz la Corbeille. Dans **Réglages Système → Général → Stockage**, la barre affiche le nouvel espace libre en une ou deux minutes.
+
+Si les **Données système** restent énormes, lisez [supprimer les Données système sur Mac](/clear-system-data-mac) : ce sont souvent des instantanés Time Machine, que macOS efface seul quand il a besoin de place.
+
+## MacBook Air ou MacBook Pro : ce qui change
+
+- **MacBook Air (256 ou 512 Go) :** l’espace manque à cause des fichiers du quotidien : photos, téléchargements, messageries et sauvegardes d’iPhone. Garder environ 20 Go libres compte beaucoup. Lisez [256 Go suffisent-ils pour un MacBook ?](/blog/is-256gb-enough-macbook)
+- **MacBook Pro :** souvent utilisé pour la vidéo, la musique ou le code, donc les projets, les caches de rendu et les données de développement pèsent le plus. La section Développeur trouve les DerivedData de Xcode et les dossiers `node_modules` et indique lesquels se recréent sans risque.
+
+<DownloadCTA />
+
+## Ce qu’un nettoyeur de stockage ne doit jamais faire
+
+- Supprimer des fichiers de macOS ou quoi que ce soit dans `/System`
+- Retirer des fichiers sans vous montrer la liste d’abord
+- Vider des dossiers dans votre photothèque
+- Envoyer vos fichiers ou leurs noms sur un serveur
+
+MacDiskCleaner analyse sur votre Mac, ignore les dossiers système protégés et place tout dans la Corbeille. C’est pour cela qu’il reste sûr même sur un MacBook professionnel.
+
+## Évitez que votre MacBook se remplisse à nouveau
+
+- Activez le **nettoyage auto** de MacDiskCleaner pour vider caches et vieux fichiers temporaires tous les 7 jours ou chaque mois.
+- Activez l’**alerte de stockage** pour être prévenu avant que macOS ne se plaigne.
+- Supprimez les anciennes sauvegardes d’iPhone après avoir configuré un nouveau téléphone.
+- Videz Téléchargements une fois par mois.
+
+Un disque plein pèse aussi sur la mémoire : quand la RAM manque, macOS utilise le disque comme swap. Si votre MacBook est lent malgré l’espace libre, lisez ensuite le [guide du nettoyeur de mémoire MacBook](/blog/macbook-memory-cleaner).

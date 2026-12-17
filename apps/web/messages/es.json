@@ -21,7 +21,7 @@
     "badge": "macOS 12+ · Nativo en Apple Silicon e Intel",
     "titleLine1": "El limpiador de Mac",
     "titleAccent": "hecho para tu Mac.",
-    "subtitle": "Libera gigabytes de almacenamiento, elimina archivos basura ocultos, encuentra duplicados y mantén tu Mac como el primer día.",
+    "subtitle": "Libera gigas de espacio, elimina basura oculta y duplicados, encuentra cualquier archivo describiéndolo y ve CPU, memoria y batería en la barra de menús.",
     "ctaPrimary": "Descargar gratis",
     "ctaSecondary": "Ver cómo funciona",
     "trust": [
@@ -100,15 +100,27 @@
       },
       {
         "title": "Búsqueda inteligente",
-        "desc": "Escribe lo que buscas con tus palabras, como “videos de más de 1 GB de hace 6 meses”, y obtén los archivos al instante."
+        "desc": "Describe lo que buscas, como «pdfs descargados de gmail» o «vídeos de más de 1 GB más antiguos que 6 meses», en español, inglés, alemán o francés. Busca en nombres, en el texto de los archivos y en su origen."
+      },
+      {
+        "title": "Barra de menús y alertas",
+        "desc": "Espacio libre, CPU, memoria, red o batería junto al reloj. Te avisa cuando una app acapara el procesador, queda poca memoria, el Mac se calienta o el disco se llena."
       },
       {
         "title": "Monitor del sistema en vivo",
-        "desc": "CPU, memoria, disco, red y salud de la batería en tiempo real, y qué apps consumen más. También en la barra de menús."
+        "desc": "CPU, presión de memoria, disco, red, salud de la batería y temperatura en tiempo real, con las apps que más consumen. Se actualiza cada 2 segundos."
       },
       {
         "title": "Deshacer y borrado seguro",
         "desc": "Todo va primero a la Papelera. Devuélvelo con un clic o bórralo para siempre cuando estés seguro."
+      },
+      {
+        "title": "Desinstalador de apps",
+        "desc": "Elimina una app junto con sus archivos de soporte ocultos, cachés y preferencias, sin dejar restos."
+      },
+      {
+        "title": "Gestor de inicio",
+        "desc": "Ve cada app y proceso que se abre al iniciar sesión o funciona en segundo plano, y desactiva lo que ralentiza tu Mac."
       }
     ]
   },
@@ -131,7 +143,7 @@
       {
         "num": "01",
         "title": "Descarga e instala",
-        "desc": "Una descarga ligera de 5 MB. Arrástrala a Aplicaciones y estará lista en segundos."
+        "desc": "Una descarga pequeña (menos de 10 MB), nativa en Apple Silicon e Intel, para macOS 12 o posterior. Arrástrala a Aplicaciones y listo."
       },
       {
         "num": "02",
@@ -210,10 +222,12 @@
       "price": "$0",
       "sub": "Gratis para siempre.",
       "features": [
-        "Escanea todo tu Mac — nada oculto",
-        "Duplicados, archivos grandes y antiguos, descargas y basura",
-        "Limpieza gratis hasta 2 GB en total",
-        "Escaneos ilimitados"
+        "Analiza todo tu Mac: nada oculto ni difuminado",
+        "Duplicados, archivos grandes y antiguos, descargas y archivos basura, todo visible",
+        "Limpieza gratuita de hasta 2 GB en total (de por vida)",
+        "Análisis ilimitados",
+        "Limpieza automática, alertas inteligentes y widget en la barra de menús",
+        "Monitor del sistema en vivo"
       ],
       "cta": "Descargar gratis"
     },
@@ -223,15 +237,15 @@
       "price": "$12.99",
       "sub": "Pago único. Sin suscripción, nunca.",
       "features": [
-        "Limpieza ilimitada — sin el límite de 2 GB",
-        "Desinstalador de apps (elimina archivos residuales)",
-        "Limpiador de privacidad",
-        "Gestor de inicio",
-        "Limpieza automática ilimitada",
-        "Monitor del sistema completo",
-        "Escaneos programados automáticamente",
-        "Actualizaciones de por vida",
-        "Soporte prioritario"
+        "Limpieza ilimitada, sin el límite de 2 GB",
+        "Elimina archivos grandes y restos de desarrollo (Xcode, node_modules)",
+        "Desinstalador: elimina también los archivos residuales",
+        "Limpiador de privacidad: historial, caché y cookies del navegador, ítems recientes",
+        "Limpieza automática ilimitada: cada 7 días o cada mes",
+        "Gestor de inicio: quita ítems de inicio y asistentes en segundo plano",
+        "Monitor completo: historial de 15 min, todas las apps, cerrar apps pesadas",
+        "Análisis programados: escaneos automáticos en segundo plano",
+        "Actualizaciones de por vida"
       ],
       "cta": "Obtener Pro — $12.99",
       "macs": "Para 1 Mac"
@@ -264,12 +278,24 @@
         "a": "Sí. MacDiskCleaner es compatible desde macOS 12 Monterey y versiones posteriores, tanto en Macs con Apple Silicon (M1, M2, M3, M4) como con Intel."
       },
       {
+        "q": "¿Puedo ver el uso de CPU y RAM en la barra de menús?",
+        "a": "Sí, gratis. En Ajustes → Alertas y barra de menús, elige Espacio libre, CPU, Memoria, Red o Batería junto al icono. Con un clic ves CPU, memoria, disco, red, batería y las tres apps que más consumen."
+      },
+      {
+        "q": "¿Encuentra archivos PDF, ZIP o Word?",
+        "a": "Sí. Buscar encuentra archivos por nombre, por el texto de su interior, por tamaño, por fecha y por el sitio desde donde se descargaron: prueba «pdfs descargados de gmail», «zip de más de 500 MB» o «excel del año pasado». La búsqueda es gratis."
+      },
+      {
         "q": "¿La versión gratuita es realmente gratis?",
         "a": "Sí, sin periodo de prueba ni caducidad: escanear y ver todos los resultados es gratis para siempre, y puedes limpiar 2 GB en total sin coste. Después de 2 GB, la app pide Pro o una clave de licencia antes de borrar más."
       },
       {
         "q": "¿Qué desbloquea exactamente Pro?",
-        "a": "Pro elimina el límite gratuito de 2 GB de limpieza y añade las herramientas que la versión gratuita no incluye: Desinstalador de apps (elimina archivos residuales, no solo la app), Limpiador de privacidad, Gestor de inicio, Escaneos programados, limpieza automática ilimitada y el Monitor del sistema completo, además de actualizaciones de por vida y soporte prioritario, todo por un único pago de $12.99."
+        "a": "Pro quita el límite gratuito de 2 GB y desbloquea la limpieza de archivos grandes y de desarrollo, el Desinstalador, el Limpiador de privacidad, el Gestor de inicio, los análisis programados, la Limpieza automática ilimitada y el Monitor completo (todas las apps, 15 minutos de historial, cerrar apps pesadas), además de actualizaciones de por vida y soporte prioritario. Un solo pago: 12,99 $ para 1 Mac o 24,99 $ para hasta 5 Mac."
+      },
+      {
+        "q": "¿Funciona en Mac antiguos?",
+        "a": "MacDiskCleaner necesita macOS 12 Monterey o posterior, en Intel o Apple Silicon, y una sola descarga universal sirve para todos los Mac compatibles. En macOS 11 Big Sur o anterior no se abre; nuestras guías explican cómo saber si tu Mac puede actualizarse y cómo liberar espacio a mano."
       },
       {
         "q": "¿Es una suscripción?",
@@ -277,7 +303,7 @@
       },
       {
         "q": "¿En cuántos Mac puedo usar una licencia?",
-        "a": "Cada licencia Pro se activa en un solo Mac. ¿Mac nuevo? Desactiva la licencia en la app anterior (o contacta con soporte) y actívala en el nuevo."
+        "a": "Pro se activa en 1 Mac. El plan Familiar (24,99 $, pago único) se activa en hasta 5 Mac con la misma clave. ¿Mac nuevo? Elige Desactivar licencia en el antiguo y activa la clave en el nuevo."
       },
       {
         "q": "¿Puedo obtener un reembolso?",
@@ -289,7 +315,7 @@
       },
       {
         "q": "¿Recopila o sube mis datos?",
-        "a": "No. Todo el escaneo y análisis ocurre en tu Mac. Solo tu clave de licencia se envía a nuestro servidor, y únicamente durante la activación."
+        "a": "No. El análisis, la búsqueda de duplicados y la limpieza ocurren en tu Mac; nunca se envían contenidos, nombres ni rutas de archivos. La app solo se conecta para activar tu licencia, buscar actualizaciones, llevar el contador gratuito de 2 GB y enviar un recuento de uso anónimo diario (versión, macOS, idioma, Free o Pro) que puedes desactivar en Ajustes."
       },
       {
         "q": "¿El precio es el mismo para clientes en EE. UU.?",
@@ -303,7 +329,10 @@
         "q": "¿Necesito conexión a internet para usarlo?",
         "a": "Solo brevemente, para activar tu licencia Pro la primera vez y buscar actualizaciones. El escaneo y la limpieza funcionan completamente sin conexión."
       }
-    ]
+    ],
+    "moreTitle": "¿Tienes otra pregunta?",
+    "moreText": "Leemos todos los mensajes y respondemos en 1–2 días laborables.",
+    "moreCta": "Contáctanos"
   },
   "footer": {
     "privacy": "Política de privacidad",
@@ -359,6 +388,7 @@
     "macCleaner": "Limpiador de Mac",
     "diskAnalyzer": "Analizador de disco",
     "macOptimizer": "Optimizador",
+    "macStorageCleaner": "Limpiador de almacenamiento",
     "macMemoryCleaner": "Limpiador de memoria Mac",
     "systemMonitor": "Monitor del sistema Mac",
     "fileSearch": "Buscar archivos en Mac",
@@ -420,5 +450,91 @@
     "unknown": "Funciona en macOS 12 Monterey o posterior, en Apple Silicon e Intel. Para ver el tuyo: menú Apple → Acerca de este Mac.",
     "otherTitle": "MacDiskCleaner es una app para Mac",
     "otherText": "Abre esta página en tu Mac para descargarla: macdiskcleaner.com/downloads"
+  },
+  "homeMore": {
+    "menubar": {
+      "label": "Monitor en la barra de menús",
+      "title": "Las constantes de tu Mac,",
+      "titleAccent": "a un clic.",
+      "body": "Mira qué hace tu Mac sin abrir ninguna ventana. MacDiskCleaner vive junto al reloj y te avisa antes de que un pequeño problema se convierta en lentitud.",
+      "points": [
+        "CPU, memoria, espacio libre, red o batería junto al icono",
+        "Las 3 apps que más usan CPU, memoria o disco en un clic",
+        "Alertas por una app muy activa, poca memoria, calor y disco lleno",
+        "Se abre al iniciar sesión y sigue vigilando con la ventana cerrada"
+      ],
+      "cta": "Conoce el monitor del sistema",
+      "alt": "Monitor de MacDiskCleaner con CPU, memoria, disco, red y batería"
+    },
+    "search": {
+      "label": "Búsqueda inteligente",
+      "title": "Encuentra cualquier archivo.",
+      "titleAccent": "Solo descríbelo.",
+      "body": "Olvídate de rebuscar en carpetas. Escribe lo que recuerdas –un tipo de archivo, un tamaño, una fecha o de dónde vino– y MacDiskCleaner lo encuentra al momento, incluso palabras dentro de PDF y documentos.",
+      "examples": [
+        "vídeos de más de 1 GB más antiguos que 6 meses",
+        "zip de más de 500 MB",
+        "dmg más antiguos que 1 mes",
+        "pdfs descargados de gmail",
+        "capturas de pantalla del año pasado",
+        "grabaciones de pantalla de más de 500 MB"
+      ],
+      "cta": "Todo lo que puede hacer Buscar",
+      "alt": "Buscar de MacDiskCleaner con ejemplos y acceso rápido"
+    },
+    "pros": {
+      "label": "Para cada tipo de trabajo",
+      "title": "Hecho para tu forma de trabajar.",
+      "subtitle": "Guías prácticas para mantener tu Mac rápido y con espacio, hagas lo que hagas.",
+      "items": [
+        {
+          "title": "Desarrolladores",
+          "desc": "Detecta compilaciones, watchers y Docker desbocados, y limpia cachés de Xcode y npm.",
+          "href": "/blog/mac-performance-for-developers"
+        },
+        {
+          "title": "Editores de vídeo",
+          "desc": "Vigila el calor y el espacio al exportar, y archiva material antiguo.",
+          "href": "/blog/mac-performance-for-video-editors"
+        },
+        {
+          "title": "Productores musicales",
+          "desc": "Detecta apps en segundo plano antes de que causen cortes de audio.",
+          "href": "/blog/mac-performance-for-music-producers"
+        },
+        {
+          "title": "Diseñadores",
+          "desc": "Mantén memoria y disco de trabajo libres para Photoshop y Figma.",
+          "href": "/blog/mac-performance-for-designers"
+        },
+        {
+          "title": "Teletrabajo",
+          "desc": "Descubre en segundos si una videollamada se corta por tu Mac o por la red.",
+          "href": "/blog/mac-performance-for-remote-workers"
+        },
+        {
+          "title": "Fotógrafos",
+          "desc": "Encuentra fotos duplicadas y archivos RAW enormes que llenan el disco.",
+          "href": "/blog/mac-storage-for-photographers"
+        },
+        {
+          "title": "Estudiantes",
+          "desc": "Libera un SSD pequeño de MacBook sin perder tus trabajos.",
+          "href": "/blog/mac-storage-for-students"
+        },
+        {
+          "title": "Mac antiguos",
+          "desc": "Haz que un Mac antiguo vuelva a ir rápido, paso a paso.",
+          "href": "/blog/speed-up-old-mac"
+        }
+      ]
+    },
+    "guides": {
+      "label": "Guías",
+      "title": "Guías populares para Mac.",
+      "all": "Ver todas las guías",
+      "compare": "¿Comparando apps?",
+      "vs": "MacDiskCleaner vs"
+    }
   }
 }
