@@ -14,14 +14,14 @@ function viaWebsiteSecret(): string | null {
 // Without its own Resend key, the admin panel asks the website to send the
 // email (the website already has Resend set up). The request is signed with a
 // secret derived from the Supabase service key that both projects hold.
-async function sendViaWebsite(payload: { to: string; licenseKey: string; macs: number; test: boolean }) {
+export async function postToWebsite(path: string, payload: Record<string, unknown>) {
   const secret = viaWebsiteSecret()
   if (!secret) throw new Error('SUPABASE_SERVICE_ROLE_KEY is not set in the admin project')
   const site = process.env.WEBSITE_URL || 'https://www.macdiskcleaner.com'
   const body = JSON.stringify(payload)
   const ts = String(Date.now())
   const sig = createHmac('sha256', secret).update(`${ts}.${body}`).digest('hex')
-  const res = await fetch(`${site}/api/internal/license-email`, {
+  const res = await fetch(`${site}${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-mdc-ts': ts, 'x-mdc-sig': sig },
     body,
@@ -32,6 +32,17 @@ async function sendViaWebsite(payload: { to: string; licenseKey: string; macs: n
     const data = (await res.json().catch(() => null)) as { error?: string } | null
     throw new Error(`Website could not send the email (${res.status}): ${data?.error ?? 'unknown error'}`)
   }
+}
+
+async function sendViaWebsite(payload: { to: string; licenseKey: string; macs: number; test: boolean }) {
+  await postToWebsite('/api/internal/license-email', payload)
+}
+
+// A plain support reply to a customer, sent from the site's sender address
+// with replies going to the support inbox. Always goes through the website,
+// so the sender and its domain setup live in one place.
+export async function sendSupportReply({ to, subject, message }: { to: string; subject: string; message: string }) {
+  await postToWebsite('/api/internal/support-reply', { to, subject, message })
 }
 
 export async function sendLicenseEmail({ to, licenseKey, macs = 1, test = false }: { to: string; licenseKey: string; macs?: number; test?: boolean }) {
