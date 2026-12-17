@@ -1,6 +1,7 @@
 // Same license email the website's payment webhook sends (keep the two in
 // step), so the admin panel can re-send a key or test that Resend delivers.
 // Uses RESEND_API_KEY here if set; otherwise sends through the website.
+import { licenseEmail } from './licenseEmailTemplate'
 import { Resend } from 'resend'
 import { createHmac } from 'node:crypto'
 
@@ -50,8 +51,6 @@ export async function sendLicenseEmail({ to, licenseKey, macs = 1, test = false 
     await sendViaWebsite({ to, licenseKey, macs, test })
     return
   }
-  const macsText = macs > 1 ? `up to ${macs} Macs` : 'one Mac'
-  const moveText = macs > 1 ? 'To free a slot for another Mac' : 'To move it to a new Mac'
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
     // Loud on purpose: the webhook fails, the payment provider retries, and the
@@ -67,38 +66,15 @@ export async function sendLicenseEmail({ to, licenseKey, macs = 1, test = false 
   // verified, no code change needed then.
   const from = process.env.RESEND_FROM_EMAIL || 'MacDiskCleaner <onboarding@resend.dev>'
 
-  const text = [
-    'Thanks for going Pro!',
-    '',
-    'Your MacDiskCleaner Pro license key:',
-    licenseKey,
-    '',
-    'If you bought from inside the app it unlocks by itself. Otherwise: open MacDiskCleaner, click "Unlock Pro" > "Enter License Key", paste the key and press Activate.',
-    '',
-    `This key works on ${macsText}. ${moveText}, choose Deactivate License in the old app first (or reply to this email and we will help).`,
-    '',
-    `30-day refund, no questions asked: just reply. Support: ${SUPPORT_EMAIL}`,
-  ].join('\n')
-
+  const { subject, text, html } = licenseEmail({ licenseKey, macs, test })
   const { error } = await resend.emails.send({
     from,
     to,
-    replyTo: SUPPORT_EMAIL,
-    subject: test ? '[Test] Your MacDiskCleaner Pro license key' : 'Your MacDiskCleaner Pro license key',
+    // Answers go to the inbox that is read (mail to support@ is not forwarded yet).
+    replyTo: process.env.SUPPORT_REPLY_TO || process.env.CONTACT_NOTIFICATION_EMAIL || SUPPORT_EMAIL,
+    subject,
     text,
-    html: `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 480px; margin: 0 auto; padding: 32px 24px;">
-        <h1 style="font-size: 20px; color: #1D1D1F; margin-bottom: 8px;">Thanks for going Pro!</h1>
-        <p style="font-size: 15px; color: #6E6E73; line-height: 1.6;">Your MacDiskCleaner Pro license key is below.</p>
-        <div style="background: #F5F5F7; border-radius: 12px; padding: 16px 20px; margin: 20px 0; font-family: monospace; font-size: 18px; font-weight: 600; color: #007AFF; text-align: center; letter-spacing: 0.02em;">
-          ${licenseKey}
-        </div>
-        <p style="font-size: 14px; color: #1D1D1F; line-height: 1.6;"><strong>Bought from inside the app?</strong> It unlocks by itself &mdash; nothing to paste.</p>
-        <p style="font-size: 14px; color: #1D1D1F; line-height: 1.6;"><strong>Otherwise:</strong> open MacDiskCleaner, click <em>Unlock Pro</em> &rarr; <em>Enter License Key</em>, paste the key and press Activate.</p>
-        <p style="font-size: 13px; color: #6E6E73; line-height: 1.6;">This key works on <strong>${macsText}</strong>. ${moveText}, choose <em>Deactivate License</em> in the old app first &mdash; or just reply to this email and we&rsquo;ll help.</p>
-        <p style="font-size: 13px; color: #9A9A9E;">30-day refund, no questions asked. Support: ${SUPPORT_EMAIL}</p>
-      </div>
-    `,
+    html,
   })
 
   if (error) throw new Error(`Resend rejected the license email: ${error.message}`)

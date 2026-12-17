@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
+import Link from 'next/link'
 import { revokeKey, generateKey, resetActivations, emailKey, sendTestEmail } from './actions'
 import { Plus, Ban, Loader2, Copy, Check, RotateCcw, Download, Mail, Send } from 'lucide-react'
 import { PaginatedSearch } from '@/components/PaginatedSearch'
@@ -129,7 +130,7 @@ export default function KeysClient({
                 <th className="px-6 py-4 font-medium text-gray-400">License Key</th>
                 <th className="px-6 py-4 font-medium text-gray-400">Customer</th>
                 <th className="px-6 py-4 font-medium text-gray-400">Tier</th>
-                <th className="px-6 py-4 font-medium text-gray-400">Activations</th>
+                <th className="px-6 py-4 font-medium text-gray-400">Macs in use</th>
                 <th className="px-6 py-4 font-medium text-gray-400">Status</th>
                 <th className="px-6 py-4 font-medium text-gray-400 text-right">Actions</th>
               </tr>
@@ -138,7 +139,9 @@ export default function KeysClient({
               {keys.map((key) => (
                 <tr key={key.id} className="hover:bg-white/5 transition-colors">
                   <td className="px-6 py-4 font-mono flex items-center gap-2">
-                    {key.key}
+                    <Link href={`/keys/${key.id}`} className="hover:text-purple-300 underline-offset-4 hover:underline" title="Open key details">
+                      {key.key}
+                    </Link>
                     <button
                       onClick={() => copyToClipboard(key.id, key.key)}
                       className="text-gray-500 hover:text-white transition-colors"
@@ -162,7 +165,10 @@ export default function KeysClient({
                     </span>
                   </td>
                   <td className="px-6 py-4 text-gray-300">
-                    {key.max_activations}
+                    <Link href={`/keys/${key.id}`} className="hover:text-purple-300">
+                      {key.active_macs ?? 0} of {key.max_activations} Mac{key.max_activations === 1 ? '' : 's'}
+                    </Link>
+                    {key.last_seen && <p className="text-xs text-gray-500">seen {new Date(key.last_seen).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</p>}
                   </td>
                   <td className="px-6 py-4">
                     <div className={`inline-flex px-2.5 py-1 rounded-full text-xs font-medium border ${

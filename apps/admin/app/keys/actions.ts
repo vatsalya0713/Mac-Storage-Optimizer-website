@@ -26,7 +26,25 @@ export async function getKeysPaged(page: number, q?: string) {
 
   const { data, error, count } = await query.range(from, to)
   if (error) throw new Error(error.message)
-  return { data: data ?? [], count: count ?? 0 }
+  const rows = data ?? []
+  // How many Macs use each key right now, and when one last checked in.
+  const usage: Record<string, { active: number; lastSeen: string | null }> = {}
+  if (rows.length > 0) {
+    const { data: acts } = await supabaseAdmin
+      .from('activations')
+      .select('license_key, last_validated')
+      .in('license_key', rows.map((r) => r.key))
+      .eq('is_active', true)
+    for (const a of acts ?? []) {
+      const u = (usage[a.license_key] ??= { active: 0, lastSeen: null })
+      u.active += 1
+      if (a.last_validated && (!u.lastSeen || a.last_validated > u.lastSeen)) u.lastSeen = a.last_validated
+    }
+  }
+  return {
+    data: rows.map((r) => ({ ...r, active_macs: usage[r.key]?.active ?? 0, last_seen: usage[r.key]?.lastSeen ?? null })),
+    count: count ?? 0,
+  }
 }
 
 export async function revokeKey(id: string) {

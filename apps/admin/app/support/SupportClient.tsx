@@ -120,7 +120,7 @@ export default function SupportClient({
                       {s.licenses.map((l: any) => (
                         <div key={l.key} className="rounded-xl px-4 py-3 bg-white/5 border border-white/10 text-xs">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <a href={`/keys?q=${encodeURIComponent(l.key)}`} className="font-mono text-gray-200 hover:text-purple-300">{l.key}</a>
+                            <a href={`/keys/${l.id}`} className="font-mono text-gray-200 hover:text-purple-300">{l.key} ›</a>
                             <span className="text-gray-500">
                               {l.macs > 1 ? `Family · ${l.macs} Macs` : 'Pro · 1 Mac'} · bought {formatDateTime(l.created_at)}
                               {l.revoked ? ' · revoked' : ''}
