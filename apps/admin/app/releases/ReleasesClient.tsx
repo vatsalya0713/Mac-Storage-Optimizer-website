@@ -18,6 +18,12 @@ type Release = {
 
 export default function ReleasesClient({ releases: initial }: { releases: Release[] }) {
   const [releases, setReleases] = useState(initial)
+  // New data from the server (search, filter, page change, refresh) replaces the local copy.
+  const [lastServerData, setLastServerData] = useState(initial)
+  if (initial !== lastServerData) {
+    setLastServerData(initial)
+    setReleases(initial)
+  }
   const [isPending, startTransition] = useTransition()
   const [editingId, setEditingId] = useState<string | null>(null)
   const [draftNotes, setDraftNotes] = useState('')

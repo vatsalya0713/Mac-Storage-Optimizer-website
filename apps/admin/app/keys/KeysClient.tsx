@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { revokeKey, generateKey, resetActivations, emailKey, sendTestEmail } from './actions'
 import { Plus, Ban, Loader2, Copy, Check, RotateCcw, Download, Mail, Send } from 'lucide-react'
 import { PaginatedSearch } from '@/components/PaginatedSearch'
+import { FilterBar } from '@/components/FilterBar'
+import { KEY_FILTER_DEFS, KEY_SORT_DEF } from '@/lib/filters'
 
 export default function KeysClient({
   keys: initialKeys,
@@ -18,6 +20,12 @@ export default function KeysClient({
   total: number
 }) {
   const [keys, setKeys] = useState(initialKeys)
+  // New data from the server (search, filter, page change, refresh) replaces the local copy.
+  const [lastServerData, setLastServerData] = useState(initialKeys)
+  if (initialKeys !== lastServerData) {
+    setLastServerData(initialKeys)
+    setKeys(initialKeys)
+  }
   const [isPending, startTransition] = useTransition()
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
@@ -89,6 +97,7 @@ export default function KeysClient({
 
   return (
     <div className="space-y-6">
+      <FilterBar filters={KEY_FILTER_DEFS} sort={KEY_SORT_DEF} />
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
         <PaginatedSearch placeholder="Search keys..." total={total} page={page} pageSize={pageSize} />
 

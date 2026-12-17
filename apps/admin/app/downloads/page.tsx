@@ -2,6 +2,8 @@ import { Suspense } from 'react'
 import { getDownloadStats } from './actions'
 import { PaginatedSearch } from '@/components/PaginatedSearch'
 import { Download, Globe2 } from 'lucide-react'
+import { FilterBar } from '@/components/FilterBar'
+import { PERIOD_OPTIONS, pick, periodStart } from '@/lib/filters'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,14 +16,16 @@ function formatWhen(iso: string) {
 export default async function DownloadsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; q?: string }>
+  searchParams: Promise<{ page?: string; q?: string; period?: string; source?: string; country?: string; sort?: string }>
 }) {
-  const { page: pageParam, q } = await searchParams
+  const { page: pageParam, q, period: periodParam, source, country, sort: sortParam } = await searchParams
+  const period = pick(periodParam, PERIOD_OPTIONS)
+  const sort = sortParam === 'oldest' ? 'oldest' : ''
   const page = Math.max(1, parseInt(pageParam || '1', 10) || 1)
   let stats: Awaited<ReturnType<typeof getDownloadStats>> | null = null
   let migrationMissing = false
   try {
-    stats = await getDownloadStats(page, q)
+    stats = await getDownloadStats(page, q, { since: periodStart(period), source: source ?? '', country: country ?? '', sort })
   } catch (error) {
     migrationMissing = error instanceof Error && /download_logs|PGRST205|does not exist/i.test(error.message)
     if (!migrationMissing) throw error
@@ -88,6 +92,16 @@ export default async function DownloadsPage({
             <Download className="w-4 h-4 text-purple-400" />
             <p className="text-sm font-medium text-gray-300">All downloads</p>
           </div>
+          <Suspense>
+            <FilterBar
+              filters={[
+                { param: 'period', label: 'When', options: PERIOD_OPTIONS, allLabel: 'All time' },
+                { param: 'source', label: 'Source', options: stats.sources.map(([s, n]) => ({ value: s, label: `${s} (${n})` })) },
+                { param: 'country', label: 'Country', options: stats.countries.map(([c, n]) => ({ value: c, label: `${c} (${n})` })) },
+              ]}
+              sort={{ param: 'sort', label: 'Sort', options: [{ value: 'oldest', label: 'Oldest first' }] }}
+            />
+          </Suspense>
           <Suspense>
             <PaginatedSearch
               placeholder="Search source, version, country, city…"

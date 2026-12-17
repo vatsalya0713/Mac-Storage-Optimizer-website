@@ -3,6 +3,7 @@ import { verifySession } from '@/lib/dal'
 import { revenueForKey } from '@/lib/pricing'
 import { safeSearchTerm } from '@/lib/search'
 import SalesClient from './SalesClient'
+import { readKeyFilters, applyKeyFilters, keyOrder } from '@/lib/filters'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,23 +12,27 @@ const PAGE_SIZE = 25
 export default async function SalesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; q?: string }>
+  searchParams: Promise<Record<string, string | undefined>>
 }) {
   await verifySession()
-  const { page: pageParam, q } = await searchParams
-  const page = Math.max(1, parseInt(pageParam || '1', 10) || 1)
+  const params = await searchParams
+  const q = params.q
+  const filters = readKeyFilters(params)
+  const order = keyOrder(filters)
+  const page = Math.max(1, parseInt(params.page || '1', 10) || 1)
   const from = (page - 1) * PAGE_SIZE
   const to = from + PAGE_SIZE - 1
 
   let pageQuery = supabaseAdmin
     .from('license_keys')
     .select('*', { count: 'exact' })
-    .order('created_at', { ascending: false })
+    .order(order.column, { ascending: order.ascending, nullsFirst: false })
+  pageQuery = applyKeyFilters(pageQuery, filters)
 
   // Revenue across the FULL filtered set (not just this page). Selects '*'
   // because the payment-amount columns may not exist yet if the revenue
   // migration hasn't run — naming a missing column would fail the query.
-  let revenueQuery = supabaseAdmin.from('license_keys').select('*')
+  let revenueQuery = applyKeyFilters(supabaseAdmin.from('license_keys').select('*'), filters)
 
   const safe = safeSearchTerm(q)
   if (safe) {

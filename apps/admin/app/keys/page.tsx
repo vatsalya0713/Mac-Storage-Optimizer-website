@@ -1,5 +1,6 @@
 import { getKeysPaged } from './actions'
 import KeysClient from './KeysClient'
+import { readKeyFilters } from '@/lib/filters'
 
 export const dynamic = 'force-dynamic'
 
@@ -8,11 +9,11 @@ const PAGE_SIZE = 25
 export default async function KeysPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; q?: string }>
+  searchParams: Promise<Record<string, string | undefined>>
 }) {
-  const { page: pageParam, q } = await searchParams
-  const page = Math.max(1, parseInt(pageParam || '1', 10) || 1)
-  const { data, count } = await getKeysPaged(page, q)
+  const params = await searchParams
+  const page = Math.max(1, parseInt(params.page || '1', 10) || 1)
+  const { data, count } = await getKeysPaged(page, params.q, readKeyFilters(params))
 
   return (
     <div className="space-y-6">

@@ -1,6 +1,8 @@
 'use client'
 
 import { PaginatedSearch } from '@/components/PaginatedSearch'
+import { FilterBar } from '@/components/FilterBar'
+import { KEY_FILTER_DEFS, KEY_SORT_DEF } from '@/lib/filters'
 import { formatDateTime } from '@/lib/formatDate'
 import { Download } from 'lucide-react'
 
@@ -19,6 +21,7 @@ export default function SalesClient({
 }) {
   return (
     <div className="space-y-6">
+      <FilterBar filters={KEY_FILTER_DEFS} sort={KEY_SORT_DEF} />
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
         <PaginatedSearch
           placeholder="Search by email, name, or order ID..."

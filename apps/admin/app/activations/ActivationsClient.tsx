@@ -4,6 +4,8 @@ import { useState, useTransition } from 'react'
 import { deactivateInstance } from './actions'
 import { MonitorOff, Copy, Check } from 'lucide-react'
 import { PaginatedSearch } from '@/components/PaginatedSearch'
+import { FilterBar } from '@/components/FilterBar'
+import { ACT_FILTER_DEFS, ACT_SORT_DEF } from '@/lib/filters'
 import { formatDateTime } from '@/lib/formatDate'
 
 export default function ActivationsClient({
@@ -18,6 +20,12 @@ export default function ActivationsClient({
   total: number
 }) {
   const [activations, setActivations] = useState(initialActivations)
+  // New data from the server (search, filter, page change, refresh) replaces the local copy.
+  const [lastServerData, setLastServerData] = useState(initialActivations)
+  if (initialActivations !== lastServerData) {
+    setLastServerData(initialActivations)
+    setActivations(initialActivations)
+  }
   const [isPending, startTransition] = useTransition()
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
@@ -38,8 +46,9 @@ export default function ActivationsClient({
 
   return (
     <div className="space-y-6">
+      <FilterBar filters={ACT_FILTER_DEFS} sort={ACT_SORT_DEF} />
       <PaginatedSearch
-        placeholder="Search activations..."
+        placeholder="Search Mac, key or email..."
         total={total}
         page={page}
         pageSize={pageSize}
@@ -54,6 +63,7 @@ export default function ActivationsClient({
                 <th className="px-6 py-4 font-medium text-gray-400">License Key</th>
                 <th className="px-6 py-4 font-medium text-gray-400">Customer</th>
                 <th className="px-6 py-4 font-medium text-gray-400">Activated At</th>
+                <th className="px-6 py-4 font-medium text-gray-400">Last seen</th>
                 <th className="px-6 py-4 font-medium text-gray-400">Status</th>
                 <th className="px-6 py-4 font-medium text-gray-400 text-right">Actions</th>
               </tr>
@@ -82,13 +92,16 @@ export default function ActivationsClient({
                   <td className="px-6 py-4 text-gray-400 text-xs">
                     {formatDateTime(activation.activated_at)}
                   </td>
+                  <td className="px-6 py-4 text-gray-400 text-xs">
+                    {activation.last_validated ? formatDateTime(activation.last_validated) : '—'}
+                  </td>
                   <td className="px-6 py-4">
                     <div className={`inline-flex px-2.5 py-1 rounded-full text-xs font-medium border ${
                       !activation.is_active
                         ? 'bg-red-500/10 text-red-400 border-red-500/20'
                         : 'bg-green-500/10 text-green-400 border-green-500/20'
                     }`}>
-                      {!activation.is_active ? 'Deactivated' : 'Active'}
+                      {!activation.is_active ? 'Freed' : 'Pro on'}
                     </div>
                   </td>
                   <td className="px-6 py-4 text-right">
@@ -108,7 +121,7 @@ export default function ActivationsClient({
 
               {activations.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-gray-500">
+                  <td colSpan={7} className="px-6 py-12 text-center text-gray-500">
                     No activations found matching your search.
                   </td>
                 </tr>

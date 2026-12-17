@@ -5,12 +5,14 @@ import { verifySession, audit } from '@/lib/dal'
 import { revalidatePath } from 'next/cache'
 import { safeSearchTerm } from '@/lib/search'
 import { sendSupportReply } from '@/lib/licenseEmail'
+import { pick, periodStart, MSG_STATUS, MSG_CATEGORY, MSG_SORT, PERIOD_OPTIONS } from '@/lib/filters'
 
 const PAGE_SIZE = 20
 
 export async function getSubmissionsPaged(
   page: number,
-  q?: string
+  q?: string,
+  params: Record<string, string | undefined> = {}
 ): Promise<{ submissions: any[]; count: number; unreadCount: number; tableMissing: boolean }> {
   await verifySession()
   const from = (page - 1) * PAGE_SIZE
@@ -19,7 +21,15 @@ export async function getSubmissionsPaged(
   let query = supabaseAdmin
     .from('contact_submissions')
     .select('*', { count: 'exact' })
-    .order('created_at', { ascending: false })
+    .order('created_at', { ascending: pick(params.sort, MSG_SORT) === 'oldest' })
+
+  const status = pick(params.status, MSG_STATUS)
+  const category = pick(params.category, MSG_CATEGORY)
+  const since = periodStart(pick(params.period, PERIOD_OPTIONS))
+  if (status === 'unread') query = query.eq('is_read', false)
+  if (status === 'read') query = query.eq('is_read', true)
+  if (category) query = query.eq('category', category)
+  if (since) query = query.gte('created_at', since)
 
   const safe = safeSearchTerm(q)
   if (safe) {

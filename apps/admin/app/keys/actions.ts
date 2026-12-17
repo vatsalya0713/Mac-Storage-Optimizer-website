@@ -6,20 +6,23 @@ import { revalidatePath } from 'next/cache'
 import { randomInt } from 'node:crypto'
 import { safeSearchTerm } from '@/lib/search'
 import { sendLicenseEmail } from '@/lib/licenseEmail'
+import { applyKeyFilters, keyOrder, type KeyFilters } from '@/lib/filters'
 
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/
 
 const PAGE_SIZE = 25
 
-export async function getKeysPaged(page: number, q?: string) {
+export async function getKeysPaged(page: number, q?: string, filters?: KeyFilters) {
   await verifySession()
   const from = (page - 1) * PAGE_SIZE
   const to = from + PAGE_SIZE - 1
 
+  const order = filters ? keyOrder(filters) : { column: 'created_at', ascending: false }
   let query = supabaseAdmin
     .from('license_keys')
     .select('*', { count: 'exact' })
-    .order('created_at', { ascending: false })
+    .order(order.column, { ascending: order.ascending, nullsFirst: false })
+  if (filters) query = applyKeyFilters(query, filters)
 
   const safe = safeSearchTerm(q)
   if (safe) query = query.or(`key.ilike.%${safe}%,customer_email.ilike.%${safe}%`)

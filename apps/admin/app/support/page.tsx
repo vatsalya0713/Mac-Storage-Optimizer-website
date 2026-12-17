@@ -9,11 +9,11 @@ const PAGE_SIZE = 20
 export default async function SupportPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; q?: string }>
+  searchParams: Promise<Record<string, string | undefined>>
 }) {
-  const { page: pageParam, q } = await searchParams
-  const page = Math.max(1, parseInt(pageParam || '1', 10) || 1)
-  const { submissions, count, unreadCount, tableMissing } = await getSubmissionsPaged(page, q)
+  const params = await searchParams
+  const page = Math.max(1, parseInt(params.page || '1', 10) || 1)
+  const { submissions, count, unreadCount, tableMissing } = await getSubmissionsPaged(page, params.q, params)
 
   return (
     <div className="space-y-6">

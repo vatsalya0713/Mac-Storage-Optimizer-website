@@ -5,6 +5,8 @@ import { markRead, replyToSubmission } from './actions'
 import { emailKey, resetActivations } from '../keys/actions'
 import { Mail, MailOpen, ChevronDown, Send, RotateCcw, Loader2 } from 'lucide-react'
 import { PaginatedSearch } from '@/components/PaginatedSearch'
+import { FilterBar } from '@/components/FilterBar'
+import { MSG_FILTER_DEFS, MSG_SORT_DEF } from '@/lib/filters'
 import { formatDateTime } from '@/lib/formatDate'
 
 const CATEGORY_STYLE: Record<string, string> = {
@@ -26,6 +28,12 @@ export default function SupportClient({
   total: number
 }) {
   const [submissions, setSubmissions] = useState(initialSubmissions)
+  // New data from the server (search, filter, page change, refresh) replaces the local copy.
+  const [lastServerData, setLastServerData] = useState(initialSubmissions)
+  if (initialSubmissions !== lastServerData) {
+    setLastServerData(initialSubmissions)
+    setSubmissions(initialSubmissions)
+  }
   const [expanded, setExpanded] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
   const [drafts, setDrafts] = useState<Record<string, { subject: string; body: string }>>({})
@@ -75,6 +83,7 @@ export default function SupportClient({
 
   return (
     <div className="space-y-6">
+      <FilterBar filters={MSG_FILTER_DEFS} sort={MSG_SORT_DEF} />
       <PaginatedSearch placeholder="Search messages..." total={total} page={page} pageSize={pageSize} />
 
       <div className="space-y-3">
