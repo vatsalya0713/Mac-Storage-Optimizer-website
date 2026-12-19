@@ -1,47 +1,101 @@
 ---
 title: "Cómo desinstalar apps del Mac por completo (con sus restos)"
-description: "Arrastrar una app a la Papelera deja cachés y ajustes. Así desinstalas apps del Mac por completo y quitas los restos que dejan en la Biblioteca."
+description: "Arrastrar una app a la Papelera deja cachés y ajustes. Encuentra los restos de una app en Library, mira cuáles se pueden borrar y elimínalos por completo."
 date: "2026-12-13"
-keywords: ["desinstalar apps mac por completo", "cómo desinstalar apps en mac", "borrar restos de apps mac", "borrar archivos de soporte mac", "desinstalar aplicación mac library"]
-tldr: "Cierra la app, arrástrala de Aplicaciones a la Papelera (o usa su desinstalador si tiene) y borra sus restos de ~/Library: Application Support, Caches, Preferences, Containers, Group Containers, Logs y Saved Application State. Vacía la Papelera cuando estés seguro. Un desinstalador para Mac encuentra esos restos por ti."
-related: ["how-to-delete-files-mac-wont-delete", "mac-startup-items", "how-to-clean-junk-files-mac"]
+updated: "2026-12-19"
+keywords: ["desinstalar apps mac por completo", "borrar restos de apps mac", "borrar archivos de soporte mac", "desinstalar aplicación mac library", "archivos residuales apps mac", "cómo desinstalar completamente una app en mac"]
+tldr: "Primero quita la app (Finder → Aplicaciones → Papelera, o su propio desinstalador). Luego abre Ir → Ir a la carpeta y revisa ~/Library/Application Support, Caches, Preferences, Containers, Group Containers, Logs, LaunchAgents y Saved Application State buscando elementos con el nombre de la app o de su desarrollador, y también /Library/LaunchAgents, LaunchDaemons y PrivilegedHelperTools si la app instaló ayudantes. Envíalos a la Papelera y vacíala cuando estés seguro."
+related: ["how-to-uninstall-apps-on-mac", "how-to-delete-files-mac-wont-delete", "mac-startup-items"]
 faq:
   - q: "¿Borrar una app en Mac elimina todos sus archivos?"
     a: "No. Arrastrarla a la Papelera quita la app, pero los archivos que creó en tu carpeta Library siguen ahí hasta que los borres."
   - q: "¿Dónde guardan sus archivos las apps del Mac?"
     a: "Sobre todo en ~/Library/Application Support, Caches, Preferences, Containers, Group Containers, Logs y LaunchAgents, normalmente en una carpeta con el nombre de la app o su identificador (por ejemplo com.empresa.app)."
+  - q: "¿Es seguro borrar los restos de una app?"
+    a: "Sí, si ya quitaste la app. Son sus ajustes, cachés y datos. Consérvalos solo si piensas reinstalarla y quieres recuperar tus ajustes y datos."
+  - q: "¿Cómo veo el identificador (bundle ID) de una app?"
+    a: "Antes de vaciar la Papelera, ejecuta osascript -e 'id of app \"NombreApp\"' en Terminal. Las carpetas y archivos .plist que deja suelen llevar ese identificador, como com.empresa.app."
   - q: "¿Por qué no puedo borrar una app?"
     a: "Puede que siga abierta: ciérrala, también su icono de la barra de menús. Las apps que forman parte de macOS, como Safari, no se pueden quitar."
 ---
 
-Arrastrar una app a la Papelera quita la app, pero no los archivos que creó en otros sitios. Con el tiempo, esos restos se acumulan.
+Arrastrar una app a la Papelera quita la app, pero no los archivos que creó en otros sitios mientras la usabas. Ajustes, cachés, datos guardados y a veces ayudantes en segundo plano se quedan en el Mac. En una app pequeña son unos megas; en editores de vídeo, juegos, navegadores y herramientas de desarrollo pueden ser varios gigabytes.
+
+Esta guía trata de esos restos: dónde están, cómo reconocerlos y qué se puede borrar. Si solo quieres borrar una app, empieza por [cómo desinstalar apps en Mac](/blog/how-to-uninstall-apps-on-mac).
 
 ## Paso 1: quita la app
 
-1. Cierra la app (mira también la barra de menús).
-2. Abre **Finder → Aplicaciones** y arrastra la app a la Papelera.
-3. Si la app trae su propio **desinstalador** (habitual en software de seguridad y controladores), úsalo: también quita partes del sistema.
+1. Cierra la app y mira también la barra de menús.
+2. Si la app trae su propio **desinstalador** (habitual en software de seguridad, VPN y controladores), úsalo: quita partes del sistema que arrastrar a la Papelera no quita.
+3. Si no, abre **Finder → Aplicaciones** y arrastra la app a la Papelera.
 
-Las apps del App Store también se quitan desde **Launchpad**: mantén pulsado un icono hasta que se mueva y haz clic en la ✕.
+No vacíes todavía la Papelera. Si necesitas el identificador de la app (abajo), aún puedes leerlo mientras la app está en la Papelera.
 
-## Paso 2: quita los restos
+## Paso 2: averigua cómo se llama la app en el disco
 
-En Finder elige **Ir → Ir a la carpeta** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) y revisa estas carpetas buscando elementos con el nombre de la app o su desarrollador:
+Los restos no siempre llevan el nombre de la app. Suelen usar uno de estos:
+
+- **El nombre de la app**, por ejemplo `Application Support/NombreApp`.
+- **El nombre del desarrollador**, por ejemplo `Application Support/Empresa`.
+- **El identificador (bundle ID)**, un dominio al revés como `com.empresa.nombreapp`. Preferencias, contenedores y cachés casi siempre lo usan.
+
+Para ver el identificador, ejecuta esto en Terminal antes de vaciar la Papelera, cambiando el nombre:
+
+```bash
+osascript -e 'id of app "NombreApp"'
+```
+
+## Paso 3: revisa estas carpetas
+
+En Finder elige **Ir → Ir a la carpeta** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>), pega una ruta y pulsa Intro. La `~` es tu carpeta de inicio. Tu Library de usuario está oculta por defecto y esta es la forma más fácil de entrar.
+
+| Carpeta | Qué contiene | ¿Se puede borrar tras desinstalar? |
+|---|---|---|
+| `~/Library/Application Support` | Datos y ajustes de la app | Sí, salvo que quieras conservar tus datos |
+| `~/Library/Caches` | Archivos temporales, a menudo lo que más ocupa | Sí |
+| `~/Library/Preferences` | Ajustes `.plist` | Sí |
+| `~/Library/Containers` | Todos los datos de apps aisladas y del App Store | Sí, salvo que quieras conservar tus datos |
+| `~/Library/Group Containers` | Datos compartidos entre una app y sus ayudantes | Sí, si ninguna otra app del mismo desarrollador los usa |
+| `~/Library/Logs` | Registros | Sí |
+| `~/Library/Saved Application State` | Posición de las ventanas | Sí |
+| `~/Library/LaunchAgents` | Ayudantes que arrancan al iniciar sesión | Sí, la app ya no está |
+| `~/Library/HTTPStorages` y `~/Library/WebKit` | Datos web guardados por la app | Sí |
+
+Las apps que instalaron algo para todos los usuarios, como controladores, VPN o ayudantes de actualización, también pueden dejar archivos en la Library principal. Para quitarlos hace falta tu contraseña:
 
 | Carpeta | Qué contiene |
 |---|---|
-| `~/Library/Application Support` | Datos y ajustes de la app |
-| `~/Library/Caches` | Archivos en caché |
-| `~/Library/Preferences` | Ajustes `.plist` |
-| `~/Library/Containers` y `Group Containers` | Datos de apps aisladas |
-| `~/Library/Logs` | Registros |
-| `~/Library/LaunchAgents` | Ayudantes que arrancan al iniciar sesión |
-| `~/Library/Saved Application State` | Estado de las ventanas |
+| `/Library/Application Support` | Datos compartidos de apps |
+| `/Library/LaunchAgents` y `/Library/LaunchDaemons` | Servicios en segundo plano |
+| `/Library/PrivilegedHelperTools` | Ayudantes con permisos de administrador |
+| `/Library/Extensions` | Extensiones de kernel antiguas |
 
-Envía lo que coincida a la Papelera y vacíala cuando estés seguro.
+Envía a la Papelera lo que coincida. No toques nada que no reconozcas ni nada que empiece por `com.apple`.
 
 <DownloadCTA />
 
+## Busca restos con Finder
+
+Si no sabes dónde guardó sus archivos una app, búscalos:
+
+1. En Finder pulsa <Kbd>⌘</Kbd> <Kbd>F</Kbd> y haz clic en **Este Mac**.
+2. Cambia **Tipo** por **Otros…**, busca **Archivos del sistema**, márcalo y elige **están incluidos**.
+3. Busca el nombre de la app, el del desarrollador y el identificador.
+
+Revisa cada resultado antes de borrarlo. Una búsqueda por un nombre corto o común también encuentra archivos que no tienen nada que ver.
+
+## Qué conservar
+
+- **Carpetas compartidas del desarrollador.** Si sigues usando otra app de la misma empresa, sus archivos pueden estar en la misma carpeta de `Application Support` o `Group Containers`.
+- **Tus propios documentos.** Algunas apps guardan proyectos, bibliotecas o exportaciones en Application Support. Copia lo que quieras antes de borrar.
+- **Ajustes que quieras tras reinstalar.** Si reinstalas para arreglar un problema, borrar Preferences reinicia la app, que muchas veces es justo lo que buscas. Borrar Application Support también puede borrar tus datos.
+
+## Después de quitar los restos
+
+Vacía la Papelera para recuperar el espacio. Si la app sigue abriéndose al iniciar sesión o aún aparece un icono en la barra de menús, queda un ayudante instalado: revisa **Ajustes del Sistema → General → Ítems de inicio y extensiones** y nuestra guía de [ítems de inicio del Mac](/blog/mac-startup-items). Si algo no quiere ir a la Papelera, mira [qué hacer cuando los archivos no se borran](/blog/how-to-delete-files-mac-wont-delete).
+
 ## Hazlo en un paso
 
-El [Desinstalador de MacDiskCleaner](/mac-uninstaller) muestra cada app con su tamaño real, encuentra los restos en todas estas carpetas, te deja desmarcar lo que quieras conservar y lo envía todo a la Papelera. Si una app sigue abriéndose al iniciar sesión tras quitarla, mira [ítems de inicio del Mac](/blog/mac-startup-items).
+El [desinstalador de MacDiskCleaner](/mac-uninstaller) muestra cada app con su tamaño real, encuentra sus restos en tu Library de usuario (Application Support, Caches, Preferences, Containers, Group Containers y Logs), te deja desmarcar lo que quieras conservar y lo envía todo a la Papelera, así que aún puedes devolverlo. Las apps de Apple y las carpetas del sistema están protegidas; los ayudantes de la Library principal siguen siendo un paso manual. El desinstalador forma parte de Pro (12,99 $, pago único).
+
+<DownloadCTA />

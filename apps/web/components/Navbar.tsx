@@ -17,7 +17,6 @@ export function Navbar() {
     { key: "features", href: { pathname: "/", hash: "features" }, label: t("features") },
     { key: "pricing", href: { pathname: "/pricing" }, label: t("pricing") },
     { key: "free", href: { pathname: "/free-mac-cleaner" }, label: t("freeMacCleaner") },
-    { key: "compare", href: { pathname: "/vs/cleanmymac" }, label: t("compare") },
     { key: "blog", href: { pathname: "/blog" }, label: t("blog") },
     { key: "contact", href: { pathname: "/contact" }, label: t("contact") },
   ];

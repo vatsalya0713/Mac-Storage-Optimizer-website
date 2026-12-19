@@ -1,47 +1,101 @@
 ---
 title: "How to Uninstall Apps Completely on Mac (Including Leftovers)"
-description: "Dragging an app to the Trash leaves caches and settings behind. Here’s how to uninstall Mac apps completely and remove the leftover files they leave in Library."
+description: "Dragging an app to the Trash leaves caches and settings behind. Find an app’s leftover files in Library, see which are safe to delete and remove them completely."
 date: "2026-12-13"
-keywords: ["uninstall apps completely mac", "how to uninstall apps on mac", "remove app leftovers mac", "delete app support files mac", "uninstall app mac library files", "mac app leftover files"]
-tldr: "Quit the app, drag it from Applications to the Trash (or use its own uninstaller if it has one), then delete its leftovers from ~/Library: Application Support, Caches, Preferences, Containers, Group Containers, Logs and Saved Application State. Empty the Trash when you’re sure. A Mac uninstaller can find those leftovers for you."
-related: ["how-to-delete-files-mac-wont-delete", "mac-startup-items", "how-to-clean-junk-files-mac"]
+updated: "2026-12-19"
+keywords: ["uninstall apps completely mac", "remove app leftovers mac", "delete app support files mac", "uninstall app mac library files", "mac app leftover files", "how to completely uninstall an app on mac"]
+tldr: "Remove the app first (Finder → Applications → Trash, or its own uninstaller). Then open Go → Go to Folder and check ~/Library/Application Support, Caches, Preferences, Containers, Group Containers, Logs, LaunchAgents and Saved Application State for items named after the app or its developer, plus /Library/LaunchAgents, LaunchDaemons and PrivilegedHelperTools for apps that installed helpers. Move them to the Trash and empty it when you’re sure."
+related: ["how-to-uninstall-apps-on-mac", "how-to-delete-files-mac-wont-delete", "mac-startup-items"]
 faq:
   - q: "Does deleting an app on Mac remove all its files?"
     a: "No. Dragging the app to the Trash removes the app bundle, but the files it created in your Library folder stay until you delete them."
   - q: "Where do Mac apps store their files?"
     a: "Mostly in ~/Library/Application Support, Caches, Preferences, Containers, Group Containers, Logs and LaunchAgents, usually in a folder named after the app or its bundle ID (for example com.company.app)."
+  - q: "Is it safe to delete an app’s leftover files?"
+    a: "Yes, for an app you’ve already removed. They are its settings, caches and data. Keep them only if you plan to reinstall the app and want your settings and data back."
+  - q: "How do I find an app’s bundle ID?"
+    a: "Before you empty the Trash, run osascript -e 'id of app \"AppName\"' in Terminal. Leftover folders and .plist files are often named after this ID, such as com.company.appname."
   - q: "Why can’t I delete an app?"
-    a: "It may still be running — quit it, including any menu bar item. Apps that are part of macOS, such as Safari, can’t be removed."
+    a: "It may still be running: quit it, including any menu bar item. Apps that are part of macOS, such as Safari, can’t be removed."
 ---
 
-Dragging an app to the Trash removes the app itself, but not the files it created elsewhere. Over time those leftovers add up.
+Dragging an app to the Trash removes the app itself, but not the files it created elsewhere while you used it. Settings, caches, saved data and sometimes background helpers stay on your Mac. For one small app that’s a few megabytes; for video editors, games, browsers and developer tools it can be several gigabytes.
+
+This guide is about those leftovers: where they are, how to recognise them and what’s safe to remove. If you just want to delete an app, start with [how to uninstall apps on a Mac](/blog/how-to-uninstall-apps-on-mac).
 
 ## Step 1: Remove the app
 
-1. Quit the app (check the menu bar for its icon too).
-2. Open **Finder → Applications** and drag the app to the Trash.
-3. If the app came with its own **Uninstall** tool (common for security software and drivers), use that instead — it removes system parts too.
+1. Quit the app, and check the menu bar for its icon too.
+2. If the app came with its own **Uninstall** tool (common for security software, VPNs and drivers), use that. It removes system parts that dragging to the Trash misses.
+3. Otherwise open **Finder → Applications** and drag the app to the Trash.
 
-Apps from the App Store can also be removed from **Launchpad**: hold an icon until it jiggles and click the ✕.
+Don’t empty the Trash yet. If you need the app’s bundle ID (see below), you can still read it while the app is in the Trash.
 
-## Step 2: Remove the leftovers
+## Step 2: Find out what the app is called on disk
 
-In Finder choose **Go → Go to Folder** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) and check these folders for items named after the app or its developer:
+Leftovers aren’t always named the way the app is. They usually use one of these:
+
+- **The app’s name**, for example `Application Support/AppName`.
+- **The developer’s name**, for example `Application Support/CompanyName`.
+- **The bundle ID**, a reverse domain name such as `com.company.appname`. Preferences, containers and caches almost always use it.
+
+To see an app’s bundle ID, run this in Terminal before you empty the Trash, replacing the name:
+
+```bash
+osascript -e 'id of app "AppName"'
+```
+
+## Step 3: Check these folders for leftovers
+
+In Finder choose **Go → Go to Folder** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>), paste a path and press Return. The `~` means your home folder. Your user Library is hidden by default, and this is the easiest way in.
+
+| Folder | What’s there | Safe to delete after uninstalling? |
+|---|---|---|
+| `~/Library/Application Support` | The app’s data and settings | Yes, unless you want to keep your data |
+| `~/Library/Caches` | Temporary files, often the largest part | Yes |
+| `~/Library/Preferences` | `.plist` settings files | Yes |
+| `~/Library/Containers` | All data of sandboxed and App Store apps | Yes, unless you want to keep your data |
+| `~/Library/Group Containers` | Data shared between an app and its helpers | Yes, if no other app from that developer uses it |
+| `~/Library/Logs` | Log files | Yes |
+| `~/Library/Saved Application State` | Window positions | Yes |
+| `~/Library/LaunchAgents` | Helpers that start when you log in | Yes, the app is gone |
+| `~/Library/HTTPStorages` and `~/Library/WebKit` | Web data stored by the app | Yes |
+
+Apps that installed something for every user, such as drivers, VPNs or update helpers, can also leave files in the main Library folder. These need your password to remove:
 
 | Folder | What’s there |
 |---|---|
-| `~/Library/Application Support` | App data and settings |
-| `~/Library/Caches` | Cached files |
-| `~/Library/Preferences` | `.plist` settings files |
-| `~/Library/Containers` and `Group Containers` | Data of sandboxed apps |
-| `~/Library/Logs` | Log files |
-| `~/Library/LaunchAgents` | Background helpers that start at login |
-| `~/Library/Saved Application State` | Window state |
+| `/Library/Application Support` | Shared app data |
+| `/Library/LaunchAgents` and `/Library/LaunchDaemons` | Background services |
+| `/Library/PrivilegedHelperTools` | Helper tools that run with admin rights |
+| `/Library/Extensions` | Older kernel extensions |
 
-Move the matching items to the Trash, then empty it when you’re sure.
+Move the matching items to the Trash. Leave anything you don’t recognise, and anything starting with `com.apple`, alone.
 
 <DownloadCTA />
 
+## Search for leftovers in Finder
+
+If you’re not sure where an app put its files, search for them:
+
+1. In Finder press <Kbd>⌘</Kbd> <Kbd>F</Kbd> and click **This Mac**.
+2. Change **Kind** to **Other…**, find **System files**, tick it, and set it to **are included**.
+3. Search for the app’s name, the developer’s name and the bundle ID.
+
+Check each result before you delete it. A search for a short or common name finds unrelated files too.
+
+## What to keep
+
+- **Shared developer folders.** If you still use another app from the same company, its files may sit in the same `Application Support` or `Group Containers` folder.
+- **Your own documents.** Some apps keep projects, libraries or exports in Application Support. Copy anything you want before deleting.
+- **Settings you want after a reinstall.** If you’re reinstalling to fix a problem, removing Preferences resets the app, which is often the point. Removing Application Support may also remove your data.
+
+## After removing the leftovers
+
+Empty the Trash to get the space back. If the app keeps launching at login or a menu bar icon still appears, a background helper is still installed: check **System Settings → General → Login Items & Extensions** and our guide to [Mac startup items](/blog/mac-startup-items). If something refuses to go to the Trash, see [what to do when files won’t delete](/blog/how-to-delete-files-mac-wont-delete).
+
 ## Do it in one step
 
-The [MacDiskCleaner Uninstaller](/mac-uninstaller) lists every app with its real size, finds the leftovers in all of these folders, lets you untick anything you want to keep, and moves everything to the Trash. If an app keeps starting at login after you removed it, see [Mac startup items](/blog/mac-startup-items).
+The [MacDiskCleaner Uninstaller](/mac-uninstaller) lists every app with its real size, finds its leftovers in your user Library (Application Support, Caches, Preferences, Containers, Group Containers and Logs), lets you untick anything you want to keep, and moves everything to the Trash so you can still put it back. Apple’s own apps and system folders are protected; helpers in the main /Library folder are still a manual step. The Uninstaller is part of Pro ($12.99 one-time).
+
+<DownloadCTA />

@@ -307,7 +307,7 @@
       },
       {
         "q": "Can I get a refund?",
-        "a": "Yes — a full 30-day, no-questions-asked refund on all Pro purchases. Email support@macdiskcleaner.com with your license key."
+        "a": "Yes — a full 30-day, no-questions-asked refund on all Pro purchases. Send us a message on the Contact page (macdiskcleaner.com/contact) with your license key."
       },
       {
         "q": "How is this different from CleanMyMac or OnyX?",
@@ -323,7 +323,7 @@
       },
       {
         "q": "What if I need help?",
-        "a": "Use the Contact page to reach support directly, or email support@macdiskcleaner.com. We reply to every message, and Pro customers get priority handling."
+        "a": "Use the Contact page (macdiskcleaner.com/contact) to reach support directly. We reply to every message, and Pro customers get priority handling."
       },
       {
         "q": "Do I need an internet connection to use it?",
@@ -351,7 +351,7 @@
     "step2": "In the app, choose MacDiskCleaner › Enter License Key… and paste the key above.",
     "step3": "Click Activate — you're upgraded to Pro immediately.",
     "downloadCta": "Download MacDiskCleaner",
-    "supportNote": "Didn't get the email? Check your spam folder, or contact support@macdiskcleaner.com.",
+    "supportNote": "Didn't get the email? Check your spam folder, or write to us at macdiskcleaner.com/contact.",
     "appNote": "Bought from inside the app? Switch back to MacDiskCleaner — Pro unlocks automatically within a few seconds. Nothing to paste."
   },
   "common": {
@@ -407,7 +407,7 @@
   },
   "contact": {
     "metaTitle": "Contact MacDiskCleaner Support",
-    "metaDescription": "Questions, bug reports or feature suggestions for MacDiskCleaner — get in touch. We reply within 1–2 business days.",
+    "metaDescription": "Contact MacDiskCleaner support for license keys, moving Pro to a new Mac, refunds, bug reports or feature ideas. We reply within 1–2 business days.",
     "title": "Get in touch",
     "lead": "Questions, bug reports or feature ideas — we read everything and reply within 1–2 business days.",
     "sentTitle": "Message sent",
@@ -424,7 +424,36 @@
     "catSuggestion": "Feature suggestion",
     "errorGeneric": "Something went wrong — please try again, or email us directly below.",
     "errorNetwork": "Couldn't reach the server — check your connection and try again, or email us directly below.",
-    "emailNote": "Prefer email? Reach us directly at <mail>support@macdiskcleaner.com</mail>. Pro customers: include your license key for priority help."
+    "emailNote": "Pro customers: include your license key in the message for priority help. We reply by email, usually within 1–2 business days.",
+    "helpTitle": "Quick answers",
+    "helpLead": "Many questions are answered in a minute. If yours isn’t here, send us a message above.",
+    "faq": [
+      {
+        "q": "I bought Pro but can’t find my license key",
+        "a": "If you bought inside the app, Pro unlocks by itself within a few seconds. The key is also emailed to the address you used at checkout, from license@macdiskcleaner.com, so check your spam folder too. Still missing? Send us a message with that email address and we’ll resend it."
+      },
+      {
+        "q": "How do I move my license to a new Mac?",
+        "a": "On the old Mac open Settings → License → Manage… and choose Deactivate on This Mac, then enter the same key on the new Mac. If the old Mac is gone or was wiped, send us your key and we’ll free it for you."
+      },
+      {
+        "q": "It says my key is already in use",
+        "a": "Each Pro key covers one Mac (Family covers five). If you replaced or reset a Mac, the old one may still hold the seat. Send us your key and the name of the Mac you want to use, and we’ll free the old seat."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Yes. Every Pro and Family purchase has a 30-day refund. Choose “Support / technical issue” above and include the email address you used to buy."
+      },
+      {
+        "q": "How do I report a bug?",
+        "a": "Choose “Report a bug” and tell us your Mac model, your macOS version, the MacDiskCleaner version (MacDiskCleaner → About) and the steps that cause the problem. A screenshot helps a lot."
+      }
+    ],
+    "linksTitle": "More help",
+    "linkHelp": "Help center: getting started, cleanup, alerts and licenses",
+    "linkPricing": "Plans and prices: Free, Pro and Family",
+    "linkSecurity": "Security and privacy: what the app reads and sends",
+    "linkDownloads": "Download the latest version"
   },
   "notFound": {
     "title": "That page isn't here.",

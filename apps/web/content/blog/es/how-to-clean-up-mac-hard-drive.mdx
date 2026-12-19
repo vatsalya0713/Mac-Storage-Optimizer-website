@@ -2,7 +2,7 @@
 title: "Cómo limpiar el disco duro de tu Mac gratis: lista de 10 pasos"
 description: "Limpia el disco duro de tu Mac gratis con esta lista segura de 10 pasos: primero lo que más espacio libera, con un método gratis en cada paso."
 date: "2026-01-27"
-updated: "2026-10-09"
+updated: "2026-12-19"
 keywords: ["limpiar disco duro mac", "limpiar mac gratis", "cómo limpiar mi mac", "liberar espacio en mac", "limpieza mac gratis", "limpiador de almacenamiento mac", "limpiar almacenamiento mac"]
 tldr: "Para limpiar el disco de un Mac, empieza por las recomendaciones de Almacenamiento (Ajustes del Sistema → General → Almacenamiento) y después elimina archivos grandes y descargas antiguas, borra duplicados, vacía cachés y registros, desinstala las apps que no uses junto con sus restos, borra copias antiguas del iPhone e instantáneas de Time Machine, limpia los datos de desarrollo y, por último, vacía la Papelera y reinicia. Mueve primero los archivos a la Papelera para que cada paso sea reversible."
 related: ["disk-cleanup-mac", "find-delete-large-files-mac", "how-to-clean-junk-files-mac"]
@@ -15,6 +15,10 @@ faq:
     a: "Ayuda cuando el disco está casi lleno, porque macOS se ralentiza sin sitio para el intercambio y las cachés. Más allá de eso, el espacio libre no hace más rápido un SSD."
   - q: "¿Es seguro usar una app limpiadora para Mac?"
     a: "Sí, si te lo muestra todo antes de borrar, mueve los archivos a la Papelera y omite los archivos del sistema; MacDiskCleaner hace las tres cosas."
+  - q: "¿Cómo limpio mi Mac gratis?"
+    a: "Usa las herramientas integradas: Ajustes del Sistema → General → Almacenamiento para ver recomendaciones y archivos grandes, el Finder para ordenar Descargas por tamaño y el álbum Duplicados de Fotos. Un análisis gratuito de MacDiskCleaner lo muestra todo a la vez y limpia hasta 2 GB sin coste."
+  - q: "¿Cómo limpio la pantalla del MacBook sin dañarla?"
+    a: "Apágalo y desenchúfalo, y pasa por la pantalla un paño suave que no suelte pelusa, ligeramente humedecido con agua. Nunca pulverices líquido directamente sobre el Mac ni uses limpiacristales, abrasivos o lejía. Si tu pantalla es de vidrio nanotexturizado, usa solo el paño de pulido que incluye Apple."
 ---
 
 Esta lista está ordenada por **cuánto espacio suele recuperar cada paso**, así que puedes parar en cuanto tengas suficiente. Todos los pasos usan la Papelera: nada es definitivo hasta el final.
@@ -43,7 +47,7 @@ Cierra tus apps y mueve a la Papelera las carpetas de apps de `~/Library/Caches`
 
 ## 6. Desinstala las apps correctamente
 
-Arrastrar una app a la Papelera deja atrás ajustes y cachés. Después de eliminar una app, revisa `~/Library/Application Support`, `~/Library/Caches` y `~/Library/Containers` en busca de carpetas con su nombre, o usa un desinstalador que las encuentre.
+Arrastrar una app a la Papelera deja atrás ajustes y cachés. Después de eliminar una app, revisa `~/Library/Application Support`, `~/Library/Caches` y `~/Library/Containers` en busca de carpetas con su nombre, o usa un desinstalador que las encuentre. Todos los métodos están en [cómo desinstalar apps en el Mac](/blog/how-to-uninstall-apps-on-mac).
 
 ## 7. Borra copias antiguas del iPhone y el iPad
 
@@ -68,3 +72,29 @@ MacDiskCleaner cubre los pasos 2 a 8 de una vez: archivos grandes y antiguos, de
 ## ¿Cuánto espacio puedes recuperar?
 
 Depende por completo del uso del Mac. Los que llevan años de descargas, copias de dispositivos o herramientas de desarrollo suelen tener decenas de gigas por recuperar; un Mac nuevo puede tener muy poco. Un análisis gratuito te lo dice antes de invertir tiempo.
+
+## Qué no debes borrar
+
+Limpiar un Mac consiste en quitar tu propio desorden, no en recortar macOS. No toques esto:
+
+- **La carpeta Sistema y todo lo que hay en `/System`.** Está protegida y macOS la regenera.
+- **Carpetas de `/Library` que no reconozcas.** Suelen ser de controladores, VPN o plug-ins de audio que siguen en uso.
+- **El paquete de la fototeca de Fotos.** Borra las fotos dentro de la app Fotos, nunca abriendo el paquete en el Finder.
+- **Las cachés de una app abierta.** Cierra antes la app o puede fallar hasta que las vuelva a crear.
+
+Tampoco necesitas «limpiadores de RAM» ni desfragmentar. macOS gestiona la memoria por sí mismo y los SSD con APFS nunca necesitan desfragmentarse. Más detalles en [qué es seguro borrar en un Mac](/blog/what-is-safe-to-delete-on-mac).
+
+## Limpiar el exterior: pantalla, teclado y puertos
+
+A veces «limpiar mi Mac» se refiere al hardware. Las indicaciones de Apple son sencillas:
+
+1. Apaga el Mac y desconecta el adaptador de corriente y los accesorios.
+2. Usa un paño suave que no suelte pelusa. Para la pantalla, humedécelo ligeramente con agua; nunca pulverices líquido directamente sobre el Mac ni dejes que entre humedad por las aberturas.
+3. En superficies duras y no porosas, como el teclado y el exterior de la carcasa, puedes usar una toallita con alcohol isopropílico al 70 %. Evita la lejía, el limpiacristales, los paños abrasivos y los aerosoles.
+4. Si tu pantalla es de vidrio nanotexturizado, límpiala solo con el paño de pulido que venía con ella.
+
+El polvo en las rejillas hace que los ventiladores suenen más y durante más tiempo; consulta [por qué el ventilador del MacBook hace ruido](/blog/macbook-fan-loud) para saber qué revisar.
+
+## Mantenlo limpio: una rutina de 10 minutos al mes
+
+Una vez al mes, revisa Almacenamiento, ordena Descargas por tamaño, vacía la Papelera y mira los archivos más grandes. Cada pocos meses, quita las apps que ya no uses y limpia los datos de desarrollo. Nuestro [calendario de mantenimiento del Mac](/blog/how-often-to-clean-mac) tiene la rutina completa, y los Análisis programados de MacDiskCleaner (Pro) te avisan cuando el espacio vuelve a llenarse.

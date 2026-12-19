@@ -307,7 +307,7 @@
       },
       {
         "q": "Kann ich eine Rückerstattung bekommen?",
-        "a": "Ja — eine vollständige 30-Tage-Geld-zurück-Garantie ohne Fragen auf alle Pro-Käufe. Schreib an support@macdiskcleaner.com mit deinem Lizenzschlüssel."
+        "a": "Ja — eine vollständige 30-Tage-Geld-zurück-Garantie ohne Fragen auf alle Pro-Käufe. Schreib uns über die Kontaktseite (macdiskcleaner.com/contact) und gib deinen Lizenzschlüssel an."
       },
       {
         "q": "Was unterscheidet es von CleanMyMac oder OnyX?",
@@ -323,7 +323,7 @@
       },
       {
         "q": "Was mache ich, wenn ich Hilfe brauche?",
-        "a": "Nutze die Kontaktseite oder schreib an support@macdiskcleaner.com. Wir beantworten jede Nachricht, Pro-Kunden erhalten bevorzugten Support."
+        "a": "Nutze die Kontaktseite (macdiskcleaner.com/contact), um den Support zu erreichen. Wir beantworten jede Nachricht, Pro-Kunden erhalten bevorzugten Support."
       },
       {
         "q": "Brauche ich eine Internetverbindung zur Nutzung?",
@@ -351,7 +351,7 @@
     "step2": "Wähle in der App MacDiskCleaner › Lizenzschlüssel eingeben … und füge den obigen Schlüssel ein.",
     "step3": "Klicke auf Aktivieren – du bist sofort auf Pro upgegradet.",
     "downloadCta": "MacDiskCleaner herunterladen",
-    "supportNote": "E-Mail nicht erhalten? Prüfe deinen Spam-Ordner oder kontaktiere support@macdiskcleaner.com.",
+    "supportNote": "E-Mail nicht erhalten? Prüfe deinen Spam-Ordner oder schreib uns über macdiskcleaner.com/contact.",
     "appNote": "Direkt in der App gekauft? Wechsle zurück zu MacDiskCleaner – Pro wird in wenigen Sekunden automatisch freigeschaltet. Nichts einzufügen."
   },
   "common": {
@@ -407,7 +407,7 @@
   },
   "contact": {
     "metaTitle": "MacDiskCleaner Support kontaktieren",
-    "metaDescription": "Fragen, Fehlerberichte oder Vorschläge zu MacDiskCleaner – schreib uns. Antwort innerhalb von 1–2 Werktagen.",
+    "metaDescription": "Kontakt zum MacDiskCleaner-Support bei Lizenzschlüsseln, Pro-Umzug auf einen neuen Mac, Erstattungen, Fehlern oder Ideen. Antwort in 1–2 Werktagen.",
     "title": "Kontakt",
     "lead": "Fragen, Fehlerberichte oder Ideen – wir lesen alles und antworten innerhalb von 1–2 Werktagen.",
     "sentTitle": "Nachricht gesendet",
@@ -424,7 +424,36 @@
     "catSuggestion": "Funktionswunsch",
     "errorGeneric": "Etwas ist schiefgelaufen – bitte erneut versuchen oder direkt per E-Mail schreiben.",
     "errorNetwork": "Server nicht erreichbar – Verbindung prüfen und erneut versuchen oder direkt per E-Mail schreiben.",
-    "emailNote": "Lieber per E-Mail? Schreib uns an <mail>support@macdiskcleaner.com</mail>. Pro-Kunden: Lizenzschlüssel angeben für bevorzugte Hilfe."
+    "emailNote": "Pro-Kunden: Gib deinen Lizenzschlüssel in der Nachricht an, dann helfen wir bevorzugt. Wir antworten per E-Mail, meist innerhalb von 1–2 Werktagen.",
+    "helpTitle": "Schnelle Antworten",
+    "helpLead": "Viele Fragen sind in einer Minute geklärt. Ist deine nicht dabei, schick uns oben eine Nachricht.",
+    "faq": [
+      {
+        "q": "Ich habe Pro gekauft, finde aber meinen Lizenzschlüssel nicht",
+        "a": "Hast du in der App gekauft, wird Pro nach wenigen Sekunden von selbst freigeschaltet. Der Schlüssel wird außerdem von license@macdiskcleaner.com an die beim Kauf verwendete E-Mail-Adresse geschickt – sieh auch im Spam-Ordner nach. Immer noch nichts? Schick uns eine Nachricht mit dieser Adresse, und wir senden ihn erneut."
+      },
+      {
+        "q": "Wie übertrage ich meine Lizenz auf einen neuen Mac?",
+        "a": "Öffne auf dem alten Mac Einstellungen → Lizenz → Verwalten… und wähle „Auf diesem Mac deaktivieren“. Gib dann denselben Schlüssel auf dem neuen Mac ein. Ist der alte Mac weg oder gelöscht, schick uns deinen Schlüssel, und wir geben ihn frei."
+      },
+      {
+        "q": "Es heißt, mein Schlüssel wird schon verwendet",
+        "a": "Jeder Pro-Schlüssel gilt für einen Mac (Family für fünf). Hast du einen Mac ersetzt oder zurückgesetzt, belegt der alte vielleicht noch den Platz. Schick uns deinen Schlüssel und den Namen des Macs, den du nutzen willst, und wir geben den alten Platz frei."
+      },
+      {
+        "q": "Bekomme ich mein Geld zurück?",
+        "a": "Ja. Für jeden Pro- und Family-Kauf gilt eine 30-tägige Rückerstattung. Wähle oben „Support / technisches Problem“ und gib die E-Mail-Adresse an, mit der du gekauft hast."
+      },
+      {
+        "q": "Wie melde ich einen Fehler?",
+        "a": "Wähle „Fehler melden“ und nenne dein Mac-Modell, deine macOS-Version, die MacDiskCleaner-Version (MacDiskCleaner → Über) und die Schritte, die das Problem auslösen. Ein Bildschirmfoto hilft sehr."
+      }
+    ],
+    "linksTitle": "Weitere Hilfe",
+    "linkHelp": "Hilfe-Center: Einstieg, Aufräumen, Hinweise und Lizenzen",
+    "linkPricing": "Tarife und Preise: Free, Pro und Family",
+    "linkSecurity": "Sicherheit und Datenschutz: was die App liest und sendet",
+    "linkDownloads": "Neueste Version herunterladen"
   },
   "notFound": {
     "title": "Diese Seite gibt es nicht.",

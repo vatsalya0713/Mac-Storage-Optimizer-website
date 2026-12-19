@@ -1,47 +1,101 @@
 ---
 title: "Apps auf dem Mac vollständig deinstallieren (samt Resten)"
-description: "Wer eine App in den Papierkorb zieht, lässt Caches und Einstellungen zurück. So deinstallierst du Mac-Apps vollständig und entfernst die Reste in der Library."
+description: "Wer eine App in den Papierkorb zieht, lässt Caches und Einstellungen zurück. So findest du App-Reste in der Library, prüfst, was weg kann, und entfernst sie."
 date: "2026-12-13"
-keywords: ["apps vollständig deinstallieren mac", "app deinstallieren mac", "app reste entfernen mac", "supportdateien löschen mac", "programme deinstallieren mac library"]
-tldr: "Beende die App, ziehe sie aus „Programme“ in den Papierkorb (oder nutze ihr eigenes Deinstallationsprogramm) und lösche ihre Reste aus ~/Library: Application Support, Caches, Preferences, Containers, Group Containers, Logs und Saved Application State. Leere den Papierkorb, wenn du sicher bist. Ein Mac-Deinstaller findet diese Reste für dich."
-related: ["how-to-delete-files-mac-wont-delete", "mac-startup-items", "how-to-clean-junk-files-mac"]
+updated: "2026-12-19"
+keywords: ["apps vollständig deinstallieren mac", "app reste entfernen mac", "supportdateien löschen mac", "programme deinstallieren mac library", "app restdateien mac", "app komplett deinstallieren mac"]
+tldr: "Entferne zuerst die App (Finder → Programme → Papierkorb oder ihr eigenes Deinstallationsprogramm). Öffne dann Gehe zu → Gehe zum Ordner und prüfe ~/Library/Application Support, Caches, Preferences, Containers, Group Containers, Logs, LaunchAgents und Saved Application State auf Objekte mit dem Namen der App oder des Herstellers – und bei Apps mit Helfern auch /Library/LaunchAgents, LaunchDaemons und PrivilegedHelperTools. Lege sie in den Papierkorb und leere ihn, wenn du sicher bist."
+related: ["how-to-uninstall-apps-on-mac", "how-to-delete-files-mac-wont-delete", "mac-startup-items"]
 faq:
   - q: "Entfernt das Löschen einer App alle ihre Dateien?"
     a: "Nein. Das Ziehen in den Papierkorb entfernt das App-Paket, aber die Dateien in deinem Library-Ordner bleiben, bis du sie löschst."
   - q: "Wo speichern Mac-Apps ihre Dateien?"
     a: "Meist in ~/Library/Application Support, Caches, Preferences, Containers, Group Containers, Logs und LaunchAgents, in einem Ordner mit dem App-Namen oder ihrer Bundle-ID (etwa com.firma.app)."
+  - q: "Ist es sicher, die Reste einer App zu löschen?"
+    a: "Ja, wenn die App schon entfernt ist. Es sind ihre Einstellungen, Caches und Daten. Behalte sie nur, wenn du die App wieder installieren und deine Einstellungen und Daten zurückhaben willst."
+  - q: "Wie finde ich die Bundle-ID einer App?"
+    a: "Führe vor dem Leeren des Papierkorbs osascript -e 'id of app \"AppName\"' im Terminal aus. Restordner und .plist-Dateien tragen oft diese ID, etwa com.firma.appname."
   - q: "Warum lässt sich eine App nicht löschen?"
     a: "Sie läuft vielleicht noch – beende sie, auch ihr Menüleistensymbol. Apps, die zu macOS gehören, etwa Safari, lassen sich nicht entfernen."
 ---
 
-Wer eine App in den Papierkorb zieht, entfernt die App selbst, aber nicht die Dateien, die sie anderswo angelegt hat. Mit der Zeit summieren sich diese Reste.
+Wer eine App in den Papierkorb zieht, entfernt die App selbst, aber nicht die Dateien, die sie bei der Nutzung anderswo angelegt hat. Einstellungen, Caches, gespeicherte Daten und manchmal Hintergrundhelfer bleiben auf dem Mac. Bei einer kleinen App sind das ein paar Megabyte, bei Videoschnitt-Programmen, Spielen, Browsern und Entwickler-Tools oft mehrere Gigabyte.
+
+Diese Anleitung dreht sich um diese Reste: wo sie liegen, wie du sie erkennst und was sicher weg kann. Willst du nur eine App löschen, lies zuerst, [wie du Apps auf dem Mac deinstallierst](/blog/how-to-uninstall-apps-on-mac).
 
 ## Schritt 1: App entfernen
 
-1. Beende die App (prüfe auch die Menüleiste).
-2. Öffne **Finder → Programme** und ziehe die App in den Papierkorb.
-3. Bringt die App ein eigenes **Deinstallationsprogramm** mit (typisch für Sicherheitssoftware und Treiber), nutze es – es entfernt auch Systemteile.
+1. Beende die App und prüfe auch die Menüleiste.
+2. Bringt die App ein eigenes **Deinstallationsprogramm** mit (typisch für Sicherheitssoftware, VPNs und Treiber), nutze es. Es entfernt Systemteile, die beim Ziehen in den Papierkorb bleiben.
+3. Sonst öffne **Finder → Programme** und ziehe die App in den Papierkorb.
 
-App-Store-Apps lassen sich auch über **Launchpad** entfernen: Symbol gedrückt halten, bis es wackelt, dann auf ✕ klicken.
+Leere den Papierkorb noch nicht. Brauchst du die Bundle-ID der App (siehe unten), kannst du sie lesen, solange die App im Papierkorb liegt.
 
-## Schritt 2: Reste entfernen
+## Schritt 2: Herausfinden, wie die App auf der Festplatte heißt
 
-Wähle im Finder **Gehe zu → Gehe zum Ordner** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) und suche in diesen Ordnern nach Objekten mit dem Namen der App oder des Herstellers:
+Reste tragen nicht immer den Namen der App. Meist nutzen sie einen dieser Namen:
+
+- **Den App-Namen**, etwa `Application Support/AppName`.
+- **Den Herstellernamen**, etwa `Application Support/Firma`.
+- **Die Bundle-ID**, ein umgekehrter Domainname wie `com.firma.appname`. Einstellungen, Container und Caches nutzen sie fast immer.
+
+Um die Bundle-ID zu sehen, führe dies vor dem Leeren des Papierkorbs im Terminal aus und ersetze den Namen:
+
+```bash
+osascript -e 'id of app "AppName"'
+```
+
+## Schritt 3: Diese Ordner auf Reste prüfen
+
+Wähle im Finder **Gehe zu → Gehe zum Ordner** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>), füge einen Pfad ein und drücke Return. Die `~` steht für deinen Benutzerordner. Deine Benutzer-Library ist standardmäßig ausgeblendet, und so kommst du am einfachsten hinein.
+
+| Ordner | Inhalt | Nach dem Deinstallieren löschbar? |
+|---|---|---|
+| `~/Library/Application Support` | Daten und Einstellungen der App | Ja, außer du willst deine Daten behalten |
+| `~/Library/Caches` | Temporäre Dateien, oft der größte Teil | Ja |
+| `~/Library/Preferences` | `.plist`-Einstellungen | Ja |
+| `~/Library/Containers` | Alle Daten von Sandbox- und App-Store-Apps | Ja, außer du willst deine Daten behalten |
+| `~/Library/Group Containers` | Daten, die App und Helfer teilen | Ja, wenn keine andere App des Herstellers sie nutzt |
+| `~/Library/Logs` | Protokolle | Ja |
+| `~/Library/Saved Application State` | Fensterpositionen | Ja |
+| `~/Library/LaunchAgents` | Helfer, die beim Anmelden starten | Ja, die App ist ja weg |
+| `~/Library/HTTPStorages` und `~/Library/WebKit` | Von der App gespeicherte Webdaten | Ja |
+
+Apps, die etwas für alle Benutzer installiert haben – Treiber, VPNs oder Update-Helfer –, können auch Dateien in der Haupt-Library hinterlassen. Zum Entfernen brauchst du dein Passwort:
 
 | Ordner | Inhalt |
 |---|---|
-| `~/Library/Application Support` | App-Daten und Einstellungen |
-| `~/Library/Caches` | Zwischengespeicherte Dateien |
-| `~/Library/Preferences` | `.plist`-Einstellungen |
-| `~/Library/Containers` und `Group Containers` | Daten von Sandbox-Apps |
-| `~/Library/Logs` | Protokolle |
-| `~/Library/LaunchAgents` | Helfer, die beim Anmelden starten |
-| `~/Library/Saved Application State` | Fensterzustand |
+| `/Library/Application Support` | Gemeinsame App-Daten |
+| `/Library/LaunchAgents` und `/Library/LaunchDaemons` | Hintergrunddienste |
+| `/Library/PrivilegedHelperTools` | Helfer mit Administratorrechten |
+| `/Library/Extensions` | Ältere Kernel-Erweiterungen |
 
-Lege passende Objekte in den Papierkorb und leere ihn, wenn du sicher bist.
+Lege passende Objekte in den Papierkorb. Lass alles, was du nicht kennst, und alles, was mit `com.apple` beginnt, in Ruhe.
 
 <DownloadCTA />
 
+## Reste im Finder suchen
+
+Weißt du nicht, wo eine App ihre Dateien abgelegt hat, such danach:
+
+1. Drücke im Finder <Kbd>⌘</Kbd> <Kbd>F</Kbd> und klicke auf **Diesen Mac**.
+2. Ändere **Art** in **Andere …**, such **Systemdateien**, aktiviere es und wähle **sind eingeschlossen**.
+3. Suche nach App-Name, Herstellername und Bundle-ID.
+
+Prüfe jedes Ergebnis vor dem Löschen. Eine Suche nach einem kurzen oder häufigen Namen findet auch fremde Dateien.
+
+## Was du behalten solltest
+
+- **Gemeinsame Herstellerordner.** Nutzt du noch eine andere App derselben Firma, liegen ihre Dateien vielleicht im selben Ordner in `Application Support` oder `Group Containers`.
+- **Deine eigenen Dokumente.** Manche Apps speichern Projekte, Bibliotheken oder Exporte in Application Support. Kopiere, was du brauchst, vor dem Löschen.
+- **Einstellungen für eine Neuinstallation.** Installierst du neu, um ein Problem zu lösen, setzt das Löschen von Preferences die App zurück – oft genau das Ziel. Wer Application Support löscht, löscht eventuell auch seine Daten.
+
+## Nach dem Entfernen der Reste
+
+Leere den Papierkorb, um den Platz zurückzubekommen. Startet die App weiter beim Anmelden oder erscheint noch ein Menüleistensymbol, ist noch ein Hintergrundhelfer installiert: Prüfe **Systemeinstellungen → Allgemein → Anmeldeobjekte & Erweiterungen** und unsere Anleitung zu [Autostart-Objekten auf dem Mac](/blog/mac-startup-items). Will etwas nicht in den Papierkorb, siehe [was tun, wenn sich Dateien nicht löschen lassen](/blog/how-to-delete-files-mac-wont-delete).
+
 ## In einem Schritt
 
-Der [Deinstaller von MacDiskCleaner](/mac-uninstaller) zeigt jede App mit ihrer echten Größe, findet die Reste in all diesen Ordnern, lässt dich abwählen, was bleiben soll, und legt alles in den Papierkorb. Startet eine App nach dem Entfernen weiter beim Anmelden, siehe [Autostart-Objekte auf dem Mac](/blog/mac-startup-items).
+Der [Deinstaller von MacDiskCleaner](/mac-uninstaller) zeigt jede App mit ihrer echten Größe, findet ihre Reste in deiner Benutzer-Library (Application Support, Caches, Preferences, Containers, Group Containers und Logs), lässt dich abwählen, was bleiben soll, und legt alles in den Papierkorb, sodass du es noch zurücklegen kannst. Apple-Apps und Systemordner sind geschützt; Helfer in der Haupt-Library bleiben ein manueller Schritt. Der Deinstaller gehört zu Pro (12,99 $, einmalig).
+
+<DownloadCTA />

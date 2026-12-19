@@ -87,7 +87,7 @@ export const pricingCopy: Localized<PricingCopy> = {
     faq: [
       { q: 'Is Pro a subscription?', a: "No. It's a single $12.99 payment — no recurring billing, ever. You own the license." },
       { q: 'How many Macs can one license activate?', a: 'Each Pro license activates on one Mac. Getting a new Mac? Choose Deactivate License in the old app (or contact support) and activate it on the new one.' },
-      { q: 'Can I get a refund?', a: 'Yes — a full 30-day, no-questions-asked refund on all Pro purchases. Email support@macdiskcleaner.com with your license key.' },
+      { q: 'Can I get a refund?', a: 'Yes — a full 30-day, no-questions-asked refund on all Pro purchases. Send us a message on the Contact page (macdiskcleaner.com/contact) with your license key.' },
       { q: 'What payment methods are accepted?', a: 'Card, Apple Pay and Google Pay, charged in USD and processed securely at checkout. Your bank may show the amount converted to your local currency.' },
       { q: 'What happens when I reach the free 2 GB?', a: 'Scanning and browsing stay free forever — you can always see everything MacDiskCleaner finds. Once you have cleaned up 2 GB in total, the app asks for Pro (or a license key) before it deletes anything more. The 2 GB is a lifetime allowance, not a monthly one.' },
       { q: 'Do I need to copy a license key after buying in the app?', a: 'No. When you buy from inside the app, Pro unlocks automatically once the payment completes. The key is also emailed to you as a backup, and you can enter it any time with “Enter license key” in the app.' },
@@ -152,7 +152,7 @@ export const pricingCopy: Localized<PricingCopy> = {
     faq: [
       { q: '¿Pro es una suscripción?', a: 'No. Es un único pago de 12,99 $, sin cobros recurrentes. La licencia es tuya.' },
       { q: '¿En cuántos Mac puedo activar una licencia?', a: 'Cada licencia Pro se activa en un Mac. ¿Cambias de Mac? Elige «Desactivar licencia» en la app del Mac antiguo (o escribe a soporte) y actívala en el nuevo.' },
-      { q: '¿Puedo pedir un reembolso?', a: 'Sí: reembolso completo durante 30 días, sin preguntas, en todas las compras de Pro. Escribe a support@macdiskcleaner.com con tu clave de licencia.' },
+      { q: '¿Puedo pedir un reembolso?', a: 'Sí: reembolso completo durante 30 días, sin preguntas, en todas las compras de Pro. Escríbenos desde la página de Contacto (macdiskcleaner.com/contact) con tu clave de licencia.' },
       { q: '¿Qué métodos de pago se aceptan?', a: 'Tarjeta, Apple Pay y Google Pay. El cobro se hace en dólares (USD) de forma segura; tu banco puede mostrar el importe convertido a tu moneda.' },
       { q: '¿Qué pasa cuando llego a los 2 GB gratuitos?', a: 'Analizar y ver los resultados sigue siendo gratis para siempre. Cuando hayas limpiado 2 GB en total, la app te pedirá Pro (o una clave de licencia) antes de borrar más. Los 2 GB son una cuota de por vida, no mensual.' },
       { q: '¿Tengo que copiar una clave tras comprar en la app?', a: 'No. Si compras desde la propia app, Pro se activa automáticamente al completarse el pago. También recibes la clave por correo como respaldo, y puedes introducirla cuando quieras con el botón «Enter license key» de la app.' },
@@ -217,7 +217,7 @@ export const pricingCopy: Localized<PricingCopy> = {
     faq: [
       { q: 'Ist Pro ein Abo?', a: 'Nein. Es ist eine einmalige Zahlung von 12,99 $ – ohne wiederkehrende Abbuchung. Die Lizenz gehört dir.' },
       { q: 'Auf wie vielen Macs kann ich eine Lizenz aktivieren?', a: 'Jede Pro-Lizenz wird auf einem Mac aktiviert. Neuer Mac? Wähle in der App auf dem alten Mac „Lizenz deaktivieren“ (oder schreib dem Support) und aktiviere sie auf dem neuen.' },
-      { q: 'Kann ich mein Geld zurückbekommen?', a: 'Ja – 30 Tage volle Rückerstattung ohne Rückfragen für alle Pro-Käufe. Schreib an support@macdiskcleaner.com mit deinem Lizenzschlüssel.' },
+      { q: 'Kann ich mein Geld zurückbekommen?', a: 'Ja – 30 Tage volle Rückerstattung ohne Rückfragen für alle Pro-Käufe. Schreib uns über die Kontaktseite (macdiskcleaner.com/contact) und gib deinen Lizenzschlüssel an.' },
       { q: 'Welche Zahlungsarten werden akzeptiert?', a: 'Karte, Apple Pay und Google Pay. Abgerechnet wird sicher in US-Dollar; deine Bank zeigt den Betrag ggf. in Euro umgerechnet an.' },
       { q: 'Was passiert, wenn die kostenlosen 2 GB erreicht sind?', a: 'Scannen und Ansehen bleiben für immer kostenlos. Sobald du insgesamt 2 GB aufgeräumt hast, fragt die App nach Pro (oder einem Lizenzschlüssel), bevor sie mehr löscht. Die 2 GB sind ein lebenslanges, kein monatliches Kontingent.' },
       { q: 'Muss ich nach dem Kauf in der App einen Schlüssel kopieren?', a: 'Nein. Wenn du direkt in der App kaufst, wird Pro nach Abschluss der Zahlung automatisch freigeschaltet. Den Schlüssel bekommst du zusätzlich per E-Mail und kannst ihn jederzeit über die Schaltfläche „Enter license key“ in der App eintragen.' },
@@ -282,7 +282,7 @@ export const pricingCopy: Localized<PricingCopy> = {
     faq: [
       { q: 'Pro est-il un abonnement ?', a: 'Non. C’est un paiement unique de 12,99 $, sans facturation récurrente. La licence vous appartient.' },
       { q: 'Sur combien de Mac puis-je activer une licence ?', a: 'Chaque licence Pro s’active sur un Mac. Nouveau Mac ? Choisissez « Désactiver la licence » dans l’app de l’ancien Mac (ou contactez l’assistance), puis activez-la sur le nouveau.' },
-      { q: 'Puis-je être remboursé ?', a: 'Oui — remboursement intégral pendant 30 jours, sans justification, sur tous les achats Pro. Écrivez à support@macdiskcleaner.com avec votre clé de licence.' },
+      { q: 'Puis-je être remboursé ?', a: 'Oui — remboursement intégral pendant 30 jours, sans justification, sur tous les achats Pro. Écrivez-nous depuis la page Contact (macdiskcleaner.com/contact) en indiquant votre clé de licence.' },
       { q: 'Quels moyens de paiement sont acceptés ?', a: 'Carte bancaire, Apple Pay et Google Pay. Le paiement est sécurisé et facturé en dollars US ; votre banque peut afficher le montant converti en euros.' },
       { q: 'Que se passe-t-il quand j’atteins les 2 Go gratuits ?', a: 'L’analyse et la consultation restent gratuites pour toujours. Une fois 2 Go nettoyés au total, l’app demande Pro (ou une clé de licence) avant de supprimer davantage. Les 2 Go sont un quota à vie, pas mensuel.' },
       { q: 'Dois-je copier une clé après un achat dans l’app ?', a: 'Non. Si vous achetez depuis l’app, Pro se débloque automatiquement dès que le paiement est validé. La clé vous est aussi envoyée par e-mail et peut être saisie à tout moment via le bouton « Enter license key » de l’app.' },

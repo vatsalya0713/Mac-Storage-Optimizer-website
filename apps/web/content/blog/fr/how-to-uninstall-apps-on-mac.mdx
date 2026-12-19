@@ -1,0 +1,136 @@
+---
+title: "Comment désinstaller une app sur Mac et MacBook (5 méthodes)"
+description: "Désinstallez ou supprimez une app sur Mac ou MacBook : Finder, Launchpad, Stockage, désinstalleur de l’app, Homebrew, et que faire si elle refuse de partir."
+date: "2026-12-19"
+keywords: ["comment désinstaller une app sur mac", "supprimer une application mac", "désinstaller un logiciel mac", "désinstaller une app macbook", "comment supprimer une app sur mac", "désinstaller programme mac"]
+tldr: "Quittez l’app, ouvrez Finder → Applications et glissez-la dans la Corbeille (ou appuyez sur Commande-Supprimer), puis videz la Corbeille. Les apps de l’App Store se suppriment aussi depuis Launchpad et, depuis macOS Ventura, dans Réglages Système → Général → Stockage → Applications. Si l’app a son propre désinstalleur, utilisez-le. Glisser une app dans la Corbeille laisse ses réglages et caches : supprimez-les aussi si vous ne l’utiliserez plus."
+related: ["uninstall-apps-completely-mac", "how-to-delete-files-mac-wont-delete", "mac-startup-items"]
+faq:
+  - q: "Comment désinstaller une app sur un Mac ?"
+    a: "Quittez l’app, ouvrez le Finder, cliquez sur Applications dans la barre latérale, glissez l’app dans la Corbeille (ou sélectionnez-la et appuyez sur Commande-Supprimer), puis videz la Corbeille. C’est pareil sur tous les Mac, y compris MacBook Air et MacBook Pro."
+  - q: "Supprimer une app, est-ce la même chose que la désinstaller sur Mac ?"
+    a: "Oui. Pour la plupart des apps, il n’y a pas d’étape de désinstallation séparée : mettre l’app dans la Corbeille et la vider la désinstalle. La différence, ce sont les restes : réglages, caches et fichiers de support restent dans votre dossier Bibliothèque jusqu’à ce que vous les supprimiez."
+  - q: "Comment supprimer une app de mon MacBook qui refuse d’aller à la Corbeille ?"
+    a: "Quittez-la d’abord, y compris son icône de barre des menus. Si macOS indique qu’elle est ouverte, utilisez Forcer à quitter (Option-Commande-Échap) ou le Moniteur d’activité, puis réessayez. S’il indique que macOS en a besoin, c’est une app Apple intégrée qu’on ne peut pas supprimer."
+  - q: "Pourquoi n’y a-t-il pas de X sur une app dans Launchpad ?"
+    a: "Launchpad n’affiche le X que pour les apps installées depuis l’App Store. Les apps téléchargées sur un site se suppriment depuis le dossier Applications dans le Finder."
+  - q: "Supprimer une app annule-t-il son abonnement ?"
+    a: "Non. L’abonnement continue après la suppression de l’app. Résiliez-le dans l’App Store (cliquez sur votre nom, puis Réglages du compte → Abonnements) ou auprès de la société que vous payez."
+  - q: "Comment retirer une app du Dock ?"
+    a: "Faites glisser l’icône hors du Dock jusqu’à voir Supprimer, ou faites un clic droit et choisissez Options → Supprimer du Dock. Cela retire seulement le raccourci, pas l’app."
+  - q: "Puis-je réinstaller une app après l’avoir supprimée ?"
+    a: "Oui. Les apps de l’App Store sont dans la liste Achats de votre compte, et les autres se retéléchargent sur le site de l’éditeur. Vos réglages reviennent seulement si vous avez gardé les fichiers de l’app dans la Bibliothèque."
+---
+
+Désinstaller une app sur Mac, c’est presque toujours un simple glisser-déposer. Il n’y a pas de Panneau de configuration ni d’assistant de désinstallation pour la plupart des apps : vous mettez l’app dans la Corbeille, vous la videz, et c’est fini. Ce qui pose problème, c’est tout le reste : les apps qui refusent de partir, celles qui ont leur propre désinstalleur et les fichiers qu’une app laisse dans votre dossier Bibliothèque.
+
+Ce guide présente toutes les façons de désinstaller ou supprimer une app sur Mac ou MacBook, laquelle choisir et que faire quand une app ne veut pas partir.
+
+## Avant de désinstaller : quittez l’app
+
+macOS ne met pas une app à la Corbeille tant qu’elle est ouverte. Quittez-la d’abord :
+
+- Choisissez **Nom de l’app → Quitter** dans la barre des menus, ou appuyez sur <Kbd>⌘</Kbd> <Kbd>Q</Kbd>.
+- Regardez à droite de la barre des menus. Beaucoup d’apps continuent de tourner là après la fermeture de leur fenêtre.
+- Si elle ne se ferme pas, appuyez sur <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>Échap</Kbd>, sélectionnez l’app et cliquez sur **Forcer à quitter**.
+
+## Méthode 1 : glisser l’app dans la Corbeille depuis le Finder (pour toutes les apps)
+
+C’est la façon standard de supprimer une app sur Mac, et elle marche aussi bien pour les apps de l’App Store que pour celles du web.
+
+1. Ouvrez le **Finder** et cliquez sur **Applications** dans la barre latérale (ou appuyez sur <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>A</Kbd>).
+2. Trouvez l’app. Certaines sont dans un dossier du même nom ; ouvrez-le et, s’il contient un désinstalleur, passez à la méthode 4.
+3. Glissez l’app sur la Corbeille du Dock, ou sélectionnez-la et appuyez sur <Kbd>⌘</Kbd> <Kbd>Supprimer</Kbd>.
+4. Saisissez le mot de passe du Mac si on vous le demande. Les apps installées pour tous les utilisateurs nécessitent un administrateur.
+5. Faites un clic droit sur la Corbeille et choisissez **Vider la Corbeille** quand vous êtes sûr.
+
+Tant que la Corbeille n’est pas vidée, vous pouvez annuler : ouvrez la Corbeille, faites un clic droit sur l’app et choisissez **Remettre**.
+
+## Méthode 2 : supprimer les apps de l’App Store depuis Launchpad
+
+Sous macOS Sequoia et versions antérieures, Launchpad est le moyen le plus rapide de supprimer une app de l’App Store :
+
+1. Ouvrez **Launchpad** depuis le Dock ou en pinçant avec le pouce et trois doigts sur le trackpad.
+2. Maintenez la touche <Kbd>⌥</Kbd> Option, ou cliquez longuement sur une icône jusqu’à ce que les icônes tremblent.
+3. Cliquez sur le **✕** de l’app et confirmez avec **Supprimer**.
+
+L’app est supprimée immédiatement, sans passer par la Corbeille. Si vous ne voyez pas de ✕, l’app ne vient pas de l’App Store : utilisez le Finder. Sous macOS Tahoe, Launchpad a été remplacé par la vue Apps ; utilisez le Finder ou le Stockage.
+
+## Méthode 3 : supprimer des apps dans Réglages Système → Stockage
+
+Cette méthode montre la place prise par chaque app, utile quand vous supprimez des apps pour libérer de l’espace. Elle demande macOS Ventura ou plus récent.
+
+1. Ouvrez **menu Pomme → Réglages Système → Général → Stockage**.
+2. Cliquez sur le **ⓘ** à côté d’**Applications**.
+3. Triez par **Taille** ou **Dernier accès** pour voir les apps les plus lourdes et les moins utilisées.
+4. Sélectionnez une app et cliquez sur **Supprimer**.
+
+Sous macOS Monterey et versions antérieures, la même liste se trouve dans **menu Pomme → À propos de ce Mac → Stockage → Gérer → Applications**.
+
+## Méthode 4 : utiliser le désinstalleur de l’app
+
+Certaines apps installent plus que l’app elle-même : pilotes, extensions système, services en arrière-plan ou assistant dans la barre des menus. Elles fournissent en général leur propre désinstalleur, et il faut l’utiliser, car glisser l’app dans la Corbeille laisse ces éléments actifs. Cherchez :
+
+- Une app **Désinstaller [App]** dans le dossier de l’app, dans Applications.
+- Une option de désinstallation dans le menu ou les réglages de l’app.
+- L’installeur d’origine (.dmg ou .pkg) : certains contiennent un script de désinstallation.
+- Le site d’assistance de l’éditeur, qui explique souvent comment la retirer.
+
+C’est fréquent pour les logiciels de sécurité, les VPN, les pilotes audio et vidéo, les logiciels d’imprimante et les grandes suites créatives.
+
+## Méthode 5 : désinstaller les apps installées avec Homebrew
+
+Si vous avez installé une app avec Homebrew, supprimez-la aussi avec Homebrew pour qu’il cesse de la gérer :
+
+```bash
+brew uninstall --cask nom-de-l-app
+```
+
+Ajoutez `--zap` pour supprimer aussi les réglages et caches connus de Homebrew. Pour les outils en ligne de commande, retirez `--cask`. La commande `brew list --cask` liste ce que gère Homebrew.
+
+## Quelle méthode choisir ?
+
+| Situation | Meilleure méthode |
+|---|---|
+| N’importe quelle app, n’importe quel Mac | Finder → Applications → Corbeille |
+| App de l’App Store, macOS Sequoia ou antérieur | Launchpad, maintenir jusqu’au tremblement, ✕ |
+| Libérer de l’espace en voyant la taille des apps | Réglages Système → Général → Stockage → Applications |
+| App avec pilotes, extensions ou VPN | Le désinstalleur de l’app |
+| Installée avec Homebrew | `brew uninstall --cask` |
+| Supprimer aussi les restes | Désinstaller, puis effacer les fichiers de la Bibliothèque (ci-dessous) |
+
+<DownloadCTA />
+
+## Quand une app refuse d’être supprimée
+
+**« L’élément ne peut pas être placé dans la Corbeille, car il est ouvert. »** L’app, ou un de ses assistants, tourne encore. Quittez-la depuis la barre des menus, puis ouvrez le **Moniteur d’activité** (dans Applications → Utilitaires) : sélectionnez les processus au nom de l’app et quittez-les avec le bouton ✕. Désactivez aussi l’app dans **Réglages Système → Général → Ouverture et extensions** et redémarrez si elle revient.
+
+**« L’app ne peut pas être modifiée ni supprimée, car elle est requise par macOS. »** C’est une app Apple qui fait partie du système, comme Safari, Mail ou Photos. Elles sont protégées et ne peuvent pas être supprimées, c’est normal. Les apps Apple que vous avez installées vous-même depuis l’App Store, comme Pages ou iMovie, peuvent être supprimées.
+
+**On vous demande un mot de passe que vous n’avez pas.** L’app a été installée pour tous les utilisateurs. Seul un compte administrateur peut la supprimer. Sur un Mac professionnel ou scolaire, les apps installées par l’organisation peuvent être verrouillées ; demandez au service informatique.
+
+**L’app revient sans cesse.** Quelque chose la réinstalle, souvent un assistant dans les éléments d’ouverture ou un profil de gestion sur un Mac professionnel. Retirez l’élément d’ouverture, désinstallez l’assistant avec le désinstalleur de l’app, puis supprimez à nouveau l’app. Notre guide des [éléments de démarrage du Mac](/blog/mac-startup-items) montre où ils se cachent.
+
+**L’app est dans la Corbeille mais la Corbeille ne se vide pas.** Voir [que faire quand des fichiers refusent d’être supprimés sur Mac](/blog/how-to-delete-files-mac-wont-delete).
+
+## Ce que laisse une app glissée dans la Corbeille
+
+Supprimer l’app retire le paquet de l’app, la partie qui se trouve dans Applications. Les fichiers qu’elle a créés pendant son utilisation restent dans votre Bibliothèque utilisateur :
+
+- **Application Support** : données et réglages de l’app
+- **Caches** : fichiers temporaires, parfois plusieurs gigaoctets
+- **Preferences** : petits fichiers de réglages `.plist`
+- **Containers** et **Group Containers** : données des apps isolées et de l’App Store
+- **Logs**, **Saved Application State** et **LaunchAgents** (assistants lancés à la connexion)
+
+Pour une app que vous n’utiliserez plus, vous pouvez les supprimer sans risque, et pour les grosses apps ils occupent parfois plus que l’app elle-même. Si vous comptez la réinstaller et voulez garder vos réglages, conservez-les. Le guide pas à pas pour [supprimer les restes d’apps sur Mac](/blog/uninstall-apps-completely-mac) montre chaque dossier et ce qu’on peut effacer.
+
+## Désinstaller sur un MacBook
+
+Tout ce qui précède fonctionne de la même manière sur MacBook Air, MacBook Pro, iMac ou Mac mini, avec Apple silicon comme Intel. Sur un MacBook, on supprime plus souvent des apps pour libérer de l’espace, car le SSD interne est souvent plus petit. Dans ce cas, commencez par la méthode 3 pour voir les apps les plus lourdes, et consultez [comment libérer du stockage sur un MacBook](/blog/macbook-storage-cleaner) pour voir ce qui prend encore de la place.
+
+## Supprimer une app et ses restes en une fois
+
+Le [désinstalleur de MacDiskCleaner](/mac-uninstaller) affiche chaque app avec sa taille complète, restes compris, trouve ses fichiers de support, caches, préférences et conteneurs, et vous laisse décocher ce que vous voulez garder avant de la supprimer. Tout passe d’abord par la Corbeille, vous pouvez donc le remettre. Les apps Apple intégrées sont protégées et ne peuvent pas être supprimées. Le désinstalleur fait partie de Pro (12,99 $, paiement unique) ; la version gratuite montre quelles apps prennent le plus de place.
+
+<DownloadCTA />

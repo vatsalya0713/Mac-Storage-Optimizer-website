@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Check, Loader2, Mail } from "lucide-react";
 
-export function ContactForm() {
+export function ContactForm({ children }: { children?: React.ReactNode }) {
   const t = useTranslations("contact");
   const locale = useLocale();
   const CATEGORIES = [
@@ -131,14 +131,9 @@ export function ContactForm() {
           )}
 
           <p className="mt-8 text-[14px] text-[#6E6E73] border-t border-[rgba(0,0,0,0.06)] pt-6">
-            {t.rich("emailNote", {
-              mail: (chunks) => (
-                <a href="mailto:support@macdiskcleaner.com" className="font-semibold text-[#007AFF] hover:underline">
-                  {chunks}
-                </a>
-              ),
-            })}
+            {t("emailNote")}
           </p>
+          {children}
       </div>
     </main>
   );

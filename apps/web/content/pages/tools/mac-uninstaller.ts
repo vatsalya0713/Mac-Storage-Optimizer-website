@@ -62,7 +62,7 @@ export const macUninstallerCopy: Localized<ToolCopy> = {
     ],
     related: [
       { href: '/blog/how-to-delete-files-mac-wont-delete', label: 'Files that won’t delete on a Mac' },
-      { href: '/blog/how-to-clean-junk-files-mac', label: 'How to clean junk files on a Mac' },
+      { href: '/blog/how-to-uninstall-apps-on-mac', label: 'How to uninstall apps on a Mac' },
       { href: '/mac-cleaner', label: 'Mac cleaner app' },
       { href: '/mac-optimizer', label: 'Mac storage optimizer' },
     ],
@@ -127,7 +127,7 @@ export const macUninstallerCopy: Localized<ToolCopy> = {
     ],
     related: [
       { href: '/blog/how-to-delete-files-mac-wont-delete', label: 'Archivos que no se borran en el Mac' },
-      { href: '/blog/how-to-clean-junk-files-mac', label: 'Cómo limpiar archivos basura en el Mac' },
+      { href: '/blog/how-to-uninstall-apps-on-mac', label: 'Cómo desinstalar apps en el Mac' },
       { href: '/mac-cleaner', label: 'App limpiador de Mac' },
       { href: '/mac-optimizer', label: 'Optimizador de almacenamiento para Mac' },
     ],
@@ -192,7 +192,7 @@ export const macUninstallerCopy: Localized<ToolCopy> = {
     ],
     related: [
       { href: '/blog/how-to-delete-files-mac-wont-delete', label: 'Dateien, die sich nicht löschen lassen' },
-      { href: '/blog/how-to-clean-junk-files-mac', label: 'Junk-Dateien auf dem Mac entfernen' },
+      { href: '/blog/how-to-uninstall-apps-on-mac', label: 'Apps auf dem Mac deinstallieren' },
       { href: '/mac-cleaner', label: 'Mac-Cleaner-App' },
       { href: '/mac-optimizer', label: 'Speicher-Optimierer für den Mac' },
     ],
@@ -256,7 +256,7 @@ export const macUninstallerCopy: Localized<ToolCopy> = {
     ],
     related: [
       { href: '/blog/how-to-delete-files-mac-wont-delete', label: 'Fichiers impossibles à supprimer sur Mac' },
-      { href: '/blog/how-to-clean-junk-files-mac', label: 'Nettoyer les fichiers inutiles sur Mac' },
+      { href: '/blog/how-to-uninstall-apps-on-mac', label: 'Désinstaller des apps sur Mac' },
       { href: '/mac-cleaner', label: 'App de nettoyage pour Mac' },
       { href: '/mac-optimizer', label: 'Optimiseur de stockage pour Mac' },
     ],

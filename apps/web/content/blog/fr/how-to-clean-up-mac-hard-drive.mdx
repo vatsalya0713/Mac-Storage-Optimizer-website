@@ -2,7 +2,7 @@
 title: "Nettoyer son Mac gratuitement : nettoyage du disque dur en 10 étapes"
 description: "Nettoyer son Mac gratuitement : une liste sûre en 10 étapes pour le disque dur ou le SSD, avec une méthode gratuite à chaque étape."
 date: "2026-01-27"
-updated: "2026-10-09"
+updated: "2026-12-19"
 keywords: ["nettoyer son mac gratuitement", "nettoyage disque dur mac", "nettoyer disque dur mac", "nettoyage disque dur mac gratuit", "libérer de l’espace mac", "nettoyer mac gratuit", "nettoyage mac gratuit"]
 tldr: "Pour nettoyer le disque d’un Mac, commencez par les recommandations Stockage (Réglages Système → Général → Stockage), puis supprimez gros fichiers et vieux téléchargements, effacez les doublons, videz caches et journaux, désinstallez les apps inutilisées avec leurs restes, supprimez les vieilles sauvegardes d’iPhone et les instantanés Time Machine, nettoyez les données de développement, et enfin videz la Corbeille et redémarrez. Passez d’abord par la Corbeille pour que chaque étape reste réversible."
 related: ["disk-cleanup-mac", "find-delete-large-files-mac", "how-to-clean-junk-files-mac"]
@@ -15,6 +15,10 @@ faq:
     a: "Cela aide quand le disque est presque plein, car macOS ralentit sans place pour le swap et les caches. Au-delà, l’espace libre ne rend pas un SSD plus rapide."
   - q: "Est-ce sûr d’utiliser une app de nettoyage pour Mac ?"
     a: "Oui, si elle montre tout avant suppression, place les fichiers dans la Corbeille et ignore les fichiers système — MacDiskCleaner fait les trois."
+  - q: "Comment nettoyer son Mac gratuitement ?"
+    a: "Utilisez les outils intégrés : Réglages Système → Général → Stockage pour les recommandations et les gros fichiers, le Finder pour trier Téléchargements par taille, et l’album Doublons de Photos. Une analyse gratuite avec MacDiskCleaner montre tout d’un coup et nettoie jusqu’à 2 Go sans frais."
+  - q: "Comment nettoyer l’écran d’un MacBook sans l’abîmer ?"
+    a: "Éteignez-le et débranchez-le, puis essuyez l’écran avec un chiffon doux non pelucheux légèrement humidifié avec de l’eau. Ne vaporisez jamais de liquide directement sur le Mac et n’utilisez ni nettoyant pour vitres, ni abrasif, ni javel. Pour un écran en verre nanotexturé, utilisez uniquement le chiffon de nettoyage fourni par Apple."
 ---
 
 Cette liste est classée selon **l’espace que chaque étape libère généralement** : vous pouvez vous arrêter dès que vous avez assez de place. Chaque étape passe par la Corbeille ; rien n’est définitif avant la toute fin.
@@ -43,7 +47,7 @@ Quittez vos apps, puis placez dans la Corbeille les dossiers d’apps de `~/Libr
 
 ## 6. Désinstaller correctement les apps
 
-Glisser une app dans la Corbeille laisse ses réglages et caches derrière elle. Après suppression, vérifiez `~/Library/Application Support`, `~/Library/Caches` et `~/Library/Containers` à la recherche de dossiers à son nom — ou utilisez un désinstallateur qui les trouve.
+Glisser une app dans la Corbeille laisse ses réglages et caches derrière elle. Après suppression, vérifiez `~/Library/Application Support`, `~/Library/Caches` et `~/Library/Containers` à la recherche de dossiers à son nom — ou utilisez un désinstallateur qui les trouve. Toutes les méthodes sont dans [désinstaller des apps sur Mac](/blog/how-to-uninstall-apps-on-mac).
 
 ## 7. Supprimer les vieilles sauvegardes d’iPhone et d’iPad
 
@@ -68,3 +72,29 @@ MacDiskCleaner couvre les étapes 2 à 8 en une passe : gros et anciens fichiers
 ## Combien d’espace pouvez-vous récupérer ?
 
 Tout dépend de l’usage du Mac. Ceux qui accumulent des années de téléchargements, de sauvegardes d’appareils ou d’outils de développement ont souvent des dizaines de Go à récupérer ; un Mac neuf, très peu. Une analyse gratuite vous le dit avant d’y passer du temps.
+
+## Ce qu’il ne faut pas supprimer
+
+Nettoyer un Mac, c’est retirer votre propre désordre, pas alléger macOS. Ne touchez pas à ceci :
+
+- **Le dossier Système et tout ce qui se trouve dans `/System`.** Il est protégé et reconstruit par macOS.
+- **Les dossiers de `/Library` que vous ne reconnaissez pas.** Ils appartiennent souvent à des pilotes, VPN ou plug-ins audio encore utilisés.
+- **Le paquet de la photothèque Photos.** Supprimez les photos dans l’app Photos, jamais en ouvrant le paquet dans le Finder.
+- **Les caches d’une app ouverte.** Quittez d’abord l’app, sinon elle peut mal fonctionner le temps de les reconstruire.
+
+Inutile aussi d’utiliser un « nettoyeur de RAM » ou de défragmenter. macOS gère la mémoire lui-même et les SSD en APFS n’ont jamais besoin de défragmentation. Plus de détails dans [ce qu’on peut supprimer sans risque sur Mac](/blog/what-is-safe-to-delete-on-mac).
+
+## Nettoyer l’extérieur : écran, clavier et ports
+
+Parfois, « nettoyer son Mac » concerne le matériel. Les consignes d’Apple sont simples :
+
+1. Éteignez le Mac et débranchez l’adaptateur secteur et les accessoires.
+2. Utilisez un chiffon doux non pelucheux. Pour l’écran, humidifiez-le légèrement avec de l’eau ; ne vaporisez jamais de liquide directement sur le Mac et évitez toute infiltration dans les ouvertures.
+3. Sur les surfaces dures et non poreuses comme le clavier et le boîtier, une lingette à l’alcool isopropylique à 70 % convient. Évitez la javel, le nettoyant pour vitres, les chiffons abrasifs et les aérosols.
+4. Si votre écran est en verre nanotexturé, nettoyez-le uniquement avec le chiffon fourni.
+
+La poussière dans les aérations fait tourner les ventilateurs plus fort et plus longtemps ; voyez [pourquoi le ventilateur du MacBook est bruyant](/blog/macbook-fan-loud) pour savoir quoi vérifier.
+
+## Garder un Mac propre : 10 minutes par mois
+
+Une fois par mois, vérifiez Stockage, triez Téléchargements par taille, videz la Corbeille et regardez les plus gros fichiers. Tous les quelques mois, retirez les apps inutilisées et nettoyez les données de développement. Notre [calendrier d’entretien du Mac](/blog/how-often-to-clean-mac) détaille la routine, et les Analyses programmées de MacDiskCleaner (Pro) vous préviennent quand l’espace se remplit à nouveau.

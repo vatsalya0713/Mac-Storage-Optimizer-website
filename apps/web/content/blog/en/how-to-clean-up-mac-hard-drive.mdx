@@ -1,9 +1,9 @@
 ---
-title: "How to Clean Up Your Mac Hard Drive: A 10-Step Checklist"
-description: "A safe 10-step checklist to clean up a Mac hard drive or SSD, biggest wins first — with a free method for every step."
+title: "How to Clean My Mac: A 10-Step Checklist to Clean Up the Hard Drive"
+description: "How to clean your Mac safely: a 10-step checklist to clean up the hard drive or SSD, biggest wins first, plus what not to delete and how to clean the screen."
 date: "2026-01-27"
-updated: "2026-10-09"
-keywords: ["how to clean up your mac hard drive", "clean mac hard drive", "how to clean mac hard drive", "mac storage cleaner", "mac storage cleaner app", "clean up mac storage", "free up space on mac"]
+updated: "2026-12-19"
+keywords: ["how to clean my mac", "how to clean up your mac hard drive", "clean mac hard drive", "how to clean mac hard drive", "clean up mac storage", "free up space on mac", "how to clean macbook"]
 tldr: "To clean up a Mac hard drive, start with Storage recommendations (System Settings → General → Storage), then remove large files and old downloads, delete duplicates, clear caches and logs, uninstall unused apps with their leftovers, delete old iPhone backups and Time Machine snapshots, clear developer data, and finally empty the Trash and restart. Move files to the Trash first so every step is reversible."
 related: ["disk-cleanup-mac", "find-delete-large-files-mac", "how-to-clean-junk-files-mac"]
 faq:
@@ -15,6 +15,10 @@ faq:
     a: "It helps when the disk is nearly full, because macOS slows down without room for swap and caches. Beyond that, free space doesn’t make an SSD faster."
   - q: "Is it safe to use a Mac cleaner app?"
     a: "Yes, if it shows you everything before deleting, moves files to the Trash and skips system files — MacDiskCleaner does all three."
+  - q: "How do I clean my Mac for free?"
+    a: "Use the built-in tools: System Settings → General → Storage for recommendations and large files, Finder to sort Downloads by size, and the Photos Duplicates album. A free MacDiskCleaner scan shows everything at once and cleans up to 2 GB at no cost."
+  - q: "How do I clean my MacBook screen safely?"
+    a: "Shut it down and unplug it, then wipe the screen with a soft, lint-free cloth lightly dampened with water. Never spray liquid directly on the Mac, and don’t use window cleaner, abrasives or bleach. If your display has nano-texture glass, use only the polishing cloth Apple supplies."
 ---
 
 This checklist is ordered by **how much space each step usually recovers**, so you can stop as soon as you have enough. Every step uses the Trash, so nothing is permanent until the very end.
@@ -43,7 +47,7 @@ Quit your apps, then move app folders in `~/Library/Caches` and old files in `~/
 
 ## 6. Uninstall apps properly
 
-Dragging an app to the Trash leaves settings and caches behind. After removing an app, check `~/Library/Application Support`, `~/Library/Caches` and `~/Library/Containers` for folders with its name — or use an uninstaller that finds them for you.
+Dragging an app to the Trash leaves settings and caches behind. After removing an app, check `~/Library/Application Support`, `~/Library/Caches` and `~/Library/Containers` for folders with its name — or use an uninstaller that finds them for you. All the methods are in [how to uninstall apps on Mac](/blog/how-to-uninstall-apps-on-mac).
 
 ## 7. Delete old iPhone and iPad backups
 
@@ -68,3 +72,29 @@ MacDiskCleaner covers steps 2 to 8 in one pass: large and old files, downloads, 
 ## How much space can you expect to recover?
 
 It depends entirely on how the Mac has been used. Macs with years of downloads, device backups or developer tools often have tens of gigabytes to reclaim; a new Mac may have very little. A free scan tells you before you spend any time.
+
+## What not to delete
+
+Cleaning a Mac is about removing your own clutter, not trimming macOS. Leave these alone:
+
+- **The System folder and anything in `/System`.** It is protected and rebuilt by macOS.
+- **`/Library` folders you don't recognise.** They often belong to drivers, VPNs or audio plug-ins that are still in use.
+- **Your Photos library package.** Delete photos inside the Photos app, never by opening the package in Finder.
+- **Caches of an app that is open.** Quit the app first, or it may misbehave until it rebuilds them.
+
+You also don't need "RAM cleaners" or defragmenting. macOS manages memory itself, and SSDs with APFS never need defragmenting. More on this in [what's safe to delete on a Mac](/blog/what-is-safe-to-delete-on-mac).
+
+## Cleaning the outside: screen, keyboard and ports
+
+Sometimes "clean my Mac" means the hardware. Apple's guidance is simple:
+
+1. Shut down the Mac and unplug the power adapter and accessories.
+2. Use a soft, lint-free cloth. For the screen, dampen it lightly with water; never spray liquid directly onto the Mac or let moisture get into openings.
+3. For hard, non-porous surfaces such as the keyboard and the outside of the case, a 70% isopropyl alcohol wipe is fine. Avoid bleach, window cleaner, abrasive cloths and aerosol sprays.
+4. If your display has nano-texture glass, clean it only with the polishing cloth that came with it.
+
+Dust in the vents makes the fans run louder and longer; see [why a MacBook fan gets loud](/blog/macbook-fan-loud) for what to check.
+
+## Keep it clean: a 10-minute monthly routine
+
+Once a month, check Storage, sort Downloads by size, empty the Trash and look at the largest files. Every few months, remove apps you no longer use and clear developer data. Our [Mac maintenance schedule](/blog/how-often-to-clean-mac) has the full routine, and MacDiskCleaner's Scheduled Scans (Pro) can remind you when space starts filling up again.

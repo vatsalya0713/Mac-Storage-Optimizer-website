@@ -87,6 +87,23 @@ export default async function DownloadsPage({ params }: { params: Promise<Params
           </ol>
         </section>
 
+        <section className="pb-20 px-6">
+          <div className="max-w-[720px] mx-auto">
+            <h2 className="text-[22px] font-bold text-[#1D1D1F] mb-6 text-center">{c.afterTitle}</h2>
+            <ol className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {c.afterSteps.map((s, i) => (
+                <li key={s.title} className="bento-card p-6">
+                  <p className="text-[15px] font-semibold text-[#1D1D1F] mb-1">
+                    <span className="text-[#007AFF] mr-1.5">{i + 1}.</span>
+                    {s.title}
+                  </p>
+                  <p className="text-[14px] text-[#6E6E73] leading-relaxed">{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         <section className="py-16 bg-[#F5F5F7] px-6">
           <div className="max-w-[720px] mx-auto text-center">
             <h2 className="text-[20px] font-bold text-[#1D1D1F] mb-2">{c.terminalTitle}</h2>

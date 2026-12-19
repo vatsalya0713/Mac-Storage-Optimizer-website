@@ -1,8 +1,8 @@
 ---
-title: "Comment enlever des fichiers du bureau du Mac sans les supprimer"
-description: "Enlevez fichiers, dossiers et captures du bureau du Mac sans rien supprimer : déplacez-les, utilisez les piles, masquez les icônes."
+title: "Enlever fichiers et dossiers du bureau du Mac sans les supprimer"
+description: "Enlevez fichiers, dossiers et captures du bureau de votre Mac ou MacBook sans rien supprimer : déplacez-les, utilisez les piles ou masquez les icônes."
 date: "2026-01-29"
-updated: "2026-10-09"
+updated: "2026-12-19"
 keywords: ["enlever fichiers du bureau mac sans supprimer", "retirer dossier du bureau mac sans le supprimer", "masquer icônes bureau mac", "ranger bureau mac", "captures d’écran bureau mac", "vider le bureau mac"]
 tldr: "Pour retirer un élément du bureau du Mac sans le supprimer, faites-le glisser dans un autre dossier (Documents, par exemple) : il est déplacé, pas effacé. Pour ranger, activez les piles (clic droit sur le bureau → Utiliser les piles). Pour masquer toutes les icônes en gardant les fichiers, ouvrez Réglages Système → Bureau et Dock et désactivez « Afficher les éléments : Sur le bureau ». Seul « Placer dans la corbeille » supprime."
 related: ["how-to-permanently-delete-files-mac", "how-to-clean-up-mac-hard-drive", "find-delete-large-files-mac"]
@@ -21,6 +21,17 @@ faq:
 
 Sur Mac, le bureau n’est qu’un dossier (`~/Desktop`). Tout ce qui s’y trouve est un vrai fichier — « l’enlever » peut donc vouloir dire des choses très différentes. Voici comment retirer des fichiers du bureau **sans les supprimer**, du plus rapide au plus ordonné.
 
+## Réponse rapide
+
+| Vous voulez… | Faites ceci | Supprimé ? |
+|---|---|---|
+| Enlever un fichier du bureau | Glissez-le dans Documents (ou un autre dossier) dans le Finder | Non |
+| Enlever un dossier du bureau | Glissez tout le dossier dans Documents | Non |
+| Débarrasser le bureau des captures | Déplacez-les dans un dossier Captures et changez l’emplacement des nouvelles | Non |
+| Ranger sans rien déplacer | Clic droit sur le bureau → Utiliser les piles | Non |
+| Masquer toutes les icônes | Réglages Système → Bureau et Dock → désactivez Afficher les éléments : Sur le bureau | Non |
+| Se débarrasser d’un fichier pour de bon | Placer dans la Corbeille puis la vider | Oui |
+
 ## La seule chose qui supprime
 
 Seul **Placer dans la corbeille** (<Kbd>⌘</Kbd> <Kbd>⌫</Kbd>, ou glisser vers la Corbeille) supprime un fichier — et même alors, il reste récupérable tant que la Corbeille n’est pas vidée. Toutes les méthodes ci-dessous conservent vos fichiers.
@@ -33,7 +44,11 @@ Seul **Placer dans la corbeille** (<Kbd>⌘</Kbd> <Kbd>⌫</Kbd>, ou glisser ver
 
 Glisser entre dossiers d’un même disque **déplace** les fichiers : ni copie ni suppression. Vous pouvez aussi copier avec <Kbd>⌘</Kbd> <Kbd>C</Kbd> puis appuyer sur <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>V</Kbd> dans la destination pour les déplacer.
 
-**Pour retirer un dossier du bureau**, même principe : faites glisser tout le dossier dans Documents. Son contenu suit.
+## Comment enlever un dossier du bureau sans le supprimer
+
+Un dossier se comporte comme un fichier : faites glisser tout le dossier sur **Documents** (ou un autre dossier) dans la barre latérale du Finder, et il y est déplacé avec tout son contenu. Si vous voulez seulement déplacer son contenu, ouvrez-le, sélectionnez tout avec <Kbd>⌘</Kbd> <Kbd>A</Kbd>, faites glisser les éléments vers leur nouvel emplacement, puis placez le dossier vide dans la Corbeille.
+
+Vous préférez garder un raccourci sur le bureau ? Déplacez le dossier dans Documents, puis faites-le glisser vers le bureau en maintenant <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> pour créer un alias. Le dossier reste dans Documents, l’alias pointe simplement vers lui.
 
 ## Méthode 2 : tout regrouper avec les piles
 
@@ -57,9 +72,18 @@ defaults write com.apple.finder CreateDesktop false
 killall Finder
 ```
 
-## Méthode 4 : ne plus enregistrer les captures sur le bureau
+## Méthode 4 : enlever les captures d’écran du bureau de votre MacBook
 
-Les captures d’écran sont la première source de désordre. Appuyez sur <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>5</Kbd>, cliquez sur **Options** et, sous **Enregistrer dans**, choisissez **Documents** ou **Autre emplacement…** (par exemple un nouveau dossier « Captures »). Déplacez les captures existantes avec la méthode 1.
+Les captures d’écran sont la première source de désordre. Rangez celles qui existent, puis empêchez les nouvelles d’arriver sur le bureau.
+
+**Déplacer toutes les captures d’un coup :**
+1. Dans le Finder, créez un dossier pour elles, par exemple **Documents → Captures**.
+2. Ouvrez le dossier **Bureau** dans le Finder, tapez **Capture** dans le champ de recherche et choisissez de chercher dans **« Bureau »**.
+3. Appuyez sur <Kbd>⌘</Kbd> <Kbd>A</Kbd> pour toutes les sélectionner et faites-les glisser sur le nouveau dossier.
+
+**Enregistrer les nouvelles ailleurs :** appuyez sur <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>5</Kbd>, cliquez sur **Options** et, sous **Enregistrer dans**, choisissez **Documents** ou **Autre emplacement…** puis votre dossier Captures. Avec **Presse-papiers**, rien n’est enregistré : vous collez la capture là où vous en avez besoin.
+
+Des captures plus anciennes introuvables ? Voir [où sont enregistrées les captures sur Mac](/blog/find-screenshots-mac).
 
 ## Méthode 5 : supprimer les alias, pas les originaux
 

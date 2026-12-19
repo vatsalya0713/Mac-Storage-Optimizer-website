@@ -70,7 +70,7 @@ export const helpCopy: Localized<HelpCopy> = {
           { q: 'What does the free plan include?', a: 'Scanning your whole Mac, every result screen, Auto-Clean, smart alerts, the menu bar widget and the live Monitor, plus up to 2 GB of cleanup in total. Pro is a one-time $12.99 that removes the limit and adds the App Uninstaller, Privacy Cleaner, Startup Manager, the full Monitor and Scheduled Scans.' },
           { q: 'I paid. How do I unlock Pro?', a: 'If you bought inside the app, Pro unlocks by itself within a few seconds. Your license key is also emailed to you: click the key icon in the sidebar (or Settings → License → Enter Key) and paste it.' },
           { q: 'How do I move my license to a new Mac?', a: 'On the old Mac open Settings → License → Manage… and choose Deactivate on This Mac. Then enter the same key on the new Mac. If the old Mac is gone, email support and we will free the key.' },
-          { q: 'Can I get a refund?', a: 'Yes, within 30 days of purchase. Email support@macdiskcleaner.com with the email address you used to buy.' },
+          { q: 'Can I get a refund?', a: 'Yes, within 30 days of purchase. Send us a message on the Contact page (macdiskcleaner.com/contact) from the email address you used to buy.' },
         ],
       },
       {
@@ -150,7 +150,7 @@ export const helpCopy: Localized<HelpCopy> = {
           { q: '¿Qué incluye el plan gratuito?', a: 'Analizar todo tu Mac, todas las pantallas de resultados, la limpieza automática, las alertas inteligentes, el widget de la barra de menús y el Monitor en vivo, más hasta 2 GB de limpieza en total. Pro es un pago único de 12,99 $ que quita el límite y añade el Desinstalador, el Limpiador de privacidad, el Gestor de inicio, el Monitor completo y los Análisis programados.' },
           { q: 'Ya pagué. ¿Cómo desbloqueo Pro?', a: 'Si compraste dentro de la app, Pro se desbloquea solo en unos segundos. También recibes la clave por correo: pulsa el icono de llave en la barra lateral (o Ajustes → Licencia → Introducir clave) y pégala.' },
           { q: '¿Cómo paso mi licencia a otro Mac?', a: 'En el Mac antiguo abre Ajustes → Licencia → Gestionar… y elige Desactivar en este Mac. Luego introduce la misma clave en el Mac nuevo. Si ya no tienes el Mac antiguo, escribe a soporte y liberaremos la clave.' },
-          { q: '¿Puedo pedir un reembolso?', a: 'Sí, durante los 30 días siguientes a la compra. Escribe a support@macdiskcleaner.com con el correo que usaste al comprar.' },
+          { q: '¿Puedo pedir un reembolso?', a: 'Sí, durante los 30 días siguientes a la compra. Escríbenos desde la página de Contacto (macdiskcleaner.com/contact) con el correo que usaste al comprar.' },
         ],
       },
       {
@@ -230,7 +230,7 @@ export const helpCopy: Localized<HelpCopy> = {
           { q: 'Was enthält der Gratis-Plan?', a: 'Scan des ganzen Mac, alle Ergebnisansichten, Auto-Clean, intelligente Hinweise, das Menüleisten-Widget und den Live-Monitor, dazu insgesamt bis zu 2 GB Aufräumen. Pro kostet einmalig 12,99 $, hebt das Limit auf und bringt Deinstallation, Datenschutz-Reiniger, Anmeldeobjekte, den vollen Monitor und geplante Scans.' },
           { q: 'Ich habe bezahlt. Wie schalte ich Pro frei?', a: 'Wenn du in der App gekauft hast, wird Pro nach wenigen Sekunden von selbst freigeschaltet. Den Lizenzschlüssel bekommst du auch per E-Mail: Klicke auf das Schlüsselsymbol in der Seitenleiste (oder Einstellungen → Lizenz → Schlüssel eingeben) und füge ihn ein.' },
           { q: 'Wie übertrage ich meine Lizenz auf einen neuen Mac?', a: 'Öffne auf dem alten Mac Einstellungen → Lizenz → Verwalten… und wähle „Auf diesem Mac deaktivieren“. Gib dann denselben Schlüssel auf dem neuen Mac ein. Ist der alte Mac weg, schreib dem Support und wir geben den Schlüssel frei.' },
-          { q: 'Kann ich eine Erstattung bekommen?', a: 'Ja, innerhalb von 30 Tagen nach dem Kauf. Schreib an support@macdiskcleaner.com mit der E-Mail-Adresse, die du beim Kauf verwendet hast.' },
+          { q: 'Kann ich eine Erstattung bekommen?', a: 'Ja, innerhalb von 30 Tagen nach dem Kauf. Schreib uns über die Kontaktseite (macdiskcleaner.com/contact) mit der E-Mail-Adresse, die du beim Kauf verwendet hast.' },
         ],
       },
       {
@@ -310,7 +310,7 @@ export const helpCopy: Localized<HelpCopy> = {
           { q: 'Que comprend l’offre gratuite ?', a: 'L’analyse de tout votre Mac, tous les écrans de résultats, le nettoyage auto, les alertes intelligentes, le widget de barre des menus et le Moniteur en direct, plus jusqu’à 2 Go de nettoyage au total. Pro coûte 12,99 $ une seule fois, supprime la limite et ajoute le Désinstalleur, le Nettoyeur de confidentialité, le Gestionnaire de démarrage, le Moniteur complet et les Analyses planifiées.' },
           { q: 'J’ai payé. Comment débloquer Pro ?', a: 'Si vous avez acheté dans l’app, Pro se débloque tout seul en quelques secondes. Votre clé de licence est aussi envoyée par e-mail : cliquez sur l’icône de clé dans la barre latérale (ou Réglages → Licence → Saisir la clé) et collez-la.' },
           { q: 'Comment transférer ma licence sur un nouveau Mac ?', a: 'Sur l’ancien Mac, ouvrez Réglages → Licence → Gérer… et choisissez Désactiver sur ce Mac. Saisissez ensuite la même clé sur le nouveau Mac. Si vous n’avez plus l’ancien Mac, écrivez au support et nous libérerons la clé.' },
-          { q: 'Puis-je être remboursé ?', a: 'Oui, dans les 30 jours suivant l’achat. Écrivez à support@macdiskcleaner.com avec l’adresse e-mail utilisée pour l’achat.' },
+          { q: 'Puis-je être remboursé ?', a: 'Oui, dans les 30 jours suivant l’achat. Écrivez-nous depuis la page Contact (macdiskcleaner.com/contact) avec l’adresse e-mail utilisée pour l’achat.' },
         ],
       },
       {

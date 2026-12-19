@@ -1,8 +1,8 @@
 ---
-title: "Cómo quitar archivos del escritorio del Mac sin borrarlos"
-description: "Quita archivos, carpetas y capturas del escritorio del Mac sin borrar nada: muévelos, usa pilas, oculta iconos o cambia dónde se guardan."
+title: "Cómo quitar archivos y carpetas del escritorio del Mac sin borrarlos"
+description: "Quita archivos, carpetas y capturas del escritorio de tu Mac o MacBook sin borrar nada: muévelos, usa pilas, oculta los iconos o cambia dónde se guardan."
 date: "2026-01-29"
-updated: "2026-10-09"
+updated: "2026-12-19"
 keywords: ["quitar archivos del escritorio mac sin borrarlos", "quitar carpeta del escritorio mac sin eliminarla", "ocultar iconos escritorio mac", "limpiar escritorio mac", "mover archivos escritorio mac", "capturas de pantalla escritorio mac"]
 tldr: "Para quitar algo del escritorio del Mac sin borrarlo, arrástralo a otra carpeta (por ejemplo, Documentos): se mueve, no se elimina. Para ordenarlo, activa las pilas (clic derecho en el escritorio → Usar pilas). Para ocultar todos los iconos sin tocar los archivos, ve a Ajustes del Sistema → Escritorio y Dock y desactiva «Mostrar ítems: En el escritorio». Solo «Trasladar a la Papelera» borra."
 related: ["how-to-permanently-delete-files-mac", "how-to-clean-up-mac-hard-drive", "find-delete-large-files-mac"]
@@ -21,6 +21,17 @@ faq:
 
 En un Mac, el escritorio es simplemente una carpeta (`~/Desktop`). Todo lo que hay en él es un archivo real, así que «quitarlo» puede significar cosas muy distintas. Así puedes sacar archivos del escritorio **sin borrarlos**, de lo más rápido a lo más ordenado.
 
+## Respuesta rápida
+
+| Quieres… | Haz esto | ¿Se borra? |
+|---|---|---|
+| Quitar un archivo del escritorio | Arrástralo a Documentos (o a otra carpeta) en Finder | No |
+| Quitar una carpeta del escritorio | Arrastra la carpeta entera a Documentos | No |
+| Quitar las capturas del escritorio | Muévelas a una carpeta Capturas y cambia dónde se guardan las nuevas | No |
+| Ordenar sin mover nada | Clic derecho en el escritorio → Usar pilas | No |
+| Ocultar todos los iconos | Ajustes del Sistema → Escritorio y Dock → desactiva Mostrar ítems: En el escritorio | No |
+| Deshacerte de un archivo para siempre | Trasladar a la Papelera y vaciarla | Sí |
+
 ## Lo único que borra
 
 Solo **Trasladar a la Papelera** (<Kbd>⌘</Kbd> <Kbd>⌫</Kbd>, o arrastrar a la Papelera) borra un archivo, e incluso entonces se puede recuperar hasta que vacíes la Papelera. Todos los métodos siguientes conservan tus archivos.
@@ -33,7 +44,11 @@ Solo **Trasladar a la Papelera** (<Kbd>⌘</Kbd> <Kbd>⌫</Kbd>, o arrastrar a l
 
 Arrastrar entre carpetas del mismo disco **mueve** los archivos: no los copia ni los borra. También puedes copiar con <Kbd>⌘</Kbd> <Kbd>C</Kbd> y pulsar <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>V</Kbd> en el destino para moverlos.
 
-**Para quitar una carpeta del escritorio**, haz lo mismo: arrastra la carpeta entera a Documentos. Su contenido va con ella.
+## Cómo quitar una carpeta del escritorio sin borrarla
+
+Una carpeta funciona igual que un archivo: arrastra la carpeta entera a **Documentos** (o a otra carpeta) de la barra lateral del Finder y se moverá allí con todo lo que contiene. Si solo quieres llevar su contenido a otro sitio, ábrela, selecciona todo con <Kbd>⌘</Kbd> <Kbd>A</Kbd>, arrastra los elementos a su nuevo lugar y luego envía la carpeta vacía a la Papelera.
+
+¿Prefieres un acceso directo en el escritorio? Mueve la carpeta a Documentos y después arrástrala de vuelta al escritorio manteniendo <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> para crear un alias. La carpeta vive en Documentos y el alias solo apunta a ella.
 
 ## Método 2: Agrupa todo con pilas
 
@@ -57,9 +72,18 @@ defaults write com.apple.finder CreateDesktop false
 killall Finder
 ```
 
-## Método 4: Que las capturas no vayan al escritorio
+## Método 4: Quita las capturas del escritorio de tu MacBook
 
-Las capturas de pantalla son la principal fuente de desorden. Pulsa <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>5</Kbd>, haz clic en **Opciones** y, en **Guardar en**, elige **Documentos** u **Otra ubicación…** (por ejemplo, una carpeta nueva «Capturas»). Las capturas existentes se pueden mover con el método 1.
+Las capturas de pantalla son la principal fuente de desorden. Quita las que ya tienes y haz que las nuevas no vayan al escritorio.
+
+**Mueve todas las capturas de una vez:**
+1. En Finder, crea una carpeta para ellas, por ejemplo **Documentos → Capturas**.
+2. Abre la carpeta **Escritorio** en Finder, escribe **Captura** en el campo de búsqueda y elige buscar en **«Escritorio»**.
+3. Pulsa <Kbd>⌘</Kbd> <Kbd>A</Kbd> para seleccionarlas todas y arrástralas a la carpeta nueva.
+
+**Guarda las nuevas en otro sitio:** pulsa <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>5</Kbd>, haz clic en **Opciones** y, en **Guardar en**, elige **Documentos** u **Otra ubicación…** y tu carpeta Capturas. Si eliges **Portapapeles** no se guarda nada: pegas la captura donde la necesites.
+
+¿No encuentras capturas antiguas? Mira [dónde se guardan las capturas en Mac](/blog/find-screenshots-mac).
 
 ## Método 5: Quita alias, no originales
 

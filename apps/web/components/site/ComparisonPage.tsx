@@ -15,6 +15,7 @@ export function CellView({ value }: { value: Cell }) {
 }
 
 // Shared layout for the /vs/* pages: hero, feature table, key differences,
+// an optional in-depth section,
 // verdict cards, FAQ (with FAQPage markup) and a download CTA.
 export async function ComparisonPage({ locale, pathname, copy: c }: { locale: string; pathname: string; copy: ComparisonCopy }) {
   const t = await getTranslations('common')
@@ -67,6 +68,24 @@ export async function ComparisonPage({ locale, pathname, copy: c }: { locale: st
             </div>
           </div>
         </section>
+
+        {c.deepDive && (
+          <section className="pb-20 px-6">
+            <div className="max-w-[720px] mx-auto">
+              <h2 className="text-[28px] font-extrabold tracking-tight text-[#1D1D1F] mb-8 text-center">{c.deepDive.title}</h2>
+              <div className="space-y-8">
+                {c.deepDive.sections.map((s) => (
+                  <div key={s.h}>
+                    <h3 className="text-[18px] font-bold text-[#1D1D1F] mb-2">{s.h}</h3>
+                    {s.p.map((para, i) => (
+                      <p key={i} className="text-[15px] text-[#424245] leading-relaxed mb-3 last:mb-0">{para}</p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="py-20 bg-[#F5F5F7] px-6">
           <div className="max-w-[900px] mx-auto">

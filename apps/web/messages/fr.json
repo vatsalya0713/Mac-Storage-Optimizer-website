@@ -307,7 +307,7 @@
       },
       {
         "q": "Puis-je être remboursé ?",
-        "a": "Oui — un remboursement intégral sous 30 jours, sans justification, sur tous les achats Pro. Écrivez à support@macdiskcleaner.com avec votre clé de licence."
+        "a": "Oui — un remboursement intégral sous 30 jours, sans justification, sur tous les achats Pro. Écrivez-nous depuis la page Contact (macdiskcleaner.com/contact) en indiquant votre clé de licence."
       },
       {
         "q": "En quoi est-ce différent de CleanMyMac ou OnyX ?",
@@ -323,7 +323,7 @@
       },
       {
         "q": "Que faire si j'ai besoin d'aide ?",
-        "a": "Utilisez la page Contact ou écrivez à support@macdiskcleaner.com. Nous répondons à tous les messages, les clients Pro bénéficient d'un traitement prioritaire."
+        "a": "Utilisez la page Contact (macdiskcleaner.com/contact) pour joindre le support. Nous répondons à tous les messages, les clients Pro bénéficient d'un traitement prioritaire."
       },
       {
         "q": "Ai-je besoin d'internet pour l'utiliser ?",
@@ -351,7 +351,7 @@
     "step2": "Dans l’app, choisissez MacDiskCleaner › Saisir la clé de licence… et collez la clé ci-dessus.",
     "step3": "Cliquez sur Activer — vous passez immédiatement à Pro.",
     "downloadCta": "Télécharger MacDiskCleaner",
-    "supportNote": "Vous n'avez pas reçu l'e-mail ? Vérifiez vos spams ou contactez support@macdiskcleaner.com.",
+    "supportNote": "Vous n'avez pas reçu l'e-mail ? Vérifiez vos spams ou écrivez-nous sur macdiskcleaner.com/contact.",
     "appNote": "Achat depuis l'application ? Retournez dans MacDiskCleaner : Pro se débloque automatiquement en quelques secondes. Rien à coller."
   },
   "common": {
@@ -407,7 +407,7 @@
   },
   "contact": {
     "metaTitle": "Contacter l’assistance MacDiskCleaner",
-    "metaDescription": "Questions, signalements de bugs ou suggestions pour MacDiskCleaner — écrivez-nous. Réponse sous 1 à 2 jours ouvrés.",
+    "metaDescription": "Contactez le support MacDiskCleaner : clé de licence, transfert de Pro vers un nouveau Mac, remboursement, bug ou idée. Réponse sous 1 à 2 jours ouvrés.",
     "title": "Nous contacter",
     "lead": "Questions, bugs ou idées — nous lisons tout et répondons sous 1 à 2 jours ouvrés.",
     "sentTitle": "Message envoyé",
@@ -424,7 +424,36 @@
     "catSuggestion": "Suggestion de fonctionnalité",
     "errorGeneric": "Une erreur est survenue — réessayez ou écrivez-nous directement par e-mail ci-dessous.",
     "errorNetwork": "Impossible de joindre le serveur — vérifiez votre connexion et réessayez, ou écrivez-nous par e-mail ci-dessous.",
-    "emailNote": "Vous préférez l’e-mail ? Écrivez-nous à <mail>support@macdiskcleaner.com</mail>. Clients Pro : indiquez votre clé de licence pour une aide prioritaire."
+    "emailNote": "Clients Pro : indiquez votre clé de licence dans le message pour une aide prioritaire. Nous répondons par e-mail, en général sous 1 à 2 jours ouvrés.",
+    "helpTitle": "Réponses rapides",
+    "helpLead": "Beaucoup de questions se règlent en une minute. Si la vôtre n’est pas ici, envoyez-nous un message ci-dessus.",
+    "faq": [
+      {
+        "q": "J’ai acheté Pro mais je ne trouve pas ma clé de licence",
+        "a": "Si vous avez acheté dans l’app, Pro se déverrouille tout seul en quelques secondes. La clé est aussi envoyée par license@macdiskcleaner.com à l’adresse utilisée lors du paiement : vérifiez aussi vos spams. Toujours rien ? Envoyez-nous un message avec cette adresse et nous vous la renverrons."
+      },
+      {
+        "q": "Comment transférer ma licence vers un nouveau Mac ?",
+        "a": "Sur l’ancien Mac, ouvrez Réglages → Licence → Gérer… et choisissez Désactiver sur ce Mac, puis saisissez la même clé sur le nouveau Mac. Si l’ancien Mac n’est plus là ou a été effacé, envoyez-nous votre clé et nous la libérerons."
+      },
+      {
+        "q": "On me dit que ma clé est déjà utilisée",
+        "a": "Chaque clé Pro couvre un Mac (Family en couvre cinq). Si vous avez remplacé ou réinitialisé un Mac, l’ancien occupe peut-être encore la place. Envoyez-nous votre clé et le nom du Mac à utiliser, et nous libérerons l’ancienne place."
+      },
+      {
+        "q": "Puis-je être remboursé ?",
+        "a": "Oui. Tout achat Pro ou Family est remboursable pendant 30 jours. Choisissez « Support / problème technique » ci-dessus et indiquez l’adresse e-mail utilisée pour l’achat."
+      },
+      {
+        "q": "Comment signaler un bug ?",
+        "a": "Choisissez « Signaler un bug » et indiquez le modèle de votre Mac, la version de macOS, la version de MacDiskCleaner (MacDiskCleaner → À propos) et les étapes qui provoquent le problème. Une capture d’écran aide beaucoup."
+      }
+    ],
+    "linksTitle": "Plus d’aide",
+    "linkHelp": "Centre d’aide : prise en main, nettoyage, alertes et licences",
+    "linkPricing": "Formules et prix : Gratuit, Pro et Family",
+    "linkSecurity": "Sécurité et confidentialité : ce que l’app lit et envoie",
+    "linkDownloads": "Télécharger la dernière version"
   },
   "notFound": {
     "title": "Cette page n’existe pas.",

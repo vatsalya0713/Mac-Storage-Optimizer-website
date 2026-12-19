@@ -31,8 +31,8 @@ export default function TermsPage() {
 
         <h2>Refunds</h2>
         <p>
-          We offer a full refund on Pro purchases within 30 days of purchase, no questions asked. Contact
-          support@macdiskcleaner.com with your license key to request one.
+          We offer a full refund on Pro purchases within 30 days of purchase, no questions asked. Send a message
+          on our Contact page (macdiskcleaner.com/contact) with your license key to request one.
         </p>
 
         <h2>Acceptable use</h2>

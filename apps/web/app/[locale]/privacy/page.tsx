@@ -72,8 +72,8 @@ export default function PrivacyPage() {
 
         <h2>Your rights</h2>
         <p>
-          You can request a copy of your data or ask us to delete it at any time by contacting
-          support@macdiskcleaner.com.
+          You can request a copy of your data or ask us to delete it at any time by sending a message on
+          our Contact page (macdiskcleaner.com/contact).
         </p>
       </div>
       </main>

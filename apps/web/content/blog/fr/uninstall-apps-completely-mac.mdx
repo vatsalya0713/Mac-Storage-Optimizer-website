@@ -1,47 +1,101 @@
 ---
 title: "Désinstaller complètement une app sur Mac (restes compris)"
-description: "Glisser une app dans la Corbeille laisse caches et réglages. Comment désinstaller complètement les apps Mac et supprimer leurs restes dans la Bibliothèque."
+description: "Glisser une app dans la Corbeille laisse caches et réglages. Trouvez les restes d’une app dans la Bibliothèque, voyez ce qu’on peut effacer et supprimez-les."
 date: "2026-12-13"
-keywords: ["désinstaller complètement app mac", "comment désinstaller une app sur mac", "supprimer restes application mac", "supprimer fichiers de support mac", "désinstaller application mac bibliothèque"]
-tldr: "Quittez l’app, glissez-la d’Applications vers la Corbeille (ou utilisez son désinstalleur s’il existe), puis supprimez ses restes dans ~/Library : Application Support, Caches, Preferences, Containers, Group Containers, Logs et Saved Application State. Videz la Corbeille quand vous êtes sûr. Un désinstalleur pour Mac trouve ces restes pour vous."
-related: ["how-to-delete-files-mac-wont-delete", "mac-startup-items", "how-to-clean-junk-files-mac"]
+updated: "2026-12-19"
+keywords: ["désinstaller complètement app mac", "supprimer restes application mac", "supprimer fichiers de support mac", "désinstaller application mac bibliothèque", "fichiers résiduels app mac", "désinstaller totalement une app mac"]
+tldr: "Supprimez d’abord l’app (Finder → Applications → Corbeille, ou son propre désinstalleur). Ouvrez ensuite Aller → Aller au dossier et vérifiez ~/Library/Application Support, Caches, Preferences, Containers, Group Containers, Logs, LaunchAgents et Saved Application State pour les éléments au nom de l’app ou de son éditeur, ainsi que /Library/LaunchAgents, LaunchDaemons et PrivilegedHelperTools si l’app a installé des assistants. Placez-les dans la Corbeille et videz-la quand vous êtes sûr."
+related: ["how-to-uninstall-apps-on-mac", "how-to-delete-files-mac-wont-delete", "mac-startup-items"]
 faq:
   - q: "Supprimer une app sur Mac efface-t-il tous ses fichiers ?"
     a: "Non. Glisser l’app dans la Corbeille supprime le paquet, mais les fichiers créés dans votre dossier Bibliothèque restent jusqu’à ce que vous les supprimiez."
   - q: "Où les apps Mac stockent-elles leurs fichiers ?"
     a: "Surtout dans ~/Library/Application Support, Caches, Preferences, Containers, Group Containers, Logs et LaunchAgents, souvent dans un dossier au nom de l’app ou de son identifiant (par exemple com.societe.app)."
+  - q: "Est-il sans risque de supprimer les restes d’une app ?"
+    a: "Oui, si l’app est déjà supprimée. Ce sont ses réglages, caches et données. Gardez-les seulement si vous comptez la réinstaller et voulez retrouver vos réglages et données."
+  - q: "Comment trouver l’identifiant (bundle ID) d’une app ?"
+    a: "Avant de vider la Corbeille, exécutez osascript -e 'id of app \"NomApp\"' dans le Terminal. Les dossiers et fichiers .plist restants portent souvent cet identifiant, comme com.societe.app."
   - q: "Pourquoi je ne peux pas supprimer une app ?"
     a: "Elle est peut-être encore ouverte : quittez-la, y compris son icône de barre des menus. Les apps intégrées à macOS, comme Safari, ne peuvent pas être supprimées."
 ---
 
-Glisser une app dans la Corbeille supprime l’app, mais pas les fichiers qu’elle a créés ailleurs. Avec le temps, ces restes s’accumulent.
+Glisser une app dans la Corbeille supprime l’app, mais pas les fichiers qu’elle a créés ailleurs pendant son utilisation. Réglages, caches, données enregistrées et parfois assistants en arrière-plan restent sur le Mac. Pour une petite app, ce sont quelques mégaoctets ; pour les logiciels de montage vidéo, les jeux, les navigateurs et les outils de développement, cela peut atteindre plusieurs gigaoctets.
+
+Ce guide porte sur ces restes : où ils se trouvent, comment les reconnaître et ce qu’on peut supprimer sans risque. Si vous voulez seulement supprimer une app, commencez par [comment désinstaller une app sur Mac](/blog/how-to-uninstall-apps-on-mac).
 
 ## Étape 1 : supprimer l’app
 
-1. Quittez l’app (vérifiez aussi la barre des menus).
-2. Ouvrez **Finder → Applications** et glissez l’app dans la Corbeille.
-3. Si l’app fournit son propre **désinstalleur** (fréquent pour les logiciels de sécurité et pilotes), utilisez-le : il retire aussi les composants système.
+1. Quittez l’app et vérifiez aussi la barre des menus.
+2. Si l’app fournit son propre **désinstalleur** (fréquent pour les logiciels de sécurité, VPN et pilotes), utilisez-le : il retire des composants système que la Corbeille laisse.
+3. Sinon, ouvrez **Finder → Applications** et glissez l’app dans la Corbeille.
 
-Les apps de l’App Store se suppriment aussi depuis **Launchpad** : maintenez une icône jusqu’à ce qu’elle bouge et cliquez sur ✕.
+Ne videz pas encore la Corbeille. Si vous avez besoin de l’identifiant de l’app (voir plus bas), vous pouvez encore le lire tant qu’elle est dans la Corbeille.
 
-## Étape 2 : supprimer les restes
+## Étape 2 : trouver le nom de l’app sur le disque
 
-Dans le Finder, choisissez **Aller → Aller au dossier** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) et cherchez dans ces dossiers des éléments au nom de l’app ou de son éditeur :
+Les restes ne portent pas toujours le nom de l’app. Ils utilisent généralement l’un de ceux-ci :
+
+- **Le nom de l’app**, par exemple `Application Support/NomApp`.
+- **Le nom de l’éditeur**, par exemple `Application Support/Societe`.
+- **L’identifiant (bundle ID)**, un nom de domaine inversé comme `com.societe.nomapp`. Préférences, conteneurs et caches l’utilisent presque toujours.
+
+Pour voir l’identifiant, exécutez ceci dans le Terminal avant de vider la Corbeille, en remplaçant le nom :
+
+```bash
+osascript -e 'id of app "NomApp"'
+```
+
+## Étape 3 : vérifier ces dossiers
+
+Dans le Finder, choisissez **Aller → Aller au dossier** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>), collez un chemin et appuyez sur Entrée. Le `~` désigne votre dossier de départ. Votre Bibliothèque utilisateur est masquée par défaut, et c’est le moyen le plus simple d’y accéder.
+
+| Dossier | Contenu | Supprimable après désinstallation ? |
+|---|---|---|
+| `~/Library/Application Support` | Données et réglages de l’app | Oui, sauf si vous voulez garder vos données |
+| `~/Library/Caches` | Fichiers temporaires, souvent la plus grosse part | Oui |
+| `~/Library/Preferences` | Réglages `.plist` | Oui |
+| `~/Library/Containers` | Toutes les données des apps isolées et de l’App Store | Oui, sauf si vous voulez garder vos données |
+| `~/Library/Group Containers` | Données partagées entre une app et ses assistants | Oui, si aucune autre app du même éditeur ne les utilise |
+| `~/Library/Logs` | Journaux | Oui |
+| `~/Library/Saved Application State` | Position des fenêtres | Oui |
+| `~/Library/LaunchAgents` | Assistants lancés à la connexion | Oui, l’app n’est plus là |
+| `~/Library/HTTPStorages` et `~/Library/WebKit` | Données web enregistrées par l’app | Oui |
+
+Les apps qui ont installé des éléments pour tous les utilisateurs, comme des pilotes, des VPN ou des assistants de mise à jour, peuvent aussi laisser des fichiers dans la Bibliothèque principale. Il faut votre mot de passe pour les supprimer :
 
 | Dossier | Contenu |
 |---|---|
-| `~/Library/Application Support` | Données et réglages de l’app |
-| `~/Library/Caches` | Fichiers en cache |
-| `~/Library/Preferences` | Réglages `.plist` |
-| `~/Library/Containers` et `Group Containers` | Données des apps isolées |
-| `~/Library/Logs` | Journaux |
-| `~/Library/LaunchAgents` | Assistants lancés à la connexion |
-| `~/Library/Saved Application State` | État des fenêtres |
+| `/Library/Application Support` | Données d’apps partagées |
+| `/Library/LaunchAgents` et `/Library/LaunchDaemons` | Services en arrière-plan |
+| `/Library/PrivilegedHelperTools` | Assistants avec droits administrateur |
+| `/Library/Extensions` | Anciennes extensions du noyau |
 
-Placez les éléments correspondants dans la Corbeille et videz-la quand vous êtes sûr.
+Placez les éléments correspondants dans la Corbeille. Ne touchez à rien que vous ne reconnaissez pas, ni à ce qui commence par `com.apple`.
 
 <DownloadCTA />
 
+## Chercher les restes avec le Finder
+
+Si vous ne savez pas où une app a rangé ses fichiers, cherchez-les :
+
+1. Dans le Finder, appuyez sur <Kbd>⌘</Kbd> <Kbd>F</Kbd> et cliquez sur **Ce Mac**.
+2. Remplacez **Type** par **Autre…**, cherchez **Fichiers système**, cochez-le et choisissez **sont inclus**.
+3. Cherchez le nom de l’app, celui de l’éditeur et l’identifiant.
+
+Vérifiez chaque résultat avant de le supprimer. Une recherche sur un nom court ou courant trouve aussi des fichiers sans rapport.
+
+## Ce qu’il faut garder
+
+- **Les dossiers partagés de l’éditeur.** Si vous utilisez encore une autre app de la même société, ses fichiers peuvent se trouver dans le même dossier de `Application Support` ou `Group Containers`.
+- **Vos propres documents.** Certaines apps rangent projets, bibliothèques ou exports dans Application Support. Copiez ce que vous voulez garder avant de supprimer.
+- **Les réglages pour une réinstallation.** Si vous réinstallez pour corriger un problème, supprimer Preferences réinitialise l’app, ce qui est souvent le but. Supprimer Application Support peut aussi effacer vos données.
+
+## Après avoir supprimé les restes
+
+Videz la Corbeille pour récupérer l’espace. Si l’app se lance encore à la connexion ou si une icône apparaît toujours dans la barre des menus, un assistant est encore installé : vérifiez **Réglages Système → Général → Ouverture et extensions** et notre guide des [éléments de démarrage du Mac](/blog/mac-startup-items). Si un élément refuse d’aller à la Corbeille, voir [que faire quand des fichiers refusent d’être supprimés](/blog/how-to-delete-files-mac-wont-delete).
+
 ## En une seule étape
 
-Le [Désinstalleur de MacDiskCleaner](/mac-uninstaller) affiche chaque app avec sa taille réelle, trouve les restes dans tous ces dossiers, vous laisse décocher ce que vous gardez et place tout dans la Corbeille. Si une app s’ouvre encore à la connexion après suppression, voir [les éléments de démarrage du Mac](/blog/mac-startup-items).
+Le [désinstalleur de MacDiskCleaner](/mac-uninstaller) affiche chaque app avec sa taille réelle, trouve ses restes dans votre Bibliothèque utilisateur (Application Support, Caches, Preferences, Containers, Group Containers et Logs), vous laisse décocher ce que vous gardez et place tout dans la Corbeille, pour que vous puissiez encore le remettre. Les apps Apple et les dossiers système sont protégés ; les assistants de la Bibliothèque principale restent une étape manuelle. Le désinstalleur fait partie de Pro (12,99 $, paiement unique).
+
+<DownloadCTA />

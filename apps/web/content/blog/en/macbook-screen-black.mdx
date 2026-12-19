@@ -1,0 +1,110 @@
+---
+title: "MacBook Pro Screen Is Black? 10 Fixes, From Quick to Serious"
+description: "MacBook Pro or Air screen black but the Mac seems on? Check brightness and power, force restart, try Safe Mode and Recovery, and spot a backlight fault."
+date: "2026-12-19"
+keywords: ["my macbook pro screen is black", "macbook screen black", "macbook pro black screen", "macbook air screen black but on", "mac black screen on startup", "mac black screen after login"]
+tldr: "First rule out the simple causes: press the brightness-up key, press a key or the trackpad to wake it, and charge it for 15 minutes. Then force restart by holding the power button for 10 seconds, unplug all accessories and start it again. If the screen stays black, try an external display, Safe Mode and macOS Recovery. A faint image under a torch means the backlight has failed, which needs a repair."
+related: ["macbook-storage-cleaner", "speed-up-mac", "mac-startup-items"]
+faq:
+  - q: "Why is my MacBook Pro screen black but the keyboard lights up?"
+    a: "The Mac is on, so it’s usually brightness turned all the way down, the display asleep, or a startup that stalled. Press the brightness-up key, then force restart. If an external display works, the internal display or its backlight may be faulty."
+  - q: "How do I force restart a MacBook with a black screen?"
+    a: "Press and hold the power button (Touch ID on newer models) for about 10 seconds until the Mac turns off, wait a few seconds, then press it again to start up."
+  - q: "Can a full startup disk cause a black screen on a Mac?"
+    a: "Yes. With almost no free space macOS can stall during startup or right after login. Start in Safe Mode or Recovery, free up space, then restart normally."
+  - q: "Should I reset the SMC or NVRAM on an Apple silicon Mac?"
+    a: "No, there’s nothing to reset. On Apple silicon Macs a full shutdown and restart does the same job. SMC and NVRAM resets only apply to Intel Macs."
+  - q: "When is a black MacBook screen a hardware problem?"
+    a: "If you can faintly see the desktop when you shine a torch at the screen, the backlight has failed. If an external display works but the built-in one stays black after all the steps here, the display or its cable needs a repair."
+---
+
+A black screen on a MacBook Pro or MacBook Air looks alarming, but most of the time the Mac is fine: the brightness is down, the display is asleep, or startup got stuck. Work through these fixes in order. The first ones take seconds; the later ones are for a Mac that really won’t show anything.
+
+## First: is the Mac actually on?
+
+Look for any sign of life: the keyboard backlight, the Caps Lock light when you press it, a startup sound, fan noise, or the Mac showing up on another device via AirDrop. The fix depends on the answer.
+
+- **Signs of life, black screen:** start at fix 1.
+- **No sign of life at all:** start at fix 3, and charge it first.
+
+## 1. Turn the brightness up
+
+It’s the most common cause and the easiest to miss. Press the brightness-up key (the sun icon, F2 or on the Touch Bar) several times. If an ambient light sensor or a dim room turned it right down, the screen can look completely black.
+
+## 2. Wake the display
+
+Press any key, click the trackpad, or close the lid, wait 10 seconds and open it again fully. A Mac can wake while the display stays asleep, especially after a long sleep or when an external display was disconnected while it slept.
+
+## 3. Charge it for at least 15 minutes
+
+A fully drained battery can stop a MacBook from showing anything even when it’s plugged in. Connect the original charger, or one with enough wattage, and leave it for 15 minutes before you try to start it. Check that the cable’s light or the charging sound shows it’s charging.
+
+## 4. Force restart
+
+Press and hold the power button (Touch ID on newer models) for about 10 seconds until the Mac turns off. Wait a few seconds, then press it once to start up. This clears most hangs during startup or wake.
+
+## 5. Unplug everything and start again
+
+Docks, hubs, external drives, displays and even some USB-C cables can stop a Mac from starting normally. Shut it down, disconnect everything except the charger, and start it again. If it now works, reconnect things one at a time to find the culprit.
+
+## 6. Try an external display
+
+Connect an external monitor or TV. If the picture appears there, the Mac itself is working and the problem is the built-in display, its cable or its settings. You can also use the external screen to back up your files before going further.
+
+## 7. Do the torch test
+
+Shine a torch or your phone’s light closely at the screen. If you can faintly see the desktop or the login window, the screen works but its **backlight** has failed. That’s a hardware fault, and the Mac needs a repair.
+
+<DownloadCTA />
+
+## 8. Start in Safe Mode
+
+If the screen goes black during startup or right after you log in, Safe Mode starts the Mac with only what it needs and checks the startup disk.
+
+**Apple silicon (M1 and later):**
+1. Shut down the Mac.
+2. Press and hold the power button until you see **Loading startup options**.
+3. Select your startup disk, then press and hold <Kbd>⇧</Kbd> Shift and click **Continue in Safe Mode**.
+
+**Intel Mac:** turn it on and immediately hold <Kbd>⇧</Kbd> Shift until the login window appears.
+
+If the Mac works in Safe Mode, something that starts with it is causing the problem. Remove recently installed apps and check [startup items](/blog/mac-startup-items), then restart normally.
+
+## 9. Check that the startup disk isn’t full
+
+A Mac whose startup disk is almost full can stall during startup or show a black screen after login, because macOS has no room for the files it creates while it runs. If you get in through Safe Mode, open **System Settings → General → Storage** and free up space right away: empty the Trash, delete large downloads and remove apps you don’t use. Keep at least 10–15% of the disk free from then on. Our guide to [freeing up storage on a MacBook](/blog/macbook-storage-cleaner) shows where the space usually goes.
+
+## 10. Use macOS Recovery
+
+If nothing above works, start in macOS Recovery:
+
+- **Apple silicon:** shut down, press and hold the power button until you see startup options, then click **Options → Continue**.
+- **Intel:** turn it on and hold <Kbd>⌘</Kbd> <Kbd>R</Kbd> until the Apple logo appears.
+
+In Recovery, open **Disk Utility**, select your startup volume and run **First Aid**. If the Mac still won’t start normally, choose **Reinstall macOS**. Reinstalling macOS keeps your files and apps, but back up first if you can.
+
+## Intel Macs only: reset NVRAM and the SMC
+
+On Intel MacBooks, two resets can fix display and power problems:
+
+- **NVRAM:** turn the Mac on and immediately hold <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>P</Kbd> <Kbd>R</Kbd> for about 20 seconds.
+- **SMC (Macs with the T2 chip, 2018–2020):** shut down, then hold the right Shift, left Option and left Control keys for 7 seconds; keep holding them and also hold the power button for 7 more seconds. Release, wait a few seconds and turn it on.
+
+Apple silicon Macs don’t need either: a full shutdown and restart does the same job.
+
+## When it’s time for a repair
+
+Book a repair with Apple or an authorised service provider if:
+
+- the torch test shows a faint image (backlight failure);
+- an external display works but the built-in screen stays black after every step;
+- the Mac shows no sign of life even after charging;
+- the screen went black after a drop or a spill.
+
+Back up your Mac first if you still can, using an external display, Share Disk (Apple silicon) or Target Disk Mode (Intel).
+
+## Keep it from happening again
+
+Many startup hangs come from a nearly full disk or from too many apps starting at login. Keep free space on your startup disk, keep macOS up to date and remove apps you don’t use. [MacDiskCleaner](/mac-storage-cleaner) shows what fills your disk, warns you before space runs low and lets you review everything before it goes to the Trash.
+
+<DownloadCTA />

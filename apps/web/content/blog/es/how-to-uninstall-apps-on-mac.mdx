@@ -1,0 +1,136 @@
+---
+title: "Cómo desinstalar apps en Mac y MacBook (5 formas que funcionan)"
+description: "Desinstala o borra apps en cualquier Mac o MacBook: Finder, Launchpad, Almacenamiento, el desinstalador de la app y Homebrew, y qué hacer si una app no se borra."
+date: "2026-12-19"
+keywords: ["cómo desinstalar apps en mac", "cómo borrar apps en mac", "desinstalar aplicaciones macbook", "cómo eliminar una app de mac", "desinstalar programas mac", "borrar aplicaciones mac"]
+tldr: "Cierra la app, abre Finder → Aplicaciones y arrástrala a la Papelera (o pulsa Comando-Borrar); después vacía la Papelera. Las apps del App Store también se borran desde Launchpad y, desde macOS Ventura, en Ajustes del Sistema → General → Almacenamiento → Aplicaciones. Si la app trae su propio desinstalador, úsalo. Arrastrar una app a la Papelera deja sus ajustes y cachés, así que bórralos también si no vas a volver a usarla."
+related: ["uninstall-apps-completely-mac", "how-to-delete-files-mac-wont-delete", "mac-startup-items"]
+faq:
+  - q: "¿Cómo desinstalo una app en un Mac?"
+    a: "Cierra la app, abre Finder, haz clic en Aplicaciones en la barra lateral, arrastra la app a la Papelera (o selecciónala y pulsa Comando-Borrar) y vacía la Papelera. Funciona igual en todos los Mac, también en MacBook Air y MacBook Pro."
+  - q: "¿Borrar una app es lo mismo que desinstalarla en Mac?"
+    a: "Sí. En la mayoría de apps no hay un paso de desinstalación aparte: mover la app a la Papelera y vaciarla la desinstala. La diferencia son los restos: ajustes, cachés y archivos de soporte siguen en tu carpeta Library hasta que los borres."
+  - q: "¿Cómo borro una app de mi MacBook que no va a la Papelera?"
+    a: "Ciérrala primero, también su icono de la barra de menús. Si macOS dice que está abierta, usa Forzar salida (Opción-Comando-Esc) o el Monitor de Actividad y vuelve a intentarlo. Si dice que macOS la necesita, es una app integrada de Apple que no se puede quitar."
+  - q: "¿Por qué no aparece la X en una app de Launchpad?"
+    a: "Launchpad solo muestra la X en apps instaladas desde el App Store. Las apps descargadas de una web se quitan desde la carpeta Aplicaciones en Finder."
+  - q: "¿Borrar una app cancela su suscripción?"
+    a: "No. La suscripción sigue activa aunque borres la app. Cancélala en el App Store (haz clic en tu nombre y luego en Ajustes de la cuenta → Suscripciones) o con la empresa a la que pagas."
+  - q: "¿Cómo quito una app del Dock?"
+    a: "Arrastra el icono fuera del Dock hasta que aparezca Eliminar, o haz clic derecho y elige Opciones → Eliminar del Dock. Solo quita el acceso directo, no la app."
+  - q: "¿Puedo reinstalar una app después de borrarla?"
+    a: "Sí. Las apps del App Store están en la lista Comprado de tu cuenta, y las demás se pueden volver a descargar de la web del desarrollador. Tus ajustes solo vuelven si conservaste los archivos de la app en Library."
+---
+
+Desinstalar una app en un Mac es casi siempre arrastrar y soltar. No hay Panel de control ni asistente de desinstalación para la mayoría de apps: mueves la app a la Papelera, la vacías y listo. Lo que confunde es todo lo demás: apps que no se dejan borrar, apps con su propio desinstalador y los archivos que una app deja en tu carpeta Library.
+
+Esta guía explica todas las formas de desinstalar o borrar una app en un Mac o MacBook, cuál usar en cada caso y qué hacer cuando una app no se va.
+
+## Antes de desinstalar: cierra la app
+
+macOS no mueve una app a la Papelera mientras está abierta. Ciérrala primero:
+
+- Elige **Nombre de la app → Salir** en la barra de menús, o pulsa <Kbd>⌘</Kbd> <Kbd>Q</Kbd>.
+- Mira la parte derecha de la barra de menús. Muchas apps siguen funcionando ahí después de cerrar su ventana.
+- Si no se cierra, pulsa <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>Esc</Kbd>, selecciona la app y haz clic en **Forzar salida**.
+
+## Método 1: arrastra la app a la Papelera en Finder (vale para todas)
+
+Es la forma estándar de borrar una app en Mac y funciona igual con apps del App Store y de internet.
+
+1. Abre **Finder** y haz clic en **Aplicaciones** en la barra lateral (o pulsa <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>A</Kbd>).
+2. Busca la app. Algunas están dentro de una carpeta con su nombre; ábrela y, si dentro hay un desinstalador, usa el método 4.
+3. Arrastra la app a la Papelera del Dock, o selecciónala y pulsa <Kbd>⌘</Kbd> <Kbd>Borrar</Kbd>.
+4. Escribe la contraseña del Mac si te la pide. Las apps instaladas para todos los usuarios necesitan un administrador para quitarlas.
+5. Haz clic derecho en la Papelera y elige **Vaciar Papelera** cuando estés seguro.
+
+Hasta que vacíes la Papelera puedes deshacerlo: abre la Papelera, haz clic derecho en la app y elige **Devolver**.
+
+## Método 2: borra apps del App Store desde Launchpad
+
+En macOS Sequoia y anteriores, Launchpad es la forma más rápida de borrar una app que descargaste del App Store:
+
+1. Abre **Launchpad** desde el Dock o juntando el pulgar y tres dedos en el trackpad.
+2. Mantén pulsada la tecla <Kbd>⌥</Kbd> Opción, o mantén pulsado cualquier icono hasta que los iconos se muevan.
+3. Haz clic en la **✕** de la app y confirma con **Eliminar**.
+
+La app se borra al momento, sin pasar por la Papelera. Si no ves la ✕, la app no viene del App Store: usa Finder. En macOS Tahoe, Launchpad se sustituyó por la vista Apps, así que usa Finder o Almacenamiento.
+
+## Método 3: quita apps en Ajustes del Sistema → Almacenamiento
+
+Este método muestra cuánto ocupa cada app, algo útil cuando borras apps para liberar espacio. Requiere macOS Ventura o posterior.
+
+1. Abre **menú Apple → Ajustes del Sistema → General → Almacenamiento**.
+2. Haz clic en la **ⓘ** junto a **Aplicaciones**.
+3. Ordena por **Tamaño** o **Último acceso** para ver las apps más grandes y menos usadas.
+4. Selecciona una app y haz clic en **Eliminar**.
+
+En macOS Monterey y anteriores, la misma lista está en **menú Apple → Acerca de este Mac → Almacenamiento → Gestionar → Aplicaciones**.
+
+## Método 4: usa el desinstalador de la app
+
+Algunas apps instalan más que la propia app: controladores, extensiones del sistema, servicios en segundo plano o un ayudante en la barra de menús. Suelen traer su propio desinstalador y conviene usarlo, porque arrastrar la app a la Papelera deja esas partes funcionando. Busca:
+
+- Una app **Desinstalar [App]** en la carpeta de la app dentro de Aplicaciones.
+- Una opción de desinstalar en el menú o los ajustes de la app.
+- El instalador original (.dmg o .pkg): algunos incluyen un script de desinstalación.
+- La web de soporte del desarrollador, que suele explicar cómo quitarla.
+
+Es habitual en software de seguridad, VPN, controladores de audio y vídeo, software de impresoras y grandes paquetes creativos.
+
+## Método 5: desinstala apps instaladas con Homebrew
+
+Si instalaste una app con Homebrew, quítala también con Homebrew para que deje de gestionarla:
+
+```bash
+brew uninstall --cask nombre-de-la-app
+```
+
+Añade `--zap` para borrar también los ajustes y cachés que Homebrew conoce. Para herramientas de línea de comandos, quita `--cask`. Puedes ver lo que gestiona Homebrew con `brew list --cask`.
+
+## ¿Qué método usar?
+
+| Situación | Mejor método |
+|---|---|
+| Cualquier app, cualquier Mac | Finder → Aplicaciones → Papelera |
+| App del App Store, macOS Sequoia o anterior | Launchpad, mantener pulsado, ✕ |
+| Liberar espacio viendo el tamaño de cada app | Ajustes del Sistema → General → Almacenamiento → Aplicaciones |
+| App con controladores, extensiones o VPN | El desinstalador de la propia app |
+| Instalada con Homebrew | `brew uninstall --cask` |
+| Quieres quitar también los restos | Desinstala y luego borra los archivos de Library (abajo) |
+
+<DownloadCTA />
+
+## Cuando una app no se borra
+
+**“El ítem no se puede trasladar a la Papelera porque está abierto.”** La app, o un ayudante suyo, sigue abierta. Ciérrala desde la barra de menús y revisa el **Monitor de Actividad** (en Aplicaciones → Utilidades): selecciona los procesos con el nombre de la app y cierra con el botón ✕. Desactiva también la app en **Ajustes del Sistema → General → Ítems de inicio y extensiones** y reinicia si vuelve a abrirse.
+
+**“La app no se puede modificar ni eliminar porque macOS la necesita.”** Es una app de Apple que forma parte del sistema, como Safari, Mail o Fotos. Están protegidas y no se pueden quitar, y es normal. Las apps de Apple que instalaste tú desde el App Store, como Pages o iMovie, sí se pueden borrar.
+
+**Te pide una contraseña que no tienes.** La app se instaló para todos los usuarios. Solo una cuenta de administrador puede quitarla. En un Mac del trabajo o del centro de estudios, las apps instaladas por la organización pueden estar bloqueadas; pregunta al equipo de IT.
+
+**La app vuelve a aparecer.** Algo la reinstala, normalmente un ayudante en los ítems de inicio o un perfil de gestión en un Mac del trabajo. Quita el ítem de inicio, desinstala el ayudante con el desinstalador de la app y vuelve a borrarla. Nuestra guía de [ítems de inicio del Mac](/blog/mac-startup-items) muestra dónde se esconden.
+
+**La app está en la Papelera pero la Papelera no se vacía.** Mira [qué hacer cuando los archivos no se borran en Mac](/blog/how-to-delete-files-mac-wont-delete).
+
+## Lo que deja una app al arrastrarla a la Papelera
+
+Borrar la app quita el paquete de la app, la parte que está en Aplicaciones. Los archivos que creó mientras la usabas siguen en tu Library de usuario:
+
+- **Application Support**: datos y ajustes de la app
+- **Caches**: archivos temporales, a veces varios gigabytes
+- **Preferences**: pequeños archivos de ajustes `.plist`
+- **Containers** y **Group Containers**: datos de apps aisladas y del App Store
+- **Logs**, **Saved Application State** y **LaunchAgents** (ayudantes que arrancan al iniciar sesión)
+
+Para una app que no vas a volver a usar se pueden borrar sin problema, y en apps grandes pueden ocupar más que la propia app. Si quizá la reinstales y quieres conservar tus ajustes, guárdalos. La guía paso a paso para [quitar los restos de apps en Mac](/blog/uninstall-apps-completely-mac) muestra cada carpeta y qué se puede borrar.
+
+## Desinstalar en un MacBook
+
+Todo lo anterior funciona igual en MacBook Air, MacBook Pro, iMac o Mac mini, con Apple silicon e Intel. En un MacBook es más probable que borres apps para liberar espacio, porque el disco interno suele ser más pequeño. En ese caso empieza por el método 3 para ver qué apps ocupan más, y consulta [cómo liberar almacenamiento en un MacBook](/blog/macbook-storage-cleaner) para ver qué más ocupa sitio.
+
+## Borra una app y sus restos de una vez
+
+El [desinstalador de MacDiskCleaner](/mac-uninstaller) muestra cada app con su tamaño real, restos incluidos, encuentra sus archivos de soporte, cachés, preferencias y contenedores, y te deja desmarcar lo que quieras conservar antes de quitarla. Todo va primero a la Papelera, así que puedes devolverlo. Las apps integradas de Apple están protegidas y no se pueden quitar. El desinstalador forma parte de Pro (12,99 $, pago único); la versión gratuita muestra qué apps ocupan más espacio.
+
+<DownloadCTA />

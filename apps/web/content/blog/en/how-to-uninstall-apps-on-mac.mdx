@@ -1,0 +1,136 @@
+---
+title: "How to Uninstall Apps on Mac and MacBook (5 Ways That Work)"
+description: "Uninstall or delete apps on any Mac or MacBook: Finder, Launchpad, Storage settings, an app’s own uninstaller, Homebrew, and what to do when an app won’t delete."
+date: "2026-12-19"
+keywords: ["how to uninstall apps on mac", "how to delete apps on mac", "how to uninstall an app on macbook", "how do i uninstall an application on a mac", "how to remove apps from mac", "uninstall application mac os"]
+tldr: "Quit the app, open Finder → Applications and drag it to the Trash (or press Command-Delete), then empty the Trash. App Store apps can also be removed from Launchpad, and on macOS Ventura or later from System Settings → General → Storage → Applications. If the app came with its own uninstaller, use that. Dragging an app to the Trash leaves its settings and caches behind, so remove those too if you won’t use the app again."
+related: ["uninstall-apps-completely-mac", "how-to-delete-files-mac-wont-delete", "mac-startup-items"]
+faq:
+  - q: "How do I uninstall an app on a Mac?"
+    a: "Quit the app, open Finder, click Applications in the sidebar, drag the app to the Trash (or select it and press Command-Delete), then empty the Trash. It works the same on every Mac, including MacBook Air and MacBook Pro."
+  - q: "Is deleting an app the same as uninstalling it on a Mac?"
+    a: "Yes. A Mac has no separate uninstall step for most apps: moving the app to the Trash and emptying it uninstalls it. The difference is the leftovers: settings, caches and support files stay in your Library folder until you remove them."
+  - q: "How do I delete an app from my MacBook that won’t go to the Trash?"
+    a: "Quit it first, including its menu bar icon. If macOS says it’s open, use Force Quit (Option-Command-Esc) or Activity Monitor, then try again. If it says the app is required by macOS, it’s a built-in Apple app that can’t be removed."
+  - q: "Why is there no X on an app in Launchpad?"
+    a: "Launchpad only shows the X for apps installed from the App Store. Apps you downloaded from a website have to be removed from the Applications folder in Finder."
+  - q: "Does deleting an app cancel its subscription?"
+    a: "No. A subscription keeps running after you delete the app. Cancel it in the App Store (click your name, then Account Settings → Subscriptions) or with the company you pay."
+  - q: "How do I remove an app from the Dock?"
+    a: "Drag the icon out of the Dock until Remove appears, or right-click it and choose Options → Remove from Dock. This only removes the shortcut, not the app."
+  - q: "Can I reinstall an app after deleting it?"
+    a: "Yes. App Store apps are under your account’s Purchased list, and other apps can be downloaded again from the developer’s site. Your settings come back only if you kept the app’s files in Library."
+---
+
+Uninstalling an app on a Mac is mostly drag and drop. There is no Control Panel and no uninstall wizard for most apps: you move the app to the Trash, empty it, and it’s gone. What catches people out is everything around it, such as apps that refuse to delete, apps with their own uninstaller, and the files an app leaves in your Library folder.
+
+This guide covers every way to uninstall or delete an app on a Mac or MacBook, which one to use, and what to do when an app won’t go.
+
+## Before you uninstall: quit the app
+
+macOS won’t move an app to the Trash while it’s running. Quit it first:
+
+- Choose **App name → Quit** in the menu bar, or press <Kbd>⌘</Kbd> <Kbd>Q</Kbd>.
+- Check the right side of the menu bar. Many apps keep running there after you close their window.
+- If it doesn’t quit, press <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>Esc</Kbd>, select the app and click **Force Quit**.
+
+## Method 1: Drag the app to the Trash in Finder (works for every app)
+
+This is the standard way to delete an app on a Mac, and it works for apps from the App Store and from the web alike.
+
+1. Open **Finder** and click **Applications** in the sidebar (or press <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>A</Kbd>).
+2. Find the app. Some apps sit inside a folder of the same name; open it, and if there’s an uninstaller inside, use Method 4 instead.
+3. Drag the app to the Trash in the Dock, or select it and press <Kbd>⌘</Kbd> <Kbd>Delete</Kbd>.
+4. Enter your Mac password if asked. Apps installed for all users need an administrator to remove them.
+5. Right-click the Trash and choose **Empty Trash** when you’re sure.
+
+Until you empty the Trash you can undo it: open the Trash, right-click the app and choose **Put Back**.
+
+## Method 2: Delete App Store apps from Launchpad
+
+On macOS Sequoia and earlier, Launchpad is the quickest way to delete an app you got from the App Store:
+
+1. Open **Launchpad** from the Dock or by pinching with your thumb and three fingers on the trackpad.
+2. Press and hold the <Kbd>⌥</Kbd> Option key, or click and hold any icon until the icons jiggle.
+3. Click the **✕** on the app and confirm with **Delete**.
+
+The app is removed straight away, without a trip to the Trash. If you don’t see an ✕, the app didn’t come from the App Store, so use Finder instead. On macOS Tahoe, Launchpad was replaced by the Apps view, so use Finder or Storage settings.
+
+## Method 3: Remove apps in System Settings → Storage
+
+This method shows how much space each app uses, which helps when you’re deleting apps to free up space. It needs macOS Ventura or later.
+
+1. Open **Apple menu → System Settings → General → Storage**.
+2. Click the **ⓘ** next to **Applications**.
+3. Sort by **Size** or **Last Accessed** to see the biggest and least-used apps.
+4. Select an app and click **Delete**.
+
+On macOS Monterey and earlier the same list is under **Apple menu → About This Mac → Storage → Manage → Applications**.
+
+## Method 4: Use the app’s own uninstaller
+
+Some apps install more than the app itself: drivers, system extensions, background services or a menu bar helper. They usually come with their own uninstaller, and you should use it, because dragging the app to the Trash leaves those parts running. Look for:
+
+- An **Uninstall [App]** app in the app’s folder inside Applications.
+- An uninstall option in the app’s own menu or settings.
+- The original installer (.dmg or .pkg): some include an uninstall script.
+- The developer’s support site, which usually has removal steps.
+
+This is common for security software, VPNs, audio and video drivers, printer software and large creative suites.
+
+## Method 5: Uninstall apps installed with Homebrew
+
+If you installed an app with Homebrew, remove it with Homebrew too, so it stops tracking it:
+
+```bash
+brew uninstall --cask app-name
+```
+
+Add `--zap` to also remove the settings and caches Homebrew knows about. For command-line tools installed with Homebrew, drop `--cask`. You can list what Homebrew manages with `brew list --cask`.
+
+## Which method should you use?
+
+| Situation | Best method |
+|---|---|
+| Any app, any Mac | Finder → Applications → Trash |
+| App from the App Store, macOS Sequoia or earlier | Launchpad, hold until icons jiggle, ✕ |
+| Freeing space, want to see app sizes | System Settings → General → Storage → Applications |
+| App with drivers, extensions or a VPN | The app’s own uninstaller |
+| Installed with Homebrew | `brew uninstall --cask` |
+| Want the leftovers gone too | Uninstall, then clear Library files (below) |
+
+<DownloadCTA />
+
+## When an app won’t delete
+
+**“The item can’t be moved to the Trash because it’s open.”** The app, or a helper it runs, is still running. Quit it from the menu bar, then check **Activity Monitor** (in Applications → Utilities) for processes with the app’s name, select them and click the ✕ button to quit them. Also turn the app off in **System Settings → General → Login Items & Extensions** and restart if it keeps coming back.
+
+**“The app can’t be modified or deleted because it’s required by macOS.”** It’s an Apple app that’s part of the system, such as Safari, Mail or Photos. These are protected and can’t be removed, which is normal. Apple apps you installed yourself from the App Store, like Pages or iMovie, can be deleted.
+
+**You’re asked for a password you don’t have.** The app was installed for all users. Only an administrator account can remove it. On a work or school Mac, apps installed by your organisation may be locked; ask your IT team.
+
+**The app keeps coming back.** Something reinstalls it, usually a helper left in Login Items or a management profile on a work Mac. Remove the login item, uninstall the helper with the app’s own uninstaller, then delete the app again. Our guide to [Mac startup items](/blog/mac-startup-items) shows where these hide.
+
+**The app is in the Trash but the Trash won’t empty.** See [what to do when files won’t delete on a Mac](/blog/how-to-delete-files-mac-wont-delete).
+
+## What dragging an app to the Trash leaves behind
+
+Deleting the app removes the app bundle, the part in Applications. The files it created while you used it stay in your user Library:
+
+- **Application Support**: the app’s data and settings
+- **Caches**: temporary files, sometimes several gigabytes
+- **Preferences**: small `.plist` settings files
+- **Containers** and **Group Containers**: data of sandboxed and App Store apps
+- **Logs**, **Saved Application State** and **LaunchAgents** (helpers that start at login)
+
+For an app you’ll never use again these are safe to delete, and for big apps they can take more space than the app did. If you might reinstall it and want your settings back, keep them. The step-by-step guide to [removing app leftovers on a Mac](/blog/uninstall-apps-completely-mac) shows each folder and what’s safe to remove.
+
+## Uninstalling on a MacBook
+
+Everything above works the same on a MacBook Air, MacBook Pro, iMac or Mac mini, on Apple silicon and Intel. On a MacBook you’re more likely to be deleting apps to free up space, because the internal drive is often smaller. In that case start with Method 3 to see which apps are largest, and see [how to free up storage on a MacBook](/blog/macbook-storage-cleaner) for what else takes room.
+
+## Delete an app and its leftovers in one go
+
+The [MacDiskCleaner Uninstaller](/mac-uninstaller) lists every app with its full size, leftovers included, finds its support files, caches, preferences and containers, and lets you untick anything you want to keep before removing it. Everything goes to the Trash first, so you can put it back. Apple’s built-in apps are protected and can’t be removed. The Uninstaller is part of Pro ($12.99 one-time); the free version shows which apps take the most space.
+
+<DownloadCTA />

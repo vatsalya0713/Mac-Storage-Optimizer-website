@@ -37,7 +37,7 @@ export async function GET() {
     'A: One Mac per Pro license. To move it, deactivate the license in the old app or contact support.',
     '',
     'Q: Can I get a refund?',
-    'A: Yes — a full 30-day no-questions-asked refund on all Pro purchases, via support@macdiskcleaner.com.',
+    'A: Yes — a full 30-day no-questions-asked refund on all Pro purchases, via the contact form at https://www.macdiskcleaner.com/contact.',
     '',
     'Q: How is this different from CleanMyMac or OnyX?',
     'A: MacDiskCleaner is a one-time purchase with no subscription (CleanMyMac is mainly a yearly subscription), and includes a guided duplicate finder and large-file scanner that OnyX does not have. It does not include malware scanning (CleanMyMac does) or advanced system tweaks (OnyX does).',

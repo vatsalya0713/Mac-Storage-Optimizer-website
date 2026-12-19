@@ -1,8 +1,8 @@
 ---
-title: "Dateien vom Mac-Schreibtisch entfernen, ohne sie zu löschen"
+title: "Dateien und Ordner vom Mac-Schreibtisch entfernen, ohne zu löschen"
 description: "Dateien, Ordner und Bildschirmfotos vom Mac-Schreibtisch entfernen, ohne zu löschen: verschieben, Stapel, Symbole ausblenden, Speicherort ändern."
 date: "2026-01-29"
-updated: "2026-10-09"
+updated: "2026-12-19"
 keywords: ["dateien vom schreibtisch entfernen ohne zu löschen mac", "ordner vom schreibtisch entfernen mac", "mac schreibtisch symbole ausblenden", "mac schreibtisch aufräumen", "bildschirmfotos schreibtisch mac", "macbook schreibtisch leeren"]
 tldr: "Um etwas vom Mac-Schreibtisch zu entfernen, ohne es zu löschen, ziehe es in einen anderen Ordner (z. B. Dokumente) – das verschiebt, es löscht nicht. Zum Ordnen aktivierst du Stapel (Rechtsklick auf den Schreibtisch → Stapel verwenden). Um alle Symbole auszublenden, die Dateien aber zu behalten, öffne Systemeinstellungen → Schreibtisch & Dock und schalte „Objekte anzeigen: Auf dem Schreibtisch“ aus. Nur „In den Papierkorb legen“ löscht."
 related: ["how-to-permanently-delete-files-mac", "how-to-clean-up-mac-hard-drive", "find-delete-large-files-mac"]
@@ -21,6 +21,17 @@ faq:
 
 Auf dem Mac ist der Schreibtisch einfach ein Ordner (`~/Desktop`). Alles darauf sind echte Dateien – „entfernen“ kann also sehr Verschiedenes bedeuten. So bekommst du Dateien vom Schreibtisch, **ohne sie zu löschen**, vom schnellsten bis zum ordentlichsten Weg.
 
+## Kurze Antwort
+
+| Du willst … | So geht’s | Gelöscht? |
+|---|---|---|
+| Eine Datei vom Schreibtisch entfernen | Im Finder nach Dokumente (oder einen anderen Ordner) ziehen | Nein |
+| Einen Ordner vom Schreibtisch entfernen | Den ganzen Ordner nach Dokumente ziehen | Nein |
+| Bildschirmfotos vom Schreibtisch holen | In einen Ordner „Bildschirmfotos“ verschieben und den Speicherort für neue ändern | Nein |
+| Aufräumen, ohne etwas zu verschieben | Rechtsklick auf den Schreibtisch → Stapel verwenden | Nein |
+| Alle Symbole ausblenden | Systemeinstellungen → Schreibtisch & Dock → „Objekte anzeigen: Auf dem Schreibtisch“ aus | Nein |
+| Eine Datei endgültig loswerden | In den Papierkorb legen und ihn leeren | Ja |
+
 ## Das Einzige, was löscht
 
 Nur **In den Papierkorb legen** (<Kbd>⌘</Kbd> <Kbd>⌫</Kbd> oder auf den Papierkorb ziehen) löscht eine Datei – und selbst dann lässt sie sich wiederherstellen, bis du den Papierkorb entleerst. Alle folgenden Methoden behalten deine Dateien.
@@ -33,7 +44,11 @@ Nur **In den Papierkorb legen** (<Kbd>⌘</Kbd> <Kbd>⌫</Kbd> oder auf den Papi
 
 Ziehen zwischen Ordnern auf derselben Festplatte **verschiebt** Dateien – nichts wird kopiert oder gelöscht. Alternativ mit <Kbd>⌘</Kbd> <Kbd>C</Kbd> kopieren und im Ziel <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>V</Kbd> drücken, um sie zu verschieben.
 
-**Einen Ordner vom Schreibtisch entfernen** funktioniert genauso: den ganzen Ordner nach Dokumente ziehen. Der Inhalt geht mit.
+## Einen Ordner vom Schreibtisch entfernen, ohne ihn zu löschen
+
+Ein Ordner verhält sich wie eine Datei: Ziehe den ganzen Ordner auf **Dokumente** (oder einen anderen Ordner) in der Finder-Seitenleiste, und er wird samt Inhalt dorthin verschoben. Willst du nur den Inhalt woanders haben, öffne den Ordner, wähle mit <Kbd>⌘</Kbd> <Kbd>A</Kbd> alles aus, ziehe die Objekte an ihren neuen Platz und lege dann den leeren Ordner in den Papierkorb.
+
+Lieber eine Verknüpfung auf dem Schreibtisch? Verschiebe den Ordner nach Dokumente und ziehe ihn dann mit gedrückten <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> zurück auf den Schreibtisch, um einen Alias zu erstellen. Der Ordner liegt in Dokumente, der Alias verweist nur darauf.
 
 ## Methode 2: Alles mit Stapeln gruppieren
 
@@ -57,9 +72,18 @@ defaults write com.apple.finder CreateDesktop false
 killall Finder
 ```
 
-## Methode 4: Bildschirmfotos nicht mehr auf dem Schreibtisch
+## Methode 4: Bildschirmfotos vom MacBook-Schreibtisch entfernen
 
-Bildschirmfotos sind die häufigste Ursache für Unordnung. <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>5</Kbd> drücken, auf **Optionen** klicken und unter **Sichern unter** **Dokumente** oder **Anderer Ort …** wählen (z. B. ein neuer Ordner „Bildschirmfotos“). Vorhandene Bildschirmfotos verschiebst du mit Methode 1.
+Bildschirmfotos sind die häufigste Ursache für Unordnung. Räume die vorhandenen weg und sorge dafür, dass neue nicht mehr dort landen.
+
+**Alle Bildschirmfotos auf einmal verschieben:**
+1. Lege im Finder einen Ordner dafür an, etwa **Dokumente → Bildschirmfotos**.
+2. Öffne den Ordner **Schreibtisch** im Finder, tippe **Bildschirmfoto** ins Suchfeld und wähle die Suche in **„Schreibtisch“**.
+3. Drücke <Kbd>⌘</Kbd> <Kbd>A</Kbd>, um alle auszuwählen, und ziehe sie auf den neuen Ordner.
+
+**Neue Bildschirmfotos woanders sichern:** <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>5</Kbd> drücken, auf **Optionen** klicken und unter **Sichern unter** **Dokumente** oder **Anderer Ort …** und deinen Ordner wählen. Mit **Zwischenablage** wird gar nichts gesichert, du fügst das Bildschirmfoto einfach dort ein, wo du es brauchst.
+
+Ältere Bildschirmfotos verloren? Lies, [wo Bildschirmfotos auf dem Mac gespeichert werden](/blog/find-screenshots-mac).
 
 ## Methode 5: Aliasse entfernen, nicht Originale
 

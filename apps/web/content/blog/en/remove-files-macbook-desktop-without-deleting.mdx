@@ -1,8 +1,8 @@
 ---
-title: "How to Remove Files From Mac Desktop Without Deleting Them (6 Ways)"
-description: "Get files, folders, downloads, photos and screenshots off your Mac desktop without deleting them: move, stack, hide icons or change where they save."
+title: "How to Remove Files and Folders From Mac Desktop Without Deleting"
+description: "Get files, folders, screenshots and downloads off your Mac or MacBook desktop without deleting them: move them, use Stacks, hide icons or change where they save."
 date: "2026-01-29"
-updated: "2026-12-09"
+updated: "2026-12-19"
 keywords: ["how to remove files from desktop without deleting mac", "how to remove a file from mac desktop without deleting it", "how to remove folder from desktop without deleting it mac", "how to remove files from macbook desktop without deleting", "how to remove files from mac home screen without deleting", "how to remove stuff from desktop without deleting mac", "remove folders from desktop mac", "how to remove screenshots from mac home screen without deleting", "how to remove downloads from mac home screen without deleting", "how to remove photos from mac desktop without deleting", "how to get files off desktop without deleting them mac", "how to remove a file from a folder without deleting it mac"]
 tldr: "To remove something from your Mac desktop without deleting it, drag it into another folder (Documents, for example) — that moves it, it doesn’t delete it. To tidy instead, turn on Stacks (right-click the desktop → Use Stacks). To hide every icon while keeping the files, open System Settings → Desktop & Dock and turn off “Show Items: On Desktop”. Only Move to Trash actually deletes."
 related: ["how-to-permanently-delete-files-mac", "how-to-clean-up-mac-hard-drive", "find-delete-large-files-mac"]
@@ -25,7 +25,18 @@ faq:
     a: "Yes, moving is safe. But if Desktop & Documents sync is on, deleting a desktop file also deletes it from iCloud on all your devices, so move rather than delete if you are unsure."
 ---
 
-On a Mac, your desktop is just a folder (`~/Desktop`). Anything on it is a real file — so “removing” it can mean very different things. Here is how to get files off the desktop **without deleting them**, from the quickest to the tidiest.
+On a Mac, your desktop is just a folder (`~/Desktop`). Anything on it is a real file, so “removing” it can mean very different things. Here is how to get files, folders and screenshots off your Mac or MacBook desktop **without deleting them**, from the quickest to the tidiest.
+
+## Quick answer
+
+| You want to… | Do this | Deleted? |
+|---|---|---|
+| Remove a file from the desktop | Drag it into Documents (or any folder) in Finder | No |
+| Remove a folder from the desktop | Drag the whole folder into Documents | No |
+| Clear screenshots off the desktop | Move them into a Screenshots folder and change where new ones save | No |
+| Tidy without moving anything | Right-click the desktop → Use Stacks | No |
+| Hide every icon | System Settings → Desktop & Dock → turn off Show Items: On Desktop | No |
+| Get rid of a file for good | Move to Trash, then empty the Trash | Yes |
 
 ## The one thing that deletes
 
@@ -39,7 +50,11 @@ Only **Move to Trash** (<Kbd>⌘</Kbd> <Kbd>⌫</Kbd>, or dragging to the Trash)
 
 Dragging between folders on the same disk **moves** files; it doesn’t copy or delete them. You can also copy with <Kbd>⌘</Kbd> <Kbd>C</Kbd> and then press <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>V</Kbd> in the destination to move them there.
 
-**To remove a folder from the desktop**, do the same: drag the whole folder into Documents. Its contents go with it.
+## How to remove a folder from the desktop without deleting it
+
+A folder works exactly like a file: drag the whole folder onto **Documents** (or any other folder) in Finder’s sidebar, and it moves there with everything inside it. If you only want its contents somewhere else, open the folder, select everything with <Kbd>⌘</Kbd> <Kbd>A</Kbd>, drag the items to their new home, and then move the empty folder to the Trash.
+
+Prefer a shortcut on the desktop? Move the folder to Documents, then hold <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> and drag it back to the desktop to make an alias. The folder lives in Documents, and the alias just points to it.
 
 ## Method 2: Group everything with Stacks
 
@@ -63,9 +78,18 @@ defaults write com.apple.finder CreateDesktop false
 killall Finder
 ```
 
-## Method 4: Stop screenshots landing on the desktop
+## Method 4: Remove screenshots from your MacBook desktop
 
-Screenshots are the most common source of desktop clutter. Press <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>5</Kbd>, click **Options**, and under **Save to** choose **Documents** or **Other Location…** (for example a new “Screenshots” folder). Existing screenshots can be moved there with Method 1.
+Screenshots are the most common source of desktop clutter. Clear the ones you have, then stop new ones landing there.
+
+**Move existing screenshots in one go:**
+1. In Finder, create a folder for them, for example **Documents → Screenshots**.
+2. Open your **Desktop** folder in Finder, type **Screenshot** in the search field and choose to search **“Desktop”**.
+3. Press <Kbd>⌘</Kbd> <Kbd>A</Kbd> to select them all and drag them onto the new folder.
+
+**Save new screenshots somewhere else:** press <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>5</Kbd>, click **Options**, and under **Save to** choose **Documents** or **Other Location…** and pick your Screenshots folder. Choosing **Clipboard** saves nothing at all; you paste the screenshot where you need it.
+
+Lost track of older ones? See [where screenshots go on a Mac](/blog/find-screenshots-mac).
 
 ## Method 5: Remove aliases, not originals
 

@@ -2,7 +2,7 @@
 title: "Mac-Festplatte aufräumen: eine Checkliste in 10 Schritten"
 description: "Mac-Festplatte aufräumen mit einer sicheren 10-Schritte-Checkliste – die größten Gewinne zuerst, mit einer Gratis-Methode für jeden Schritt."
 date: "2026-01-27"
-updated: "2026-10-09"
+updated: "2026-12-19"
 keywords: ["mac festplatte aufräumen", "mac speicher aufräumen", "mac reinigen kostenlos", "mac speicherplatz freigeben", "mac aufräumen kostenlos", "mac speicher bereinigen", "macbook speicher voll"]
 tldr: "Um eine Mac-Festplatte aufzuräumen, beginne mit den Speicher-Empfehlungen (Systemeinstellungen → Allgemein → Speicher), entferne dann große Dateien und alte Downloads, lösche Duplikate, leere Caches und Protokolle, deinstalliere ungenutzte Apps samt Resten, lösche alte iPhone-Backups und Time-Machine-Snapshots, bereinige Entwicklerdaten und leere zuletzt den Papierkorb und starte neu. Lege Dateien zuerst in den Papierkorb, damit jeder Schritt umkehrbar bleibt."
 related: ["disk-cleanup-mac", "find-delete-large-files-mac", "how-to-clean-junk-files-mac"]
@@ -15,6 +15,10 @@ faq:
     a: "Es hilft, wenn die Festplatte fast voll ist, weil macOS ohne Platz für Auslagerung und Caches langsamer wird. Darüber hinaus macht freier Platz eine SSD nicht schneller."
   - q: "Ist eine Mac-Cleaner-App sicher?"
     a: "Ja, wenn sie dir alles vor dem Löschen zeigt, Dateien in den Papierkorb verschiebt und Systemdateien überspringt – MacDiskCleaner macht alle drei Dinge."
+  - q: "Wie räume ich meinen Mac kostenlos auf?"
+    a: "Nutze die eingebauten Werkzeuge: Systemeinstellungen → Allgemein → Speicher für Empfehlungen und große Dateien, den Finder, um Downloads nach Größe zu sortieren, und das Album „Duplikate“ in Fotos. Ein kostenloser Scan mit MacDiskCleaner zeigt alles auf einmal und bereinigt bis zu 2 GB gratis."
+  - q: "Wie reinige ich den MacBook-Bildschirm richtig?"
+    a: "Schalte das MacBook aus, trenne es vom Strom und wische den Bildschirm mit einem weichen, fusselfreien Tuch ab, das leicht mit Wasser befeuchtet ist. Sprühe nie Flüssigkeit direkt auf den Mac und verwende keinen Glasreiniger, keine Scheuermittel und kein Bleichmittel. Bei Nanotexturglas nur das Poliertuch von Apple verwenden."
 ---
 
 Diese Checkliste ist danach sortiert, **wie viel Platz ein Schritt meist bringt** – du kannst aufhören, sobald es reicht. Jeder Schritt nutzt den Papierkorb, endgültig wird erst am Schluss gelöscht.
@@ -43,7 +47,7 @@ Apps beenden, dann App-Ordner in `~/Library/Caches` und alte Dateien in `~/Libra
 
 ## 6. Apps richtig deinstallieren
 
-Wer eine App in den Papierkorb zieht, lässt Einstellungen und Caches zurück. Nach dem Entfernen `~/Library/Application Support`, `~/Library/Caches` und `~/Library/Containers` nach Ordnern mit ihrem Namen durchsuchen – oder eine Deinstallation nutzen, die sie findet.
+Wer eine App in den Papierkorb zieht, lässt Einstellungen und Caches zurück. Nach dem Entfernen `~/Library/Application Support`, `~/Library/Caches` und `~/Library/Containers` nach Ordnern mit ihrem Namen durchsuchen – oder eine Deinstallation nutzen, die sie findet. Alle Methoden findest du unter [Apps auf dem Mac deinstallieren](/blog/how-to-uninstall-apps-on-mac).
 
 ## 7. Alte iPhone- und iPad-Backups löschen
 
@@ -68,3 +72,29 @@ MacDiskCleaner deckt die Schritte 2 bis 8 in einem Durchgang ab: große und alte
 ## Wie viel Platz kannst du zurückgewinnen?
 
 Das hängt ganz von der Nutzung ab. Macs mit jahrelangen Downloads, Geräte-Backups oder Entwickler-Tools haben oft Dutzende Gigabyte zu holen; ein neuer Mac womöglich kaum etwas. Ein kostenloser Scan sagt es dir, bevor du Zeit investierst.
+
+## Was du nicht löschen solltest
+
+Beim Aufräumen eines Macs geht es um deine eigenen Altlasten, nicht darum, macOS zu verkleinern. Lass diese Dinge in Ruhe:
+
+- **Den Ordner „System“ und alles in `/System`.** Er ist geschützt und wird von macOS wiederhergestellt.
+- **Ordner in `/Library`, die du nicht kennst.** Sie gehören oft zu Treibern, VPNs oder Audio-Plug-ins, die noch genutzt werden.
+- **Das Paket deiner Fotos-Mediathek.** Lösche Fotos in der Fotos-App, nie durch Öffnen des Pakets im Finder.
+- **Caches einer geöffneten App.** Beende die App zuerst, sonst kann sie fehlerhaft laufen, bis die Caches neu angelegt sind.
+
+„RAM-Cleaner“ oder Defragmentieren brauchst du ebenfalls nicht. macOS verwaltet den Arbeitsspeicher selbst, und SSDs mit APFS müssen nie defragmentiert werden. Mehr dazu unter [was man auf dem Mac sicher löschen kann](/blog/what-is-safe-to-delete-on-mac).
+
+## Das Äußere reinigen: Bildschirm, Tastatur und Anschlüsse
+
+Manchmal ist mit „Mac reinigen“ die Hardware gemeint. Apples Empfehlungen sind einfach:
+
+1. Schalte den Mac aus und trenne Netzteil und Zubehör.
+2. Verwende ein weiches, fusselfreies Tuch. Für den Bildschirm leicht mit Wasser befeuchten; sprühe nie Flüssigkeit direkt auf den Mac und lass keine Feuchtigkeit in Öffnungen gelangen.
+3. Für harte, nicht poröse Flächen wie Tastatur und Gehäuse ist ein Tuch mit 70-prozentigem Isopropylalkohol in Ordnung. Vermeide Bleichmittel, Glasreiniger, Scheuertücher und Sprühdosen.
+4. Hat dein Display Nanotexturglas, reinige es nur mit dem mitgelieferten Poliertuch.
+
+Staub in den Lüftungsöffnungen lässt die Lüfter lauter und länger laufen; unter [warum der MacBook-Lüfter laut ist](/blog/macbook-fan-loud) erfährst du, was du prüfen solltest.
+
+## Sauber bleiben: 10 Minuten im Monat
+
+Einmal im Monat den Speicher prüfen, Downloads nach Größe sortieren, den Papierkorb leeren und die größten Dateien ansehen. Alle paar Monate ungenutzte Apps entfernen und Entwicklerdaten bereinigen. Unser [Wartungsplan für den Mac](/blog/how-often-to-clean-mac) enthält die ganze Routine, und die geplanten Scans von MacDiskCleaner (Pro) erinnern dich, wenn der Speicher wieder voll wird.

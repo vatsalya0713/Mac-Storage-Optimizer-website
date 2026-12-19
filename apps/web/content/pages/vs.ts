@@ -14,6 +14,7 @@ export type ComparisonCopy = {
   tableNote: string
   differencesTitle: string
   differences: { title: string; text: string }[]
+  deepDive?: { title: string; sections: { h: string; p: string[] }[] }
   verdictTitle: string
   verdicts: { name: string; text: string }[]
   faq: FaqItem[]
@@ -251,6 +252,37 @@ export const vsOnyx: Localized<ComparisonCopy> = {
       { title: 'Finding space', text: 'MacDiskCleaner scans for duplicates, large and old files, old downloads, developer caches and app leftovers, with sizes for each. OnyX has no duplicate or large-file finder.' },
       { title: 'Who it suits', text: 'OnyX assumes you know what each task does. MacDiskCleaner explains every item, labels anything risky as Review first, and moves everything to the Trash.' },
     ],
+    deepDive: {
+      title: 'OnyX and MacDiskCleaner in practice',
+      sections: [
+        {
+          h: 'What OnyX is good at',
+          p: [
+            'OnyX shines when macOS itself misbehaves. If Spotlight stops finding files, you can rebuild its index. If the “Open With” menu shows duplicate apps, you can rebuild the Launch Services database. It can also run macOS maintenance tasks, clear system and user caches, and change hidden Finder, Dock and screenshot settings that have no switch in System Settings.',
+            'Because OnyX is built for one macOS release at a time, download the version that matches your system. On first launch it offers to check the structure of your startup disk, and some tasks ask for your administrator password or a restart.',
+          ],
+        },
+        {
+          h: 'What MacDiskCleaner is good at',
+          p: [
+            'MacDiskCleaner answers a different question: what is filling my disk, and what can I safely remove? One scan shows usage by category, and Space Lens lists folders by size. Separate views find duplicate files (matched by their content, not just their name), large and old files, forgotten downloads, junk and caches, and developer data such as Xcode DerivedData, simulators and node_modules folders.',
+            'Every item shows its size and location before you remove it, and removed files go to the Trash first, so you can restore them from Recently Deleted if you change your mind.',
+          ],
+        },
+        {
+          h: 'A note on cleaning caches',
+          p: [
+            'Both apps can clear caches, but caches are rebuilt as you use your Mac. Clearing them frees space for a while and can make apps start a little slower the first time afterwards. On most Macs the biggest wins are elsewhere: duplicate photos and videos, old installers and disk images, large downloads and developer build data. That is where MacDiskCleaner spends most of its effort.',
+          ],
+        },
+        {
+          h: 'Can you use both?',
+          p: [
+            'Yes, they don’t conflict. A sensible routine is to use MacDiskCleaner whenever storage runs low, and to keep OnyX for the occasional maintenance job when something in macOS stops working properly. Just avoid running cache cleanups in both apps at the same moment.',
+          ],
+        },
+      ],
+    },
     verdictTitle: 'Which one should you choose?',
     verdicts: [
       { name: 'MacDiskCleaner', text: 'Best if your goal is getting disk space back safely, with a guided scan and a free tier that never expires.' },
@@ -261,6 +293,8 @@ export const vsOnyx: Localized<ComparisonCopy> = {
       { q: 'Does OnyX find duplicate or large files?', a: 'No. OnyX focuses on maintenance, cache cleaning and settings. To find duplicates and large files you need a separate tool such as MacDiskCleaner.' },
       { q: 'Is OnyX free?', a: 'Yes, OnyX is free. Download it only from the developer, Titanium Software, and pick the version that matches your macOS release.' },
       { q: 'Why pay for MacDiskCleaner Pro if OnyX is free?', a: 'You may not need to: the free tier lets you scan everything and clean up to 2 GB. Pro ($12.99 once) removes the cap and adds a guided uninstaller, privacy cleaner, startup manager and scheduled scans.' },
+      { q: 'Does OnyX work on the latest macOS?', a: 'OnyX publishes a separate version for each major macOS release, and a new version can arrive some time after Apple ships a new macOS. Check the developer’s site for the build that matches your Mac. MacDiskCleaner is a single app for macOS 12 Monterey and later.' },
+      { q: 'Can I use OnyX and MacDiskCleaner on the same Mac?', a: 'Yes. They don’t conflict: use MacDiskCleaner to find and remove what is taking up space, and OnyX for occasional system maintenance. Avoid running cache cleanups in both at the same time.' },
     ],
     ctaTitle: 'See what OnyX can’t show you',
     ctaText: 'Free download — find duplicates, large files and leftovers in one scan.',
@@ -299,6 +333,37 @@ export const vsOnyx: Localized<ComparisonCopy> = {
       { title: 'Encontrar espacio', text: 'MacDiskCleaner busca duplicados, archivos grandes y antiguos, descargas viejas, cachés de desarrollo y restos de apps, con el tamaño de cada uno. OnyX no tiene buscador de duplicados ni de archivos grandes.' },
       { title: 'Para quién es', text: 'OnyX da por hecho que sabes qué hace cada tarea. MacDiskCleaner explica cada elemento, marca lo delicado como «Revisar antes» y lo mueve todo a la Papelera.' },
     ],
+    deepDive: {
+      title: 'OnyX y MacDiskCleaner en la práctica',
+      sections: [
+        {
+          h: 'En qué destaca OnyX',
+          p: [
+            'OnyX brilla cuando el propio macOS falla. Si Spotlight deja de encontrar archivos, puedes reconstruir su índice. Si el menú «Abrir con» muestra apps duplicadas, puedes reconstruir la base de datos de Launch Services. También ejecuta tareas de mantenimiento de macOS, borra cachés del sistema y del usuario, y cambia ajustes ocultos del Finder, el Dock y las capturas de pantalla que no tienen interruptor en Ajustes del Sistema.',
+            'Como OnyX se publica para cada versión de macOS, descarga la que corresponde a tu sistema. Al abrirlo por primera vez propone comprobar la estructura del disco de arranque, y algunas tareas piden tu contraseña de administrador o un reinicio.',
+          ],
+        },
+        {
+          h: 'En qué destaca MacDiskCleaner',
+          p: [
+            'MacDiskCleaner responde a otra pregunta: ¿qué está llenando mi disco y qué puedo borrar con seguridad? Un solo análisis muestra el uso por categorías, y Space Lens ordena las carpetas por tamaño. Otras vistas encuentran archivos duplicados (comparando su contenido, no solo el nombre), archivos grandes y antiguos, descargas olvidadas, basura y cachés, y datos de desarrollo como DerivedData de Xcode, simuladores y carpetas node_modules.',
+            'Cada elemento muestra su tamaño y su ubicación antes de quitarlo, y lo que eliminas va primero a la Papelera, así que puedes recuperarlo desde Eliminados recientemente si cambias de opinión.',
+          ],
+        },
+        {
+          h: 'Una nota sobre las cachés',
+          p: [
+            'Las dos apps pueden borrar cachés, pero las cachés se vuelven a crear mientras usas el Mac. Borrarlas libera espacio durante un tiempo y puede hacer que algunas apps tarden un poco más en abrirse la primera vez. En la mayoría de los Mac lo que más ocupa está en otra parte: fotos y vídeos duplicados, instaladores e imágenes de disco antiguos, descargas grandes y datos de compilación. Ahí es donde MacDiskCleaner pone el foco.',
+          ],
+        },
+        {
+          h: '¿Se pueden usar las dos?',
+          p: [
+            'Sí, no chocan entre sí. Una rutina sensata es usar MacDiskCleaner cuando te quedes sin espacio y reservar OnyX para un mantenimiento puntual cuando algo de macOS deje de funcionar bien. Eso sí, evita limpiar cachés con las dos apps al mismo tiempo.',
+          ],
+        },
+      ],
+    },
     verdictTitle: '¿Cuál deberías elegir?',
     verdicts: [
       { name: 'MacDiskCleaner', text: 'Ideal si tu objetivo es recuperar espacio con seguridad, con un análisis guiado y un plan gratuito que no caduca.' },
@@ -309,6 +374,8 @@ export const vsOnyx: Localized<ComparisonCopy> = {
       { q: '¿OnyX encuentra archivos duplicados o grandes?', a: 'No. OnyX se centra en el mantenimiento, la limpieza de cachés y los ajustes. Para encontrar duplicados y archivos grandes necesitas otra herramienta, como MacDiskCleaner.' },
       { q: '¿OnyX es gratis?', a: 'Sí, OnyX es gratis. Descárgalo solo desde la web de su desarrollador, Titanium Software, y elige la versión que corresponde a tu macOS.' },
       { q: '¿Por qué pagar MacDiskCleaner Pro si OnyX es gratis?', a: 'Puede que no lo necesites: el plan gratuito te permite analizar todo y limpiar hasta 2 GB. Pro (12,99 $ una vez) quita el límite y añade desinstalador guiado, limpiador de privacidad, gestor de inicio y análisis programados.' },
+      { q: '¿OnyX funciona con la última versión de macOS?', a: 'OnyX publica una versión distinta para cada versión principal de macOS, y la nueva puede tardar un tiempo en llegar después de que Apple lance un macOS nuevo. Consulta la web del desarrollador para elegir la adecuada. MacDiskCleaner es una sola app para macOS 12 Monterey y posteriores.' },
+      { q: '¿Puedo usar OnyX y MacDiskCleaner en el mismo Mac?', a: 'Sí. No chocan: usa MacDiskCleaner para encontrar y quitar lo que ocupa espacio, y OnyX para un mantenimiento puntual del sistema. Evita limpiar cachés con las dos al mismo tiempo.' },
     ],
     ctaTitle: 'Descubre lo que OnyX no te muestra',
     ctaText: 'Descarga gratis: encuentra duplicados, archivos grandes y restos en un solo análisis.',
@@ -347,6 +414,37 @@ export const vsOnyx: Localized<ComparisonCopy> = {
       { title: 'Speicher finden', text: 'MacDiskCleaner sucht Duplikate, große und alte Dateien, alte Downloads, Entwickler-Caches und App-Reste – jeweils mit Größe. OnyX hat keinen Duplikat- oder Große-Dateien-Finder.' },
       { title: 'Für wen', text: 'OnyX setzt voraus, dass du jede Aufgabe verstehst. MacDiskCleaner erklärt jedes Objekt, markiert Riskantes als „Erst prüfen“ und verschiebt alles in den Papierkorb.' },
     ],
+    deepDive: {
+      title: 'OnyX und MacDiskCleaner in der Praxis',
+      sections: [
+        {
+          h: 'Wofür OnyX gut ist',
+          p: [
+            'OnyX spielt seine Stärken aus, wenn macOS selbst Probleme macht. Findet Spotlight keine Dateien mehr, kannst du den Index neu aufbauen. Zeigt das Menü „Öffnen mit“ doppelte Apps, lässt sich die Launch-Services-Datenbank neu erstellen. Außerdem führt OnyX Wartungsaufgaben von macOS aus, leert System- und Benutzer-Caches und ändert versteckte Einstellungen für Finder, Dock und Bildschirmfotos, für die es in den Systemeinstellungen keinen Schalter gibt.',
+            'Da OnyX für jede macOS-Version einzeln erscheint, lade die Version, die zu deinem System passt. Beim ersten Start bietet es an, die Struktur des Startvolumes zu prüfen, und manche Aufgaben verlangen dein Administratorpasswort oder einen Neustart.',
+          ],
+        },
+        {
+          h: 'Wofür MacDiskCleaner gut ist',
+          p: [
+            'MacDiskCleaner beantwortet eine andere Frage: Was füllt meinen Speicher, und was kann ich gefahrlos entfernen? Ein Scan zeigt die Belegung nach Kategorien, und Space Lens listet Ordner nach Größe. Eigene Ansichten finden doppelte Dateien (anhand ihres Inhalts, nicht nur des Namens), große und alte Dateien, vergessene Downloads, Datenmüll und Caches sowie Entwicklerdaten wie Xcode-DerivedData, Simulatoren und node_modules-Ordner.',
+            'Jedes Element zeigt vor dem Entfernen seine Größe und seinen Ort, und entfernte Dateien landen zuerst im Papierkorb. Du kannst sie also unter „Zuletzt gelöscht“ wiederherstellen, wenn du es dir anders überlegst.',
+          ],
+        },
+        {
+          h: 'Ein Hinweis zu Caches',
+          p: [
+            'Beide Apps können Caches leeren, doch Caches werden bei der Nutzung des Macs neu angelegt. Das Leeren schafft vorübergehend Platz und kann dazu führen, dass Apps beim nächsten Start etwas länger brauchen. Auf den meisten Macs liegt das größte Potenzial woanders: doppelte Fotos und Videos, alte Installationsprogramme und Disk-Images, große Downloads und Build-Daten. Genau darauf konzentriert sich MacDiskCleaner.',
+          ],
+        },
+        {
+          h: 'Kann man beide nutzen?',
+          p: [
+            'Ja, sie kommen sich nicht in die Quere. Sinnvoll ist es, MacDiskCleaner zu nutzen, wenn der Speicher knapp wird, und OnyX für gelegentliche Wartung, wenn etwas in macOS nicht mehr richtig funktioniert. Lass nur nicht beide Apps gleichzeitig Caches leeren.',
+          ],
+        },
+      ],
+    },
     verdictTitle: 'Welches solltest du wählen?',
     verdicts: [
       { name: 'MacDiskCleaner', text: 'Ideal, wenn du sicher Speicher zurückgewinnen willst – mit geführtem Scan und einer Gratis-Version ohne Ablauf.' },
@@ -357,6 +455,8 @@ export const vsOnyx: Localized<ComparisonCopy> = {
       { q: 'Findet OnyX doppelte oder große Dateien?', a: 'Nein. OnyX konzentriert sich auf Wartung, Cache-Bereinigung und Einstellungen. Für Duplikate und große Dateien brauchst du ein anderes Tool wie MacDiskCleaner.' },
       { q: 'Ist OnyX kostenlos?', a: 'Ja, OnyX ist kostenlos. Lade es nur beim Entwickler Titanium Software herunter und wähle die Version, die zu deinem macOS passt.' },
       { q: 'Warum MacDiskCleaner Pro kaufen, wenn OnyX gratis ist?', a: 'Vielleicht musst du das gar nicht: Mit der Gratis-Version kannst du alles scannen und bis zu 2 GB aufräumen. Pro (einmalig 12,99 $) hebt die Grenze auf und bringt geführte Deinstallation, Datenschutz-Bereinigung, Startobjekte-Manager und geplante Scans.' },
+      { q: 'Funktioniert OnyX mit dem neuesten macOS?', a: 'OnyX erscheint für jede große macOS-Version in einer eigenen Ausgabe, und die neue Version kann etwas nach dem macOS-Release kommen. Auf der Website des Entwicklers findest du die passende Version. MacDiskCleaner ist eine einzige App für macOS 12 Monterey und neuer.' },
+      { q: 'Kann ich OnyX und MacDiskCleaner auf demselben Mac nutzen?', a: 'Ja. Sie kommen sich nicht in die Quere: Mit MacDiskCleaner findest und entfernst du, was Platz belegt, mit OnyX erledigst du gelegentliche Systemwartung. Lass nur nicht beide gleichzeitig Caches leeren.' },
     ],
     ctaTitle: 'Sieh, was OnyX dir nicht zeigt',
     ctaText: 'Kostenloser Download – Duplikate, große Dateien und Reste in einem Scan finden.',
@@ -395,6 +495,37 @@ export const vsOnyx: Localized<ComparisonCopy> = {
       { title: 'Trouver de l’espace', text: 'MacDiskCleaner recherche doublons, gros et anciens fichiers, vieux téléchargements, caches de développement et restes d’apps, avec la taille de chacun. OnyX n’a ni recherche de doublons ni de gros fichiers.' },
       { title: 'Pour qui', text: 'OnyX suppose que vous savez ce que fait chaque tâche. MacDiskCleaner explique chaque élément, marque ce qui est délicat « À vérifier » et place tout dans la Corbeille.' },
     ],
+    deepDive: {
+      title: 'OnyX et MacDiskCleaner en pratique',
+      sections: [
+        {
+          h: 'Les points forts d’OnyX',
+          p: [
+            'OnyX est utile quand macOS lui-même se comporte mal. Si Spotlight ne trouve plus vos fichiers, vous pouvez reconstruire son index. Si le menu « Ouvrir avec » affiche des apps en double, vous pouvez reconstruire la base Launch Services. Il lance aussi des tâches de maintenance de macOS, vide les caches système et utilisateur, et modifie des réglages cachés du Finder, du Dock et des captures d’écran absents des Réglages Système.',
+            'Comme OnyX existe en une version par version de macOS, téléchargez celle qui correspond à votre système. Au premier lancement, il propose de vérifier la structure du disque de démarrage, et certaines tâches demandent votre mot de passe administrateur ou un redémarrage.',
+          ],
+        },
+        {
+          h: 'Les points forts de MacDiskCleaner',
+          p: [
+            'MacDiskCleaner répond à une autre question : qu’est-ce qui remplit mon disque, et que puis-je supprimer sans risque ? Une seule analyse montre l’utilisation par catégorie, et Space Lens classe les dossiers par taille. D’autres vues trouvent les fichiers en double (comparés par leur contenu, pas seulement par leur nom), les fichiers volumineux et anciens, les téléchargements oubliés, les fichiers inutiles et caches, ainsi que les données de développement comme DerivedData de Xcode, les simulateurs et les dossiers node_modules.',
+            'Chaque élément affiche sa taille et son emplacement avant suppression, et les fichiers retirés vont d’abord à la Corbeille : vous pouvez les restaurer depuis Supprimés récemment si vous changez d’avis.',
+          ],
+        },
+        {
+          h: 'À propos du nettoyage des caches',
+          p: [
+            'Les deux apps savent vider les caches, mais ceux-ci se reconstruisent à l’usage. Les vider libère de l’espace pour un temps et peut ralentir légèrement le premier lancement des apps ensuite. Sur la plupart des Mac, les vrais gains sont ailleurs : photos et vidéos en double, anciens installeurs et images disque, gros téléchargements et données de compilation. C’est là que MacDiskCleaner concentre ses efforts.',
+          ],
+        },
+        {
+          h: 'Peut-on utiliser les deux ?',
+          p: [
+            'Oui, ils ne se gênent pas. Une routine raisonnable : MacDiskCleaner quand l’espace manque, OnyX pour une maintenance ponctuelle quand quelque chose ne fonctionne plus correctement dans macOS. Évitez simplement de vider les caches avec les deux apps en même temps.',
+          ],
+        },
+      ],
+    },
     verdictTitle: 'Lequel choisir ?',
     verdicts: [
       { name: 'MacDiskCleaner', text: 'Idéal si votre objectif est de récupérer de l’espace en sécurité, avec une analyse guidée et une offre gratuite sans limite de durée.' },
@@ -405,6 +536,8 @@ export const vsOnyx: Localized<ComparisonCopy> = {
       { q: 'OnyX trouve-t-il les doublons ou les gros fichiers ?', a: 'Non. OnyX se concentre sur la maintenance, le nettoyage des caches et les réglages. Pour les doublons et gros fichiers, il faut un autre outil comme MacDiskCleaner.' },
       { q: 'OnyX est-il gratuit ?', a: 'Oui, OnyX est gratuit. Téléchargez-le uniquement chez son développeur, Titanium Software, et choisissez la version correspondant à votre macOS.' },
       { q: 'Pourquoi payer MacDiskCleaner Pro si OnyX est gratuit ?', a: 'Ce n’est peut-être pas nécessaire : l’offre gratuite permet de tout analyser et de nettoyer jusqu’à 2 Go. Pro (12,99 $ une fois) lève la limite et ajoute désinstallateur guidé, nettoyage de la confidentialité, gestion du démarrage et analyses programmées.' },
+      { q: 'OnyX fonctionne-t-il avec le dernier macOS ?', a: 'OnyX publie une version distincte pour chaque version majeure de macOS, et la nouvelle peut arriver quelque temps après la sortie d’un macOS. Consultez le site du développeur pour choisir la bonne. MacDiskCleaner est une seule app pour macOS 12 Monterey et versions ultérieures.' },
+      { q: 'Puis-je utiliser OnyX et MacDiskCleaner sur le même Mac ?', a: 'Oui. Ils ne se gênent pas : MacDiskCleaner pour trouver et retirer ce qui prend de la place, OnyX pour une maintenance ponctuelle du système. Évitez de vider les caches avec les deux en même temps.' },
     ],
     ctaTitle: 'Découvrez ce qu’OnyX ne vous montre pas',
     ctaText: 'Téléchargement gratuit — doublons, gros fichiers et restes en une seule analyse.',
@@ -444,6 +577,37 @@ export const vsDaisyDisk: Localized<ComparisonCopy> = {
       { title: 'Cleaning', text: 'With DaisyDisk you collect items and delete them yourself. MacDiskCleaner suggests what is safe, marks anything risky as Review first, and moves everything to the Trash.' },
       { title: 'Free use', text: 'DaisyDisk’s trial can scan but not delete. MacDiskCleaner’s free tier scans everything and cleans up to 2 GB in total, with no time limit.' },
     ],
+    deepDive: {
+      title: 'DaisyDisk and MacDiskCleaner in practice',
+      sections: [
+        {
+          h: 'How DaisyDisk works',
+          p: [
+            'You choose a disk, DaisyDisk scans it and draws a sunburst map. Each ring is a level of folders and the size of each segment shows how much space it takes, so one oversized folder stands out at a glance. You click to drill down, drag anything you no longer want into the collector at the bottom, and delete the collected items when you’re done.',
+            'It’s an excellent way to explore. The decisions, though, are all yours: DaisyDisk shows that a folder is 40 GB, not whether its contents are safe to remove.',
+          ],
+        },
+        {
+          h: 'How MacDiskCleaner works',
+          p: [
+            'MacDiskCleaner starts from the kinds of waste that usually fill a Mac and looks for them directly. Duplicates are matched by file content, so renamed copies are found too. Large and old files, forgotten downloads, junk and caches, and developer data such as Xcode DerivedData, simulators and node_modules each get their own list with sizes and locations.',
+            'When you remove something it goes to the Trash first, and you can restore it from Recently Deleted. For a folder-by-folder view, Space Lens lists folders by size, although it isn’t a sunburst map.',
+          ],
+        },
+        {
+          h: 'Where each one falls short',
+          p: [
+            'DaisyDisk can’t tell you which two photos are identical or which caches will simply be rebuilt, so you need to know what you’re looking at. MacDiskCleaner doesn’t have DaisyDisk’s visual map, and its free tier stops after 2 GB of cleanup in total; scanning stays free.',
+          ],
+        },
+        {
+          h: 'What about System Data?',
+          p: [
+            'Both apps will show a large System Data or “hidden” amount that you can’t simply open. It usually consists of caches, logs, Time Machine local snapshots and app support files. Neither app should be used to delete system folders blindly; our guide to clearing System Data explains what is safe to remove and how.',
+          ],
+        },
+      ],
+    },
     verdictTitle: 'Which one should you choose?',
     verdicts: [
       { name: 'MacDiskCleaner', text: 'Best if you want the app to find the waste for you — duplicates, junk, developer caches — and remove it safely.' },
@@ -454,6 +618,8 @@ export const vsDaisyDisk: Localized<ComparisonCopy> = {
       { q: 'Can I use both?', a: 'Sure. Some people explore storage with DaisyDisk and use MacDiskCleaner for automatic duplicate and junk detection plus safe, Trash-first removal.' },
       { q: 'Does MacDiskCleaner have a visual breakdown?', a: 'Yes: the Storage view shows usage by category and Space Lens lists folders by size so you can drill down. It isn’t a sunburst map like DaisyDisk’s.' },
       { q: 'Is DaisyDisk free?', a: 'DaisyDisk has a free trial that can scan your disk, but deleting files requires the $9.99 licence.' },
+      { q: 'Does DaisyDisk find duplicate files?', a: 'No. DaisyDisk shows how much space folders and files take, but it doesn’t compare file contents. MacDiskCleaner’s duplicate finder matches files by content, so it also catches copies with different names.' },
+      { q: 'Is DaisyDisk or MacDiskCleaner better?', a: 'It depends on how you like to work. If you want to explore your disk visually and decide everything yourself, DaisyDisk is great. If you want the app to find duplicates, junk, old downloads and developer data for you, MacDiskCleaner is the better fit, and you can try it free.' },
     ],
     ctaTitle: 'Let MacDiskCleaner find the waste for you',
     ctaText: 'Free download — duplicates, junk and large files in one scan.',
@@ -461,6 +627,7 @@ export const vsDaisyDisk: Localized<ComparisonCopy> = {
       { href: '/blog/find-delete-large-files-mac', label: 'How to find large files on Mac' },
       { href: '/vs/cleanmymac', label: 'MacDiskCleaner vs CleanMyMac vs OnyX' },
       { href: '/blog/best-mac-storage-cleaner-apps-2026', label: 'Best Mac storage cleaner apps' },
+      { href: '/clear-system-data-mac', label: 'How to clear System Data on Mac' },
     ],
   },
   es: {
@@ -490,6 +657,37 @@ export const vsDaisyDisk: Localized<ComparisonCopy> = {
       { title: 'Limpieza', text: 'Con DaisyDisk reúnes los elementos y los borras tú. MacDiskCleaner sugiere lo que es seguro, marca lo delicado como «Revisar antes» y lo mueve todo a la Papelera.' },
       { title: 'Uso gratuito', text: 'La prueba de DaisyDisk analiza pero no borra. El plan gratuito de MacDiskCleaner lo analiza todo y limpia hasta 2 GB en total, sin límite de tiempo.' },
     ],
+    deepDive: {
+      title: 'DaisyDisk y MacDiskCleaner en la práctica',
+      sections: [
+        {
+          h: 'Cómo funciona DaisyDisk',
+          p: [
+            'Eliges un disco, DaisyDisk lo analiza y dibuja un mapa circular. Cada anillo es un nivel de carpetas y el tamaño de cada segmento indica cuánto ocupa, así que una carpeta enorme salta a la vista. Haces clic para profundizar, arrastras lo que ya no quieres al colector de la parte inferior y borras lo reunido cuando terminas.',
+            'Es una forma excelente de explorar. Pero todas las decisiones son tuyas: DaisyDisk te muestra que una carpeta ocupa 40 GB, no si su contenido se puede borrar sin riesgo.',
+          ],
+        },
+        {
+          h: 'Cómo funciona MacDiskCleaner',
+          p: [
+            'MacDiskCleaner parte de los tipos de desperdicio que suelen llenar un Mac y los busca directamente. Los duplicados se comparan por contenido, así que también encuentra copias con otro nombre. Los archivos grandes y antiguos, las descargas olvidadas, la basura y las cachés, y los datos de desarrollo como DerivedData de Xcode, simuladores y node_modules tienen cada uno su lista con tamaños y ubicaciones.',
+            'Lo que quitas va primero a la Papelera, y puedes recuperarlo desde Eliminados recientemente. Para ver carpeta por carpeta, Space Lens ordena las carpetas por tamaño, aunque no es un mapa circular.',
+          ],
+        },
+        {
+          h: 'Dónde se queda corto cada uno',
+          p: [
+            'DaisyDisk no te dice qué dos fotos son idénticas ni qué cachés se volverán a crear, así que necesitas saber qué estás viendo. MacDiskCleaner no tiene el mapa visual de DaisyDisk, y su versión gratis se detiene tras 2 GB de limpieza en total; el análisis sigue siendo gratis.',
+          ],
+        },
+        {
+          h: '¿Y los Datos del sistema?',
+          p: [
+            'Las dos apps mostrarán una cantidad grande de Datos del sistema o espacio «oculto» que no puedes abrir sin más. Suele estar formada por cachés, registros, instantáneas locales de Time Machine y archivos de soporte de apps. Ninguna de las dos debe usarse para borrar carpetas del sistema a ciegas; nuestra guía para liberar Datos del sistema explica qué es seguro quitar y cómo.',
+          ],
+        },
+      ],
+    },
     verdictTitle: '¿Cuál deberías elegir?',
     verdicts: [
       { name: 'MacDiskCleaner', text: 'Ideal si quieres que la app encuentre el desperdicio por ti (duplicados, basura, cachés de desarrollo) y lo elimine con seguridad.' },
@@ -500,6 +698,8 @@ export const vsDaisyDisk: Localized<ComparisonCopy> = {
       { q: '¿Puedo usar los dos?', a: 'Claro. Hay quien explora el almacenamiento con DaisyDisk y usa MacDiskCleaner para detectar duplicados y basura automáticamente y borrarlos con seguridad, pasando por la Papelera.' },
       { q: '¿MacDiskCleaner tiene un desglose visual?', a: 'Sí: la vista Almacenamiento muestra el uso por categorías y Space Lens lista las carpetas por tamaño para que profundices. No es un mapa circular como el de DaisyDisk.' },
       { q: '¿DaisyDisk es gratis?', a: 'DaisyDisk tiene una prueba gratuita que analiza el disco, pero para borrar archivos necesitas la licencia de 9,99 $.' },
+      { q: '¿DaisyDisk encuentra archivos duplicados?', a: 'No. DaisyDisk muestra cuánto ocupan carpetas y archivos, pero no compara su contenido. El buscador de duplicados de MacDiskCleaner compara los archivos por contenido, así que también encuentra copias con otro nombre.' },
+      { q: '¿Qué es mejor, DaisyDisk o MacDiskCleaner?', a: 'Depende de cómo prefieras trabajar. Si quieres explorar el disco de forma visual y decidirlo todo tú, DaisyDisk es estupendo. Si prefieres que la app encuentre por ti duplicados, basura, descargas antiguas y datos de desarrollo, MacDiskCleaner encaja mejor, y puedes probarlo gratis.' },
     ],
     ctaTitle: 'Deja que MacDiskCleaner encuentre el desperdicio',
     ctaText: 'Descarga gratis: duplicados, basura y archivos grandes en un solo análisis.',
@@ -507,6 +707,7 @@ export const vsDaisyDisk: Localized<ComparisonCopy> = {
       { href: '/blog/find-delete-large-files-mac', label: 'Cómo encontrar archivos grandes en Mac' },
       { href: '/vs/cleanmymac', label: 'MacDiskCleaner vs CleanMyMac vs OnyX' },
       { href: '/blog/best-mac-storage-cleaner-apps-2026', label: 'Mejores apps para limpiar el almacenamiento del Mac' },
+      { href: '/clear-system-data-mac', label: 'Cómo liberar Datos del sistema en el Mac' },
     ],
   },
   de: {
@@ -536,6 +737,37 @@ export const vsDaisyDisk: Localized<ComparisonCopy> = {
       { title: 'Aufräumen', text: 'Bei DaisyDisk sammelst du Objekte und löschst sie selbst. MacDiskCleaner schlägt Sicheres vor, markiert Riskantes als „Erst prüfen“ und verschiebt alles in den Papierkorb.' },
       { title: 'Kostenlos nutzen', text: 'Die DaisyDisk-Testversion scannt, löscht aber nicht. Die Gratis-Version von MacDiskCleaner scannt alles und räumt insgesamt bis zu 2 GB auf – ohne Zeitlimit.' },
     ],
+    deepDive: {
+      title: 'DaisyDisk und MacDiskCleaner in der Praxis',
+      sections: [
+        {
+          h: 'So funktioniert DaisyDisk',
+          p: [
+            'Du wählst ein Laufwerk, DaisyDisk scannt es und zeichnet eine kreisförmige Karte. Jeder Ring ist eine Ordnerebene, und die Größe jedes Segments zeigt, wie viel Platz es belegt, sodass ein riesiger Ordner sofort auffällt. Per Klick gehst du tiefer, ziehst nicht mehr benötigte Elemente in den Sammelbereich unten und löschst sie am Ende gemeinsam.',
+            'Zum Erkunden ist das hervorragend. Die Entscheidungen liegen aber ganz bei dir: DaisyDisk zeigt, dass ein Ordner 40 GB groß ist, nicht ob sein Inhalt gefahrlos entfernt werden kann.',
+          ],
+        },
+        {
+          h: 'So funktioniert MacDiskCleaner',
+          p: [
+            'MacDiskCleaner geht von den typischen Platzfressern auf einem Mac aus und sucht gezielt danach. Duplikate werden anhand des Dateiinhalts erkannt, also auch umbenannte Kopien. Große und alte Dateien, vergessene Downloads, Datenmüll und Caches sowie Entwicklerdaten wie Xcode-DerivedData, Simulatoren und node_modules bekommen jeweils eine eigene Liste mit Größe und Speicherort.',
+            'Was du entfernst, landet zuerst im Papierkorb und lässt sich unter „Zuletzt gelöscht“ wiederherstellen. Für eine Ansicht Ordner für Ordner listet Space Lens die Ordner nach Größe, allerdings nicht als kreisförmige Karte.',
+          ],
+        },
+        {
+          h: 'Wo beide an Grenzen stoßen',
+          p: [
+            'DaisyDisk sagt dir nicht, welche zwei Fotos identisch sind oder welche Caches ohnehin neu angelegt werden; du musst also wissen, was du vor dir hast. MacDiskCleaner hat keine visuelle Karte wie DaisyDisk, und die Gratisversion endet nach insgesamt 2 GB Bereinigung; das Scannen bleibt kostenlos.',
+          ],
+        },
+        {
+          h: 'Und was ist mit „Systemdaten“?',
+          p: [
+            'Beide Apps zeigen einen großen Posten „Systemdaten“ oder „versteckten“ Speicher, den du nicht einfach öffnen kannst. Er besteht meist aus Caches, Protokollen, lokalen Time-Machine-Schnappschüssen und Support-Dateien von Apps. Keine der beiden Apps sollte zum blinden Löschen von Systemordnern genutzt werden; unser Ratgeber zu Systemdaten erklärt, was sicher entfernt werden kann und wie.',
+          ],
+        },
+      ],
+    },
     verdictTitle: 'Welches solltest du wählen?',
     verdicts: [
       { name: 'MacDiskCleaner', text: 'Ideal, wenn die App die Verschwendung für dich finden soll – Duplikate, Datenmüll, Entwickler-Caches – und sicher entfernt.' },
@@ -546,6 +778,8 @@ export const vsDaisyDisk: Localized<ComparisonCopy> = {
       { q: 'Kann ich beide nutzen?', a: 'Klar. Manche erkunden den Speicher mit DaisyDisk und nutzen MacDiskCleaner für die automatische Suche nach Duplikaten und Datenmüll samt sicherem Löschen über den Papierkorb.' },
       { q: 'Hat MacDiskCleaner eine visuelle Aufschlüsselung?', a: 'Ja: Die Speicheransicht zeigt die Belegung nach Kategorien, und Space Lens listet Ordner nach Größe zum Hineinklicken. Eine Sunburst-Karte wie bei DaisyDisk ist es nicht.' },
       { q: 'Ist DaisyDisk kostenlos?', a: 'DaisyDisk hat eine kostenlose Testversion, die scannen kann; zum Löschen brauchst du die Lizenz für 9,99 $.' },
+      { q: 'Findet DaisyDisk doppelte Dateien?', a: 'Nein. DaisyDisk zeigt, wie viel Platz Ordner und Dateien belegen, vergleicht aber keine Dateiinhalte. Die Duplikatsuche von MacDiskCleaner vergleicht Dateien nach Inhalt und findet daher auch Kopien mit anderem Namen.' },
+      { q: 'Was ist besser, DaisyDisk oder MacDiskCleaner?', a: 'Das hängt von deiner Arbeitsweise ab. Wenn du deinen Speicher visuell erkunden und alles selbst entscheiden willst, ist DaisyDisk großartig. Wenn die App Duplikate, Datenmüll, alte Downloads und Entwicklerdaten für dich finden soll, passt MacDiskCleaner besser, und du kannst es kostenlos testen.' },
     ],
     ctaTitle: 'Lass MacDiskCleaner die Verschwendung finden',
     ctaText: 'Kostenloser Download – Duplikate, Datenmüll und große Dateien in einem Scan.',
@@ -553,6 +787,7 @@ export const vsDaisyDisk: Localized<ComparisonCopy> = {
       { href: '/blog/find-delete-large-files-mac', label: 'Große Dateien auf dem Mac finden' },
       { href: '/vs/cleanmymac', label: 'MacDiskCleaner vs CleanMyMac vs OnyX' },
       { href: '/blog/best-mac-storage-cleaner-apps-2026', label: 'Die besten Mac-Speicher-Cleaner' },
+      { href: '/clear-system-data-mac', label: 'Systemdaten auf dem Mac löschen' },
     ],
   },
   fr: {
@@ -582,6 +817,37 @@ export const vsDaisyDisk: Localized<ComparisonCopy> = {
       { title: 'Nettoyage', text: 'Avec DaisyDisk, vous rassemblez les éléments et les supprimez vous-même. MacDiskCleaner suggère ce qui est sûr, marque ce qui est délicat « À vérifier » et place tout dans la Corbeille.' },
       { title: 'Usage gratuit', text: 'L’essai de DaisyDisk analyse mais ne supprime pas. L’offre gratuite de MacDiskCleaner analyse tout et nettoie jusqu’à 2 Go au total, sans limite de durée.' },
     ],
+    deepDive: {
+      title: 'DaisyDisk et MacDiskCleaner en pratique',
+      sections: [
+        {
+          h: 'Comment fonctionne DaisyDisk',
+          p: [
+            'Vous choisissez un disque, DaisyDisk l’analyse et dessine une carte circulaire. Chaque anneau correspond à un niveau de dossiers et la taille de chaque segment indique l’espace occupé : un dossier énorme saute aux yeux. Vous cliquez pour descendre, glissez ce dont vous ne voulez plus dans le collecteur en bas, puis supprimez le tout à la fin.',
+            'C’est un excellent outil d’exploration. Mais toutes les décisions vous reviennent : DaisyDisk montre qu’un dossier pèse 40 Go, pas si son contenu peut être supprimé sans risque.',
+          ],
+        },
+        {
+          h: 'Comment fonctionne MacDiskCleaner',
+          p: [
+            'MacDiskCleaner part des types de fichiers qui remplissent habituellement un Mac et les recherche directement. Les doublons sont comparés par contenu, donc les copies renommées sont aussi trouvées. Les fichiers volumineux et anciens, les téléchargements oubliés, les fichiers inutiles et caches, ainsi que les données de développement comme DerivedData de Xcode, les simulateurs et node_modules ont chacun leur liste avec taille et emplacement.',
+            'Ce que vous retirez va d’abord à la Corbeille, et vous pouvez le restaurer depuis Supprimés récemment. Pour une vue dossier par dossier, Space Lens classe les dossiers par taille, sans être une carte circulaire.',
+          ],
+        },
+        {
+          h: 'Les limites de chacun',
+          p: [
+            'DaisyDisk ne vous dit pas quelles photos sont identiques ni quels caches seront simplement recréés : il faut savoir ce que l’on regarde. MacDiskCleaner n’a pas la carte visuelle de DaisyDisk, et sa version gratuite s’arrête après 2 Go de nettoyage au total ; l’analyse reste gratuite.',
+          ],
+        },
+        {
+          h: 'Et les « Données système » ?',
+          p: [
+            'Les deux apps affichent une grande quantité de Données système ou d’espace « caché » que l’on ne peut pas simplement ouvrir. Il s’agit en général de caches, de journaux, d’instantanés locaux Time Machine et de fichiers de support d’apps. Aucune des deux ne doit servir à supprimer des dossiers système à l’aveugle ; notre guide sur les Données système explique ce qui peut être retiré sans risque, et comment.',
+          ],
+        },
+      ],
+    },
     verdictTitle: 'Lequel choisir ?',
     verdicts: [
       { name: 'MacDiskCleaner', text: 'Idéal si vous voulez que l’app trouve le gaspillage pour vous — doublons, fichiers inutiles, caches de développement — et le supprime sans risque.' },
@@ -592,6 +858,8 @@ export const vsDaisyDisk: Localized<ComparisonCopy> = {
       { q: 'Peut-on utiliser les deux ?', a: 'Bien sûr. Certains explorent leur stockage avec DaisyDisk et utilisent MacDiskCleaner pour détecter automatiquement doublons et fichiers inutiles, puis les supprimer via la Corbeille.' },
       { q: 'MacDiskCleaner propose-t-il une vue visuelle ?', a: 'Oui : la vue Stockage montre l’occupation par catégorie et Space Lens liste les dossiers par taille pour descendre dans l’arborescence. Ce n’est pas une carte en rayons comme DaisyDisk.' },
       { q: 'DaisyDisk est-il gratuit ?', a: 'DaisyDisk propose un essai gratuit qui analyse le disque, mais la suppression nécessite la licence à 9,99 $.' },
+      { q: 'DaisyDisk trouve-t-il les fichiers en double ?', a: 'Non. DaisyDisk montre l’espace occupé par les dossiers et fichiers, mais ne compare pas leur contenu. Le détecteur de doublons de MacDiskCleaner compare les fichiers par contenu et trouve donc aussi les copies renommées.' },
+      { q: 'Lequel est le meilleur, DaisyDisk ou MacDiskCleaner ?', a: 'Tout dépend de votre façon de travailler. Pour explorer votre disque visuellement et tout décider vous-même, DaisyDisk est excellent. Pour que l’app trouve à votre place doublons, fichiers inutiles, anciens téléchargements et données de développement, MacDiskCleaner convient mieux, et vous pouvez l’essayer gratuitement.' },
     ],
     ctaTitle: 'Laissez MacDiskCleaner trouver le gaspillage',
     ctaText: 'Téléchargement gratuit — doublons, fichiers inutiles et gros fichiers en une analyse.',
@@ -599,6 +867,7 @@ export const vsDaisyDisk: Localized<ComparisonCopy> = {
       { href: '/blog/find-delete-large-files-mac', label: 'Trouver les gros fichiers sur Mac' },
       { href: '/vs/cleanmymac', label: 'MacDiskCleaner vs CleanMyMac vs OnyX' },
       { href: '/blog/best-mac-storage-cleaner-apps-2026', label: 'Meilleures apps de nettoyage du stockage Mac' },
+      { href: '/clear-system-data-mac', label: 'Libérer les Données système sur Mac' },
     ],
   },
 }
