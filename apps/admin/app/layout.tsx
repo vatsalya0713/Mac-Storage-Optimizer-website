@@ -76,7 +76,7 @@ export default function AdminLayout({
       >
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between h-20 px-6 border-b border-white/5">
-            <Link href="/" className="flex items-center gap-3">
+            <Link prefetch={false} href="/" className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-purple-600 to-blue-500 flex items-center justify-center shadow-lg shadow-purple-500/20">
                 <MonitorCheck className="w-5 h-5 text-white" />
               </div>
@@ -98,7 +98,7 @@ export default function AdminLayout({
               const Icon = item.icon
 
               return (
-                <Link
+                <Link prefetch={false}
                   key={item.name}
                   href={item.href}
                   className="block relative"
@@ -122,7 +122,7 @@ export default function AdminLayout({
           </nav>
 
           <div className="p-4 border-t border-white/5 space-y-1">
-            <Link href="https://macdiskcleaner.com" className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-colors">
+            <Link prefetch={false} href="https://macdiskcleaner.com" className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-colors">
               <ExternalLink className="w-5 h-5" />
               <span className="font-medium">Back to Website</span>
             </Link>

@@ -13,7 +13,7 @@ export default async function KeyDetailPage({ params }: { params: Promise<{ id: 
 
   return (
     <div className="space-y-6">
-      <Link href="/keys" className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-white">
+      <Link prefetch={false} href="/keys" className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-white">
         <ChevronLeft className="w-4 h-4" /> All license keys
       </Link>
       <KeyDetailClient license={detail.key} devices={detail.devices} messages={detail.messages} history={detail.history} />

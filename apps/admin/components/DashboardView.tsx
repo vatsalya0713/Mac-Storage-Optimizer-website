@@ -142,7 +142,7 @@ export default function DashboardView({ d }: { d: DashboardData }) {
           <SectionTitle title={attention ? `Needs attention (${attention})` : 'Needs attention'} />
           <div className="space-y-3">
             {d.messages.unread > 0 && (
-              <Link href="/support" className="flex gap-3 p-3 rounded-xl bg-red-500/5 border border-red-500/20 hover:border-red-500/40">
+              <Link prefetch={false} href="/support" className="flex gap-3 p-3 rounded-xl bg-red-500/5 border border-red-500/20 hover:border-red-500/40">
                 <MessageCircle className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-sm text-gray-200">{d.messages.unread} unread support message{d.messages.unread === 1 ? '' : 's'}</p>
@@ -151,7 +151,7 @@ export default function DashboardView({ d }: { d: DashboardData }) {
               </Link>
             )}
             {d.stuckKeys.map((k) => (
-              <Link key={k.id} href={`/keys/${k.id}`} className="flex gap-3 p-3 rounded-xl bg-amber-500/5 border border-amber-500/20 hover:border-amber-500/40">
+              <Link prefetch={false} key={k.id} href={`/keys/${k.id}`} className="flex gap-3 p-3 rounded-xl bg-amber-500/5 border border-amber-500/20 hover:border-amber-500/40">
                 <KeyRound className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
                 <div className="min-w-0">
                   <p className="text-sm text-gray-200 truncate">{k.email || k.key}</p>
@@ -269,7 +269,7 @@ export default function DashboardView({ d }: { d: DashboardData }) {
           ) : (
             <div className="divide-y divide-white/5">
               {d.recentSales.map((s) => (
-                <Link key={s.id} href={`/keys/${s.id}`} className="flex items-center justify-between gap-3 py-3 hover:bg-white/[0.02] -mx-2 px-2 rounded-lg">
+                <Link prefetch={false} key={s.id} href={`/keys/${s.id}`} className="flex items-center justify-between gap-3 py-3 hover:bg-white/[0.02] -mx-2 px-2 rounded-lg">
                   <div className="min-w-0">
                     <p className="text-sm text-gray-200 truncate">{s.email || <span className="italic text-gray-600">No email</span>}</p>
                     <p className="text-xs text-gray-500 font-mono">{s.key}</p>
@@ -293,7 +293,7 @@ export default function DashboardView({ d }: { d: DashboardData }) {
           ) : (
             <div className="divide-y divide-white/5">
               {d.messages.latest.map((m) => (
-                <Link key={m.id} href={`/support?q=${encodeURIComponent(m.email)}`} className="block py-3 hover:bg-white/[0.02] -mx-2 px-2 rounded-lg">
+                <Link prefetch={false} key={m.id} href={`/support?q=${encodeURIComponent(m.email)}`} className="block py-3 hover:bg-white/[0.02] -mx-2 px-2 rounded-lg">
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm text-gray-200 truncate">
                       {!m.is_read && <span className="inline-block w-2 h-2 rounded-full bg-purple-400 mr-2 align-middle" />}
@@ -315,7 +315,7 @@ export default function DashboardView({ d }: { d: DashboardData }) {
           <div className="flex items-center gap-2 mb-4">
             <Globe2 className="w-4 h-4 text-gray-500" />
             <h3 className="text-base font-semibold flex-1">Downloads by country</h3>
-            <Link href="/downloads" className="text-xs text-purple-400 hover:text-purple-300">Details</Link>
+            <Link prefetch={false} href="/downloads" className="text-xs text-purple-400 hover:text-purple-300">Details</Link>
           </div>
           <Bars rows={d.countries.map((c) => ({ name: c.name, value: c.count }))} total={countryTotal} color="#60a5fa" />
         </div>
@@ -323,7 +323,7 @@ export default function DashboardView({ d }: { d: DashboardData }) {
           <div className="flex items-center gap-2 mb-4">
             <Package className="w-4 h-4 text-gray-500" />
             <h3 className="text-base font-semibold flex-1">App versions in use</h3>
-            <Link href="/users" className="text-xs text-purple-400 hover:text-purple-300">Details</Link>
+            <Link prefetch={false} href="/users" className="text-xs text-purple-400 hover:text-purple-300">Details</Link>
           </div>
           <Bars
             rows={d.versions.map((v) => ({ name: v.value || 'Unknown', value: v.installs, note: v.value === d.latestVersion ? 'latest' : undefined }))}

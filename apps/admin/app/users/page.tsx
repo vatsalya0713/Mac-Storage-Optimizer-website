@@ -99,7 +99,7 @@ function Breakdown({ title, icon: Icon, rows, param, days, format }: { title: st
   const line = (r: BreakdownRow) => {
     const n = r.free + r.pro
     return (
-      <Link key={r.value} href={installsHref({ [param]: r.value, seen: String(days) })} title={`${r.free} Free · ${r.pro} Pro`} className="block -mx-2 px-2 py-1.5 rounded-lg hover:bg-white/[0.04]">
+      <Link prefetch={false} key={r.value} href={installsHref({ [param]: r.value, seen: String(days) })} title={`${r.free} Free · ${r.pro} Pro`} className="block -mx-2 px-2 py-1.5 rounded-lg hover:bg-white/[0.04]">
         <span className="flex justify-between text-sm mb-1.5">
           <span className="text-gray-300 truncate pr-3">{format ? format(r.value) : r.value === 'unknown' ? 'Unknown' : r.value}</span>
           <span className="text-gray-300 tabular-nums whitespace-nowrap">
@@ -216,7 +216,7 @@ async function Installs({ params }: { params: Params }) {
         {PRESETS.map((p, i) => {
           const active = FILTER_PARAMS.every((f) => (p.filters[f] ?? '') === filters[f])
           return (
-            <Link
+            <Link prefetch={false}
               key={p.label}
               href={installsHref({ ...p.filters, q: params.q, sort: params.sort, dir: params.dir })}
               aria-current={active ? 'true' : undefined}
@@ -258,7 +258,7 @@ async function Installs({ params }: { params: Params }) {
                   const Icon = !active ? ChevronsUpDown : sort.ascending ? ArrowUp : ArrowDown
                   return (
                     <th key={column} className={`px-4 py-3 font-medium ${column === 'pings' ? 'text-right' : ''}`} aria-sort={active ? (sort.ascending ? 'ascending' : 'descending') : 'none'}>
-                      <Link scroll={false} href={installsHref({ ...params, sort: column, dir: ascending ? 'asc' : 'desc', page: undefined })} className={`inline-flex items-center gap-1 hover:text-white ${active ? 'text-white' : ''}`}>
+                      <Link prefetch={false} scroll={false} href={installsHref({ ...params, sort: column, dir: ascending ? 'asc' : 'desc', page: undefined })} className={`inline-flex items-center gap-1 hover:text-white ${active ? 'text-white' : ''}`}>
                         {label} <Icon className={`w-3 h-3 ${active ? '' : 'opacity-40'}`} />
                       </Link>
                     </th>
@@ -290,7 +290,7 @@ async function Installs({ params }: { params: Params }) {
                   <td colSpan={COLUMNS.length + 1} className="px-5 py-14 text-center text-gray-500">
                     {filtered ? (
                       <>
-                        No installs match these filters. <Link href="/users?view=installs" className="text-purple-400 hover:text-purple-300">Show all</Link>
+                        No installs match these filters. <Link prefetch={false} href="/users?view=installs" className="text-purple-400 hover:text-purple-300">Show all</Link>
                       </>
                     ) : (
                       'No installs reported yet.'

@@ -301,7 +301,7 @@ export default function KeyDetailClient({ license: k, devices, messages, history
           ) : (
             <div className="space-y-2">
               {messages.map((m) => (
-                <Link key={m.id} href={`/support?q=${encodeURIComponent(m.email)}`} className="block rounded-xl px-3 py-2 bg-black/20 border border-white/5 hover:border-purple-500/30">
+                <Link prefetch={false} key={m.id} href={`/support?q=${encodeURIComponent(m.email)}`} className="block rounded-xl px-3 py-2 bg-black/20 border border-white/5 hover:border-purple-500/30">
                   <p className="text-xs text-gray-500">
                     {formatDateTime(m.created_at)} · {m.email} {m.is_read ? '' : '· unread'}
                   </p>

@@ -148,7 +148,7 @@ export default function KeysClient({
               {keys.map((key) => (
                 <tr key={key.id} className="hover:bg-white/5 transition-colors">
                   <td className="px-6 py-4 font-mono flex items-center gap-2">
-                    <Link href={`/keys/${key.id}`} className="hover:text-purple-300 underline-offset-4 hover:underline" title="Open key details">
+                    <Link prefetch={false} href={`/keys/${key.id}`} className="hover:text-purple-300 underline-offset-4 hover:underline" title="Open key details">
                       {key.key}
                     </Link>
                     <button
@@ -174,7 +174,7 @@ export default function KeysClient({
                     </span>
                   </td>
                   <td className="px-6 py-4 text-gray-300">
-                    <Link href={`/keys/${key.id}`} className="hover:text-purple-300">
+                    <Link prefetch={false} href={`/keys/${key.id}`} className="hover:text-purple-300">
                       {key.active_macs ?? 0} of {key.max_activations} Mac{key.max_activations === 1 ? '' : 's'}
                     </Link>
                     {key.last_seen && <p className="text-xs text-gray-500">seen {new Date(key.last_seen).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</p>}

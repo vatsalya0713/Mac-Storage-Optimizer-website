@@ -44,7 +44,7 @@ export function Kpi({ label, value, icon: Icon, tint, delta, deltaLabel, hint, h
       {help && <p className="text-xs text-gray-500 mt-3 pt-3 border-t border-white/5 leading-relaxed">{help}</p>}
     </div>
   )
-  return href ? <Link href={href}>{body}</Link> : body
+  return href ? <Link prefetch={false} href={href}>{body}</Link> : body
 }
 
 export function SectionTitle({ title, href, linkText = 'View all' }: { title: string; href?: string; linkText?: string }) {
@@ -52,7 +52,7 @@ export function SectionTitle({ title, href, linkText = 'View all' }: { title: st
     <div className="flex items-center justify-between mb-4">
       <h3 className="text-base font-semibold">{title}</h3>
       {href && (
-        <Link href={href} className="text-xs text-purple-400 hover:text-purple-300 inline-flex items-center gap-1">
+        <Link prefetch={false} href={href} className="text-xs text-purple-400 hover:text-purple-300 inline-flex items-center gap-1">
           {linkText} <ArrowUpRight className="w-3.5 h-3.5" />
         </Link>
       )}
@@ -65,7 +65,7 @@ export function Segments({ items }: { items: { label: string; href: string; acti
   return (
     <div className="flex flex-wrap gap-1 p-1 rounded-xl bg-white/5 border border-white/10">
       {items.map((i) => (
-        <Link
+        <Link prefetch={false}
           key={i.label}
           href={i.href}
           aria-current={i.active ? 'page' : undefined}
