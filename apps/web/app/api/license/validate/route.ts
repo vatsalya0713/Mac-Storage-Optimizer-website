@@ -40,13 +40,19 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ valid: false, reason: 'License expired' })
   }
 
-  const { data: activation } = await supabaseAdmin
+  const { data: activation, error: activationError } = await supabaseAdmin
     .from('activations')
     .select('id, is_active')
     .eq('license_key', key)
     .eq('machine_id', machineId)
     .maybeSingle()
 
+  // A failed lookup is not a verdict: answering `valid: false` here would
+  // make the app drop a paid license during a database hiccup.
+  if (activationError) {
+    console.error('validate activation lookup failed:', activationError.message)
+    return NextResponse.json({ error: 'Validation is temporarily unavailable' }, { status: 500 })
+  }
   if (!activation?.is_active) {
     return NextResponse.json({ valid: false, reason: 'License revoked or not activated on this machine' })
   }
