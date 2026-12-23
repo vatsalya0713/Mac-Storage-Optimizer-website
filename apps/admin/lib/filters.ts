@@ -17,13 +17,15 @@ export function pick(value: string | undefined, options: FilterOption[]): string
   return value && options.some((o) => o.value === value) ? value : ''
 }
 
-/// Start of a period choice as an ISO date (UTC), or null for all time.
+/// Start of a period choice as an ISO date, or null for all time. Whole UTC
+/// days with today as the last one, the same as the dashboard's ranges, so
+/// "Last 7 days" is the same number on every page.
 export function periodStart(period: string): string | null {
   if (!period) return null
   const now = Date.now()
   if (period === 'today') return new Date(now - (now % 86_400_000)).toISOString()
   const days = Number(period)
-  return Number.isFinite(days) && days > 0 ? new Date(now - days * 86_400_000).toISOString() : null
+  return Number.isFinite(days) && days > 0 ? new Date(now - (now % 86_400_000) - (days - 1) * 86_400_000).toISOString() : null
 }
 
 // ---- License keys and sales ----

@@ -27,6 +27,8 @@ export function PaginatedSearch({
   const totalPages = Math.max(1, Math.ceil(total / pageSize))
 
   useEffect(() => {
+    // Nothing typed yet: opening ?page=3 must not jump back to page 1.
+    if (value === (searchParams.get('q') ?? '')) return
     if (debounceRef.current) clearTimeout(debounceRef.current)
     debounceRef.current = setTimeout(() => {
       const params = new URLSearchParams(searchParams.toString())

@@ -1,23 +1,44 @@
 import { supabaseAdmin } from '@/lib/supabase'
-import { revenueForKey } from '@/lib/pricing'
+import { isEstimated, revenueForKey } from '@/lib/pricing'
 import { MAX_MOVES } from '@/lib/licensePolicy'
+import { countryName } from '@/lib/country'
+import { KEY_PLAN, KEY_SOURCE, pick, type FilterOption } from '@/lib/filters'
+import type { Delta } from '@/components/ui'
 
-// Everything the dashboard shows, for one time range (7, 30 or 90 days) and
+// Everything the dashboard shows, for one time range (today to 12 months) and
 // the range before it (for the "vs previous period" changes). Each source is
-// loaded on its own and a missing table or failed query only empties that
-// part, so one problem never takes the whole dashboard down.
+// loaded on its own: a missing table or failed query only empties that part
+// and is named in `failed`, so the page can say so instead of showing a
+// 0 that looks real.
 
-export const RANGES = [7, 30, 90] as const
+export const RANGES = [1, 7, 30, 90, 365] as const
 export type Range = (typeof RANGES)[number]
 
 const DAY_MS = 86_400_000
 const PAGE = 1000 // PostgREST returns at most 1000 rows per request
 
-export type Delta = { now: number; prev: number }
-export type DayRow = { day: string; downloads: number; installs: number; sales: number; revenue: number }
+/// Country narrows downloads and installs (a sale has no country on record);
+/// plan and source narrow sales and revenue.
+export type DashboardFilters = { country: string; plan: string; source: string }
+
+export function readDashboardFilters(p: Record<string, string | undefined>): DashboardFilters {
+  return {
+    country: p.country && /^[A-Z]{2}$/.test(p.country) ? p.country : '',
+    plan: pick(p.plan, KEY_PLAN),
+    source: pick(p.source, KEY_SOURCE.filter((o) => o.value !== 'admin')),
+  }
+}
+
+/// One day (YYYY-MM-DD), or one hour (YYYY-MM-DDTHH) when the range is today.
+/// `active` is null when it isn't known: per hour, or for one country.
+export type DayRow = { day: string; downloads: number; installs: number; active: number | null; sales: number; revenue: number }
 export type DashboardData = {
   range: Range
+  filters: DashboardFilters
+  countryOptions: FilterOption[]
   generatedAt: string
+  failed: string[]
+  estimatedSales: number
   revenue: Delta
   sales: Delta
   downloads: Delta
@@ -38,35 +59,16 @@ export type DashboardData = {
   webhook: { created_at: string; event_type: string } | null
 }
 
-const regionNames = new Intl.DisplayNames(['en'], { type: 'region' })
-function countryName(code: string | null | undefined) {
-  if (!code || !/^[A-Z]{2}$/.test(code)) return 'Unknown'
-  try {
-    return regionNames.of(code) ?? code
-  } catch {
-    return code
-  }
-}
-
 // Reads every row a query matches, 1000 at a time (up to 50,000).
 async function fetchAll<T>(build: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<T[]> {
   const rows: T[] = []
   for (let page = 0; page < 50; page++) {
     const { data, error } = await build(page * PAGE, page * PAGE + PAGE - 1)
-    if (error || !data) break
-    rows.push(...data)
-    if (data.length < PAGE) break
+    if (error) throw error
+    rows.push(...(data ?? []))
+    if (!data || data.length < PAGE) break
   }
   return rows
-}
-
-async function safe<T>(fallback: T, load: () => Promise<T>): Promise<T> {
-  try {
-    return await load()
-  } catch (error) {
-    console.error('dashboard source failed:', error instanceof Error ? error.message : error)
-    return fallback
-  }
 }
 
 async function count(table: string, apply?: (q: any) => any): Promise<number> {
@@ -77,32 +79,51 @@ async function count(table: string, apply?: (q: any) => any): Promise<number> {
   return n ?? 0
 }
 
-export async function loadDashboard(range: Range): Promise<DashboardData> {
+export async function loadDashboard(range: Range, filters: DashboardFilters): Promise<DashboardData> {
   const now = Date.now()
   const todayUTC = now - (now % DAY_MS)
   const start = new Date(todayUTC - (range - 1) * DAY_MS)
   const prevStart = new Date(start.getTime() - range * DAY_MS)
   const startIso = start.toISOString()
   const prevIso = prevStart.toISOString()
-  const days = Array.from({ length: range }, (_, i) => new Date(start.getTime() + i * DAY_MS).toISOString().slice(0, 10))
+  // Today is shown hour by hour, everything longer day by day.
+  const hourly = range === 1
+  const keyLength = hourly ? 13 : 10
+  const days = hourly
+    ? Array.from({ length: Math.floor((now - todayUTC) / 3_600_000) + 1 }, (_, i) => new Date(todayUTC + i * 3_600_000).toISOString().slice(0, 13))
+    : Array.from({ length: range }, (_, i) => new Date(start.getTime() + i * DAY_MS).toISOString().slice(0, 10))
+  // Today so far is compared with yesterday up to the same time.
+  const prevEndIso = hourly ? new Date(now - DAY_MS).toISOString() : startIso
 
-  const [keys, downloadRows, installRows, activeUsers, activeProUsers, proMacs, activations, unread, latestMessages, versions, latestVersion, webhook] =
+  const failed: string[] = []
+  async function safe<T>(name: string, fallback: T, load: () => Promise<T>): Promise<T> {
+    try {
+      return await load()
+    } catch (error) {
+      console.error(`dashboard: ${name} failed:`, (error as Error)?.message ?? error)
+      if (!failed.includes(name)) failed.push(name)
+      return fallback
+    }
+  }
+
+  const [keys, allDownloads, allInstalls, allActive, proMacs, activations, unread, latestMessages, latestVersion, webhook, usageDaily] =
     await Promise.all([
-      safe([] as any[], () => fetchAll<any>((a, b) => supabaseAdmin.from('license_keys').select('*').order('created_at', { ascending: false }).range(a, b))),
-      safe([] as { created_at: string; country: string | null }[], () =>
-        fetchAll((a, b) => supabaseAdmin.from('download_logs').select('created_at, country').gte('created_at', prevIso).range(a, b))
+      safe('license keys', [] as any[], () => fetchAll<any>((a, b) => supabaseAdmin.from('license_keys').select('*').order('created_at', { ascending: false }).order('id').range(a, b))),
+      safe('downloads', [] as { created_at: string; country: string | null }[], () =>
+        fetchAll((a, b) => supabaseAdmin.from('download_logs').select('created_at, country').gte('created_at', prevIso).order('id').range(a, b))
       ),
-      safe([] as { first_seen: string }[], () =>
-        fetchAll((a, b) => supabaseAdmin.from('app_installs').select('first_seen').gte('first_seen', prevIso).range(a, b))
+      safe('installs', [] as { first_seen: string; country: string | null }[], () =>
+        fetchAll((a, b) => supabaseAdmin.from('app_installs').select('first_seen, country').gte('first_seen', prevIso).order('install_id').range(a, b))
       ),
-      safe(0, () => count('app_installs', (q) => q.gte('last_seen', startIso))),
-      safe(0, () => count('app_installs', (q) => q.gte('last_seen', startIso).eq('tier', 'pro'))),
-      safe(0, () => count('activations', (q) => q.eq('is_active', true))),
-      safe([] as { license_key: string; machine_id: string; is_active: boolean }[], () =>
-        fetchAll((a, b) => supabaseAdmin.from('activations').select('license_key, machine_id, is_active').range(a, b))
+      safe('active users', [] as { tier: string; version: string | null; country: string | null }[], () =>
+        fetchAll((a, b) => supabaseAdmin.from('app_installs').select('tier, version, country').gte('last_seen', startIso).order('install_id').range(a, b))
       ),
-      safe(0, () => count('contact_submissions', (q) => q.eq('is_read', false))),
-      safe([] as any[], async () => {
+      safe('activations', 0, () => count('activations', (q) => q.eq('is_active', true))),
+      safe('activations', [] as { license_key: string; machine_id: string; is_active: boolean }[], () =>
+        fetchAll((a, b) => supabaseAdmin.from('activations').select('license_key, machine_id, is_active').order('id').range(a, b))
+      ),
+      safe('support messages', 0, () => count('contact_submissions', (q) => q.eq('is_read', false))),
+      safe('support messages', [] as any[], async () => {
         const { data, error } = await supabaseAdmin
           .from('contact_submissions')
           .select('id, name, email, message, created_at, is_read')
@@ -111,26 +132,53 @@ export async function loadDashboard(range: Range): Promise<DashboardData> {
         if (error) throw error
         return data ?? []
       }),
-      safe([] as { value: string; installs: number }[], async () => {
-        const { data, error } = await supabaseAdmin.rpc('app_usage_breakdown', { p_column: 'version', p_days: range })
-        if (error) throw error
-        return (data ?? []).map((r: { value: string; installs: number | string }) => ({ value: r.value, installs: Number(r.installs) })).slice(0, 6)
-      }),
-      safe(null as string | null, async () => {
+      safe('app releases', null as string | null, async () => {
         const { data, error } = await supabaseAdmin.from('app_releases').select('version').eq('is_current', true).limit(1).maybeSingle()
         if (error) throw error
         return data?.version ?? null
       }),
-      safe(null as { created_at: string; event_type: string } | null, async () => {
+      safe('payment webhooks', null as { created_at: string; event_type: string } | null, async () => {
         const { data, error } = await supabaseAdmin.from('webhook_events').select('created_at, event_type').order('created_at', { ascending: false }).limit(1).maybeSingle()
         if (error) throw error
         return data
       }),
+      safe('active users', [] as { day: string; total: number | string }[], async () => {
+        if (hourly || filters.country) return []
+        const { data, error } = await supabaseAdmin.rpc('app_usage_daily', { p_days: range })
+        if (error) throw error
+        return data ?? []
+      }),
     ])
 
-  const sold = keys.filter((k) => k.payment_provider !== 'manual_admin')
-  const inRange = (iso: string) => iso >= startIso
-  const inPrev = (iso: string) => iso >= prevIso && iso < startIso
+  const isFamily = (k: any) => (k.max_activations ?? 1) > 1
+  const everySale = keys.filter((k) => k.payment_provider !== 'manual_admin')
+  const sold = everySale.filter(
+    (k) =>
+      (!filters.plan || (filters.plan === 'family') === isFamily(k)) &&
+      (!filters.source || (filters.source === 'app') === Boolean(k.claim_machine_id))
+  )
+
+  // Choices for the country filter: every country seen in the two periods.
+  const seenCountries = new Map<string, number>()
+  for (const row of [...allDownloads, ...allInstalls, ...allActive]) {
+    if (row.country) seenCountries.set(row.country, (seenCountries.get(row.country) ?? 0) + 1)
+  }
+  if (filters.country && !seenCountries.has(filters.country)) seenCountries.set(filters.country, 0)
+  const countryOptions = [...seenCountries].sort((a, b) => b[1] - a[1]).map(([code]) => ({ value: code, label: countryName(code) }))
+  const activeRows = filters.country ? allActive.filter((r) => r.country === filters.country) : allActive
+  const activeUsers = activeRows.length
+  const activeProUsers = activeRows.filter((r) => r.tier === 'pro').length
+  const versionCounts = new Map<string, number>()
+  for (const r of activeRows) versionCounts.set(r.version ?? '', (versionCounts.get(r.version ?? '') ?? 0) + 1)
+  const versions = [...versionCounts].map(([value, installs]) => ({ value, installs })).sort((a, b) => b.installs - a.installs).slice(0, 6)
+  const downloadRows = filters.country ? allDownloads.filter((d) => d.country === filters.country) : allDownloads
+  const installRows = filters.country ? allInstalls.filter((r) => r.country === filters.country) : allInstalls
+
+  // Supabase writes +00:00 with microseconds and toISOString() writes Z, so
+  // compare times, not text.
+  const at = (iso: string) => Date.parse(iso)
+  const inRange = (iso: string) => at(iso) >= at(startIso)
+  const inPrev = (iso: string) => at(iso) >= at(prevIso) && at(iso) < at(prevEndIso)
 
   const sum = (rows: any[]) => rows.reduce((acc, k) => acc + revenueForKey(k), 0)
   const revenue = { now: sum(sold.filter((k) => inRange(k.created_at))), prev: sum(sold.filter((k) => inPrev(k.created_at))) }
@@ -138,25 +186,29 @@ export async function loadDashboard(range: Range): Promise<DashboardData> {
   const downloads = { now: downloadRows.filter((d) => inRange(d.created_at)).length, prev: downloadRows.filter((d) => inPrev(d.created_at)).length }
   const installs = { now: installRows.filter((r) => inRange(r.first_seen)).length, prev: installRows.filter((r) => inPrev(r.first_seen)).length }
 
-  const daily: DayRow[] = days.map((day) => ({ day, downloads: 0, installs: 0, sales: 0, revenue: 0 }))
+  const daily: DayRow[] = days.map((day) => ({ day, downloads: 0, installs: 0, active: null, sales: 0, revenue: 0 }))
   const byDay = new Map(daily.map((d) => [d.day, d]))
   for (const d of downloadRows) {
-    const row = byDay.get(d.created_at.slice(0, 10))
+    const row = byDay.get(d.created_at.slice(0, keyLength))
     if (row) row.downloads += 1
   }
   for (const r of installRows) {
-    const row = byDay.get(r.first_seen.slice(0, 10))
+    const row = byDay.get(r.first_seen.slice(0, keyLength))
     if (row) row.installs += 1
   }
   for (const k of sold) {
-    const row = byDay.get(String(k.created_at).slice(0, 10))
+    const row = byDay.get(String(k.created_at).slice(0, keyLength))
     if (!row) continue
     if (!k.is_revoked) row.sales += 1
     row.revenue += revenueForKey(k)
   }
 
-  const isFamily = (k: any) => (k.max_activations ?? 1) > 1
-  const paid = sold.filter((k) => !k.is_revoked)
+  for (const u of usageDaily) {
+    const row = byDay.get(u.day)
+    if (row) row.active = Number(u.total)
+  }
+
+  const paid = everySale.filter((k) => !k.is_revoked)
   const plans = {
     pro: { count: paid.filter((k) => !isFamily(k)).length, revenue: sum(paid.filter((k) => !isFamily(k))) },
     family: { count: paid.filter(isFamily).length, revenue: sum(paid.filter(isFamily)) },
@@ -194,7 +246,11 @@ export async function loadDashboard(range: Range): Promise<DashboardData> {
 
   return {
     range,
+    filters,
+    countryOptions,
     generatedAt: new Date().toISOString(),
+    failed,
+    estimatedSales: sold.filter((k) => inRange(k.created_at) && isEstimated(k)).length,
     revenue,
     sales,
     downloads,
@@ -202,7 +258,7 @@ export async function loadDashboard(range: Range): Promise<DashboardData> {
     activeUsers,
     activeProUsers,
     proMacs,
-    lifetime: { revenue: sum(sold), sales: paid.length, keys: keys.length },
+    lifetime: { revenue: sum(everySale), sales: paid.length, keys: keys.length },
     daily,
     funnel: { downloads: downloads.now, installs: installs.now, active: activeUsers, pro: activeProUsers },
     plans,

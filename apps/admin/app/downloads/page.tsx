@@ -3,6 +3,7 @@ import { getDownloadStats } from './actions'
 import { PaginatedSearch } from '@/components/PaginatedSearch'
 import { Download, Globe2 } from 'lucide-react'
 import { FilterBar } from '@/components/FilterBar'
+import { formatDateTime } from '@/lib/formatDate'
 import { PERIOD_OPTIONS, pick, periodStart } from '@/lib/filters'
 
 export const dynamic = 'force-dynamic'
@@ -10,7 +11,7 @@ export const dynamic = 'force-dynamic'
 const PAGE_SIZE = 50 // keep in sync with DOWNLOADS_PAGE_SIZE in actions.ts
 
 function formatWhen(iso: string) {
-  return new Date(iso).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })
+  return formatDateTime(iso)
 }
 
 export default async function DownloadsPage({
@@ -49,7 +50,7 @@ export default async function DownloadsPage({
       <div>
         <h2 className="text-2xl font-semibold">Downloads</h2>
         <p className="text-gray-400 text-sm mt-1">
-          Every hit on the site&apos;s download button/link and every <code>install.sh</code> run. No raw IP is
+          Clicks on the site&apos;s download buttons and <code>install.sh</code> runs. Bots, and repeats from one visitor within 10 minutes, are not counted. Times are UTC. No raw IP is
           stored — country/city come from Vercel&apos;s edge headers, and visitors are only hashed for rough
           counting.
         </p>

@@ -2,6 +2,7 @@ import { supabaseAdmin } from '@/lib/supabase'
 import { verifySession } from '@/lib/dal'
 import { revenueForKey } from '@/lib/pricing'
 import { safeSearchTerm } from '@/lib/search'
+import { LoadProblems } from '@/components/LiveStatus'
 import SalesClient from './SalesClient'
 import { readKeyFilters, applyKeyFilters, keyOrder } from '@/lib/filters'
 
@@ -41,7 +42,7 @@ export default async function SalesPage({
     revenueQuery = revenueQuery.or(filter)
   }
 
-  const [{ data: sales, count }, { data: revenueRows }] = await Promise.all([
+  const [{ data: sales, count, error: salesError }, { data: revenueRows, error: revenueError }] = await Promise.all([
     pageQuery.range(from, to),
     revenueQuery,
   ])
@@ -59,6 +60,8 @@ export default async function SalesPage({
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-semibold">Sales & Customers</h2>
       </div>
+
+      <LoadProblems failed={salesError || revenueError ? ['sales'] : []} />
 
       <SalesClient
         sales={formattedSales}

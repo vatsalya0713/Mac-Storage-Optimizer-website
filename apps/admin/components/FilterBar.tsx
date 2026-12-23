@@ -21,14 +21,14 @@ export function FilterBar({ filters, sort }: { filters: FilterDef[]; sort?: Filt
     if (value) params.set(param, value)
     else params.delete(param)
     params.set('page', '1')
-    router.push(`${pathname}?${params.toString()}`)
+    router.push(`${pathname}?${params.toString()}`, { scroll: false })
   }
 
   function clear() {
     const params = new URLSearchParams(searchParams.toString())
     for (const f of all) params.delete(f.param)
     params.set('page', '1')
-    router.push(`${pathname}?${params.toString()}`)
+    router.push(`${pathname}?${params.toString()}`, { scroll: false })
   }
 
   const select =

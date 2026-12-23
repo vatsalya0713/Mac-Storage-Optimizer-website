@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import Link from 'next/link'
 import {
   DollarSign,
@@ -8,9 +9,6 @@ import {
   Crown,
   MonitorCheck,
   MessageCircle,
-  ArrowUpRight,
-  ArrowDownRight,
-  Minus,
   AlertTriangle,
   CheckCircle2,
   Webhook,
@@ -19,61 +17,25 @@ import {
   Package,
 } from 'lucide-react'
 import { TrendChart, PlanDonut, type TrendRow } from '@/components/DashboardCharts'
-import { RANGES, type DashboardData, type Delta } from '@/lib/dashboardData'
-import { formatDateTime, formatShortDate } from '@/lib/formatDate'
-
-const card = 'rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm'
+import { DailyTable } from '@/components/DailyTable'
+import { LiveStatus, LoadProblems } from '@/components/LiveStatus'
+import { FilterBar } from '@/components/FilterBar'
+import { Kpi, SectionTitle, Segments, card, pct } from '@/components/ui'
+import { RANGES, type DashboardData, type Range } from '@/lib/dashboardData'
+import { KEY_PLAN, KEY_SOURCE } from '@/lib/filters'
+import { formatShortDate } from '@/lib/formatDate'
 
 function usd(n: number) {
   return `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
 
-function pct(part: number, whole: number) {
-  if (!whole) return '—'
-  return `${((part / whole) * 100).toFixed(part / whole < 0.1 ? 1 : 0)}%`
-}
+const RANGE_LABEL: Record<Range, string> = { 1: 'Today', 7: '7 days', 30: '30 days', 90: '90 days', 365: '12 months' }
 
-function Change({ delta }: { delta: Delta }) {
-  const { now, prev } = delta
-  if (prev === 0 && now === 0) return <span className="inline-flex items-center gap-0.5 text-xs text-gray-500"><Minus className="w-3 h-3" /> no change</span>
-  if (prev === 0) return <span className="inline-flex items-center gap-0.5 text-xs text-emerald-400"><ArrowUpRight className="w-3 h-3" /> new</span>
-  const change = ((now - prev) / prev) * 100
-  const up = change >= 0
-  return (
-    <span className={`inline-flex items-center gap-0.5 text-xs ${up ? 'text-emerald-400' : 'text-red-400'}`}>
-      {up ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
-      {Math.abs(change).toFixed(0)}% vs previous
-    </span>
-  )
-}
-
-function Kpi({ label, value, icon: Icon, tint, delta, hint, href }: { label: string; value: string; icon: any; tint: string; delta?: Delta; hint?: string; href?: string }) {
-  const body = (
-    <div className={`${card} p-5 h-full transition-colors ${href ? 'hover:border-white/20' : ''}`}>
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-gray-400">{label}</p>
-        <span className={`p-2 rounded-lg ${tint}`}>
-          <Icon className="w-4 h-4" />
-        </span>
-      </div>
-      <p className="text-3xl font-bold mt-3 tracking-tight">{value}</p>
-      <div className="mt-1.5 min-h-[18px]">{delta ? <Change delta={delta} /> : <span className="text-xs text-gray-500">{hint}</span>}</div>
-    </div>
-  )
-  return href ? <Link href={href}>{body}</Link> : body
-}
-
-function SectionTitle({ title, href, linkText = 'View all' }: { title: string; href?: string; linkText?: string }) {
-  return (
-    <div className="flex items-center justify-between mb-4">
-      <h3 className="text-base font-semibold">{title}</h3>
-      {href && (
-        <Link href={href} className="text-xs text-purple-400 hover:text-purple-300 inline-flex items-center gap-1">
-          {linkText} <ArrowUpRight className="w-3.5 h-3.5" />
-        </Link>
-      )}
-    </div>
-  )
+function rangeHref(range: Range, f: DashboardData['filters']) {
+  const query = new URLSearchParams()
+  if (range !== 30) query.set('range', String(range))
+  for (const [k, v] of Object.entries(f)) if (v) query.set(k, v)
+  return query.size ? `/?${query}` : '/'
 }
 
 function Bars({ rows, total, color }: { rows: { name: string; value: number; note?: string }[]; total: number; color: string }) {
@@ -102,7 +64,8 @@ function Bars({ rows, total, color }: { rows: { name: string; value: number; not
 }
 
 export default function DashboardView({ d }: { d: DashboardData }) {
-  const trend: TrendRow[] = d.daily.map((r) => ({ ...r, label: formatShortDate(`${r.day}T00:00:00.000Z`) }))
+  const trend: TrendRow[] = d.daily.map((r) => ({ ...r, label: d.range === 1 ? `${r.day.slice(11)}:00` : formatShortDate(`${r.day}T00:00:00.000Z`) }))
+  const deltaLabel = d.range === 1 ? 'vs yesterday by now' : 'vs previous'
   const funnel = [
     { name: 'Downloads', value: d.funnel.downloads, color: '#60a5fa', note: '' },
     { name: 'New installs', value: d.funnel.installs, color: '#a855f7', note: `${pct(d.funnel.installs, d.funnel.downloads)} of downloads` },
@@ -117,6 +80,7 @@ export default function DashboardView({ d }: { d: DashboardData }) {
   const attention =
     (d.messages.unread > 0 ? 1 : 0) + d.stuckKeys.length + (webhookHours === null || webhookHours > 72 ? 1 : 0)
 
+  const down = (...names: string[]) => names.some((n) => d.failed.includes(n))
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
       {/* Header + range */}
@@ -124,38 +88,53 @@ export default function DashboardView({ d }: { d: DashboardData }) {
         <div>
           <h2 className="text-2xl font-semibold">Overview</h2>
           <p className="text-sm text-gray-500 mt-1">
-            Last {d.range} days · updated {formatDateTime(d.generatedAt)}
+            {d.range === 1 ? 'Today, hour by hour' : `Last ${RANGE_LABEL[d.range]}`} · days are UTC
           </p>
         </div>
-        <div className="flex gap-1 p-1 rounded-xl bg-white/5 border border-white/10">
-          {RANGES.map((r) => (
-            <Link
-              key={r}
-              href={r === 30 ? '/' : `/?range=${r}`}
-              className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors ${d.range === r ? 'bg-white text-black' : 'text-gray-400 hover:text-white'}`}
-            >
-              {r} days
-            </Link>
-          ))}
+        <div className="flex flex-wrap items-center gap-3">
+        <LiveStatus at={d.generatedAt} />
+        <Segments items={RANGES.map((r) => ({ label: RANGE_LABEL[r], href: rangeHref(r, d.filters), active: d.range === r }))} />
         </div>
+      </div>
+
+      <LoadProblems failed={d.failed} />
+
+      <div className="space-y-2">
+        <Suspense>
+          <FilterBar
+            filters={[
+              { param: 'country', label: 'Country', options: d.countryOptions },
+              { param: 'plan', label: 'Plan sold', options: KEY_PLAN },
+              { param: 'source', label: 'Sold via', options: KEY_SOURCE.filter((o) => o.value !== 'admin') },
+            ]}
+          />
+        </Suspense>
+        {(d.filters.country || d.filters.plan || d.filters.source) && (
+          <p className="text-xs text-amber-300/90">
+            {[
+              d.filters.country && 'Country narrows downloads, installs and active users. Sales have no country on record, so they show all countries.',
+              (d.filters.plan || d.filters.source) && 'Plan and “Sold via” narrow sales and revenue only.',
+            ].filter(Boolean).join(' ')}
+          </p>
+        )}
       </div>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <Kpi label="Revenue" value={usd(d.revenue.now)} icon={DollarSign} tint="bg-emerald-400/10 text-emerald-400" delta={d.revenue} href="/sales" />
-        <Kpi label="Sales" value={d.sales.now.toLocaleString('en-US')} icon={ShoppingBag} tint="bg-amber-400/10 text-amber-400" delta={d.sales} href="/sales" />
-        <Kpi label="Downloads" value={d.downloads.now.toLocaleString('en-US')} icon={Download} tint="bg-blue-400/10 text-blue-400" delta={d.downloads} href="/downloads" />
-        <Kpi label="New installs" value={d.installs.now.toLocaleString('en-US')} icon={Sparkles} tint="bg-purple-400/10 text-purple-400" delta={d.installs} href="/users" />
-        <Kpi label="Active users" value={d.activeUsers.toLocaleString('en-US')} icon={Users} tint="bg-pink-400/10 text-pink-400" hint={`${d.activeProUsers} of them on Pro`} href="/users" />
-        <Kpi label="Download → sale" value={pct(d.sales.now, d.downloads.now)} icon={Crown} tint="bg-yellow-400/10 text-yellow-400" hint={`${d.sales.now} sales from ${d.downloads.now} downloads`} />
-        <Kpi label="Macs on Pro now" value={d.proMacs.toLocaleString('en-US')} icon={MonitorCheck} tint="bg-cyan-400/10 text-cyan-400" hint={`${d.lifetime.keys} keys in total`} href="/activations" />
-        <Kpi label="Unread messages" value={d.messages.unread.toLocaleString('en-US')} icon={MessageCircle} tint={d.messages.unread ? 'bg-red-400/10 text-red-400' : 'bg-white/5 text-gray-400'} hint={d.messages.unread ? 'Customers waiting for a reply' : 'All caught up'} href="/support" />
+        <Kpi label="Revenue" failed={down('license keys')} value={usd(d.revenue.now)} icon={DollarSign} tint="bg-emerald-400/10 text-emerald-400" delta={d.revenue} deltaLabel={deltaLabel} href={`/sales?period=${d.range === 1 ? 'today' : d.range}`} help={d.estimatedSales ? `Real money received, in USD. ${d.estimatedSales} sale${d.estimatedSales === 1 ? ' has' : 's have'} no recorded USD amount, so the list price is used.` : 'Real money received from sales, in USD. Refunds count as 0.'} />
+        <Kpi label="Sales" failed={down('license keys')} value={d.sales.now.toLocaleString('en-US')} icon={ShoppingBag} tint="bg-amber-400/10 text-amber-400" delta={d.sales} deltaLabel={deltaLabel} href={`/sales?period=${d.range === 1 ? 'today' : d.range}`} help="Paid keys sold. Refunded keys and free keys made in admin are not counted." />
+        <Kpi label="Downloads" failed={down('downloads')} value={d.downloads.now.toLocaleString('en-US')} icon={Download} tint="bg-blue-400/10 text-blue-400" delta={d.downloads} deltaLabel={deltaLabel} href={`/downloads?period=${d.range === 1 ? 'today' : d.range}`} help="Clicks that downloaded the app. Bots, and repeats within 10 minutes, are not counted." />
+        <Kpi label="New installs" failed={down('installs')} value={d.installs.now.toLocaleString('en-US')} icon={Sparkles} tint="bg-purple-400/10 text-purple-400" delta={d.installs} deltaLabel={deltaLabel} href={`/users?view=installs&installed=${d.range === 1 ? 'today' : d.range}`} help="Macs that reported in for the first time. Older copies updating to 1.2.0+ count here too." />
+        <Kpi label="Active users" failed={down('active users')} value={d.activeUsers.toLocaleString('en-US')} icon={Users} tint="bg-pink-400/10 text-pink-400" hint={`${d.activeProUsers} of them on Pro`} href={`/users?view=installs&seen=${d.range === 1 ? 'today' : d.range}&sort=last_seen`} help="Different Macs where the app was running in this period." />
+        <Kpi label="Download → sale" failed={down('license keys', 'downloads')} value={d.filters.country ? '—' : pct(d.sales.now, d.downloads.now)} icon={Crown} tint="bg-yellow-400/10 text-yellow-400" hint={d.filters.country ? 'Not known per country' : `${d.sales.now} sales from ${d.downloads.now} downloads`} help="Out of 100 downloads, how many sales." />
+        <Kpi label="Macs on Pro now" failed={down('activations')} value={d.proMacs.toLocaleString('en-US')} icon={MonitorCheck} tint="bg-cyan-400/10 text-cyan-400" hint={`${d.lifetime.keys} keys in total`} href="/activations" help="Macs with an active license right now, free keys included." />
+        <Kpi label="Unread messages" failed={down('support messages')} value={d.messages.unread.toLocaleString('en-US')} icon={MessageCircle} tint={d.messages.unread ? 'bg-red-400/10 text-red-400' : 'bg-white/5 text-gray-400'} hint={d.messages.unread ? 'Customers waiting for a reply' : 'All caught up'} href="/support" help="Support messages nobody has opened yet, all time." />
       </div>
 
       {/* Trend + needs attention */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
         <div className={`${card} p-5 xl:col-span-2`}>
-          <SectionTitle title="Daily trend" />
+          <SectionTitle title={d.range === 1 ? 'Hourly trend' : 'Daily trend'} />
           <TrendChart data={trend} />
         </div>
 
@@ -207,6 +186,27 @@ export default function DashboardView({ d }: { d: DashboardData }) {
           </div>
         </div>
       </div>
+
+      {/* Numbers per day */}
+      <DailyTable
+        key={d.range}
+        title={d.range === 1 ? 'Hour by hour' : 'Day by day'}
+        note="Click a column to sort. Days are UTC."
+        rows={d.daily}
+        columns={[
+          { key: 'downloads', label: 'Downloads', kind: 'int', color: '#60a5fa' },
+          { key: 'installs', label: 'New installs', kind: 'int', color: '#a855f7' },
+          { key: 'active', label: 'Active users', kind: 'int', color: '#22d3ee', agg: 'avg' },
+          { key: 'sales', label: 'Sales', kind: 'int', color: '#f59e0b' },
+          { key: 'revenue', label: 'Revenue', kind: 'usd', color: '#10b981' },
+          ...(d.filters.country ? [] : [{ key: 'conversion', label: 'Download → sale', kind: 'pct' as const, num: 'sales', den: 'downloads' }]),
+        ]}
+        only={[
+          { key: 'sales', label: 'With sales' },
+          { key: 'installs', label: 'With installs' },
+          { key: 'downloads', label: 'With downloads' },
+        ]}
+      />
 
       {/* Funnel + plans + lifetime */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">

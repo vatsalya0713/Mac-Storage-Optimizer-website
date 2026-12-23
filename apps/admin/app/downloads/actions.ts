@@ -3,6 +3,7 @@
 import { supabaseAdmin } from '@/lib/supabase'
 import { verifySession } from '@/lib/dal'
 import { safeSearchTerm } from '@/lib/search'
+import { periodStart } from '@/lib/filters'
 
 const DOWNLOADS_PAGE_SIZE = 50
 
@@ -41,9 +42,8 @@ export type DownloadFilters = { since: string | null; source: string; country: s
 
 export async function getDownloadStats(page: number, q?: string, f: DownloadFilters = { since: null, source: '', country: '', sort: '' }) {
   await verifySession()
-  const now = new Date()
-  const since7 = new Date(now.getTime() - 7 * 86400_000).toISOString()
-  const since30 = new Date(now.getTime() - 30 * 86400_000).toISOString()
+  const since7 = periodStart('7')!
+  const since30 = periodStart('30')!
   const from = (page - 1) * DOWNLOADS_PAGE_SIZE
   const to = from + DOWNLOADS_PAGE_SIZE - 1
 
