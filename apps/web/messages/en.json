@@ -197,7 +197,7 @@
         "id": "uninstaller",
         "label": "Uninstaller",
         "title": "App Uninstaller",
-        "desc": "Completely remove applications along with their hidden leftover data and preferences to free up maximum space."
+        "desc": "See every app's real size with its data, spot the ones you haven't opened in 90 days, and remove an app together with its caches, preferences and support files."
       },
       {
         "id": "privacy",

@@ -197,7 +197,7 @@
         "id": "uninstaller",
         "label": "Désinstalleur",
         "title": "Désinstalleur d'applications",
-        "desc": "Supprime complètement les applications ainsi que leurs données et préférences résiduelles cachées pour libérer un maximum d'espace."
+        "desc": "Voyez la taille réelle de chaque app avec ses données, repérez celles que vous n’avez pas ouvertes depuis 90 jours et supprimez une app avec ses caches, préférences et fichiers de support."
       },
       {
         "id": "privacy",

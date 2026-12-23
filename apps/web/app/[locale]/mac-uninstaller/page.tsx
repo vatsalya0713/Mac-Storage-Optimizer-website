@@ -17,5 +17,5 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function MacUninstallerPage({ params }: { params: Promise<Params> }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <ToolLanding locale={locale} path={PATH} copy={pick(macUninstallerCopy, locale)} image={{ src: '/real-app-uninstaller-new.png', width: 1920, height: 1198 }} />
+  return <ToolLanding locale={locale} path={PATH} copy={pick(macUninstallerCopy, locale)} image={{ src: '/real-app-uninstaller-v2.png', width: 1910, height: 1232 }} />
 }

@@ -197,7 +197,7 @@
         "id": "uninstaller",
         "label": "Desinstalador",
         "title": "Desinstalador de aplicaciones",
-        "desc": "Elimina por completo las aplicaciones junto con sus datos y preferencias ocultas para liberar el máximo espacio posible."
+        "desc": "Mira el tamaño real de cada app con sus datos, detecta las que no abres desde hace 90 días y quita una app junto con sus cachés, preferencias y archivos de soporte."
       },
       {
         "id": "privacy",

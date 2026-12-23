@@ -197,7 +197,7 @@
         "id": "uninstaller",
         "label": "Deinstallation",
         "title": "App-Deinstallierer",
-        "desc": "Entfernt Apps vollständig, einschließlich versteckter Restdaten und Einstellungen, um maximalen Speicherplatz freizugeben."
+        "desc": "Sieh die echte Größe jeder App samt Daten, finde Apps, die du seit 90 Tagen nicht geöffnet hast, und entferne eine App zusammen mit Caches, Einstellungen und Support-Dateien."
       },
       {
         "id": "privacy",

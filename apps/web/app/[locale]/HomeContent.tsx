@@ -39,7 +39,7 @@ const SCREENSHOT_META = [
   { emoji: "📦", color: "#AF52DE", bg: "#F5EEFF", image: "/real-app-largefiles-new.png", width: 1514, height: 1039 },
   { emoji: "🕰️", color: "#8E8E93", bg: "#F2F2F7", image: "/real-app-oldfiles-new.png", width: 1583, height: 993 },
   { emoji: "⚡", color: "#FF3B30", bg: "#FFF1F0", image: "/real-app-cleanup-v2.png", width: 1414, height: 840 },
-  { emoji: "🗑️", color: "#34C759", bg: "#EDFAF0", image: "/real-app-uninstaller-new.png", width: 1920, height: 1198 },
+  { emoji: "🗑️", color: "#34C759", bg: "#EDFAF0", image: "/real-app-uninstaller-v2.png", width: 1910, height: 1232 },
   { emoji: "🔒", color: "#00C7BE", bg: "#E5FBFA", image: "/real-app-privacy.png", width: 1920, height: 1344 },
   { emoji: "🔌", color: "#A2845E", bg: "#F7F1EA", image: "/real-app-startup.png", width: 1920, height: 1344 },
 ];
