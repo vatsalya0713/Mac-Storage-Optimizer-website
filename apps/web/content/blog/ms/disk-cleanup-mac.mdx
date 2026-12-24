@@ -1,0 +1,77 @@
+---
+title: "Pembersihan cakera Mac: pengganti Disk Cleanup Windows"
+description: "Mac tiada aplikasi Disk Cleanup seperti Windows. Inilah penggantinya, langkah demi langkah: seting Storan, Finder dan aplikasi pembersih cakera."
+date: "2026-10-09"
+keywords: ["pembersihan cakera mac", "disk cleanup mac", "bersihkan cakera mac", "disk cleanup imac", "cara bersihkan disk mac", "aplikasi pembersih cakera mac", "aplikasi pembersih cakera mac terbaik", "pembersih mac", "pembersih mac percuma"]
+tldr: "Mac tidak mempunyai aplikasi “Disk Cleanup”. Pengganti terbina dalam ialah Seting Sistem → Umum → Storan, dengan cadangan (Simpan dalam iCloud, Optimumkan Storan, Kosongkan Sampah Secara Automatik) serta semakan fail besar, muat turun dan aplikasi. Untuk cache, pendua dan sisa yang tidak ditunjukkan di Storan, gunakan Finder dan Terminal atau aplikasi seperti MacDiskCleaner."
+related: ["how-to-clean-up-mac-hard-drive", "how-to-clean-junk-files-mac", "defragment-mac"]
+faq:
+  - q: "Adakah Mac mempunyai Disk Cleanup seperti Windows?"
+    a: "Tidak. Alat terbina dalam yang paling hampir ialah Seting Sistem → Umum → Storan. Ia menunjukkan apa yang menggunakan ruang dan memberi cadangan, tetapi tidak membersihkan cache, pendua atau sisa aplikasi."
+  - q: "Bagaimana membersihkan cakera pada iMac?"
+    a: "Sama seperti MacBook: buka Seting Sistem → Umum → Storan, ikut cadangan, semak Dokumen dan Aplikasi, dan kosongkan Sampah. Untuk pembersihan lebih menyeluruh, cari cache, pendua dan fail besar."
+  - q: "Adakah Utiliti Cakera alat pembersihan?"
+    a: "Tidak sebenarnya. First Aid (Pertolongan Cemas) dalam Utiliti Cakera memeriksa dan membaiki ralat cakera; ia tidak memadam fail sampah atau mengosongkan ruang."
+  - q: "Berapa kerap perlu membersihkan cakera Mac?"
+    a: "Semak Storan setiap satu atau dua bulan, atau apabila ruang kosong jatuh di bawah kira-kira 15–20% cakera. Dengan itu ada ruang untuk kemas kini macOS dan fail sementara biasa."
+---
+
+Jika anda datang dari Windows, mungkin anda mencari **Disk Cleanup** (Pembersihan Cakera), alat yang memadam fail sementara dengan beberapa kotak semak. macOS tiada aplikasi dengan nama itu, tetapi ada penggantinya. Inilah cara membersihkan cakera secara menyeluruh pada mana-mana Mac, termasuk MacBook Air, MacBook Pro dan iMac.
+
+## Disk Cleanup dalam Windows dan padanannya pada Mac
+
+| Item Disk Cleanup Windows | Pengganti pada Mac |
+|---|---|
+| Fail sementara | Hilang sendiri selepas dimulakan semula; cache aplikasi dalam `~/Library/Caches` |
+| Recycle Bin | Sampah; kosongkan dengan <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> |
+| Fail program yang dimuat turun | Pemasang lama `.dmg` dan `.pkg` dalam Muat Turun |
+| Cache imej kecil | Cache pratonton Lihat Cepat (dicipta semula sendiri) |
+| Fail longgokan memori | `~/Library/Logs/DiagnosticReports` |
+| Pembersihan kemas kini Windows | Diuruskan macOS; snapshot setempat Time Machine dibuang apabila ruang diperlukan |
+
+## Langkah 1: paparan Storan terbina dalam
+
+Buka **Seting Sistem → Umum → Storan** (macOS Ventura dan lebih baharu; dalam versi lama: menu Apple → Perihal Mac Ini → Storan → Urus). Tunggu bar selesai mengira, kemudian lihat **cadangan**:
+
+- **Simpan dalam iCloud**: menyimpan Desktop, Dokumen dan foto dalam iCloud dan memuat turunnya hanya apabila diperlukan.
+- **Optimumkan Storan**: membuang filem dan rancangan yang sudah ditonton dari aplikasi Apple TV.
+- **Kosongkan Sampah Secara Automatik**: memadam item 30 hari selepas masuk ke Sampah.
+
+Di bawah cadangan, klik **ⓘ** di sebelah setiap kategori (Aplikasi, Dokumen, fail iOS, Mail…) untuk menyemak dan memadam item. Hasil terpantas ialah fail besar di bawah **Dokumen**.
+
+## Langkah 2: padam muat turun dan pemasang lama
+
+Buka **Muat Turun** dalam Finder, tukar ke paparan senarai (<Kbd>⌘</Kbd> <Kbd>2</Kbd>) dan isih mengikut **Saiz**. Pemasang (`.dmg`, `.pkg`, `.zip`) boleh dipadam setelah aplikasinya dipasang.
+
+## Langkah 3: buang cache dan fail log aplikasi
+
+Cache dan fail log ialah “fail sementara” Mac. Dalam Finder, pilih **Pergi → Pergi ke Folder…** dan buka:
+
+- `~/Library/Caches`: pindahkan ke Sampah folder aplikasi yang kerap anda gunakan (tutup aplikasinya dahulu).
+- `~/Library/Logs`: fail log dan laporan ranap lama.
+
+Aplikasi mencipta semula apa yang diperlukan. [Panduan cache](/blog/clear-cache-mac) kami menerangkan apa yang selamat.
+
+## Langkah 4: nyahpasang aplikasi yang tidak digunakan
+
+Dalam folder **Aplikasi**, seret aplikasi yang tidak digunakan ke Sampah. Banyak yang meninggalkan seting dan cache dalam `~/Library/Application Support` dan `~/Library/Containers`. Buang folder itu juga, atau gunakan penyahpasang yang mencarinya.
+
+<DownloadCTA />
+
+## Langkah 5: cari pendua dan fail besar
+
+Storan tidak mencari pendua, dan banyak fail besar kekal tersembunyi dalam folder. Gunakan carian Finder (<Kbd>⌘</Kbd> <Kbd>F</Kbd> → **Saiz Fail** → **lebih besar daripada** 1 GB) atau pengimbas; lihat [cara mencari fail besar](/blog/find-delete-large-files-mac).
+
+## Langkah 6: kosongkan Sampah dan mulakan semula
+
+Ruang hanya dikosongkan apabila anda mengosongkan Sampah. Memulakan semula kemudian membuang fail sementara dan swap. Semak Storan sekali lagi; ia mungkin mengambil beberapa minit untuk dikemas kini.
+
+## Semuanya sekali jalan
+
+MacDiskCleaner ialah aplikasi pembersih cakera Mac yang menggabungkan langkah ini: satu imbasan menunjukkan fail sampah dan cache, pendua, fail besar dan lama, muat turun lama dan data pembangun, dengan saiznya. Anda memilih apa yang dibuang, dan semuanya ke Sampah dahulu. Imbasan percuma, begitu juga pembersihan sehingga 2 GB; [lihat apa yang termasuk](/free-mac-cleaner).
+
+## Apa yang tidak patut “dibersihkan”
+
+- Apa-apa dalam `/System` dan `/Library/Apple`, yang dilindungi macOS.
+- Rantai kunci dan keutamaan dalam `~/Library`.
+- Ruang yang ditunjukkan Storan sebagai **boleh dibuang** (purgeable): macOS mengosongkannya sendiri apabila perlu, jadi anda tidak perlu berbuat apa-apa.

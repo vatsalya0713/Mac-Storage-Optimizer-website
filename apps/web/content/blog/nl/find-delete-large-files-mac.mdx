@@ -1,0 +1,193 @@
+---
+title: "Grote bestanden vinden op een MacBook of Mac (zoeken op grootte)"
+description: "Zoek grote bestanden op je MacBook met Finder, Opslaginstellingen, Spotlight en Terminal. Lees welke je veilig kunt verwijderen en hoe je ruimte vrijmaakt."
+date: "2026-02-11"
+updated: "2026-12-24"
+keywords: ["grote bestanden vinden mac", "grote bestanden macbook", "bestanden zoeken op grootte mac", "grootste bestanden mac", "grote bestanden verwijderen mac", "grote bestanden mac terminal", "mac bestanden sorteren op grootte"]
+tldr: "Druk in de Finder op Command-F, klik op Deze Mac, verander Soort in Andere… → Bestandsgrootte en stel ‘is groter dan’ 1 GB in. Of open Systeeminstellingen → Algemeen → Opslag, klik op ⓘ naast Documenten en bekijk daar de grote bestanden. Beide zijn gratis en ingebouwd. Wil je ook mappen zien die de Finder overslaat, gebruik dan Terminal of een schijfscanner. Verplaats bestanden eerst naar de prullenmand en leeg die pas als je zeker weet dat je niets mist."
+related: ["find-duplicate-files-mac", "how-to-clean-up-mac-hard-drive", "what-is-taking-up-space-on-mac"]
+faq:
+  - q: "Hoe zie ik de grootste bestanden op mijn MacBook?"
+    a: "Open Systeeminstellingen → Algemeen → Opslag, klik op ⓘ naast Documenten en kies de weergave met grote bestanden, of sorteer de bestandsbrowser op grootte. Zoek in de Finder in Deze Mac met Bestandsgrootte ‘is groter dan’ 1 GB en sorteer de resultaten op grootte."
+  - q: "Hoe zoek ik in de Finder op bestandsgrootte?"
+    a: "Druk op Command-F, klik op Deze Mac, open het eerste menu, kies Andere…, vink Bestandsgrootte aan en klik op OK. Kies dan ‘is groter dan’, vul een getal in en kies MB of GB."
+  - q: "Welke grote bestanden kan ik veilig verwijderen op een Mac?"
+    a: "Oude installatiebestanden (.dmg, .pkg), zip-archieven die je al hebt uitgepakt, video's die je hebt gezien, afgeronde exports en dubbele kopieën. Verwijder niets in /System, in een app of in een foto- of videobibliotheek."
+  - q: "Waarom vindt de Finder sommige grote bestanden niet?"
+    a: "De Finder zoekt via de Spotlight-index en laat systeembestanden en het grootste deel van de map Bibliotheek weg. Voeg het criterium ‘Systeembestanden’ ‘zijn inbegrepen’ toe, of gebruik Terminal of een schijfscanner."
+  - q: "Hoe vind ik verborgen grote bestanden op een Mac?"
+    a: "Voer find ~ -type f -size +1G uit in Terminal. Dat omvat verborgen bestanden en de map Bibliotheek. In de Finder toont Shift-Command-punt de verborgen bestanden in de geopende map."
+  - q: "Waarom is mijn Mac nog vol nadat ik grote bestanden heb verwijderd?"
+    a: "De ruimte komt pas vrij als je de prullenmand leegt. Is die er daarna nog niet, dan kunnen lokale Time Machine-snapshots de gegevens nog tot een dag vasthouden, of zit de ruimte in Systeemgegevens in plaats van in losse bestanden."
+---
+
+Tien vergeten bestanden kunnen op een MacBook meer ruimte innemen dan tienduizend documenten. Zoeken op grootte is dus de snelste manier om opslag terug te winnen, vooral op een model met 256 GB. Hier zijn vijf manieren, van twee klikken in Instellingen tot een Terminal-commando dat alles ziet, gevolgd door wat je kunt verwijderen.
+
+## Welke methode gebruik je?
+
+| Methode | Het best voor | Ziet verborgen bestanden en Bibliotheek? | Tijd |
+|---|---|---|---|
+| Opslaginstellingen | Een eerste snelle blik | Nee | 1 minuut |
+| Zoeken in de Finder | Precieze grootte, soort of datum | Gedeeltelijk | 2 minuten |
+| Mapgroottes in de Finder | De zware map vinden | Alleen in mappen die je opent | 5 minuten |
+| Terminal | Alles, ook verborgen bestanden | Ja | 5 minuten |
+| MacDiskCleaner | Gesorteerde lijst, kaart en veilig verwijderen | Bibliotheek ja, verborgen bestanden in Space Lens | Een paar minuten |
+
+## Methode 1: bekijk de Opslaginstellingen
+
+Dit is de makkelijkste plek om te beginnen. Het werkt in macOS Ventura en elke latere versie.
+
+1. Open het **Apple-menu → Systeeminstellingen → Algemeen → Opslag**.
+2. Wacht tot de gekleurde balk klaar is met rekenen.
+3. Klik op **ⓘ** naast **Documenten**.
+4. Open de weergave **Grote bestanden**. Er is er ook een voor **Downloads**, en de **bestandsbrowser** toont hele mappen met hun grootte.
+5. Klik bovenaan de lijst op **Grootte** om te sorteren. **Laatst geopend** toont wat je lang niet hebt gebruikt.
+
+Klik voordat je iets verwijdert op **Toon in Finder** om te zien welk bestand het is en waar het bij hoort. De knop **Verwijder** hier slaat de gebruikelijke tussenstop in de prullenmand over, dus beschouw het als definitief.
+
+**In macOS Monterey** zit hetzelfde hulpmiddel in **Apple-menu → Over deze Mac → Opslag → Beheer**.
+
+Is de weergave met grote bestanden leeg terwijl de schijf vol is, gebruik dan de bestandsbrowser of ga naar methode 2. Andere Mac-gebruikers melden dezelfde lege lijst.
+
+## Methode 2: zoek grote bestanden in de Finder
+
+Zoeken in de Finder geeft je de meeste controle, omdat je grootte met soort en datum kunt combineren.
+
+1. Open de **Finder** en druk op <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Klik naast **Zoek** op **Deze Mac**.
+3. Klik op het eerste menu, met **Soort**, en kies **Andere…**.
+4. Vink **Bestandsgrootte** aan en klik op **OK**.
+5. Zet de volgende menu's op **is groter dan**, `1` en **GB**.
+6. Kies **Weergave → Lijst** en klik op de kolom **Grootte** om de grootste bestanden bovenaan te zetten.
+
+Krijg je geen resultaten, probeer dan 500 MB en daarna 100 MB.
+
+### Combineer grootte met soort en datum
+
+Klik op **+** om nog een regel toe te voegen. Handige combinaties:
+
+- **Bestandsgrootte** boven 500 MB en **Soort** is **Film**: oude video's en schermopnamen
+- **Bestandsgrootte** boven 200 MB en **Naam** bevat `.dmg`: achtergebleven installatiebestanden
+- **Bestandsgrootte** boven 1 GB en **Laatst geopend** langer dan een jaar geleden: vergeten bestanden
+
+### Bewaar de zoekopdracht als slimme map
+
+Klik op **Bewaar** onder het zoekveld, noem hem ‘Grote bestanden’ en laat **Voeg toe aan navigatiekolom** aangevinkt. Voortaan toont één klik alle grote bestanden op je Mac, altijd actueel.
+
+### Neem systeembestanden mee
+
+De Finder laat systeembestanden weg uit de resultaten. Wil je ze zien, klik dan op **+**, kies **Andere…**, vink **Systeembestanden** aan en zet het op **zijn inbegrepen**. Gebruik dit om te begrijpen waar de ruimte is gebleven, niet als lijst om te verwijderen.
+
+## Methode 3: laat de Finder mapgroottes tonen
+
+Soms is er niet één reusachtig bestand, maar een map met duizenden middelgrote. De Finder toont bij mappen normaal alleen streepjes.
+
+1. Open je thuismap met <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>H</Kbd>.
+2. Kies **Weergave → Lijst**.
+3. Druk op <Kbd>⌘</Kbd> <Kbd>J</Kbd> en vink **Bereken alle groottes** aan.
+4. Sorteer op **Grootte**, open de grootste map en herhaal dit.
+
+Het kan een paar minuten duren voordat de getallen verschijnen. Dit werkt goed in **Films**, **Documenten** en **Downloads**.
+
+## Methode 4: vind grote bestanden met Terminal
+
+Terminal ziet verborgen bestanden en de map Bibliotheek. De commando's hieronder **tonen alleen bestanden en verwijderen niets**.
+
+De 30 grootste bestanden boven 1 GB in je thuismap:
+
+```bash
+find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -hr | head -30
+```
+
+De grootste mappen in je thuismap en Bibliotheek:
+
+```bash
+du -sh ~/* ~/Library/* 2>/dev/null | sort -hr | head -20
+```
+
+Een veel snellere zoekopdracht via de Spotlight-index, maar met dezelfde gaten als de Finder:
+
+```bash
+mdfind -onlyin ~ 'kMDItemFSSize > 1000000000'
+```
+
+Verander `+1G` in `+500M` om kleinere bestanden mee te nemen. Vraagt Terminal om toegang tot Bureaublad, Documenten of Downloads, sta dat dan toe, anders ontbreken die mappen.
+
+<Callout type="note">
+**Waarom Terminal en Finder het soms oneens zijn.** Sommige bestanden zeggen groter te zijn dan ze zijn. Een schijf van Docker of een virtuele machine kan in de Finder 60 GB tonen en maar 12 GB gebruiken. Het eerste commando gebruikt `du`, dat de echt gebruikte ruimte op de schijf meldt. Zo heeft ook een iCloud-bestand met een wolksymbool een grootte, maar neemt het geen ruimte in op je Mac.
+</Callout>
+
+## Methode 5: vind en verwijder grote bestanden met MacDiskCleaner
+
+De [zoeker voor grote bestanden van MacDiskCleaner](/large-file-finder-mac) zet dit allemaal in één venster en geeft je drie manieren om zware bestanden te zoeken.
+
+### De lijst Large Files (grote bestanden)
+
+1. [Download MacDiskCleaner](/downloads), open het en sta **Volledige schijftoegang** toe, zodat Bureaublad, Documenten en Downloads meetellen.
+2. Start een scan. Voor grote bestanden is de **Quick scan** (snelle scan) genoeg.
+3. Open **Large Files** (grote bestanden) in de navigatiekolom. De lijst toont bestanden vanaf 100 MB, de grootste eerst.
+4. Zet het filter op **> 500 MB**, **> 1 GB** of **> 5 GB**.
+5. Klik op **Last Opened** (laatst geopend) om bestanden te vinden die je niet meer gebruikt. Dubbelklik op een bestand om het te openen, of klik met de rechtermuisknop en kies **Reveal in Finder** (toon in Finder).
+6. Selecteer wat je niet nodig hebt, klik op **Move to Trash** (naar prullenmand) en bevestig.
+
+### Zoek in gewone woorden
+
+Open **Search** (zoeken) en typ wat je bedoelt, bijvoorbeeld `video’s groter dan 1 GB, ouder dan 6 maanden`. Het zoeken begrijpt Nederlands en alle 25 talen van de app. Er zijn kant-en-klare snelkoppelingen voor grote video's, installatiebestanden, archieven en bestanden die al een jaar niemand heeft aangeraakt.
+
+![Search van MacDiskCleaner met voorbeelden om op grootte en leeftijd te zoeken en snelkoppelingen voor video's, installatiebestanden, archieven en vergeten bestanden](/real-app-search.png)
+
+### Space Lens en Storage (opslag)
+
+**Space Lens** tekent je mappen als een kaart, zodat de zwaarste opvalt, ook op plekken die de Finder overslaat. **Storage** toont hoe de schijf is verdeeld over documenten, apps, appgegevens, developerbestanden en caches.
+
+![Storage-scherm van MacDiskCleaner met het schijfgebruik verdeeld in documenten, appgegevens, developerbestanden, caches en apps](/real-app-storage.png)
+
+**Wat is gratis en wat is Pro?** Scannen en elk resultaat bekijken is gratis. Om bestanden rechtstreeks uit de lijst Large Files te verwijderen heb je Pro nodig, eenmalig $12.99. Met de gratis versie kun je wel bestanden verwijderen vanuit Search, Space Lens en Old Files (oude bestanden), tot 2 GB in totaal, of **Reveal in Finder** gebruiken en ze zelf verwijderen.
+
+Niets slaat de prullenmand over zonder dat het je wordt gevraagd. Bedenk je je, open dan **Recently Deleted** (recent verwijderd) in de app en klik op **Put Back** (zet terug), zolang je de prullenmand niet hebt geleegd. De lijst Large Files laat de binnenkant van apps en fotobibliotheken weg, en ook developer- en cachemappen, omdat je losse bestanden daarin niet met de hand moet verwijderen.
+
+<DownloadCTA />
+
+## Waar grote bestanden zich verstoppen op een MacBook
+
+<Figure src="/infographics/large-files-where-it.svg" width="640" height="994" alt="Bekende plekken voor grote bestanden op een Mac: Downloads, Films, iPhone-back-ups in MobileSync, virtuele machines en Docker, en developerbestanden" caption="Controleer deze vijf plekken eerst. Ze verklaren de meeste volle MacBooks." />
+
+- **Downloads:** installatiebestanden, zip-archieven en video's die je één keer nodig had
+- **Films:** schermopnamen, exports en bibliotheken van iMovie of Final Cut
+- **iPhone- en iPad-back-ups:** in `~/Library/Application Support/MobileSync/Backup`. Verwijder ze in de Finder: sluit het apparaat aan, open **Algemeen → Beheer back-ups** en verwijder daar de oude. Zie [waar iPhone-back-ups staan](/blog/iphone-backups-location-mac).
+- **Virtuele machines en Docker:** één schijfkopie kan tientallen gigabytes groot zijn. Verwijder die in de app waarmee je hem hebt gemaakt.
+- **Developerbestanden:** Xcode-simulators en buildgegevens in `~/Library/Developer`
+- **Mail en Berichten:** jaren aan bijlagen, verspreid over veel bestanden
+
+Om een map in de Bibliotheek te openen, druk je in de Finder op <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> en plak je het pad.
+
+## Welke grote bestanden kun je veilig verwijderen?
+
+<Figure src="/infographics/large-files-safe-it.svg" width="640" height="722" alt="Stoplicht voor grote bestanden: verwijder oude installatiebestanden en uitgepakte archieven, verplaats of controleer video's, back-ups en virtuele machines, verwijder nooit systeembestanden of de inhoud van apps en bibliotheken" caption="Groen mag weg, geel moet je even bekijken, rood blijft." />
+
+| Bestand | Wat te doen | Waarom |
+|---|---|---|
+| `.dmg`- en `.pkg`-installatiebestanden | Verwijderen | De app is al geïnstalleerd en opnieuw te downloaden |
+| `.zip`-archieven die je hebt uitgepakt | Verwijderen | Je hebt de inhoud al |
+| Films en series die je hebt gezien | Verwijderen | Aankopen kun je meestal opnieuw downloaden |
+| Je eigen video's en exports | Verplaatsen naar een externe schijf | Niet te vervangen |
+| iPhone-back-ups | Datum controleren, dan in de Finder verwijderen | Een oude kan de enige kopie van een verloren telefoon zijn |
+| Schijven van virtuele machines | Verwijderen in de app van de virtuele machine | Alles wat erin zit is weg |
+| `.photoslibrary`, `.fcpbundle` | Bewaren, opruimen in de app | Je hele bibliotheek in één bestand |
+| `/System`, sluimerbestand, swapbestanden | Laten staan | macOS beheert ze |
+
+## Grote bestanden veilig verwijderen
+
+1. **Zoek uit wat het is.** Druk op <Kbd>Space</Kbd> voor een voorvertoning of zoek de exacte naam op het web.
+2. **Kijk wanneer het voor het laatst is geopend** met <Kbd>⌘</Kbd> <Kbd>I</Kbd>.
+3. **Verplaats wat je niet kunt vervangen** naar een externe schijf of de cloud. Open de kopie één keer voordat je het origineel verwijdert. De gids over [bestanden naar een externe schijf verplaatsen](/blog/move-files-external-drive-mac) laat zien hoe.
+4. **Verplaats de rest naar de prullenmand** met <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>.
+5. **Gebruik je Mac een dag** en leeg dan de prullenmand. Pas nu is de ruimte vrij.
+
+## Veelgemaakte fouten
+
+- **Een bestand verwijderen omdat de naam vreemd is.** Lange, willekeurige namen horen meestal bij een app. Kijk in welke map het staat.
+- **Uit iCloud Drive verwijderen om ruimte te besparen.** Het bestand verdwijnt van al je apparaten. Klik liever met de rechtermuisknop en kies **Verwijder download**: het blijft in iCloud en gaat van je Mac.
+- **Een bibliotheek openen met Toon pakketinhoud** en de grootste bestanden verwijderen. Dat beschadigt de bibliotheek.
+- **Alleen naar grote bestanden zoeken.** Caches, e-mails en duplicaten bestaan uit kleine bestanden. Vindt deze zoektocht weinig, zoek dan naar [dubbele bestanden](/blog/find-duplicate-files-mac) en bekijk [Systeemgegevens](/clear-system-data-mac).
+- **Het nooit meer doen.** Bekijk je slimme map ‘Grote bestanden’ eens per maand, dan loopt de schijf niet ongemerkt vol.

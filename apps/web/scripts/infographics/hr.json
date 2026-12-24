@@ -1,0 +1,82 @@
+{
+  "duplicate-check": [
+    "Je li to stvarno duplikat?",
+    [
+      [
+        "Isti naziv?",
+        "Ne dokazuje ništa. Dvije različite datoteke mogu imati isti naziv."
+      ],
+      [
+        "Isti broj bajtova?",
+        "Dobra naznaka. Sada usporedite sadržaj."
+      ],
+      [
+        "Isti kontrolni zbroj?",
+        "Dokaz. Sadržaj je isti: zadržite jednu, uklonite ostale."
+      ]
+    ]
+  ],
+  "duplicate-where": [
+    "Gdje smijete brisati duplikate?",
+    [
+      [
+        "Preuzimanja, Radna površina, Dokumenti",
+        "Da, kad se sadržaj podudara."
+      ],
+      [
+        "iCloud Drive, Dropbox, projekti",
+        "Oprezno. Datoteka nestaje i s drugih uređaja, a projekti se mogu pokvariti."
+      ],
+      [
+        "Medijateke Fotografije i Glazba",
+        "Samo u aplikaciji Fotografije ili Glazba."
+      ],
+      [
+        "System, Library, sadržaj aplikacija",
+        "Nikad. Trebaju macOS-u i aplikacijama."
+      ]
+    ]
+  ],
+  "large-files-where": [
+    "Gdje se na Macu skrivaju velike datoteke",
+    [
+      [
+        "Preuzimanja",
+        "Instalacije, zip arhive, stari videozapisi"
+      ],
+      [
+        "Filmovi",
+        "Snimke zaslona, izvozi, video medijateke"
+      ],
+      [
+        "Kopije iPhonea",
+        "Library → Application Support → MobileSync"
+      ],
+      [
+        "Virtualna računala i Docker",
+        "Jedna slika diska može imati desetke GB"
+      ],
+      [
+        "Razvojne datoteke",
+        "Library → Developer: simulatori, izgradnje"
+      ]
+    ]
+  ],
+  "large-files-safe": [
+    "Smijete li izbrisati ovu veliku datoteku?",
+    [
+      [
+        "Izbrisati",
+        "Stare instalacije, raspakirani zip, odgledani videozapisi, suvišne kopije"
+      ],
+      [
+        "Najprije provjeriti",
+        "Vaši videozapisi, kopije iPhonea, virtualna računala. Potrebno premjestite na vanjski disk."
+      ],
+      [
+        "Zadržati",
+        "Sistemske datoteke, sve unutar aplikacija, foto i video medijateke"
+      ]
+    ]
+  ]
+}

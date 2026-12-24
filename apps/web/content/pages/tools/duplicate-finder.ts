@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { ToolCopy } from './types'
+import * as ja from '@/content/pages/i18n/ja/duplicate-finder'
+import * as it from '@/content/pages/i18n/it/duplicate-finder'
+import * as ptBr from '@/content/pages/i18n/pt-br/duplicate-finder'
+import * as ko from '@/content/pages/i18n/ko/duplicate-finder'
+import * as zhHant from '@/content/pages/i18n/zh-hant/duplicate-finder'
+import * as tr from '@/content/pages/i18n/tr/duplicate-finder'
+import * as nl from '@/content/pages/i18n/nl/duplicate-finder'
+import * as kaCopy from '@/content/pages/i18n/ka/duplicate-finder'
+import * as caCopy from '@/content/pages/i18n/ca/duplicate-finder'
+import * as msCopy from '@/content/pages/i18n/ms/duplicate-finder'
+import * as srCopy from '@/content/pages/i18n/sr/duplicate-finder'
+import * as hrCopy from '@/content/pages/i18n/hr/duplicate-finder'
+import * as ruCopy from '@/content/pages/i18n/ru/duplicate-finder'
+import * as roCopy from '@/content/pages/i18n/ro/duplicate-finder'
+import * as heCopy from '@/content/pages/i18n/he/duplicate-finder'
+import * as thCopy from '@/content/pages/i18n/th/duplicate-finder'
+import * as idCopy from '@/content/pages/i18n/id/duplicate-finder'
+import * as svCopy from '@/content/pages/i18n/sv/duplicate-finder'
+import * as plCopy from '@/content/pages/i18n/pl/duplicate-finder'
+import * as arCopy from '@/content/pages/i18n/ar/duplicate-finder'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/duplicate-finder'
 
 // Targets "duplicate file finder mac", "find duplicate files mac" and
 // "remove duplicate files mac".
@@ -27,7 +48,7 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
     whatIsText:
       'A duplicate file finder looks for files with exactly the same contents, even when their names or folders differ, and groups them so you can delete the extra copies. Matching by contents — not by name or size alone — means two different files are never treated as the same.',
     featuresTitle: 'Duplicates, handled carefully',
-    featuresLead: 'Built so you never lose the copy you actually need.',
+    featuresLead: 'Built to protect the copy you actually need.',
     features: [
       { title: 'Content matching', text: 'Files are compared by a fingerprint of their contents, so look-alikes with the same name are never flagged.' },
       { title: 'Keep the right copy', text: 'In every group one copy is marked Keep and can’t be selected, so you can’t delete all of them by accident.' },
@@ -61,6 +82,7 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
       { q: 'Do files with the same name count as duplicates?', a: 'No. Two files are only grouped if their contents are identical. Same-named files with different contents are left alone.' },
     ],
     related: [
+      { href: '/blog/find-duplicate-files-mac', label: 'How to find duplicate files on a MacBook' },
       { href: '/blog/duplicate-photos-mac', label: 'How to remove duplicate photos on a Mac' },
       { href: '/large-file-finder-mac', label: 'Find large files on a Mac' },
       { href: '/disk-space-analyzer-mac', label: 'Mac disk space analyzer' },
@@ -92,7 +114,7 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
     whatIsText:
       'Un buscador de duplicados busca archivos con exactamente el mismo contenido, aunque tengan otro nombre o estén en otra carpeta, y los agrupa para que borres las copias sobrantes. Comparar el contenido —no solo el nombre o el tamaño— evita que dos archivos distintos se traten como iguales.',
     featuresTitle: 'Duplicados, con cuidado',
-    featuresLead: 'Pensado para que nunca pierdas la copia que necesitas.',
+    featuresLead: 'Pensado para proteger la copia que necesitas.',
     features: [
       { title: 'Comparación por contenido', text: 'Los archivos se comparan por una huella de su contenido, así que los que solo se parecen nunca se marcan.' },
       { title: 'Conserva la copia correcta', text: 'En cada grupo una copia se marca como Conservar y no se puede seleccionar, para que no borres todas sin querer.' },
@@ -110,7 +132,7 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner frente a otros buscadores de duplicados',
     compareLead: 'Cómo gestionan los duplicados las apps que más se comparan.',
     rows: [
-      { label: 'Precio', values: ['Plan gratis + Pro por 12,99 $ (pago único)', 'Suscripción (desde unos 39,95 $/año)', 'Gratis', '9,99 $ (pago único)'] },
+      { label: 'Precio', values: ['Plan gratis + Pro por $12.99 (pago único)', 'Suscripción (desde unos $39.95/año)', 'Gratis', '$9.99 (pago único)'] },
       { label: 'Opción gratuita', values: ['Análisis completo + 2 GB de limpieza, sin límite de tiempo', 'Prueba de 7 días', 'Totalmente gratis', 'La prueba analiza pero no borra'] },
       { label: 'Buscador de duplicados', values: [true, true, false, false] },
       { label: 'Archivos grandes y antiguos', values: [true, true, false, 'A mano, con el mapa'] },
@@ -120,12 +142,13 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
     faq: [
       { q: '¿Cómo busco archivos duplicados en el Mac?', a: 'macOS no tiene un buscador de archivos duplicados (Fotos solo combina fotos duplicadas dentro de su biblioteca). Lo más rápido es un buscador como MacDiskCleaner, que compara el contenido en las carpetas que elijas y agrupa las copias.' },
       { q: '¿Es seguro borrar archivos duplicados?', a: 'Sí, siempre que se conserve una copia y los archivos sean idénticos. MacDiskCleaner solo agrupa archivos con el mismo contenido, siempre conserva uno y envía el resto a la Papelera para que puedas recuperarlos.' },
-      { q: '¿Hay un buscador de duplicados gratis para Mac?', a: 'Sí. MacDiskCleaner encuentra duplicados gratis y sin límite de tiempo, y puedes quitar hasta 2 GB en total sin pagar. Pro (12,99 $, pago único) quita ese límite.' },
+      { q: '¿Hay un buscador de duplicados gratis para Mac?', a: 'Sí. MacDiskCleaner encuentra duplicados gratis y sin límite de tiempo, y puedes quitar hasta 2 GB en total sin pagar. Pro ($12.99, pago único) quita ese límite.' },
       { q: '¿Encuentra fotos duplicadas?', a: 'Encuentra archivos de imagen y vídeo idénticos en tus carpetas. Para las fotos guardadas dentro de la app Fotos, usa su álbum Duplicados, que las combina con seguridad dentro de la biblioteca.' },
       { q: '¿Qué copia se conserva?', a: 'MacDiskCleaner sugiere la copia a conservar —normalmente la de la ubicación más lógica, como Documentos en lugar de Descargas— y tú eliges cuáles de las demás copias quitar.' },
       { q: '¿Los archivos con el mismo nombre cuentan como duplicados?', a: 'No. Solo se agrupan si su contenido es idéntico. Los archivos con el mismo nombre pero distinto contenido no se tocan.' },
     ],
     related: [
+      { href: '/blog/find-duplicate-files-mac', label: 'Cómo encontrar archivos duplicados en un MacBook' },
       { href: '/blog/duplicate-photos-mac', label: 'Cómo eliminar fotos duplicadas en el Mac' },
       { href: '/large-file-finder-mac', label: 'Encontrar archivos grandes en el Mac' },
       { href: '/disk-space-analyzer-mac', label: 'Analizador de disco para Mac' },
@@ -157,7 +180,7 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
     whatIsText:
       'Ein Duplikat-Finder sucht Dateien mit exakt gleichem Inhalt – auch wenn Name oder Ordner verschieden sind – und gruppiert sie, damit du die überzähligen Kopien löschen kannst. Der Vergleich nach Inhalt statt nur nach Name oder Größe sorgt dafür, dass zwei verschiedene Dateien nie als gleich gelten.',
     featuresTitle: 'Duplikate – sorgfältig behandelt',
-    featuresLead: 'So gebaut, dass du nie die Kopie verlierst, die du brauchst.',
+    featuresLead: 'Gebaut, um die Kopie zu schützen, die du brauchst.',
     features: [
       { title: 'Vergleich nach Inhalt', text: 'Dateien werden über einen Fingerabdruck ihres Inhalts verglichen – ähnliche Dateien mit gleichem Namen werden nie markiert.' },
       { title: 'Die richtige Kopie behalten', text: 'In jeder Gruppe ist eine Kopie als „Behalten“ markiert und nicht auswählbar – so löschst du nie versehentlich alle.' },
@@ -175,7 +198,7 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner im Vergleich mit anderen Duplikat-Findern',
     compareLead: 'Wie die am häufigsten verglichenen Apps mit Duplikaten umgehen.',
     rows: [
-      { label: 'Preis', values: ['Gratis-Version + Pro für einmalig 12,99 $', 'Abo (ab ca. 39,95 $/Jahr)', 'Kostenlos', 'Einmalig 9,99 $'] },
+      { label: 'Preis', values: ['Gratis-Version + Pro für einmalig $12.99', 'Abo (ab ca. $39.95/Jahr)', 'Kostenlos', 'Einmalig $9.99'] },
       { label: 'Kostenlose Option', values: ['Kompletter Scan + 2 GB Aufräumen, ohne Zeitlimit', '7 Tage Test', 'Komplett kostenlos', 'Testversion scannt, löscht aber nicht'] },
       { label: 'Duplikate finden', values: [true, true, false, false] },
       { label: 'Große & alte Dateien finden', values: [true, true, false, 'Manuell über die Karte'] },
@@ -185,12 +208,13 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
     faq: [
       { q: 'Wie finde ich doppelte Dateien auf dem Mac?', a: 'macOS hat keine eingebaute Duplikat-Suche für Dateien (Fotos führt nur doppelte Fotos in der eigenen Mediathek zusammen). Am schnellsten geht es mit einem Duplikat-Finder wie MacDiskCleaner, der Inhalte in den gewählten Ordnern vergleicht und die Kopien gruppiert.' },
       { q: 'Kann ich doppelte Dateien gefahrlos löschen?', a: 'Ja, solange eine Kopie bleibt und die Dateien wirklich identisch sind. MacDiskCleaner gruppiert nur Dateien mit gleichem Inhalt, behält immer eine Kopie und legt den Rest in den Papierkorb, damit du ihn zurücklegen kannst.' },
-      { q: 'Gibt es einen kostenlosen Duplikat-Finder für den Mac?', a: 'Ja. MacDiskCleaner findet Duplikate kostenlos und ohne Zeitlimit, und du kannst insgesamt bis zu 2 GB gratis entfernen. Pro (einmalig 12,99 $) hebt diese Grenze auf.' },
+      { q: 'Gibt es einen kostenlosen Duplikat-Finder für den Mac?', a: 'Ja. MacDiskCleaner findet Duplikate kostenlos und ohne Zeitlimit, und du kannst insgesamt bis zu 2 GB gratis entfernen. Pro (einmalig $12.99) hebt diese Grenze auf.' },
       { q: 'Findet es doppelte Fotos?', a: 'Es findet identische Bild- und Videodateien in deinen Ordnern. Für Fotos in der Fotos-App nutze deren Album „Duplikate“, das sie sicher in der Mediathek zusammenführt.' },
       { q: 'Welche Kopie bleibt erhalten?', a: 'MacDiskCleaner schlägt die Kopie zum Behalten vor – meist die am sinnvollsten abgelegte, etwa in Dokumente statt in Downloads – und du wählst, welche der anderen Kopien weg sollen.' },
       { q: 'Gelten Dateien mit gleichem Namen als Duplikate?', a: 'Nein. Gruppiert wird nur bei identischem Inhalt. Gleichnamige Dateien mit anderem Inhalt bleiben unberührt.' },
     ],
     related: [
+      { href: '/blog/find-duplicate-files-mac', label: 'Doppelte Dateien auf dem MacBook finden' },
       { href: '/blog/duplicate-photos-mac', label: 'Doppelte Fotos auf dem Mac entfernen' },
       { href: '/large-file-finder-mac', label: 'Große Dateien auf dem Mac finden' },
       { href: '/disk-space-analyzer-mac', label: 'Speicherplatz-Analyse für den Mac' },
@@ -222,7 +246,7 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
     whatIsText:
       'Un outil de recherche de doublons trouve les fichiers au contenu strictement identique, même si leur nom ou leur dossier diffère, et les regroupe pour supprimer les copies en trop. Comparer le contenu — et pas seulement le nom ou la taille — garantit que deux fichiers différents ne sont jamais confondus.',
     featuresTitle: 'Des doublons traités avec soin',
-    featuresLead: 'Conçu pour ne jamais perdre la copie dont vous avez besoin.',
+    featuresLead: 'Conçu pour protéger la copie dont vous avez besoin.',
     features: [
       { title: 'Comparaison du contenu', text: 'Les fichiers sont comparés via une empreinte de leur contenu : les fichiers simplement ressemblants ne sont jamais signalés.' },
       { title: 'La bonne copie gardée', text: 'Dans chaque groupe, une copie est marquée Garder et ne peut pas être sélectionnée : impossible de tout supprimer par erreur.' },
@@ -240,7 +264,7 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner face aux autres outils de doublons',
     compareLead: 'Comment les apps les plus comparées gèrent les doublons.',
     rows: [
-      { label: 'Prix', values: ['Offre gratuite + Pro à 12,99 $ (paiement unique)', 'Abonnement (à partir d’environ 39,95 $/an)', 'Gratuit', '9,99 $ (paiement unique)'] },
+      { label: 'Prix', values: ['Offre gratuite + Pro à $12.99 (paiement unique)', 'Abonnement (à partir d’environ $39.95/an)', 'Gratuit', '$9.99 (paiement unique)'] },
       { label: 'Option gratuite', values: ['Analyse complète + 2 Go de nettoyage, sans limite de durée', 'Essai de 7 jours', 'Entièrement gratuit', 'L’essai analyse mais ne supprime pas'] },
       { label: 'Recherche de doublons', values: [true, true, false, false] },
       { label: 'Gros fichiers et fichiers anciens', values: [true, true, false, 'À la main, via la carte'] },
@@ -250,12 +274,13 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
     faq: [
       { q: 'Comment trouver les fichiers en double sur Mac ?', a: 'macOS n’a pas d’outil intégré pour les fichiers en double (Photos ne fusionne que les photos en double de sa photothèque). Le plus rapide est un outil comme MacDiskCleaner, qui compare le contenu dans les dossiers choisis et regroupe les copies.' },
       { q: 'Peut-on supprimer les doublons sans risque ?', a: 'Oui, si une copie est gardée et que les fichiers sont vraiment identiques. MacDiskCleaner ne regroupe que des fichiers au contenu identique, garde toujours une copie et place le reste dans la Corbeille pour pouvoir le remettre en place.' },
-      { q: 'Existe-t-il un outil de doublons gratuit pour Mac ?', a: 'Oui. MacDiskCleaner trouve les doublons gratuitement et sans limite de durée, et vous pouvez supprimer jusqu’à 2 Go au total sans payer. Pro (12,99 $, paiement unique) lève cette limite.' },
+      { q: 'Existe-t-il un outil de doublons gratuit pour Mac ?', a: 'Oui. MacDiskCleaner trouve les doublons gratuitement et sans limite de durée, et vous pouvez supprimer jusqu’à 2 Go au total sans payer. Pro ($12.99, paiement unique) lève cette limite.' },
       { q: 'Trouve-t-il les photos en double ?', a: 'Il trouve les fichiers image et vidéo identiques dans vos dossiers. Pour les photos de l’app Photos, utilisez son album Doublons, qui les fusionne en toute sécurité dans la photothèque.' },
       { q: 'Quelle copie est gardée ?', a: 'MacDiskCleaner propose la copie à garder — en général celle au meilleur emplacement, par exemple Documents plutôt que Téléchargements — et vous choisissez lesquelles des autres copies retirer.' },
       { q: 'Les fichiers portant le même nom sont-ils des doublons ?', a: 'Non. Ils ne sont regroupés que si leur contenu est identique. Les fichiers de même nom au contenu différent ne sont pas touchés.' },
     ],
     related: [
+      { href: '/blog/find-duplicate-files-mac', label: 'Trouver les fichiers en double sur MacBook' },
       { href: '/blog/duplicate-photos-mac', label: 'Supprimer les photos en double sur Mac' },
       { href: '/large-file-finder-mac', label: 'Trouver les gros fichiers sur Mac' },
       { href: '/disk-space-analyzer-mac', label: 'Analyseur d’espace disque pour Mac' },
@@ -264,4 +289,25 @@ export const duplicateFinderCopy: Localized<ToolCopy> = {
     ctaTitle: 'Trouvez les copies inutiles',
     ctaText: 'Téléchargez gratuitement, analysez votre Mac et voyez la place occupée par les doublons.',
   },
+  ja: ja.duplicateFinderCopy,
+  it: it.duplicateFinderCopy,
+  'pt-br': ptBr.duplicateFinderCopy,
+  ko: ko.duplicateFinderCopy,
+  'zh-hant': zhHant.duplicateFinderCopy,
+  tr: tr.duplicateFinderCopy,
+  nl: nl.duplicateFinderCopy,
+  ka: kaCopy.duplicateFinderCopy,
+  ca: caCopy.duplicateFinderCopy,
+  ms: msCopy.duplicateFinderCopy,
+  sr: srCopy.duplicateFinderCopy,
+  hr: hrCopy.duplicateFinderCopy,
+  ru: ruCopy.duplicateFinderCopy,
+  ro: roCopy.duplicateFinderCopy,
+  he: heCopy.duplicateFinderCopy,
+  th: thCopy.duplicateFinderCopy,
+  id: idCopy.duplicateFinderCopy,
+  sv: svCopy.duplicateFinderCopy,
+  pl: plCopy.duplicateFinderCopy,
+  ar: arCopy.duplicateFinderCopy,
+  'zh-hans': zhHansCopy.duplicateFinderCopy,
 }

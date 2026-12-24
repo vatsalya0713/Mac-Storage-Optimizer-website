@@ -1,0 +1,25 @@
+{
+  "duplicate-check": ["Czy to naprawdę duplikat?", [
+    ["Ta sama nazwa?", "Niczego nie dowodzi. Dwa różne pliki mogą nazywać się tak samo."],
+    ["Ta sama liczba bajtów?", "Dobra wskazówka. Teraz porównaj zawartość."],
+    ["Ta sama suma kontrolna?", "Dowód. Zawartość jest identyczna: jeden plik zostaw, drugi usuń."]
+  ]],
+  "duplicate-where": ["Gdzie można usuwać duplikaty?", [
+    ["Pobrane, Biurko, Dokumenty", "Tak, gdy zawartość się zgadza."],
+    ["iCloud Drive, Dropbox, projekty", "Ostrożnie. Plik zniknie też z innych urządzeń i może zepsuć projekt."],
+    ["Biblioteki Zdjęć i Muzyki", "Tylko w aplikacji Zdjęcia lub Muzyka."],
+    ["System, Library, wnętrze aplikacji", "Nigdy. macOS i aplikacje potrzebują tych plików."]
+  ]],
+  "large-files-where": ["Gdzie na Macu chowają się duże pliki", [
+    ["Pobrane", "Instalatory, archiwa zip, stare filmy"],
+    ["Filmy", "Nagrania ekranu, eksporty, biblioteki wideo"],
+    ["Backupy iPhone’a", "Library → Application Support → MobileSync"],
+    ["Maszyny wirtualne i Docker", "Jeden obraz dysku może mieć dziesiątki GB"],
+    ["Pliki deweloperskie", "Library → Developer: symulatory, kompilacje"]
+  ]],
+  "large-files-safe": ["Czy można usunąć ten duży plik?", [
+    ["Usuń", "Stare instalatory, rozpakowane archiwa zip, obejrzane filmy, nadmiarowe kopie"],
+    ["Najpierw sprawdź", "Własne filmy, backupy iPhone’a, maszyny wirtualne. Potrzebne przenieś na dysk zewnętrzny."],
+    ["Zachowaj", "Pliki systemowe, wszystko wewnątrz aplikacji, biblioteki zdjęć i filmów"]
+  ]]
+}

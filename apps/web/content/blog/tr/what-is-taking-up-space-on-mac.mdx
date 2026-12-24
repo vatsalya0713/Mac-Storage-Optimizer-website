@@ -1,0 +1,67 @@
+---
+title: "Mac'te yer kaplayan nedir? 2 dakikada öğrenin"
+description: "Mac'inizi neyin doldurduğunu görün (uygulamalar, belgeler, Sistem Verileri, önbellekler, indirilenler, yedekler) ve önce hangi klasörleri temizleyeceğinizi öğrenin."
+date: "2026-12-14"
+keywords: ["mac yer kaplayan nedir", "mac saklama alanı görme", "mac depolama dolu", "mac disk alanı analizi", "mac disk çözümleyici", "mac depolama kontrol", "mac klasör boyutu görme"]
+tldr: "Mac'inizde neyin yer kapladığını görmek için Sistem Ayarları ▸ Genel ▸ Saklama Alanı bölümünü açın; kategorilere göre kaba bir dağılım görürsünüz. Gerçek yanıt için bir disk çözümleyici kullanın: MacDiskCleaner'ın Storage (saklama alanı) ekranı alanı kategorilere göre gösterir, Space Lens ise her klasörü kapladığı alan büyüklüğünde bir blok olarak çizer, böylece en büyük sorumlular hemen göze çarpar. Olağan şüpheliler: eski indirilenler ve yükleyiciler, iPhone yedekleri, Xcode ve geliştirici verileri, uygulama önbellekleri, Mail ve Mesajlar ekleri ve yerel Time Machine anlık görüntüleri."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Mac'imde neyin yer kapladığını nasıl görürüm?"
+    a: "Kategoriler için Sistem Ayarları ▸ Genel ▸ Saklama Alanı bölümünü açın. Klasör düzeyinde ayrıntı için her klasörü kapladığı alana göre gösteren MacDiskCleaner Space Lens gibi bir disk çözümleyici kullanın."
+  - q: "Mac'imde Sistem Verileri neden bu kadar büyük?"
+    a: "Sistem Verileri önbellekleri, günlükleri, yerel Time Machine anlık görüntülerini, iPhone yedeklerini, sanal makineleri ve geliştirici dosyalarını içerir. Neyin güvenle kaldırılabileceği için Sistem Verileri temizleme kılavuzumuza bakın."
+  - q: "En iyi ücretsiz Mac saklama alanı çözümleyicisi hangisi?"
+    a: "Gerçek klasörleri gösteren ve güvenle işlem yapmanızı sağlayan birini arayın. MacDiskCleaner'ın Storage ekranı ve Space Lens ücretsizdir; DaisyDisk bilinen ücretli bir disk haritasıdır."
+  - q: "Saklama alanı çözümleyicisinin bulduklarını silmek güvenli mi?"
+    a: "Yalnızca tanıdıklarınızı silin. MacDiskCleaner güvenli öğeleri (önbellekler, eski yükleyiciler) işaretler, her şeyi önce Çöp Sepeti'ne taşır ve Recently Deleted (son silinenler) üzerinden yerine koymanıza izin verir."
+---
+
+“Diskiniz neredeyse dolu.” Sistem Ayarları'nı açıyorsunuz, *Sistem Verileri* veya *Belgeler* yazan büyük bir çubuk görüyorsunuz ve hâlâ neyi sileceğinizi bilmiyorsunuz. Mac'te neyin yer kapladığını tam olarak nasıl bulacağınızı ve neyi temizlemenin güvenli olduğunu anlatıyoruz.
+
+## Adım 1: macOS'te hızlı bir bakış
+
+**Sistem Ayarları ▸ Genel ▸ Saklama Alanı** bölümünü açın. Kategorilere göre renkli bir çubuk (Uygulamalar, Belgeler, Fotoğraflar, Mesajlar, Sistem Verileri…) ve altında öneriler görürsünüz. Bu bir başlangıçtır, ama kategoriler sorunun *hangi klasör* olduğunu söylemez ve “Sistem Verileri” kapalı bir kutudur.
+
+## Adım 2: bir saklama alanı çözümleyicisiyle her klasörü görün
+
+![MacDiskCleaner Storage ekranı, alanı kategorilere göre gösteriyor](/real-app-storage.png)
+
+
+Saklama alanı çözümleyicisi (veya disk çözümleyici) diski okur ve alanın gerçekte nereye gittiğini gösterir.
+
+[MacDiskCleaner](/disk-space-analyzer-mac) içinde:
+
+- **Storage** (saklama alanı) diskinizi kategorilere göre (Uygulamalar, Belgeler, İndirilenler, Geliştirici, Mail, Fotoğraflar ve daha fazlası), her birinin boyutuyla gösterir. İçindekileri görmek için bir kategoriyi tıklayın.
+- **Space Lens** ana klasörünüzü veya tüm diski, kapladıkları alan büyüklüğünde renkli bloklar olarak çizer. En büyük blok en büyük sorundur. İçine girmek, ne zaman oluşturulup en son ne zaman açıldığını görmek ve Finder'da açmak için bir bloğu tıklayın.
+
+İkisi de ücretsizdir ve siz bir şeyi kaldırmayı seçene kadar yalnızca okur.
+
+## Adım 3: olağan şüphelileri kontrol edin
+
+Çoğu Mac'te alan aynı birkaç yere gider:
+
+| Ne | Nerede | Olağan boyut |
+|---|---|---|
+| Eski indirilenler, yükleyiciler (.dmg, .zip) | ~/Downloads | 2–30 GB |
+| iPhone ve iPad yedekleri | ~/Library/Application Support/MobileSync | 5–100 GB |
+| Geliştirici verileri (Xcode, node_modules, önbellekler) | ~/Library/Developer, projeler | 10–100 GB |
+| Uygulama önbellekleri | ~/Library/Caches | 2–20 GB |
+| Mail ve Mesajlar ekleri | ~/Library/Mail, ~/Library/Messages | 1–50 GB |
+| Yerel Time Machine anlık görüntüleri | Sistem Verileri | 5–100 GB |
+| Yinelenen fotoğraflar ve dosyalar | her yerde | değişir |
+
+Her biri için kılavuzlar: [iPhone yedekleri](/blog/iphone-backups-location-mac), [Xcode önbellekleri](/blog/clear-xcode-cache), [Mail ekleri](/blog/mail-attachments-storage-mac), [yerel anlık görüntüler](/blog/time-machine-local-snapshots), [yinelenen fotoğraflar](/blog/duplicate-photos-mac).
+
+## Adım 4: önce güvenli olanları temizleyin
+
+Yokluğunu hissetmeyeceklerinizle başlayın: önbellekler, günlükler, eski yükleyiciler ve silinen uygulamaların kalıntıları. MacDiskCleaner'ın **Cleanup** (temizlik) ekranı bunları her birinin nedeniyle listeler ve her şey önce Çöp Sepeti'ne gider. Sonra dosya dosya karar vereceğiniz [büyük dosyalara](/blog/find-delete-large-files-mac) ve yinelenenlere bakın.
+
+## Adım 5: yeniden dolmasını önleyin
+
+- Önbellekleri ve günlükleri 7 günde bir veya her ay temizlemek için **Auto-Clean**'i (otomatik temizlik) açın. [Mac otomatik olarak nasıl temizlenir](/blog/auto-clean-mac-automatically) yazısına bakın.
+- **Başlangıç diski neredeyse dolu** uyarısını açın; macOS söylemeden önce haberiniz olsun.
+- Alan sürekli kayboluyorsa [Mac'in saklama alanı neden sürekli doluyor](/blog/mac-storage-keeps-filling-up) yazısını okuyun.
+
+## Kısacası
+
+macOS size kategoriyi, bir saklama alanı çözümleyicisi ise klasörü söyler. [MacDiskCleaner'ı ücretsiz indirin](/downloads), **Space Lens**'i açın ve en büyük bloktan başlayın.

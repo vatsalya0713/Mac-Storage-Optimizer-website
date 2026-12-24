@@ -1,0 +1,78 @@
+---
+title: "Cum ștergi cache-ul pe Mac în siguranță (aplicații și browser)"
+description: "Unde se află cache-ul pe Mac, ce poți șterge și cum cureți cache-ul aplicațiilor, Safari, Chrome, Firefox și DNS fără să strici nimic."
+date: "2026-10-09"
+keywords: ["curatare cache mac", "cum sterg cache pe mac", "stergere cache mac", "stergere fisiere cache mac", "stergere cache safari mac", "golire dns mac"]
+tldr: "Ca să ștergi cache-ul aplicațiilor pe Mac, închide aplicația, deschide Finder → Accesează → Accesare dosar…, scrie ~/Library/Caches și mută dosarul aplicației la Coș. Browserele au opțiunea lor: în Safari folosește Dezvoltare → Golește memoriile tampon (⌥⌘E), în Chrome ștergerea datelor de navigare → imagini și fișiere din cache. Cache-ul se reface automat, deci curățarea eliberează spațiu temporar și repară erori, dar nu accelerează permanent."
+related: ["clear-browser-cache-mac", "how-to-clean-junk-files-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "Este sigur să șterg fișierele cache pe Mac?"
+    a: "Curățarea cache-ului aplicațiilor tale din ~/Library/Caches este sigură; aplicațiile îl refac. Închide întâi aplicația, mută dosarele la Coș în loc să le ștergi definitiv și nu te atinge de cache-ul de sistem din /System."
+  - q: "Ștergerea cache-ului îmi va face Mac-ul mai rapid?"
+    a: "De obicei nu pentru mult timp. Cache-ul există ca să accelereze lucrurile, deci aplicațiile pot părea mai lente imediat după curățare. Ajută când cache-ul e corupt (o aplicație se comportă ciudat) sau când ai nevoie rapid de spațiu."
+  - q: "Cum șterg cache-ul în Safari pe Mac?"
+    a: "Activează în Safari → Configurări → Avansat afișarea funcțiilor pentru dezvoltatori web, apoi alege Dezvoltare → Golește memoriile tampon sau apasă Option-Command-E."
+  - q: "Cum golesc cache-ul DNS pe Mac?"
+    a: "În Terminal rulează: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder, apoi introdu parola."
+  - q: "Cât spațiu ocupă cache-ul?"
+    a: "Variază mult: câteva sute de megaocteți pe un Mac nou, mulți gigaocteți pe unul folosit intens pentru browser, muzică în streaming, design sau dezvoltare."
+---
+
+Un cache este un set de fișiere pe care o aplicație le păstrează ca să nu descarce sau să calculeze același lucru de două ori. E util, dar crește, se poate corupe și se numără la „Date de sistem” și „Altele” în stocare. Iată cum îl cureți în siguranță.
+
+## Unde se păstrează cache-ul pe Mac
+
+| Cache | Locație | Se poate șterge? |
+|---|---|---|
+| Cache-ul aplicațiilor tale | `~/Library/Caches` | Da, închide întâi aplicația |
+| Cache de browser | În fiecare browser (vezi mai jos) | Da |
+| Cache de aplicații la nivel de sistem | `/Library/Caches` | În mare parte; cere administrator, alege cu grijă |
+| Cache de sistem macOS | `/System/Library/Caches` | Nu, protejat și gestionat de macOS |
+| Cache de dezvoltare (Xcode, npm, Gradle…) | `~/Library/Developer`, `~/.npm`, `~/.gradle` | Da, uneltele îl refac |
+
+Semnul `~` înseamnă dosarul tău personal. `~/Library` este ascuns implicit; folosește **Accesează → Accesare dosar…** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) în Finder ca să îl deschizi.
+
+## Șterge cache-ul aplicațiilor
+
+1. Închide aplicația al cărei cache vrei să îl ștergi.
+2. În Finder apasă <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>, scrie `~/Library/Caches` și apasă Return.
+3. Treci la vederea listă și activează în **Vizualizare → Afișează opțiunile de vizualizare** calculul tuturor dimensiunilor, ca să vezi cele mai mari dosare.
+4. Mută la Coș dosarele acelei aplicații (cu nume precum `com.spotify.client`).
+5. Deschide din nou aplicația, apoi golește coșul când totul funcționează.
+
+Sfat: mută **conținutul** dosarului, nu `~/Library/Caches` însuși.
+
+## Șterge cache-ul browserului
+
+- **Safari:** Safari → **Configurări → Avansat** și activează **funcțiile pentru dezvoltatori web**. Apoi **Dezvoltare → Golește memoriile tampon** (<Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>E</Kbd>). Ca să ștergi și istoricul și cookie-urile, folosește **Istoric → Degajează istoricul**.
+- **Chrome:** apasă <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> ca să deschizi **ștergerea datelor de navigare**, alege un interval și bifează **imaginile și fișierele din cache**.
+- **Firefox:** în Setări, la **Confidențialitate și securitate**, caută **Cookie-uri și date ale site-urilor**, alege ștergerea datelor și bifează conținutul web din cache.
+- **Edge:** în Setări, la **Confidențialitate, căutare și servicii**, alege ștergerea datelor de navigare și apoi ce vrei să ștergi.
+
+Dacă ștergi doar cache-ul, rămâi conectat; dacă ștergi cookie-urile, ești deconectat de pe site-uri.
+
+<DownloadCTA />
+
+## Golește cache-ul DNS
+
+Dacă site-urile nu se încarcă după o schimbare de rețea, golirea DNS rezolvă adesea problema:
+
+```bash
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
+
+Nu eliberează spațiu pe disc; doar resetează lista de adrese de site-uri pe care Mac-ul o ține minte.
+
+## Cache de dezvoltare
+
+DerivedData din Xcode, fișierele de simulator și cache-ul managerilor de pachete (npm, Yarn, CocoaPods, Gradle, Cargo) sunt adesea cele mai mari pe Mac-ul unui dezvoltator. Se pot șterge în siguranță, pentru că uneltele le refac; vezi [MacDiskCleaner pentru dezvoltatori](/developers) ca să afli ce e fiecare și cum revine.
+
+## Ce nu rezolvă ștergerea cache-ului
+
+- **Un Mac lent pentru că memoria e plină:** verifică în Monitor activitate.
+- **Un disc plin de fișiere mari:** cache-ul e rareori principalul vinovat; de obicei sunt duplicatele, videoclipurile, backupurile vechi și Date de sistem.
+- **Viteza pe termen lung:** cache-ul crește la loc imediat ce folosești aplicațiile.
+
+## Ștergerea sigură a cache-ului dintr-un singur pas
+
+Scanarea de curățare MacDiskCleaner găsește cache-ul aplicațiilor, jurnalele și cache-ul de dezvoltare de pe tot Mac-ul, arată cât ocupă fiecare și mută la Coș ce selectezi. Dacă o aplicație se comportă ciudat după aceea, îi poți pune cache-ul la loc. Nu atinge niciodată cache-ul de sistem protejat.

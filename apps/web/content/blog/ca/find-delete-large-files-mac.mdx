@@ -1,0 +1,193 @@
+---
+title: "Com trobar arxius grans al MacBook o al Mac (per mida)"
+description: "Troba arxius grans al MacBook amb el Finder, Emmagatzematge, l'Spotlight i el Terminal. Descobreix quins pots eliminar i com alliberar espai."
+date: "2026-02-11"
+updated: "2026-12-24"
+keywords: ["com trobar arxius grans al mac", "arxius grans macbook", "cercar arxius grans mac", "cercar per mida d'arxiu mac", "trobar arxius grans al macbook", "arxius més grans mac terminal", "eliminar arxius grans mac"]
+tldr: "Al Finder, prem Ordre-F, fes clic a Aquest Mac, canvia Tipus per Altres… → Mida de l'arxiu i indica “és més gran que” 1 GB. O obre Configuració del Sistema → General → Emmagatzematge, fes clic a ⓘ al costat de Documents i mira-hi els arxius grans. Totes dues maneres són gratuïtes i integrades. Per a les carpetes que la cerca del Finder se salta, fes servir el Terminal o un escàner de disc. Trasllada els arxius primer a la paperera i buida-la només quan no hi trobis res a faltar."
+related: ["find-duplicate-files-mac", "how-to-clean-up-mac-hard-drive", "what-is-taking-up-space-on-mac"]
+faq:
+  - q: "Com veig els arxius més grans del MacBook?"
+    a: "Obre Configuració del Sistema → General → Emmagatzematge, fes clic a ⓘ al costat de Documents i tria la vista d'arxius grans, o ordena l'explorador d'arxius per mida. Al Finder, cerca a “Aquest Mac” amb Mida de l'arxiu “és més gran que” 1 GB i ordena els resultats per mida."
+  - q: "Com cerco arxius per mida al Finder?"
+    a: "Prem Ordre-F, fes clic a Aquest Mac, obre el primer menú, tria Altres…, marca Mida de l'arxiu i fes clic a OK. Després tria “és més gran que”, escriu un número i tria MB o GB."
+  - q: "Quins arxius grans puc eliminar amb seguretat al Mac?"
+    a: "Instal·ladors antics (.dmg, .pkg), zips ja descomprimits, vídeos que ja has vist, exportacions acabades i duplicats. No eliminis res de /System, de dins d'una app ni de dins d'una biblioteca de fotos o vídeo."
+  - q: "Per què el Finder no troba alguns arxius grans?"
+    a: "La cerca del Finder fa servir l'índex de l'Spotlight i omet els arxius del sistema i bona part de la carpeta Biblioteca. Afegeix una condició que inclogui els arxius del sistema, o fes servir el Terminal o un escàner de disc."
+  - q: "Com trobo arxius grans ocults al Mac?"
+    a: "Al Terminal, executa find ~ -type f -size +1G. Inclou els arxius ocults i la carpeta Biblioteca. Al Finder, Majúscules-Ordre-punt mostra els arxius ocults de la carpeta oberta."
+  - q: "Per què el Mac continua ple després d'eliminar arxius grans?"
+    a: "L'espai només s'allibera quan buides la paperera. Si encara no apareix, les instantànies locals del Time Machine poden conservar les dades fins a un dia, o l'espai és a les dades del sistema i no en arxius concrets."
+---
+
+Deu arxius oblidats al MacBook poden ocupar més que deu mil documents. Per això buscar per mida és la manera més ràpida de recuperar espai, sobretot en un model de 256 GB. Aquí tens cinc maneres, de dos clics a la configuració a una ordre del Terminal que ho veu tot, amb consells sobre què es pot eliminar.
+
+## Quina manera has de triar?
+
+| Manera | Ideal per a | Veu arxius ocults i la Biblioteca? | Temps |
+|---|---|---|---|
+| Pantalla Emmagatzematge | Un primer cop d'ull ràpid | No | 1 minut |
+| Cerca del Finder | Una mida, un tipus o una data exactes | En part | 2 minuts |
+| Mides de carpetes al Finder | Trobar una carpeta pesada | Només a les carpetes que obres | 5 minuts |
+| Terminal | Tot, inclosos els arxius ocults | Sí | 5 minuts |
+| MacDiskCleaner | Llista ordenada, mapa i eliminació segura | La Biblioteca sí, els ocults a Space Lens | Uns minuts |
+
+## Manera 1: mira la pantalla Emmagatzematge
+
+És el més fàcil per començar; funciona amb macOS Ventura i tots els posteriors.
+
+1. Obre **menú Apple → Configuració del Sistema → General → Emmagatzematge**.
+2. Espera que la barra de colors acabi de calcular.
+3. Fes clic a **ⓘ** al costat de **Documents**.
+4. Obre la vista d'**arxius grans**. També n'hi ha una de **descàrregues**, i l'**explorador d'arxius** mostra carpetes senceres amb la mida.
+5. Fes clic a **Mida**, a dalt de la llista, per ordenar-la. La columna de l'**última obertura** mostra què fa temps que no fas servir.
+
+Abans d'eliminar res, fes clic a **Mostra al Finder** per saber què és l'arxiu i de qui és. El botó **Elimina** d'aquí no fa la pausa habitual a la paperera, així que considera'l definitiu.
+
+**En macOS Monterey**, la mateixa eina és a **menú Apple → Sobre aquest Mac → Emmagatzematge → Gestiona**.
+
+Si la vista d'arxius grans surt buida tot i que el disc és ple, fes servir l'explorador d'arxius o passa a la manera 2. Altres usuaris de Mac han informat de la mateixa llista buida.
+
+## Manera 2: cerca arxius grans al Finder
+
+La cerca del Finder és la que més control et dona, perquè pots combinar la mida amb el tipus d'arxiu i la data.
+
+1. Obre el **Finder** i prem <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Al costat de **Cerca**, fes clic a **Aquest Mac**.
+3. Fes clic al primer menú, on diu **Tipus**, i tria **Altres…**.
+4. Marca **Mida de l'arxiu** i fes clic a **OK**.
+5. Posa els menús següents a **és més gran que**, `1` i **GB**.
+6. Tria **Vista → com a llista** i fes clic a la columna **Mida** perquè els més grans surtin primer.
+
+Si no hi ha resultats, prova amb 500 MB i després amb 100 MB.
+
+### Combina la mida amb el tipus i la data
+
+Fes clic a **+** per afegir una fila. Combinacions útils:
+
+- **Mida de l'arxiu** de més de 500 MB i **Tipus** és **Pel·lícula**: vídeos i gravacions de pantalla antics
+- **Mida de l'arxiu** de més de 200 MB i **Nom** conté `.dmg`: instal·ladors que han quedat
+- **Mida de l'arxiu** de més d'1 GB i **Data de la darrera obertura** anterior a fa un any: arxius oblidats
+
+### Desa la cerca com a carpeta intel·ligent
+
+Fes clic a **Desa** sota el camp de cerca, posa-li “Arxius grans” i deixa marcada l'opció d'**afegir-la a la barra lateral**. A partir d'ara, un clic et mostra tots els arxius grans del Mac, sempre al dia.
+
+### Inclou els arxius del sistema
+
+El Finder omet els arxius del sistema als resultats. Per veure'ls, fes clic a **+**, tria **Altres…**, marca els **arxius del sistema** i indica que hi estiguin **inclosos**. Fes-ho servir per entendre on ha anat l'espai, no com una llista per eliminar.
+
+## Manera 3: fes que el Finder mostri la mida de les carpetes
+
+De vegades no hi ha un sol arxiu gegant, sinó una carpeta amb milers d'arxius mitjans. El Finder normalment només mostra guions al costat de les carpetes.
+
+1. Obre la carpeta d'inici amb <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>H</Kbd>.
+2. Tria **Vista → com a llista**.
+3. Prem <Kbd>⌘</Kbd> <Kbd>J</Kbd> i marca el **càlcul de totes les mides**.
+4. Ordena per **Mida**, obre la carpeta més gran i repeteix-ho.
+
+De vegades les xifres triguen uns minuts a començar a sortir. Funciona bé a **Pel·lícules**, **Documents** i **Descàrregues**.
+
+## Manera 4: troba arxius grans al Terminal
+
+El Terminal veu els arxius ocults i la carpeta Biblioteca. Les ordres de sota **només mostren arxius i no eliminen res**.
+
+Els 30 arxius més grans d'1 GB o més de la teva carpeta d'inici:
+
+```bash
+find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -hr | head -30
+```
+
+Les carpetes més grans de la carpeta d'inici i de la Biblioteca:
+
+```bash
+du -sh ~/* ~/Library/* 2>/dev/null | sort -hr | head -20
+```
+
+Una cerca molt més ràpida amb l'índex de l'Spotlight, però amb els mateixos buits que el Finder:
+
+```bash
+mdfind -onlyin ~ 'kMDItemFSSize > 1000000000'
+```
+
+Canvia `+1G` per `+500M` per incloure arxius més petits. Si el Terminal demana accés a Escriptori, Documents o Descàrregues, permet-l'hi; si no, aquestes carpetes no hi sortiran.
+
+<Callout type="note">
+**Per què el Terminal i el Finder de vegades no coincideixen.** Alguns arxius semblen més grans del que són. El disc d'una màquina virtual o del Docker pot indicar 60 GB al Finder i ocupar-ne només 12 GB. La primera ordre fa servir `du`, que dona l'espai real al disc. De la mateixa manera, un arxiu de l'iCloud amb la icona d'un núvol té una mida, però no ocupa espai al Mac.
+</Callout>
+
+## Manera 5: troba i elimina arxius grans amb MacDiskCleaner
+
+El [cercador d'arxius grans de MacDiskCleaner](/large-file-finder-mac) ho posa tot en una sola finestra. Pots buscar arxius grans de tres maneres.
+
+### La llista Large Files (arxius grans)
+
+1. [Descarrega MacDiskCleaner](/downloads), obre'l i permet l'**accés complet al disc** perquè s'incloguin Escriptori, Documents i Descàrregues.
+2. Inicia una anàlisi. Per als arxius grans n'hi ha prou amb **Quick scan** (anàlisi ràpida).
+3. Obre **Large Files** a la barra lateral. Llista els arxius de 100 MB o més, els més grans primer.
+4. Canvia el filtre a **> 500 MB**, **> 1 GB** o **> 5 GB**.
+5. Fes clic a **Last Opened** (última obertura) per trobar arxius que ja no fas servir. Fes doble clic per obrir un arxiu, o clic dret i tria **Reveal in Finder** (mostra al Finder).
+6. Selecciona el que no necessites, fes clic a **Move to Trash** (trasllada a la paperera) i confirma-ho.
+
+### Cerca amb paraules normals
+
+Obre **Search** (cerca) i escriu què busques, per exemple `vídeos de més d’1 GB i de més de 6 mesos`. La cerca entén el català i tots els 25 idiomes de l’app. Hi ha dreceres a punt per a vídeos grans, instal·ladors, arxius comprimits i arxius que no has tocat en un any.
+
+![La cerca de MacDiskCleaner amb exemples per mida i antiguitat i dreceres per a vídeos, instal·ladors, arxius comprimits i arxius oblidats](/real-app-search.png)
+
+### Space Lens i Storage
+
+**Space Lens** (mapa del disc) dibuixa les carpetes com un mapa perquè destaquin les més pesades, inclosos els llocs que la cerca del Finder se salta. **Storage** (emmagatzematge) mostra com es reparteix el disc entre documents, apps, dades d'apps, arxius de desenvolupament i memòria cau.
+
+![La pantalla Storage de MacDiskCleaner amb el disc repartit entre documents, dades d'apps, arxius de desenvolupament, memòria cau i apps](/real-app-storage.png)
+
+**Què és gratuït i què és Pro?** Analitzar i veure cada resultat és gratuït. Per eliminar arxius directament des de la llista Large Files cal Pro, un sol pagament de $12.99. En la versió gratuïta pots eliminar arxius igualment des de Search, Space Lens i Old Files (arxius antics), fins a 2 GB en total, o fer servir **Reveal in Finder** i eliminar-los tu mateix.
+
+Res no se salta la paperera sense preguntar. Si canvies d'idea, obre **Recently Deleted** (eliminats fa poc) a l'app i fes clic a **Put Back** (torna'l al lloc), mentre no hagis buidat la paperera. La llista Large Files omet el contingut de les apps i les fototeques, i les carpetes de desenvolupament i de memòria cau, perquè els arxius solts d'allà no s'han d'eliminar a mà.
+
+<DownloadCTA />
+
+## On s'amaguen els arxius grans al MacBook
+
+<Figure src="/infographics/large-files-where-it.svg" width="640" height="994" alt="Llocs habituals dels arxius grans al Mac: Descàrregues, Pel·lícules, còpies de l'iPhone a MobileSync, màquines virtuals i Docker, arxius de desenvolupament" caption="Mira primer aquests llocs. Expliquen la majoria de MacBook plens." />
+
+- **Descàrregues**: instal·ladors, zips i vídeos que vas necessitar una vegada
+- **Pel·lícules**: gravacions de pantalla, exportacions i biblioteques d'iMovie o Final Cut
+- **Còpies de l'iPhone i l'iPad:** a `~/Library/Application Support/MobileSync/Backup`. Elimina-les des del Finder: connecta el dispositiu, obre **General → gestionar les còpies de seguretat** i elimina-hi les antigues. Mira [on es desen les còpies de l'iPhone](/blog/iphone-backups-location-mac).
+- **Màquines virtuals i Docker:** una sola imatge de disc pot ocupar desenes de gigabytes. Elimina-la des de l'app que la va crear.
+- **Arxius de desenvolupament:** simuladors i dades de compilació de l'Xcode a `~/Library/Developer`
+- **Mail i Missatges:** anys d'adjunts, repartits en molts arxius
+
+Per obrir una carpeta de la Biblioteca, prem <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> al Finder i enganxa-hi la ruta.
+
+## Quins arxius grans es poden eliminar amb seguretat?
+
+<Figure src="/infographics/large-files-safe-it.svg" width="640" height="722" alt="Semàfor dels arxius grans: elimina instal·ladors antics i zips descomprimits, mou o revisa vídeos, còpies i màquines virtuals, no eliminis mai arxius del sistema ni el contingut d'apps i biblioteques" caption="El verd pot marxar, el groc s'ha de mirar, el vermell es queda." />
+
+| Arxiu | Què fer | Per què |
+|---|---|---|
+| Instal·ladors `.dmg` i `.pkg` | Eliminar | L'app ja està instal·lada i es pot tornar a descarregar |
+| Arxius `.zip` descomprimits | Eliminar | Ja en tens el contingut |
+| Pel·lícules i sèries vistes | Eliminar | El que has comprat normalment es pot tornar a descarregar |
+| Vídeos i exportacions propis | Moure a un disc extern | No es poden reemplaçar |
+| Còpies de l'iPhone | Mirar la data i eliminar des del Finder | Una d'antiga pot ser l'única còpia d'un telèfon perdut |
+| Discs de màquines virtuals | Eliminar des de l'app de màquines virtuals | Desapareix tot el que hi ha dins |
+| `.photoslibrary`, `.fcpbundle` | Conservar, netejar des de l'app | És tota la teva biblioteca en un sol arxiu |
+| `/System`, imatge de repòs, arxius d'intercanvi | No tocar | Els gestiona el mateix macOS |
+
+## Com eliminar arxius grans amb seguretat
+
+1. **Esbrina què és.** Prem <Kbd>Space</Kbd> per veure'l, o busca'n el nom exacte a internet.
+2. **Mira quan es va obrir per última vegada** amb <Kbd>⌘</Kbd> <Kbd>I</Kbd>.
+3. **Mou el que és irreemplaçable** a un disc extern o al núvol. Obre la còpia una vegada abans d'eliminar l'original. La guia per [moure arxius a un disc extern](/blog/move-files-external-drive-mac) t'explica com.
+4. **Trasllada la resta a la paperera** amb <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>.
+5. **Fes servir el Mac un dia** i després buida la paperera. És llavors quan s'allibera l'espai.
+
+## Errors habituals
+
+- **Eliminar un arxiu perquè té un nom estrany.** Els noms llargs i aleatoris solen ser d'una app. Mira en quina carpeta és.
+- **Eliminar de l'iCloud Drive per fer espai.** L'arxiu desapareix de tots els dispositius. Val més fer-hi clic dret i triar **Elimina la descàrrega**: es queda a l'iCloud i marxa del Mac.
+- **Obrir una biblioteca amb “Mostra el contingut del paquet”** i eliminar-ne els arxius més grans. Això l'espatlla.
+- **Buscar només arxius grans.** La memòria cau, el correu i els duplicats són arxius petits. Si aquí en trobes pocs, busca [arxius duplicats](/blog/find-duplicate-files-mac) i mira les [dades del sistema](/clear-system-data-mac).
+- **No repetir-ho mai.** Mira la carpeta intel·ligent “Arxius grans” un cop al mes i el disc no s'omplirà sense que te n'adonis.

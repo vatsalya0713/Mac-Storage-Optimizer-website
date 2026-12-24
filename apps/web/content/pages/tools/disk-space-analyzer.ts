@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { ToolCopy } from './types'
+import * as ja from '@/content/pages/i18n/ja/disk-space-analyzer'
+import * as it from '@/content/pages/i18n/it/disk-space-analyzer'
+import * as ptBr from '@/content/pages/i18n/pt-br/disk-space-analyzer'
+import * as ko from '@/content/pages/i18n/ko/disk-space-analyzer'
+import * as zhHant from '@/content/pages/i18n/zh-hant/disk-space-analyzer'
+import * as tr from '@/content/pages/i18n/tr/disk-space-analyzer'
+import * as nl from '@/content/pages/i18n/nl/disk-space-analyzer'
+import * as kaCopy from '@/content/pages/i18n/ka/disk-space-analyzer'
+import * as caCopy from '@/content/pages/i18n/ca/disk-space-analyzer'
+import * as msCopy from '@/content/pages/i18n/ms/disk-space-analyzer'
+import * as srCopy from '@/content/pages/i18n/sr/disk-space-analyzer'
+import * as hrCopy from '@/content/pages/i18n/hr/disk-space-analyzer'
+import * as ruCopy from '@/content/pages/i18n/ru/disk-space-analyzer'
+import * as roCopy from '@/content/pages/i18n/ro/disk-space-analyzer'
+import * as heCopy from '@/content/pages/i18n/he/disk-space-analyzer'
+import * as thCopy from '@/content/pages/i18n/th/disk-space-analyzer'
+import * as idCopy from '@/content/pages/i18n/id/disk-space-analyzer'
+import * as svCopy from '@/content/pages/i18n/sv/disk-space-analyzer'
+import * as plCopy from '@/content/pages/i18n/pl/disk-space-analyzer'
+import * as arCopy from '@/content/pages/i18n/ar/disk-space-analyzer'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/disk-space-analyzer'
 
 // Targets "mac disk analyzer", "mac storage analyzer", "disk space analyzer
 // mac" and "what is taking up space on my mac".
@@ -114,7 +135,7 @@ export const diskAnalyzerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner frente a otros analizadores de disco',
     compareLead: 'Cómo analizan el disco las apps que más se comparan.',
     rows: [
-      { label: 'Precio', values: ['Plan gratis + Pro por 12,99 $ (pago único)', 'Suscripción (desde unos 39,95 $/año)', 'Gratis', '9,99 $ (pago único)'] },
+      { label: 'Precio', values: ['Plan gratis + Pro por $12.99 (pago único)', 'Suscripción (desde unos $39.95/año)', 'Gratis', '$9.99 (pago único)'] },
       { label: 'Mapa visual de carpetas', values: [true, true, false, true] },
       { label: 'Borrar desde el mapa', values: [true, true, false, true] },
       { label: 'Archivos grandes y antiguos', values: [true, true, false, 'A mano, con el mapa'] },
@@ -123,7 +144,7 @@ export const diskAnalyzerCopy: Localized<ToolCopy> = {
     ],
     faq: [
       { q: '¿Cómo veo qué ocupa espacio en mi Mac?', a: 'Abre menú Apple → Ajustes del Sistema → General → Almacenamiento para ver un resumen por categorías. Para verlo carpeta por carpeta, usa un analizador de disco como MacDiskCleaner: dibuja cada carpeta según su tamaño para que veas las más grandes y entres a ver sus archivos.' },
-      { q: '¿Cuál es el mejor analizador de disco para Mac?', a: 'Elige uno que muestre carpetas reales y te deje actuar con seguridad. MacDiskCleaner une un mapa visual con limpieza de archivos grandes, duplicados y basura; el análisis es gratis y la limpieza ilimitada cuesta 12,99 $ una vez. DaisyDisk es un analizador conocido solo de mapa, y CleanMyMac incluye un mapa parecido en su suscripción.' },
+      { q: '¿Cuál es el mejor analizador de disco para Mac?', a: 'Elige uno que muestre carpetas reales y te deje actuar con seguridad. MacDiskCleaner une un mapa visual con limpieza de archivos grandes, duplicados y basura; el análisis es gratis y la limpieza ilimitada cuesta $12.99 una vez. DaisyDisk es un analizador conocido solo de mapa, y CleanMyMac incluye un mapa parecido en su suscripción.' },
       { q: '¿Hay un analizador de disco gratis para Mac?', a: 'Sí. MacDiskCleaner se descarga y analiza gratis sin límite de tiempo, y el mapa, la búsqueda y la lista de archivos grandes son gratis. También puedes limpiar hasta 2 GB en total sin pagar.' },
       { q: '¿Por qué «Datos del sistema» ocupa tanto?', a: 'Incluye cachés, registros, instantáneas locales de Time Machine, copias de iPhone y archivos de soporte de apps. Un analizador muestra cuáles de esas carpetas son grandes, y nuestra guía para borrar Datos del sistema explica qué se puede quitar.' },
       { q: '¿El analizador borra archivos por su cuenta?', a: 'No. MacDiskCleaner nunca elimina nada solo. Tú eliges qué quitar y va primero a la Papelera, para que puedas recuperarlo.' },
@@ -181,7 +202,7 @@ export const diskAnalyzerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner im Vergleich mit anderen Analyse-Tools',
     compareLead: 'Wie die am häufigsten verglichenen Apps den Speicher analysieren.',
     rows: [
-      { label: 'Preis', values: ['Gratis-Version + Pro für einmalig 12,99 $', 'Abo (ab ca. 39,95 $/Jahr)', 'Kostenlos', 'Einmalig 9,99 $'] },
+      { label: 'Preis', values: ['Gratis-Version + Pro für einmalig $12.99', 'Abo (ab ca. $39.95/Jahr)', 'Kostenlos', 'Einmalig $9.99'] },
       { label: 'Ordner als Karte', values: [true, true, false, true] },
       { label: 'Aus der Karte löschen', values: [true, true, false, true] },
       { label: 'Große & alte Dateien finden', values: [true, true, false, 'Manuell über die Karte'] },
@@ -190,7 +211,7 @@ export const diskAnalyzerCopy: Localized<ToolCopy> = {
     ],
     faq: [
       { q: 'Wie sehe ich, was auf meinem Mac Speicher belegt?', a: 'Öffne Apple-Menü → Systemeinstellungen → Allgemein → Speicher für eine Übersicht nach Kategorien. Für eine Ansicht Ordner für Ordner nutze einen Analyzer wie MacDiskCleaner: Er zeigt jeden Ordner nach Größe, sodass du die größten sofort siehst und die Dateien darin findest.' },
-      { q: 'Was ist der beste Festplatten-Analyzer für den Mac?', a: 'Nimm einen, der echte Ordner zeigt und sicheres Aufräumen erlaubt. MacDiskCleaner kombiniert eine Karte mit dem Aufräumen großer Dateien, Duplikate und Junk – kostenlos scannen, einmalig 12,99 $ für unbegrenztes Aufräumen. DaisyDisk ist ein bekannter reiner Karten-Analyzer, und CleanMyMac enthält eine ähnliche Karte im Abo.' },
+      { q: 'Was ist der beste Festplatten-Analyzer für den Mac?', a: 'Nimm einen, der echte Ordner zeigt und sicheres Aufräumen erlaubt. MacDiskCleaner kombiniert eine Karte mit dem Aufräumen großer Dateien, Duplikate und Junk – kostenlos scannen, einmalig $12.99 für unbegrenztes Aufräumen. DaisyDisk ist ein bekannter reiner Karten-Analyzer, und CleanMyMac enthält eine ähnliche Karte im Abo.' },
       { q: 'Gibt es einen kostenlosen Festplatten-Analyzer für den Mac?', a: 'Ja. MacDiskCleaner lässt sich ohne Zeitlimit kostenlos laden und scannen; Karte, Suche und die Liste großer Dateien sind gratis. Außerdem kannst du insgesamt bis zu 2 GB kostenlos aufräumen.' },
       { q: 'Warum sind die Systemdaten so groß?', a: 'Dazu gehören Caches, Protokolle, lokale Time-Machine-Snapshots, iPhone-Backups und App-Supportdateien. Ein Analyzer zeigt, welche dieser Ordner groß sind; unser Ratgeber zu Systemdaten erklärt, was sich entfernen lässt.' },
       { q: 'Löscht der Analyzer selbst Dateien?', a: 'Nein. MacDiskCleaner entfernt nie etwas von selbst. Du entscheidest, und alles landet zuerst im Papierkorb, damit du es zurücklegen kannst.' },
@@ -248,7 +269,7 @@ export const diskAnalyzerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner face aux autres analyseurs de disque',
     compareLead: 'Comment les apps les plus comparées analysent le disque.',
     rows: [
-      { label: 'Prix', values: ['Offre gratuite + Pro à 12,99 $ (paiement unique)', 'Abonnement (à partir d’environ 39,95 $/an)', 'Gratuit', '9,99 $ (paiement unique)'] },
+      { label: 'Prix', values: ['Offre gratuite + Pro à $12.99 (paiement unique)', 'Abonnement (à partir d’environ $39.95/an)', 'Gratuit', '$9.99 (paiement unique)'] },
       { label: 'Carte visuelle des dossiers', values: [true, true, false, true] },
       { label: 'Suppression depuis la carte', values: [true, true, false, true] },
       { label: 'Gros fichiers et fichiers anciens', values: [true, true, false, 'À la main, via la carte'] },
@@ -257,7 +278,7 @@ export const diskAnalyzerCopy: Localized<ToolCopy> = {
     ],
     faq: [
       { q: 'Comment voir ce qui prend de la place sur mon Mac ?', a: 'Ouvrez menu Pomme → Réglages Système → Général → Stockage pour un résumé par catégorie. Pour une vue dossier par dossier, utilisez un analyseur comme MacDiskCleaner : il affiche chaque dossier selon sa taille pour repérer tout de suite les plus gros et trouver les fichiers qu’ils contiennent.' },
-      { q: 'Quel est le meilleur analyseur d’espace disque pour Mac ?', a: 'Choisissez-en un qui montre les vrais dossiers et permet d’agir en sécurité. MacDiskCleaner associe une carte visuelle au nettoyage des gros fichiers, doublons et fichiers inutiles : analyse gratuite, 12,99 $ une fois pour un nettoyage illimité. DaisyDisk est un analyseur connu centré sur la carte, et CleanMyMac inclut une carte similaire dans son abonnement.' },
+      { q: 'Quel est le meilleur analyseur d’espace disque pour Mac ?', a: 'Choisissez-en un qui montre les vrais dossiers et permet d’agir en sécurité. MacDiskCleaner associe une carte visuelle au nettoyage des gros fichiers, doublons et fichiers inutiles : analyse gratuite, $12.99 une fois pour un nettoyage illimité. DaisyDisk est un analyseur connu centré sur la carte, et CleanMyMac inclut une carte similaire dans son abonnement.' },
       { q: 'Existe-t-il un analyseur de disque gratuit pour Mac ?', a: 'Oui. MacDiskCleaner se télécharge et analyse gratuitement sans limite de durée ; la carte, la recherche et la liste des gros fichiers sont gratuites. Vous pouvez aussi nettoyer jusqu’à 2 Go au total sans payer.' },
       { q: 'Pourquoi les Données système sont-elles si volumineuses ?', a: 'Elles regroupent caches, journaux, instantanés locaux Time Machine, sauvegardes d’iPhone et fichiers de support des apps. Un analyseur montre lesquels de ces dossiers sont gros, et notre guide sur les Données système explique ce qui peut être supprimé.' },
       { q: 'L’analyseur supprime-t-il des fichiers tout seul ?', a: 'Non. MacDiskCleaner ne supprime jamais rien de lui-même. Vous choisissez, et tout passe d’abord par la Corbeille pour pouvoir être remis en place.' },
@@ -273,4 +294,25 @@ export const diskAnalyzerCopy: Localized<ToolCopy> = {
     ctaTitle: 'Voyez ce qui remplit votre Mac',
     ctaText: 'Téléchargez gratuitement, analysez votre disque et voyez chaque dossier par taille, sans compte.',
   },
+  ja: ja.diskAnalyzerCopy,
+  it: it.diskAnalyzerCopy,
+  'pt-br': ptBr.diskAnalyzerCopy,
+  ko: ko.diskAnalyzerCopy,
+  'zh-hant': zhHant.diskAnalyzerCopy,
+  tr: tr.diskAnalyzerCopy,
+  nl: nl.diskAnalyzerCopy,
+  ka: kaCopy.diskAnalyzerCopy,
+  ca: caCopy.diskAnalyzerCopy,
+  ms: msCopy.diskAnalyzerCopy,
+  sr: srCopy.diskAnalyzerCopy,
+  hr: hrCopy.diskAnalyzerCopy,
+  ru: ruCopy.diskAnalyzerCopy,
+  ro: roCopy.diskAnalyzerCopy,
+  he: heCopy.diskAnalyzerCopy,
+  th: thCopy.diskAnalyzerCopy,
+  id: idCopy.diskAnalyzerCopy,
+  sv: svCopy.diskAnalyzerCopy,
+  pl: plCopy.diskAnalyzerCopy,
+  ar: arCopy.diskAnalyzerCopy,
+  'zh-hans': zhHansCopy.diskAnalyzerCopy,
 }

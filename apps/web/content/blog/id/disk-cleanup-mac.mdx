@@ -1,0 +1,77 @@
+---
+title: "Disk Cleanup di Mac: padanan Pembersihan Disk Windows"
+description: "Mac tidak punya Pembersihan Disk seperti Windows. Ini padanannya langkah demi langkah: pengaturan Penyimpanan, Finder, dan aplikasi pembersih."
+date: "2026-10-09"
+keywords: ["disk cleanup mac", "pembersihan disk mac", "disk cleanup imac", "membersihkan disk mac", "membersihkan hard disk mac", "disk cleaner mac", "aplikasi pembersih disk mac", "cara bersihkan mac", "pembersih mac gratis"]
+tldr: "Tidak ada aplikasi bernama “Pembersihan Disk” di Mac. Padanan bawaannya adalah Pengaturan Sistem → Umum → Penyimpanan, yang memberi rekomendasi (simpan di iCloud, optimalkan penyimpanan, kosongkan Tong Sampah otomatis) dan memungkinkan Anda meninjau file besar, unduhan, serta aplikasi. Untuk cache, duplikat, dan sisa aplikasi yang tidak ditampilkan Penyimpanan, pakai Finder dan Terminal atau pembersih seperti MacDiskCleaner."
+related: ["how-to-clean-up-mac-hard-drive", "how-to-clean-junk-files-mac", "defragment-mac"]
+faq:
+  - q: "Apakah Mac punya Disk Cleanup seperti Windows?"
+    a: "Tidak. Alat bawaan terdekat adalah Pengaturan Sistem → Umum → Penyimpanan. Ia menunjukkan apa yang memakai ruang dan memberi rekomendasi, tetapi tidak membersihkan cache, duplikat, atau sisa aplikasi."
+  - q: "Bagaimana cara membersihkan disk di iMac?"
+    a: "Sama seperti di MacBook: buka Pengaturan Sistem → Umum → Penyimpanan, jalankan rekomendasinya, tinjau Dokumen dan Aplikasi, dan kosongkan Tong Sampah. Untuk pembersihan lebih dalam, cari cache, duplikat, dan file besar."
+  - q: "Apakah Utilitas Disk alat pembersihan disk?"
+    a: "Tidak juga. First Aid di Utilitas Disk memeriksa dan memperbaiki kesalahan disk. Ia tidak menghapus file sampah atau mengosongkan ruang."
+  - q: "Seberapa sering disk Mac perlu dibersihkan?"
+    a: "Lihat Penyimpanan setiap beberapa bulan, atau saat ruang kosong turun di bawah sekitar 15–20% disk. Itu menyisakan ruang untuk pembaruan macOS dan file sementara biasa."
+---
+
+Jika Anda pindah dari Windows, mungkin Anda mencari **Pembersihan Disk**, alat yang membersihkan file sementara dengan beberapa kotak centang. macOS tidak punya aplikasi dengan nama itu, tetapi punya padanannya. Begini cara membersihkan disk dengan benar di Mac apa pun, termasuk MacBook Air, MacBook Pro, dan iMac.
+
+## Pembersihan Disk Windows vs yang ada di Mac
+
+| Item Pembersihan Disk Windows | Padanan di Mac |
+|---|---|
+| File sementara | Dibersihkan otomatis saat mulai ulang; cache aplikasi di `~/Library/Caches` |
+| Recycle Bin | Tong Sampah: kosongkan dengan <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> |
+| File program yang diunduh | File pemasang lama (`.dmg` dan `.pkg`) di Unduhan |
+| Cache gambar kecil | Cache Lihat Cepat (dibuat ulang otomatis) |
+| Dump memori kesalahan sistem | `~/Library/Logs/DiagnosticReports` |
+| Pembersihan Windows Update | Dikelola macOS; snapshot lokal Time Machine dihapus saat ruang dibutuhkan |
+
+## Langkah 1: pakai pengaturan Penyimpanan bawaan
+
+Buka **Pengaturan Sistem → Umum → Penyimpanan** (macOS Ventura dan lebih baru; di versi lama: menu Apple → Mengenai Mac Ini → Penyimpanan → Kelola). Tunggu bilahnya selesai menghitung, lalu lihat **Rekomendasi**:
+
+- **Simpan di iCloud**: menyimpan Desktop, Dokumen, dan Foto di iCloud dan mengunduhnya hanya saat perlu.
+- **Optimalkan Penyimpanan**: menghapus film dan acara TV di Apple TV yang sudah ditonton.
+- **Kosongkan Tong Sampah Secara Otomatis**: menghapus item setelah 30 hari di Tong Sampah.
+
+Di bawah rekomendasi, klik **ⓘ** di samping tiap kategori (Aplikasi, Dokumen, File iOS, Mail…) untuk meninjau dan menghapus item. **Dokumen → File Besar** adalah hasil tercepat.
+
+## Langkah 2: bersihkan unduhan dan file pemasang lama
+
+Buka **Unduhan** di Finder, beralih ke tampilan daftar (<Kbd>⌘</Kbd> <Kbd>2</Kbd>), dan urutkan menurut **Ukuran**. File pemasang (`.dmg`, `.pkg`, `.zip`) aman dihapus setelah aplikasinya terpasang.
+
+## Langkah 3: hapus cache aplikasi dan log
+
+Cache dan log adalah “file sementara” versi Mac. Di Finder, pilih **Buka → Buka Folder…** dan buka:
+
+- `~/Library/Caches`: pindahkan folder aplikasi yang sering dipakai ke Tong Sampah (tutup aplikasinya dulu).
+- `~/Library/Logs`: log dan laporan crash lama.
+
+Aplikasi membuat ulang yang diperlukan. [Panduan cache](/blog/clear-cache-mac) kami menjelaskan apa yang aman.
+
+## Langkah 4: uninstall aplikasi yang tidak dipakai
+
+Seret aplikasi yang tidak dipakai dari **Aplikasi** ke Tong Sampah. Banyak yang meninggalkan pengaturan dan cache di `~/Library/Application Support` dan `~/Library/Containers`. Hapus folder itu juga, atau pakai penghapus aplikasi yang menemukannya.
+
+<DownloadCTA />
+
+## Langkah 5: temukan duplikat dan file besar
+
+Pengaturan Penyimpanan tidak mencari duplikat, dan banyak file besar di dalam folder tidak terlihat. Pakai pencarian Finder (<Kbd>⌘</Kbd> <Kbd>F</Kbd> → **Ukuran File** → **lebih dari** 1 GB) atau pemindai, lihat [cara mencari file besar](/blog/find-delete-large-files-mac).
+
+## Langkah 6: kosongkan Tong Sampah dan mulai ulang
+
+Ruang baru kosong setelah Tong Sampah dikosongkan. Mulai ulang lalu membersihkan file sementara dan file swap. Periksa Penyimpanan lagi. Pembaruan angkanya bisa perlu beberapa menit.
+
+## Lakukan semuanya sekaligus
+
+MacDiskCleaner adalah pembersih disk Mac yang menggabungkan langkah-langkah ini: satu pemindaian menampilkan sampah dan cache, duplikat, file besar dan lama, unduhan lama, serta data developer, beserta ukurannya. Anda memilih yang dihapus, dan semuanya pindah ke Tong Sampah dulu. Memindai gratis, begitu juga pembersihan hingga 2 GB. [Lihat apa saja isinya](/free-mac-cleaner).
+
+## Yang tidak boleh “dibersihkan”
+
+- Apa pun di `/System` atau `/Library/Apple`: dilindungi macOS.
+- Rantai kunci dan preferensi di `~/Library`.
+- Ruang **Dapat Disingkirkan** di Penyimpanan: macOS membebaskannya otomatis saat dibutuhkan.

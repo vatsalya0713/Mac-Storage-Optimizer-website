@@ -17,5 +17,5 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function DuplicateFinderPage({ params }: { params: Promise<Params> }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <ToolLanding locale={locale} path={PATH} copy={pick(duplicateFinderCopy, locale)} image={{ src: '/real-app-duplicates-new.png', width: 1498, height: 1050 }} />
+  return <ToolLanding locale={locale} path={PATH} copy={pick(duplicateFinderCopy, locale)} image={{ src: '/real-app-duplicates-v2.png', width: 1498, height: 1050 }} />
 }

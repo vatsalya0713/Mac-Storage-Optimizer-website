@@ -1,0 +1,78 @@
+---
+title: "如何在 Mac 安全清除快取（App、瀏覽器和系統快取）"
+description: "Mac 的快取放在哪裡、哪些可以安全刪除，以及如何清除 App、Safari、Chrome、Firefox 和 DNS 快取，而不弄壞任何東西。"
+date: "2026-10-09"
+keywords: ["mac 清除快取", "mac 快取 清理", "macbook 清除快取", "mac 刪除快取檔案", "mac safari 清除快取", "mac dns 快取 清除"]
+tldr: "要在 Mac 清除 App 快取，請結束該 App，打開 Finder → 前往 → 前往檔案夾⋯，輸入 ~/Library/Caches，把該 App 的檔案夾移到垃圾桶。瀏覽器有自己的設定：Safari 使用開發 → 清除快取資料（⌥⌘E），Chrome 使用「刪除瀏覽資料」→「快取圖片和檔案」。快取會自動重建，所以清除只能暫時釋放空間並修正一些小問題，並不會讓 Mac 永久變快。"
+related: ["clear-browser-cache-mac", "how-to-clean-junk-files-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "在 Mac 上刪除快取檔案安全嗎？"
+    a: "清除 ~/Library/Caches 裡的使用者 App 快取是安全的，App 會重新建立。請先結束 App，把檔案夾移到垃圾桶而不是直接清除，並且不要動 /System 裡的系統快取。"
+  - q: "清除快取會讓 Mac 變快嗎？"
+    a: "通常不會持續太久。快取的用途就是加快速度，所以剛清除後，App 反而可能感覺比較慢。當快取損壞（App 運作異常）或急需磁碟空間時，清除快取才有幫助。"
+  - q: "如何在 Mac 清除 Safari 的快取？"
+    a: "在 Safari → 設定 → 進階中開啟「顯示網頁開發者的功能」，然後選擇開發 → 清除快取資料，或按 Option-Command-E。"
+  - q: "如何在 Mac 清除 DNS 快取？"
+    a: "在「終端機」執行：sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder，然後輸入你的密碼。"
+  - q: "快取會佔用多少空間？"
+    a: "差異很大：新的 Mac 可能只有幾百 MB，常用瀏覽器、音樂串流、設計或開發 App 的 Mac 則可能有好幾 GB。"
+---
+
+快取是 App 保留的一組檔案，讓它不必重複下載或計算同樣的東西。快取很有用，但會變大、可能損壞，而且會算進儲存空間的「系統資料」和「其他」。以下說明如何安全清除。
+
+## Mac 的快取存放在哪裡
+
+| 快取 | 位置 | 可以安全清除嗎？ |
+|---|---|---|
+| App 的快取 | `~/Library/Caches` | 可以，先結束 App |
+| 瀏覽器快取 | 各瀏覽器裡面（見下方） | 可以 |
+| 全系統的 App 快取 | `/Library/Caches` | 大多可以，需要管理者權限，請挑選清除 |
+| macOS 系統快取 | `/System/Library/Caches` | 不可以，由 macOS 保護和管理 |
+| 開發快取（Xcode、npm、Gradle 等） | `~/Library/Developer`、`~/.npm`、`~/.gradle` | 可以，工具會重建 |
+
+`~` 代表你的個人專屬檔案夾。`~/Library` 預設是隱藏的，請在 Finder 使用**前往 → 前往檔案夾⋯**（<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>）打開。
+
+## 清除 App 快取
+
+1. 結束要清除快取的 App。
+2. 在 Finder 按 <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>，輸入 `~/Library/Caches`，然後按 Return 鍵。
+3. 切換到列表顯示方式，開啟**顯示方式 → 打開顯示方式選項 → 計算所有大小**，看看哪些檔案夾最大。
+4. 把該 App 的檔案夾（名稱類似 `com.spotify.client`）移到垃圾桶。
+5. 重新打開 App，確認一切正常後再清空垃圾桶。
+
+提示：移動檔案夾的**內容**，不要移動 `~/Library/Caches` 本身。
+
+## 清除瀏覽器快取
+
+- **Safari：** Safari → **設定 → 進階** → 勾選**顯示網頁開發者的功能**。然後選擇**開發 → 清除快取資料**（<Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>E</Kbd>）。如果也要清除瀏覽記錄和 Cookie，請使用**瀏覽記錄 → 清除瀏覽記錄**。
+- **Chrome：** 按 <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> 打開**刪除瀏覽資料**，選擇時間範圍，並勾選**快取圖片和檔案**。
+- **Firefox：** **設定 → 隱私權與安全性 → Cookie 與網站資料 → 清除資料…**，勾選**網頁內容快取**。
+- **Edge：** **設定 → 隱私權、搜尋與服務 → 清除瀏覽資料 → 選擇要清除的項目**。
+
+只清除快取會保持登入狀態；清除 Cookie 則會讓你從網站登出。
+
+<DownloadCTA />
+
+## 清除 DNS 快取
+
+如果更換網路後網站打不開，清除 DNS 快取通常可以解決：
+
+```bash
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
+
+這不會釋放磁碟空間，只會重設 Mac 記住的網站位址清單。
+
+## 開發快取
+
+Xcode 的 DerivedData、模擬器檔案和套件管理工具的快取（npm、Yarn、CocoaPods、Gradle、Cargo），常常是開發者 Mac 上最大的快取。它們可以安全刪除，因為工具會重建。每一項是什麼、如何恢復，請看[給開發者的 MacDiskCleaner](/developers)。
+
+## 清除快取無法解決的問題
+
+- **因為記憶體不足而變慢的 Mac**：請改用「活動監視器」檢查。
+- **塞滿大型檔案的磁碟**：快取很少是最大的原因，通常是重複檔案、影片、舊備份和系統資料。
+- **長期的速度**：只要使用 App，快取就會再長回來。
+
+## 一步安全清除快取
+
+MacDiskCleaner 的清理掃描會找出整台 Mac 的 App 快取、記錄檔和開發快取，顯示各自佔用多少空間，並把你選取的項目移到垃圾桶。如果之後某個 App 運作異常，你可以把它的快取放回去。它絕不會動到受保護的系統快取。

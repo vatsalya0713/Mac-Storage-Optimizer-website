@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { FaqItem } from '@/components/site/FaqSection'
+import * as ja from '@/content/pages/i18n/ja/free-mac-cleaner'
+import * as it from '@/content/pages/i18n/it/free-mac-cleaner'
+import * as ptBr from '@/content/pages/i18n/pt-br/free-mac-cleaner'
+import * as ko from '@/content/pages/i18n/ko/free-mac-cleaner'
+import * as zhHant from '@/content/pages/i18n/zh-hant/free-mac-cleaner'
+import * as tr from '@/content/pages/i18n/tr/free-mac-cleaner'
+import * as nl from '@/content/pages/i18n/nl/free-mac-cleaner'
+import * as kaCopy from '@/content/pages/i18n/ka/free-mac-cleaner'
+import * as caCopy from '@/content/pages/i18n/ca/free-mac-cleaner'
+import * as msCopy from '@/content/pages/i18n/ms/free-mac-cleaner'
+import * as srCopy from '@/content/pages/i18n/sr/free-mac-cleaner'
+import * as hrCopy from '@/content/pages/i18n/hr/free-mac-cleaner'
+import * as ruCopy from '@/content/pages/i18n/ru/free-mac-cleaner'
+import * as roCopy from '@/content/pages/i18n/ro/free-mac-cleaner'
+import * as heCopy from '@/content/pages/i18n/he/free-mac-cleaner'
+import * as thCopy from '@/content/pages/i18n/th/free-mac-cleaner'
+import * as idCopy from '@/content/pages/i18n/id/free-mac-cleaner'
+import * as svCopy from '@/content/pages/i18n/sv/free-mac-cleaner'
+import * as plCopy from '@/content/pages/i18n/pl/free-mac-cleaner'
+import * as arCopy from '@/content/pages/i18n/ar/free-mac-cleaner'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/free-mac-cleaner'
 
 export type FreeMacCleanerCopy = {
   metaTitle: string
@@ -88,7 +109,7 @@ export const freeMacCleanerCopy: Localized<FreeMacCleanerCopy> = {
       'Borrado seguro: todo va primero a la Papelera',
       'Sin cuenta, sin periodo de prueba, sin tarjeta',
     ],
-    proLabel: 'Con Pro (12,99 $, pago único)',
+    proLabel: 'Con Pro ($12.99, pago único)',
     proFeatures: [
       'Limpieza ilimitada, sin el límite de 2 GB',
       'Desinstalador que elimina también los archivos residuales',
@@ -137,7 +158,7 @@ export const freeMacCleanerCopy: Localized<FreeMacCleanerCopy> = {
       'Sicheres Löschen – alles landet zuerst im Papierkorb',
       'Kein Konto, keine Testphase, keine Kreditkarte',
     ],
-    proLabel: 'Mit Pro (einmalig 12,99 $)',
+    proLabel: 'Mit Pro (einmalig $12.99)',
     proFeatures: [
       'Unbegrenzt aufräumen – keine 2-GB-Grenze',
       'App-Deinstallation, die auch Restdateien entfernt',
@@ -186,7 +207,7 @@ export const freeMacCleanerCopy: Localized<FreeMacCleanerCopy> = {
       'Suppression sûre — tout passe d’abord par la Corbeille',
       'Sans compte, sans période d’essai, sans carte bancaire',
     ],
-    proLabel: 'Avec Pro (12,99 $ en paiement unique)',
+    proLabel: 'Avec Pro ($12.99 en paiement unique)',
     proFeatures: [
       'Nettoyage illimité — plus de limite de 2 Go',
       'Désinstallateur qui supprime aussi les fichiers résiduels',
@@ -219,4 +240,25 @@ export const freeMacCleanerCopy: Localized<FreeMacCleanerCopy> = {
       { q: 'Si je passe à Pro plus tard, est-ce que je perds quelque chose ?', a: 'Non. Pro ne fait qu’ajouter : l’espace déjà libéré le reste et vos résultats d’analyse sont conservés. Pro supprime la limite de 2 Go et débloque tous les outils : suppression des gros fichiers et des fichiers de dev, désinstalleur, nettoyeur de confidentialité, gestionnaire de démarrage et analyses programmées.' },
     ],
   },
+  ja: ja.freeMacCleanerCopy,
+  it: it.freeMacCleanerCopy,
+  'pt-br': ptBr.freeMacCleanerCopy,
+  ko: ko.freeMacCleanerCopy,
+  'zh-hant': zhHant.freeMacCleanerCopy,
+  tr: tr.freeMacCleanerCopy,
+  nl: nl.freeMacCleanerCopy,
+  ka: kaCopy.freeMacCleanerCopy,
+  ca: caCopy.freeMacCleanerCopy,
+  ms: msCopy.freeMacCleanerCopy,
+  sr: srCopy.freeMacCleanerCopy,
+  hr: hrCopy.freeMacCleanerCopy,
+  ru: ruCopy.freeMacCleanerCopy,
+  ro: roCopy.freeMacCleanerCopy,
+  he: heCopy.freeMacCleanerCopy,
+  th: thCopy.freeMacCleanerCopy,
+  id: idCopy.freeMacCleanerCopy,
+  sv: svCopy.freeMacCleanerCopy,
+  pl: plCopy.freeMacCleanerCopy,
+  ar: arCopy.freeMacCleanerCopy,
+  'zh-hans': zhHansCopy.freeMacCleanerCopy,
 }

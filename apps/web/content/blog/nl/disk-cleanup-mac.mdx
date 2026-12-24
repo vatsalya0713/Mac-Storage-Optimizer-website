@@ -1,0 +1,77 @@
+---
+title: "Schijfopruiming op de Mac: het alternatief voor Windows"
+description: "Een Mac heeft geen app Schijfopruiming zoals Windows. Dit is het Mac-alternatief, stap voor stap: Opslaginstellingen, Finder en een schijfcleaner."
+date: "2026-10-09"
+keywords: ["schijfopruiming mac", "mac schijf opschonen", "imac schijfopruiming", "macbook opschonen", "mac cleaner gratis", "mac opschonen programma", "mac opruimen app"]
+tldr: "Op een Mac is er geen app ‘Schijfopruiming’. Het ingebouwde alternatief is Systeeminstellingen → Algemeen → Opslag. Daar vind je aanbevelingen (bewaren in iCloud, opslag optimaliseren, prullenmand automatisch legen) en bekijk je grote bestanden, downloads en apps. Voor caches, duplicaten en resten die Opslag niet toont, gebruik je Finder en Terminal of een schijfcleaner zoals MacDiskCleaner."
+related: ["how-to-clean-up-mac-hard-drive", "how-to-clean-junk-files-mac", "defragment-mac"]
+faq:
+  - q: "Heeft de Mac een Schijfopruiming zoals Windows?"
+    a: "Nee. Het ingebouwde hulpmiddel dat er het meest op lijkt is Systeeminstellingen → Algemeen → Opslag. Het toont wat ruimte inneemt en geeft aanbevelingen, maar wist geen caches, duplicaten of app-resten."
+  - q: "Hoe ruim ik de schijf van een iMac op?"
+    a: "Net als op een MacBook: open Systeeminstellingen → Algemeen → Opslag, volg de aanbevelingen, bekijk Documenten en Apps en leeg daarna de prullenmand. Wil je grondiger opschonen, scan dan op caches, duplicaten en grote bestanden."
+  - q: "Is Schijfhulpprogramma bedoeld om de schijf op te ruimen?"
+    a: "Niet echt. Schijf-EHBO in Schijfhulpprogramma controleert en repareert schijffouten; het verwijdert geen rommel en maakt geen ruimte vrij."
+  - q: "Hoe vaak moet ik de schijf van mijn Mac opruimen?"
+    a: "Kijk elke maand of twee in Opslag, of als de vrije ruimte onder ongeveer 15–20% van de schijf komt. Zo blijft er ruimte voor macOS-updates en gewone tijdelijke bestanden."
+---
+
+Kom je van Windows, dan zoek je misschien **Schijfopruiming**, het hulpmiddel dat tijdelijke bestanden verwijdert met een paar aankruisvakjes. macOS heeft geen app met die naam, maar wel alternatieven. Zo ruim je de schijf van elke Mac goed op, ook van een MacBook Air, MacBook Pro of iMac.
+
+## Schijfopruiming van Windows en wat de Mac heeft
+
+| Onderdeel in Windows Schijfopruiming | Mac-alternatief |
+|---|---|
+| Tijdelijke bestanden | Verdwijnen automatisch bij een herstart; app-caches in `~/Library/Caches` |
+| Prullenbak | Prullenmand, legen met <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> |
+| Gedownloade programmabestanden | Oude `.dmg`- en `.pkg`-installatiebestanden in Downloads |
+| Miniatuurcache | Cache van Snelle weergave (wordt vanzelf opnieuw gemaakt) |
+| Geheugendumps van systeemfouten | `~/Library/Logs/DiagnosticReports` |
+| Opschonen van Windows Update | Doet macOS zelf; lokale Time Machine-snapshots worden verwijderd als er ruimte nodig is |
+
+## Stap 1: gebruik de ingebouwde Opslaginstellingen
+
+Open **Systeeminstellingen → Algemeen → Opslag** (macOS Ventura en nieuwer; in oudere versies: Apple-menu → Over deze Mac → Opslag → Beheer). Wacht tot de balk klaar is met rekenen en loop dan de **Aanbevelingen** na:
+
+- **Bewaar in iCloud**: bewaart Bureaublad, Documenten en Foto's in iCloud en downloadt ze pas als het nodig is.
+- **Optimaliseer opslag**: verwijdert Apple TV-films en -series die je al hebt gezien.
+- **Leeg prullenmand automatisch**: verwijdert onderdelen na 30 dagen in de prullenmand.
+
+Klik onder de aanbevelingen op **ⓘ** naast elke categorie (Apps, Documenten, iOS-bestanden, Mail…) om onderdelen te bekijken en te verwijderen. **Documenten → Grote bestanden** levert het snelst iets op.
+
+## Stap 2: ruim oude downloads en installatiebestanden op
+
+Open **Downloads** in de Finder, ga naar de lijstweergave (<Kbd>⌘</Kbd> <Kbd>2</Kbd>) en sorteer op **Grootte**. Installatiebestanden (`.dmg`, `.pkg`, `.zip`) kun je veilig verwijderen als de app is geïnstalleerd.
+
+## Stap 3: verwijder app-caches en logs
+
+Caches en logs zijn de ‘tijdelijke bestanden’ van de Mac. Kies in de Finder **Ga → Ga naar map…** en open:
+
+- `~/Library/Caches`: verplaats mappen van apps die je veel gebruikt naar de prullenmand (stop eerst de apps).
+- `~/Library/Logs`: oude logs en crashrapporten.
+
+Apps maken opnieuw wat ze nodig hebben. In onze [cache-gids](/blog/clear-cache-mac) lees je wat veilig is.
+
+## Stap 4: verwijder apps die je niet gebruikt
+
+Sleep in **Apps** ongebruikte apps naar de prullenmand. Veel apps laten instellingen en caches achter in `~/Library/Application Support` en `~/Library/Containers`. Verwijder die mappen ook, of gebruik een uninstaller die ze vindt.
+
+<DownloadCTA />
+
+## Stap 5: vind duplicaten en grote bestanden
+
+De Opslaginstellingen zoeken niet naar dubbele bestanden en verbergen veel grote bestanden in mappen. Gebruik zoeken in de Finder (<Kbd>⌘</Kbd> <Kbd>F</Kbd> → **Bestandsgrootte** → **is groter dan** 1 GB) of een scan-app. Zie [grote bestanden vinden](/blog/find-delete-large-files-mac).
+
+## Stap 6: leeg de prullenmand en herstart
+
+De ruimte komt pas vrij als je de prullenmand leegt. Een herstart ruimt daarna tijdelijke bestanden en swapbestanden op. Kijk opnieuw in Opslag; het bijwerken kan een paar minuten duren.
+
+## Alles in één keer
+
+MacDiskCleaner is een schijfcleaner voor de Mac die deze stappen combineert: één scan toont rommel en caches, duplicaten, grote en oude bestanden, oude downloads en developerdata, met de grootte erbij. Jij kiest wat weg mag, en alles gaat eerst naar de prullenmand. Scannen is gratis en tot 2 GB opschonen ook: [bekijk wat erbij zit](/free-mac-cleaner).
+
+## Wat je niet moet ‘opschonen’
+
+- Alles in `/System` of `/Library/Apple`: dat beschermt macOS.
+- Keychains en Preferences in `~/Library`.
+- De **opruimbare** ruimte in Opslag: macOS maakt die zelf vrij als het nodig is, dus dat hoef jij niet te doen.

@@ -1,0 +1,99 @@
+---
+title: "Perché Dati di sistema è così grande sul Mac? (Oltre 100 GB)"
+description: "Dati di sistema supera i 100 GB? Le cause più comuni sono istantanee di Time Machine, backup dell’iPhone, Xcode, cache e Docker. Ecco come ridurle in sicurezza."
+date: "2026-01-20"
+updated: "2026-10-09"
+keywords: ["dati di sistema mac", "dati di sistema mac troppo grandi", "eliminare dati di sistema mac", "dati di sistema mac 100 gb", "liberare dati di sistema mac", "ridurre dati di sistema mac", "altro spazio mac"]
+tldr: "Quando Dati di sistema su un Mac supera i 100 GB, la causa è quasi sempre una di queste cinque: istantanee locali di Time Machine, vecchi backup di iPhone o iPad, dati di Xcode e dei simulatori, l’immagine disco di Docker o di una macchina virtuale, oppure cache delle app troppo grandi. Controllale una a una con i comandi qui sotto, rimuovi ciò che non ti serve, svuota il Cestino e riavvia. Non toccare /System e i file protetti."
+related: ["apple-intelligence-storage-mac", "mac-running-out-of-storage-fix-guide", "clear-cache-mac"]
+faq:
+  - q: "È normale che Dati di sistema occupi 100 GB?"
+    a: "Decine di gigabyte sono comuni. Sopra i 100 GB c’è quasi sempre un responsabile preciso: istantanee, backup dei dispositivi, Xcode o l’immagine di una macchina virtuale."
+  - q: "Perché Dati di sistema è aumentato all’improvviso?"
+    a: "Di solito dipende da un download o un aggiornamento pesante, un nuovo backup dell’iPhone, l’attivazione di Time Machine, l’installazione di Xcode o di un simulatore, oppure dalla crescita di una macchina virtuale o di un’immagine Docker."
+  - q: "Posso eliminare Dati di sistema sul Mac?"
+    a: "Non come elemento unico, ma puoi eliminare ciò che lo compone: vecchie istantanee, backup, cache, log, dati di sviluppo e residui di app eliminate."
+  - q: "Reinstallare macOS riduce Dati di sistema?"
+    a: "Raramente ne vale la pena. Reinstallando macOS i tuoi dati restano, e gli elementi più grandi si trovano quasi sempre nella Libreria del tuo utente, quindi il valore di solito torna com’era."
+---
+
+“Dati di sistema” (“Altro” nelle versioni precedenti di macOS) è la categoria in cui la schermata Spazio del Mac raccoglie tutto ciò che non rientra altrove. Qualche decina di gigabyte è normale. Quando arriva a **100 GB o più**, c’è quasi sempre una causa precisa. Questa guida ti spiega come trovarla. Per la procedura completa di rimozione, vedi [come liberare Dati di sistema](/clear-system-data-mac).
+
+## Prima di tutto: ottieni un valore preciso
+
+Apri **Impostazioni di Sistema → Generali → Spazio** e lascia finire il calcolo: il primo numero mostrato è spesso troppo alto. Poi riavvia il Mac e controlla di nuovo. Il riavvio elimina lo swap e i file temporanei e permette a macOS di rimuovere le istantanee che non servono più.
+
+## Causa 1: istantanee locali di Time Machine
+
+Se Time Machine è attivo, macOS conserva ogni ora delle **istantanee locali** sul disco interno, soprattutto quando il disco di backup non è collegato. Vengono conteggiate in Dati di sistema.
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+Se vedi molte voci, collega il disco di backup e lascia finire un backup, oppure elimina quelle vecchie per data:
+
+```bash
+sudo tmutil deletelocalsnapshots 2026-09-15-101500
+```
+
+macOS rimuove le istantanee da solo quando serve spazio, ma la barra di Spazio non sempre si aggiorna subito.
+
+## Causa 2: vecchi backup di iPhone e iPad
+
+Ogni backup locale di un dispositivo può occupare **decine di gigabyte**, e quelli vecchi non vengono mai rimossi automaticamente. Guarda in:
+
+`~/Library/Application Support/MobileSync/Backup`
+
+Oppure collega il dispositivo, selezionalo nella barra laterale del Finder e fai clic su **Gestisci backup** per eliminare quelli vecchi.
+
+## Causa 3: Xcode, simulatori e strumenti di sviluppo
+
+Se hai mai installato Xcode, controlla `~/Library/Developer`. DerivedData, i file iOS DeviceSupport e i vecchi runtime dei simulatori superano facilmente i 50 GB.
+
+```bash
+du -sh ~/Library/Developer/* 2>/dev/null
+xcrun simctl delete unavailable
+```
+
+La nostra [pagina di pulizia per sviluppatori](/developers) spiega quali cartelle si possono rimuovere senza rischi.
+
+## Causa 4: Docker, macchine virtuali ed emulatori
+
+Docker Desktop conserva container e immagini in un unico file immagine disco che cresce ma quasi mai si riduce. UTM, Parallels e VMware salvano intere macchine virtuali come file. Controlla la loro dimensione nelle impostazioni di ogni app e recupera lo spazio di Docker con:
+
+```bash
+docker system prune
+```
+
+(Leggi che cosa verrà eliminato prima di confermare: il comando rimuove i container fermi e le immagini non usate.)
+
+## Causa 5: cache e log
+
+Browser, app di streaming, strumenti di design e app di messaggistica possono conservare diversi gigabyte ciascuno in `~/Library/Caches`. Log e rapporti sugli arresti anomali si trovano in `~/Library/Logs`. Vedi [come svuotare la cache in sicurezza](/blog/clear-cache-mac).
+
+<DownloadCTA />
+
+## Causa 6: residui di app eliminate
+
+Quando trascini un’app nel Cestino, i suoi file di supporto restano in `~/Library/Application Support` e `~/Library/Containers`. Giochi, programmi di montaggio video e strumenti virtuali possono lasciare cartelle enormi.
+
+## Trova da solo le cartelle più grandi
+
+Questo comando elenca le cartelle più grandi della tua Libreria, con la più grande in fondo:
+
+```bash
+du -sh ~/Library/* 2>/dev/null | sort -h | tail -15
+```
+
+Parti dalle più grandi, ma non eliminare mai `Keychains`, `Preferences` o i container delle app che usi ancora.
+
+## Che cosa non fare
+
+- **Non disattivare la Protezione dell’integrità del sistema** e non eliminare nulla in `/System`: non ridurrebbe Dati di sistema in modo utile e potrebbe danneggiare macOS.
+- **Non inizializzare il disco** solo per cambiare quel numero, a meno che tu non abbia un backup completo e un buon motivo.
+- **Non fidarti dei “cleaner” che promettono di eliminare Dati di sistema con un clic** senza mostrarti che cosa contiene.
+
+## Il modo più rapido
+
+Una scansione di MacDiskCleaner suddivide cache, log, dati di sviluppo e residui di app del tuo utente, cioè la maggior parte di Dati di sistema, ne mostra la dimensione e sposta nel Cestino ciò che selezioni. La scansione è gratuita, quindi puoi vedere dove è finito lo spazio prima di decidere.

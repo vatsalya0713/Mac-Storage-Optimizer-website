@@ -1,0 +1,65 @@
+---
+title: "Apa yang aman dihapus di Mac? Daftar jelas (dan yang harus dihindari)"
+description: "Daftar sederhana file dan folder yang aman dihapus di Mac untuk mengosongkan ruang (cache, log, file pemasang, cadangan lama) dan yang tidak boleh disentuh."
+date: "2026-12-14"
+keywords: ["file apa yang aman dihapus di mac", "apa yang bisa dihapus di mac", "folder yang aman dihapus di mac", "apakah library caches boleh dihapus", "file yang tidak boleh dihapus di mac", "hapus file mac untuk mengosongkan ruang", "file sampah macbook"]
+tldr: "Aman dihapus di Mac: isi ~/Library/Caches dan ~/Library/Logs, file pemasang .dmg dan .pkg serta zip lama di Unduhan, aplikasi “Instal macOS” setelah pembaruan, cadangan iPhone dari perangkat yang tidak lagi dipakai, Xcode DerivedData dan simulator yang tidak perlu, serta sisa aplikasi yang sudah dihapus. Jangan pernah menghapus /System, /Library/Extensions, ~/Library/Keychains, preferensi aplikasi yang masih dipakai, atau apa pun yang tidak Anda kenali. Pindahkan ke Tong Sampah dulu agar bisa diurungkan."
+related: ["delete-log-files-mac", "is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "Apakah aman menghapus folder Library Caches?"
+    a: "Menghapus file di dalam ~/Library/Caches aman, karena aplikasi membuatnya lagi. Jangan hapus folder Caches-nya, dan tutup aplikasi dulu."
+  - q: "Bisakah saya menghapus cadangan iPhone lama?"
+    a: "Bisa, untuk perangkat yang tidak lagi dipakai atau yang dicadangkan ke iCloud. Hapus di Finder → perangkat Anda → Kelola Cadangan."
+  - q: "Apakah aman menghapus “Instal macOS” dari Aplikasi?"
+    a: "Aman, setelah pembaruannya terpasang. Anda bisa mengunduhnya lagi dari App Store atau Pembaruan Perangkat Lunak."
+  - q: "Apa yang tidak boleh dihapus di Mac?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, basis data Mail dan Pesan, serta folder Preferences dan Application Support milik aplikasi yang masih dipakai."
+---
+
+Menghapus file yang salah di Mac bisa merusak aplikasi atau menghilangkan data. Menghapus file yang tepat bisa mengosongkan puluhan gigabyte. Ini daftar jelasnya.
+
+## ✅ Aman dihapus
+
+| Apa | Di mana | Ukuran umum |
+|---|---|---|
+| Cache aplikasi | ~/Library/Caches (file di dalamnya) | 2–20 GB |
+| Log | ~/Library/Logs | di bawah 1 GB |
+| File pemasang lama (.dmg, .pkg) dan zip | ~/Downloads | 1–30 GB |
+| Aplikasi “Instal macOS …” | /Applications | sekitar 13 GB per buah |
+| Cadangan iPhone dan iPad lama | Finder → perangkat → Kelola Cadangan | 5–100 GB |
+| Xcode DerivedData, simulator lama | ~/Library/Developer | 10–100 GB |
+| node_modules di proyek lama | folder proyek Anda | 1–20 GB |
+| Sisa aplikasi terhapus | ~/Library/Application Support, Containers | 1–10 GB |
+| File duplikat | di mana saja | bervariasi |
+| Unduhan Mail yang sudah disimpan di tempat lain | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+Panduan: [cache di Perpustakaan](/blog/is-it-safe-to-delete-library-caches), [cache Xcode](/blog/clear-xcode-cache), [cadangan iPhone](/blog/iphone-backups-location-mac), [uninstall aplikasi sampai tuntas](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Hapus dengan hati-hati
+
+- **Snapshot lokal Time Machine**: macOS menghapusnya sendiri, lihat [snapshot lokal](/blog/time-machine-local-snapshots).
+- **Foto dan video**: pastikan dulu sudah ada di iCloud atau sudah dicadangkan.
+- **Lampiran Pesan**: hapus dari dalam Pesan agar percakapannya tetap utuh.
+- **Image Docker dan mesin virtual**: hapus dari dalam Docker atau aplikasi mesin virtualnya.
+
+## ❌ Jangan pernah dihapus
+
+- **/System**, **/usr**, **/bin**, **/sbin**: ini macOS itu sendiri.
+- **/Library/Extensions** dan layanan latar belakang sistem.
+- **~/Library/Keychains**: kata sandi Anda.
+- Folder **Preferences** dan **Application Support** milik aplikasi yang masih dipakai.
+- Apa pun di Perpustakaan yang tidak Anda kenali.
+
+## Cara melakukannya dengan aman
+
+1. **Pindahkan ke Tong Sampah, jangan langsung hapus.** Dengan begitu bisa dikembalikan.
+2. **Tutup aplikasi** sebelum membersihkan cache-nya.
+3. **Mulai ulang** sesudahnya agar aplikasi membuat lagi yang diperlukan.
+
+[MacDiskCleaner](/downloads) melakukannya untuk Anda: **Cleanup** (pembersihan) hanya menampilkan item dari daftar aman, masing-masing dengan alasan mengapa aman dan lokasinya. Tempat yang dilindungi seperti folder sistem, rantai kunci, dan preferensi diblokir, dan semuanya masuk ke Tong Sampah dulu, dengan **Recently Deleted** (Baru Dihapus) untuk mengurungkan.
+
+![Layar Cleanup MacDiskCleaner menampilkan cache beserta alasan masing-masing aman](/real-app-cleanup-v2.png)
+
+## Ringkasnya
+
+Cache, log, file pemasang, cadangan lama, data developer, dan sisa aplikasi aman. Folder sistem, rantai kunci, dan apa pun yang tidak Anda kenali tidak. [Unduh MacDiskCleaner gratis](/downloads) untuk melihat daftar aman di Mac Anda.

@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { ToolCopy } from './types'
+import * as ja from '@/content/pages/i18n/ja/mac-optimizer'
+import * as it from '@/content/pages/i18n/it/mac-optimizer'
+import * as ptBr from '@/content/pages/i18n/pt-br/mac-optimizer'
+import * as ko from '@/content/pages/i18n/ko/mac-optimizer'
+import * as zhHant from '@/content/pages/i18n/zh-hant/mac-optimizer'
+import * as tr from '@/content/pages/i18n/tr/mac-optimizer'
+import * as nl from '@/content/pages/i18n/nl/mac-optimizer'
+import * as kaCopy from '@/content/pages/i18n/ka/mac-optimizer'
+import * as caCopy from '@/content/pages/i18n/ca/mac-optimizer'
+import * as msCopy from '@/content/pages/i18n/ms/mac-optimizer'
+import * as srCopy from '@/content/pages/i18n/sr/mac-optimizer'
+import * as hrCopy from '@/content/pages/i18n/hr/mac-optimizer'
+import * as ruCopy from '@/content/pages/i18n/ru/mac-optimizer'
+import * as roCopy from '@/content/pages/i18n/ro/mac-optimizer'
+import * as heCopy from '@/content/pages/i18n/he/mac-optimizer'
+import * as thCopy from '@/content/pages/i18n/th/mac-optimizer'
+import * as idCopy from '@/content/pages/i18n/id/mac-optimizer'
+import * as svCopy from '@/content/pages/i18n/sv/mac-optimizer'
+import * as plCopy from '@/content/pages/i18n/pl/mac-optimizer'
+import * as arCopy from '@/content/pages/i18n/ar/mac-optimizer'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/mac-optimizer'
 
 // Targets "mac optimizer", "mac storage optimizer", "optimize mac storage"
 // and "best cleaner for mac" style searches from people whose Mac feels full
@@ -114,7 +135,7 @@ export const macOptimizerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner frente a otros optimizadores',
     compareLead: 'Una comparación honesta con las apps que más se comparan.',
     rows: [
-      { label: 'Precio', values: ['Plan gratis + Pro por 12,99 $ (pago único)', 'Suscripción (desde unos 39,95 $/año)', 'Gratis', '9,99 $ (pago único)'] },
+      { label: 'Precio', values: ['Plan gratis + Pro por $12.99 (pago único)', 'Suscripción (desde unos $39.95/año)', 'Gratis', '$9.99 (pago único)'] },
       { label: 'Limpieza de basura y cachés', values: [true, true, true, false] },
       { label: 'Buscador de duplicados', values: [true, true, false, false] },
       { label: 'Limpieza de desarrollo (Xcode, node_modules…)', values: [true, 'En parte', false, false] },
@@ -122,12 +143,12 @@ export const macOptimizerCopy: Localized<ToolCopy> = {
       { label: 'Análisis de malware', values: [false, true, false, false] },
     ],
     faq: [
-      { q: '¿Cuál es el mejor limpiador y optimizador para Mac?', a: 'Para la mayoría, uno que libere espacio real, enseñe cada archivo antes de quitarlo y no te ate a una suscripción. MacDiskCleaner lo hace por 12,99 $ una vez, con plan gratis. CleanMyMac es una suite amplia con análisis de malware en plan anual, y OnyX es una caja de herramientas gratis para usuarios técnicos.' },
+      { q: '¿Cuál es el mejor limpiador y optimizador para Mac?', a: 'Para la mayoría, uno que libere espacio real, enseñe cada archivo antes de quitarlo y no te ate a una suscripción. MacDiskCleaner lo hace por $12.99 una vez, con plan gratis. CleanMyMac es una suite amplia con análisis de malware en plan anual, y OnyX es una caja de herramientas gratis para usuarios técnicos.' },
       { q: '¿Optimizar el Mac lo hace más rápido?', a: 'Ayuda sobre todo cuando el disco de arranque está casi lleno o muchas apps se abren al iniciar sesión. Si ya tienes mucho espacio libre, borrar archivos no cambiará mucho la velocidad; desactivar ítems de inicio suele ayudar más.' },
       { q: '¿Cómo optimizo el almacenamiento del Mac gratis?', a: 'Activa las recomendaciones de Ajustes del Sistema → General → Almacenamiento, vacía la Papelera y borra descargas antiguas. El plan gratis de MacDiskCleaner analiza todo el Mac y permite limpiar hasta 2 GB en total, a menudo suficiente para quitar el aviso de disco casi lleno.' },
       { q: '¿Es seguro usar un optimizador para Mac?', a: 'Sí, si muestra lo que cambia y permite deshacerlo. MacDiskCleaner envía los archivos a la Papelera en lugar de borrarlos, bloquea carpetas del sistema, llaveros y preferencias, y solo quita los ítems de inicio que tú eliges.' },
       { q: '¿MacDiskCleaner «limpia la RAM»?', a: 'No. Los «limpiadores de memoria» sobre todo expulsan datos que macOS volverá a cargar. MacDiskCleaner muestra la presión de memoria y qué apps usan más, para que cierres la adecuada.' },
-      { q: '¿Es una suscripción?', a: 'No. Pro es un pago único de 12,99 $ con actualizaciones de por vida y reembolso en 30 días.' },
+      { q: '¿Es una suscripción?', a: 'No. Pro es un pago único de $12.99 con actualizaciones de por vida y reembolso en 30 días.' },
     ],
     related: [
       { href: '/disk-space-analyzer-mac', label: 'Analizador de disco para Mac' },
@@ -180,7 +201,7 @@ export const macOptimizerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner im Vergleich mit anderen Optimierern',
     compareLead: 'Ein ehrlicher Blick auf die am häufigsten verglichenen Apps.',
     rows: [
-      { label: 'Preis', values: ['Gratis-Version + Pro für einmalig 12,99 $', 'Abo (ab ca. 39,95 $/Jahr)', 'Kostenlos', 'Einmalig 9,99 $'] },
+      { label: 'Preis', values: ['Gratis-Version + Pro für einmalig $12.99', 'Abo (ab ca. $39.95/Jahr)', 'Kostenlos', 'Einmalig $9.99'] },
       { label: 'Junk & Caches entfernen', values: [true, true, true, false] },
       { label: 'Duplikate finden', values: [true, true, false, false] },
       { label: 'Entwickler-Aufräumen (Xcode, node_modules…)', values: [true, 'Teilweise', false, false] },
@@ -188,12 +209,12 @@ export const macOptimizerCopy: Localized<ToolCopy> = {
       { label: 'Malware-Scan', values: [false, true, false, false] },
     ],
     faq: [
-      { q: 'Was ist der beste Cleaner und Optimierer für den Mac?', a: 'Für die meisten einer, der echten Platz schafft, jede Datei vor dem Entfernen zeigt und nicht an ein Abo bindet. MacDiskCleaner leistet das für einmalig 12,99 $ mit Gratis-Version. CleanMyMac ist eine breite Suite mit Malware-Scan im Jahresabo, OnyX ein kostenloser Werkzeugkasten für Technik-Fans.' },
+      { q: 'Was ist der beste Cleaner und Optimierer für den Mac?', a: 'Für die meisten einer, der echten Platz schafft, jede Datei vor dem Entfernen zeigt und nicht an ein Abo bindet. MacDiskCleaner leistet das für einmalig $12.99 mit Gratis-Version. CleanMyMac ist eine breite Suite mit Malware-Scan im Jahresabo, OnyX ein kostenloser Werkzeugkasten für Technik-Fans.' },
       { q: 'Wird mein Mac durch Optimieren schneller?', a: 'Am meisten hilft es bei fast vollem Startvolume oder vielen Apps im Autostart. Mit viel freiem Platz ändert Löschen kaum etwas am Tempo – unnötige Anmeldeobjekte abzuschalten bringt dann mehr.' },
       { q: 'Wie optimiere ich den Mac-Speicher kostenlos?', a: 'Aktiviere die Empfehlungen unter Systemeinstellungen → Allgemein → Speicher, leere den Papierkorb und lösche alte Downloads. Die Gratis-Version von MacDiskCleaner scannt den ganzen Mac und räumt insgesamt bis zu 2 GB auf – oft genug gegen die Warnung „Startvolume fast voll“.' },
       { q: 'Ist ein Mac-Optimierer sicher?', a: 'Ja, wenn er zeigt, was er ändert, und es rückgängig machen kann. MacDiskCleaner legt Dateien in den Papierkorb statt sie zu löschen, sperrt Systemordner, Schlüsselbunde und Einstellungen und entfernt nur die Anmeldeobjekte, die du wählst.' },
       { q: 'Kann MacDiskCleaner den „RAM aufräumen“?', a: 'Nein. „RAM-Cleaner“ verdrängen meist nur Daten, die macOS wieder lädt. MacDiskCleaner zeigt den Speicherdruck und die Apps mit dem größten Verbrauch, damit du gezielt eine beendest.' },
-      { q: 'Ist es ein Abo?', a: 'Nein. Pro ist eine einmalige Zahlung von 12,99 $ mit lebenslangen Updates und 30 Tagen Rückerstattung.' },
+      { q: 'Ist es ein Abo?', a: 'Nein. Pro ist eine einmalige Zahlung von $12.99 mit lebenslangen Updates und 30 Tagen Rückerstattung.' },
     ],
     related: [
       { href: '/disk-space-analyzer-mac', label: 'Speicherplatz-Analyse für den Mac' },
@@ -246,7 +267,7 @@ export const macOptimizerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner face aux autres optimiseurs',
     compareLead: 'Un regard honnête sur les apps les plus comparées.',
     rows: [
-      { label: 'Prix', values: ['Offre gratuite + Pro à 12,99 $ (paiement unique)', 'Abonnement (à partir d’environ 39,95 $/an)', 'Gratuit', '9,99 $ (paiement unique)'] },
+      { label: 'Prix', values: ['Offre gratuite + Pro à $12.99 (paiement unique)', 'Abonnement (à partir d’environ $39.95/an)', 'Gratuit', '$9.99 (paiement unique)'] },
       { label: 'Nettoyage des fichiers inutiles et caches', values: [true, true, true, false] },
       { label: 'Recherche de doublons', values: [true, true, false, false] },
       { label: 'Nettoyage dev (Xcode, node_modules…)', values: [true, 'En partie', false, false] },
@@ -254,12 +275,12 @@ export const macOptimizerCopy: Localized<ToolCopy> = {
       { label: 'Analyse antimalware', values: [false, true, false, false] },
     ],
     faq: [
-      { q: 'Quel est le meilleur nettoyeur et optimiseur pour Mac ?', a: 'Pour la plupart, celui qui libère un vrai espace, montre chaque fichier avant de le supprimer et n’impose pas d’abonnement. MacDiskCleaner le fait pour 12,99 $ une fois, avec une offre gratuite. CleanMyMac est une suite large avec antimalware en formule annuelle, et OnyX une boîte à outils gratuite pour utilisateurs avertis.' },
+      { q: 'Quel est le meilleur nettoyeur et optimiseur pour Mac ?', a: 'Pour la plupart, celui qui libère un vrai espace, montre chaque fichier avant de le supprimer et n’impose pas d’abonnement. MacDiskCleaner le fait pour $12.99 une fois, avec une offre gratuite. CleanMyMac est une suite large avec antimalware en formule annuelle, et OnyX une boîte à outils gratuite pour utilisateurs avertis.' },
       { q: 'Optimiser mon Mac le rendra-t-il plus rapide ?', a: 'Surtout si le disque de démarrage est presque plein ou si beaucoup d’apps se lancent à la connexion. Avec beaucoup d’espace libre, supprimer des fichiers change peu la vitesse ; désactiver les éléments de connexion inutiles aide davantage.' },
       { q: 'Comment optimiser le stockage du Mac gratuitement ?', a: 'Activez les recommandations de Réglages Système → Général → Stockage, videz la Corbeille et supprimez les anciens téléchargements. L’offre gratuite de MacDiskCleaner analyse tout le Mac et nettoie jusqu’à 2 Go au total, souvent assez pour faire disparaître l’alerte « disque presque plein ».' },
       { q: 'Un optimiseur pour Mac est-il sûr ?', a: 'Oui, s’il montre ce qu’il change et permet de l’annuler. MacDiskCleaner place les fichiers dans la Corbeille au lieu de les effacer, bloque dossiers système, trousseaux et préférences, et ne retire que les éléments de connexion que vous choisissez.' },
       { q: 'MacDiskCleaner « nettoie-t-il la RAM » ?', a: 'Non. Les « nettoyeurs de mémoire » chassent surtout des données que macOS rechargera. MacDiskCleaner affiche la pression mémoire et les apps qui en consomment le plus, pour quitter la bonne.' },
-      { q: 'Est-ce un abonnement ?', a: 'Non. Pro est un paiement unique de 12,99 $ avec mises à jour à vie et remboursement sous 30 jours.' },
+      { q: 'Est-ce un abonnement ?', a: 'Non. Pro est un paiement unique de $12.99 avec mises à jour à vie et remboursement sous 30 jours.' },
     ],
     related: [
       { href: '/disk-space-analyzer-mac', label: 'Analyseur d’espace disque pour Mac' },
@@ -270,4 +291,25 @@ export const macOptimizerCopy: Localized<ToolCopy> = {
     ctaTitle: 'Redonnez de l’air à votre Mac',
     ctaText: 'Téléchargez gratuitement, analysez votre Mac et voyez ce qui peut être libéré, sans compte.',
   },
+  ja: ja.macOptimizerCopy,
+  it: it.macOptimizerCopy,
+  'pt-br': ptBr.macOptimizerCopy,
+  ko: ko.macOptimizerCopy,
+  'zh-hant': zhHant.macOptimizerCopy,
+  tr: tr.macOptimizerCopy,
+  nl: nl.macOptimizerCopy,
+  ka: kaCopy.macOptimizerCopy,
+  ca: caCopy.macOptimizerCopy,
+  ms: msCopy.macOptimizerCopy,
+  sr: srCopy.macOptimizerCopy,
+  hr: hrCopy.macOptimizerCopy,
+  ru: ruCopy.macOptimizerCopy,
+  ro: roCopy.macOptimizerCopy,
+  he: heCopy.macOptimizerCopy,
+  th: thCopy.macOptimizerCopy,
+  id: idCopy.macOptimizerCopy,
+  sv: svCopy.macOptimizerCopy,
+  pl: plCopy.macOptimizerCopy,
+  ar: arCopy.macOptimizerCopy,
+  'zh-hans': zhHansCopy.macOptimizerCopy,
 }

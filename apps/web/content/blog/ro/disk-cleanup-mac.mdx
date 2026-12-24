@@ -1,0 +1,77 @@
+---
+title: "Curățare disc pe Mac: echivalentul Disk Cleanup din Windows"
+description: "Mac-urile nu au o aplicație Curățare disc ca Windows. Iată echivalentul, pas cu pas: configurările Stocare, Finder și o aplicație de curățare a discului."
+date: "2026-10-09"
+keywords: ["curatare disc mac", "curatare disc imac", "disk cleanup mac", "curatare hard disk mac", "program curatare disc mac", "cea mai buna aplicatie curatare disc mac", "curatare mac", "curatare mac gratuit"]
+tldr: "Pe Mac nu există o aplicație „Curățare disc”. Echivalentul integrat este Configurări sistem → General → Stocare, care oferă recomandări (stocare pe iCloud, optimizarea stocării, golirea automată a coșului) și te lasă să verifici fișierele mari, descărcările și aplicațiile. Pentru cache, duplicate și resturi pe care Stocare nu le arată, folosește Finder și Terminal sau o aplicație de curățare precum MacDiskCleaner."
+related: ["how-to-clean-up-mac-hard-drive", "how-to-clean-junk-files-mac", "defragment-mac"]
+faq:
+  - q: "Are Mac-ul Curățare disc ca Windows?"
+    a: "Nu. Cel mai apropiat instrument integrat este Configurări sistem → General → Stocare. Arată ce ocupă spațiu și oferă recomandări, dar nu curăță cache, duplicate sau resturi de aplicații."
+  - q: "Cum curăț discul pe un iMac?"
+    a: "La fel ca pe un MacBook: deschide Configurări sistem → General → Stocare, urmează recomandările, verifică Documente și Aplicații, apoi golește coșul. Pentru o curățare mai amănunțită, scanează după cache, duplicate și fișiere mari."
+  - q: "Este Utilitar disc un instrument de curățare?"
+    a: "Nu chiar. Funcția de prim ajutor din Utilitar disc verifică și repară erori de disc; nu șterge fișiere inutile și nu eliberează spațiu."
+  - q: "Cât de des ar trebui să îmi curăț discul Mac-ului?"
+    a: "Verifică Stocarea la o lună sau două ori de câte ori spațiul liber scade sub circa 15–20% din disc. Rămâne astfel loc pentru actualizările macOS și fișierele temporare obișnuite."
+---
+
+Dacă vii de la Windows, poate cauți **Curățare disc** (Disk Cleanup), instrumentul care șterge fișierele temporare din câteva bife. macOS nu are o aplicație cu acest nume, dar are echivalente. Iată cum faci o curățare de disc ca lumea pe orice Mac, inclusiv MacBook Air, MacBook Pro și iMac.
+
+## Curățare disc din Windows vs ce are un Mac
+
+| Element din Curățare disc Windows | Echivalent pe Mac |
+|---|---|
+| Fișiere temporare | Șterse automat la repornire; cache-ul aplicațiilor în `~/Library/Caches` |
+| Coșul de reciclare | Coșul; îl golești cu <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> |
+| Fișiere de program descărcate | Programe de instalare vechi `.dmg` și `.pkg` din Descărcări |
+| Cache de miniaturi | Cache-ul Privire rapidă (se reface automat) |
+| Fișiere de memorie la erori de sistem | `~/Library/Logs/DiagnosticReports` |
+| Curățare Windows Update | O face macOS; instantaneele locale Time Machine sunt eliminate când e nevoie de spațiu |
+
+## Pasul 1: folosește configurările Stocare integrate
+
+Deschide **Configurări sistem → General → Stocare** (pe macOS Ventura sau mai nou; pe versiuni mai vechi: meniul Apple → Despre acest Mac → Stocare → Gestionați). Așteaptă ca bara să termine calculul, apoi parcurge **recomandările**:
+
+- **Stochează pe iCloud**: ține Desktopul, Documentele și Pozele în iCloud și le descarcă doar când e nevoie.
+- **Optimizează stocarea**: elimină filmele și serialele Apple TV deja văzute.
+- **Golește coșul automat**: șterge elementele la 30 de zile după ce au ajuns la Coș.
+
+Sub recomandări, dă clic pe **ⓘ** lângă fiecare categorie (Aplicații, Documente, Fișiere iOS, Mail…) ca să verifici și să ștergi elemente. Fișierele mari de la **Documente** sunt cel mai rapid câștig.
+
+## Pasul 2: șterge descărcările și programele de instalare vechi
+
+Deschide **Descărcări** în Finder, treci la vederea listă (<Kbd>⌘</Kbd> <Kbd>2</Kbd>) și sortează după **Dimensiune**. Programele de instalare (`.dmg`, `.pkg`, `.zip`) pot fi șterse după ce aplicația e instalată.
+
+## Pasul 3: elimină cache-ul și jurnalele aplicațiilor
+
+Cache-ul și jurnalele sunt „fișierele temporare” ale Mac-ului. În Finder alege **Accesează → Accesare dosar…** și deschide:
+
+- `~/Library/Caches`: mută la Coș dosarele aplicațiilor pe care le folosești mult (închide-le întâi).
+- `~/Library/Logs`: jurnale și rapoarte de blocare vechi.
+
+Aplicațiile recreează ce le trebuie. [Ghidul nostru despre cache](/blog/clear-cache-mac) explică ce e sigur.
+
+## Pasul 4: dezinstalează aplicațiile nefolosite
+
+În **Aplicații**, trage la Coș aplicațiile nefolosite. Multe lasă configurări și cache în `~/Library/Application Support` și `~/Library/Containers`. Elimină și acele dosare sau folosește un instrument de dezinstalare care le găsește.
+
+<DownloadCTA />
+
+## Pasul 5: găsește duplicate și fișiere mari
+
+Configurările Stocare nu caută fișiere duplicate și ascund multe fișiere mari în dosare. Folosește căutarea Finder (<Kbd>⌘</Kbd> <Kbd>F</Kbd> → **Dimensiune fișier** → **este mai mare decât** 1 GB) sau un scaner; vezi [cum găsești fișiere mari](/blog/find-delete-large-files-mac).
+
+## Pasul 6: golește coșul și repornește
+
+Spațiul se eliberează doar după golirea coșului. O repornire curăță apoi fișierele temporare și swap. Verifică din nou Stocarea; actualizarea poate dura câteva minute.
+
+## Totul dintr-o singură trecere
+
+MacDiskCleaner este o aplicație de curățare a discului pentru Mac care combină acești pași: o scanare arată fișiere inutile și cache, duplicate, fișiere mari și vechi, descărcări vechi și date de dezvoltare, cu dimensiuni. Tu alegi ce dispare și totul se mută întâi la Coș. Scanarea este gratuită, la fel și curățarea a până la 2 GB; [vezi ce este inclus](/free-mac-cleaner).
+
+## Ce să nu „cureți”
+
+- Nimic din `/System` sau `/Library/Apple`, protejate de macOS.
+- Portcheiul și preferințele din `~/Library`.
+- Spațiul **epurabil** afișat în Stocare: macOS îl eliberează automat la nevoie, deci nu trebuie să faci nimic.

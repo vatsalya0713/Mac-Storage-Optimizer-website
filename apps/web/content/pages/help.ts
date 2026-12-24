@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { FaqItem } from '@/components/site/FaqSection'
+import * as ja from '@/content/pages/i18n/ja/help'
+import * as it from '@/content/pages/i18n/it/help'
+import * as ptBr from '@/content/pages/i18n/pt-br/help'
+import * as ko from '@/content/pages/i18n/ko/help'
+import * as zhHant from '@/content/pages/i18n/zh-hant/help'
+import * as tr from '@/content/pages/i18n/tr/help'
+import * as nl from '@/content/pages/i18n/nl/help'
+import * as kaCopy from '@/content/pages/i18n/ka/help'
+import * as caCopy from '@/content/pages/i18n/ca/help'
+import * as msCopy from '@/content/pages/i18n/ms/help'
+import * as srCopy from '@/content/pages/i18n/sr/help'
+import * as hrCopy from '@/content/pages/i18n/hr/help'
+import * as ruCopy from '@/content/pages/i18n/ru/help'
+import * as roCopy from '@/content/pages/i18n/ro/help'
+import * as heCopy from '@/content/pages/i18n/he/help'
+import * as thCopy from '@/content/pages/i18n/th/help'
+import * as idCopy from '@/content/pages/i18n/id/help'
+import * as svCopy from '@/content/pages/i18n/sv/help'
+import * as plCopy from '@/content/pages/i18n/pl/help'
+import * as arCopy from '@/content/pages/i18n/ar/help'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/help'
 
 export type HelpTopicId = 'start' | 'cleaning' | 'auto' | 'pro' | 'trouble' | 'privacy'
 
@@ -81,6 +102,7 @@ export const helpCopy: Localized<HelpCopy> = {
           { q: 'The checkout window did not open.', a: 'Make sure you are on the latest version (MacDiskCleaner → Check for Updates…). In the checkout window you can also click Open in Browser. After paying, Pro unlocks automatically, or you can enter the key from your email.' },
           { q: 'A folder shows as empty or results look small.', a: 'macOS is probably hiding protected folders. Allow Full Disk Access (see Getting started) and scan again.' },
           { q: 'How do I update the app?', a: 'Choose MacDiskCleaner → Check for Updates… in the menu bar, or turn on automatic update checks in Settings → Updates.' },
+          { q: 'My update stays on “Installing”. What can I do?', a: 'This can happen on versions 1.2.0 to 1.2.2. Press Option-Command-Esc, choose MacDiskCleaner and click Force Quit. The update then finishes by itself.' },
           { q: 'How do I uninstall MacDiskCleaner?', a: 'Quit it, then drag it from Applications to the Trash. Its settings and scan history are in ~/Library/Application Support/MacStorageOptimizer if you want to remove those too.' },
         ],
       },
@@ -147,7 +169,7 @@ export const helpCopy: Localized<HelpCopy> = {
         title: 'Pro y licencias',
         summary: 'Comprar, activar y mover tu licencia.',
         items: [
-          { q: '¿Qué incluye el plan gratuito?', a: 'Analizar todo tu Mac, todas las pantallas de resultados, la limpieza automática, las alertas inteligentes, el widget de la barra de menús y el Monitor en vivo, más hasta 2 GB de limpieza en total. Pro es un pago único de 12,99 $ que quita el límite y añade el Desinstalador, el Limpiador de privacidad, el Gestor de inicio, el Monitor completo y los Análisis programados.' },
+          { q: '¿Qué incluye el plan gratuito?', a: 'Analizar todo tu Mac, todas las pantallas de resultados, la limpieza automática, las alertas inteligentes, el widget de la barra de menús y el Monitor en vivo, más hasta 2 GB de limpieza en total. Pro es un pago único de $12.99 que quita el límite y añade el Desinstalador, el Limpiador de privacidad, el Gestor de inicio, el Monitor completo y los Análisis programados.' },
           { q: 'Ya pagué. ¿Cómo desbloqueo Pro?', a: 'Si compraste dentro de la app, Pro se desbloquea solo en unos segundos. También recibes la clave por correo: pulsa el icono de llave en la barra lateral (o Ajustes → Licencia → Introducir clave) y pégala.' },
           { q: '¿Cómo paso mi licencia a otro Mac?', a: 'En el Mac antiguo abre Ajustes → Licencia → Gestionar… y elige Desactivar en este Mac. Luego introduce la misma clave en el Mac nuevo. Si ya no tienes el Mac antiguo, escribe a soporte y liberaremos la clave.' },
           { q: '¿Puedo pedir un reembolso?', a: 'Sí, durante los 30 días siguientes a la compra. Escríbenos desde la página de Contacto (macdiskcleaner.com/contact) con el correo que usaste al comprar.' },
@@ -161,6 +183,7 @@ export const helpCopy: Localized<HelpCopy> = {
           { q: 'No se abrió la ventana de pago.', a: 'Comprueba que tienes la última versión (MacDiskCleaner → Buscar actualizaciones…). En la ventana de pago también puedes pulsar Abrir en el navegador. Tras pagar, Pro se desbloquea solo, o puedes introducir la clave del correo.' },
           { q: 'Una carpeta aparece vacía o los resultados parecen pequeños.', a: 'Seguramente macOS está ocultando carpetas protegidas. Permite el acceso total al disco (ver Primeros pasos) y vuelve a analizar.' },
           { q: '¿Cómo actualizo la app?', a: 'Elige MacDiskCleaner → Buscar actualizaciones… en la barra de menús, o activa la comprobación automática en Ajustes → Actualizaciones.' },
+          { q: 'Mi actualización se queda en «Instalando». ¿Qué hago?', a: 'Puede ocurrir en las versiones 1.2.0 a 1.2.2. Pulsa Opción-Comando-Esc, elige MacDiskCleaner y haz clic en Forzar salida. Después, la actualización termina sola.' },
           { q: '¿Cómo desinstalo MacDiskCleaner?', a: 'Ciérralo y arrástralo de Aplicaciones a la Papelera. Sus ajustes e historial de análisis están en ~/Library/Application Support/MacStorageOptimizer si también quieres quitarlos.' },
         ],
       },
@@ -227,7 +250,7 @@ export const helpCopy: Localized<HelpCopy> = {
         title: 'Pro & Lizenzen',
         summary: 'Kaufen, aktivieren und übertragen.',
         items: [
-          { q: 'Was enthält der Gratis-Plan?', a: 'Scan des ganzen Mac, alle Ergebnisansichten, Auto-Clean, intelligente Hinweise, das Menüleisten-Widget und den Live-Monitor, dazu insgesamt bis zu 2 GB Aufräumen. Pro kostet einmalig 12,99 $, hebt das Limit auf und bringt Deinstallation, Datenschutz-Reiniger, Anmeldeobjekte, den vollen Monitor und geplante Scans.' },
+          { q: 'Was enthält der Gratis-Plan?', a: 'Scan des ganzen Mac, alle Ergebnisansichten, Auto-Clean, intelligente Hinweise, das Menüleisten-Widget und den Live-Monitor, dazu insgesamt bis zu 2 GB Aufräumen. Pro kostet einmalig $12.99, hebt das Limit auf und bringt Deinstallation, Datenschutz-Reiniger, Anmeldeobjekte, den vollen Monitor und geplante Scans.' },
           { q: 'Ich habe bezahlt. Wie schalte ich Pro frei?', a: 'Wenn du in der App gekauft hast, wird Pro nach wenigen Sekunden von selbst freigeschaltet. Den Lizenzschlüssel bekommst du auch per E-Mail: Klicke auf das Schlüsselsymbol in der Seitenleiste (oder Einstellungen → Lizenz → Schlüssel eingeben) und füge ihn ein.' },
           { q: 'Wie übertrage ich meine Lizenz auf einen neuen Mac?', a: 'Öffne auf dem alten Mac Einstellungen → Lizenz → Verwalten… und wähle „Auf diesem Mac deaktivieren“. Gib dann denselben Schlüssel auf dem neuen Mac ein. Ist der alte Mac weg, schreib dem Support und wir geben den Schlüssel frei.' },
           { q: 'Kann ich eine Erstattung bekommen?', a: 'Ja, innerhalb von 30 Tagen nach dem Kauf. Schreib uns über die Kontaktseite (macdiskcleaner.com/contact) mit der E-Mail-Adresse, die du beim Kauf verwendet hast.' },
@@ -241,6 +264,7 @@ export const helpCopy: Localized<HelpCopy> = {
           { q: 'Das Bezahlfenster hat sich nicht geöffnet.', a: 'Prüfe, ob du die neueste Version hast (MacDiskCleaner → Nach Updates suchen…). Im Bezahlfenster kannst du auch „Im Browser öffnen“ wählen. Nach dem Bezahlen wird Pro automatisch freigeschaltet, oder du gibst den Schlüssel aus der E-Mail ein.' },
           { q: 'Ein Ordner wirkt leer oder die Ergebnisse sind klein.', a: 'Vermutlich verbirgt macOS geschützte Ordner. Erlaube den Festplattenvollzugriff (siehe Erste Schritte) und scanne erneut.' },
           { q: 'Wie aktualisiere ich die App?', a: 'Wähle in der Menüleiste MacDiskCleaner → Nach Updates suchen… oder schalte unter Einstellungen → Updates die automatische Prüfung ein.' },
+          { q: 'Mein Update bleibt bei „Wird installiert“ stehen. Was kann ich tun?', a: 'Das kann in den Versionen 1.2.0 bis 1.2.2 passieren. Drücke Wahl-Befehl-Esc, wähle MacDiskCleaner und klicke auf „Sofort beenden“. Danach wird das Update von selbst fertig.' },
           { q: 'Wie deinstalliere ich MacDiskCleaner?', a: 'Beende die App und ziehe sie aus „Programme“ in den Papierkorb. Einstellungen und Scan-Verlauf liegen in ~/Library/Application Support/MacStorageOptimizer, falls du sie auch entfernen möchtest.' },
         ],
       },
@@ -307,7 +331,7 @@ export const helpCopy: Localized<HelpCopy> = {
         title: 'Pro et licences',
         summary: 'Acheter, activer et transférer votre licence.',
         items: [
-          { q: 'Que comprend l’offre gratuite ?', a: 'L’analyse de tout votre Mac, tous les écrans de résultats, le nettoyage auto, les alertes intelligentes, le widget de barre des menus et le Moniteur en direct, plus jusqu’à 2 Go de nettoyage au total. Pro coûte 12,99 $ une seule fois, supprime la limite et ajoute le Désinstalleur, le Nettoyeur de confidentialité, le Gestionnaire de démarrage, le Moniteur complet et les Analyses planifiées.' },
+          { q: 'Que comprend l’offre gratuite ?', a: 'L’analyse de tout votre Mac, tous les écrans de résultats, le nettoyage auto, les alertes intelligentes, le widget de barre des menus et le Moniteur en direct, plus jusqu’à 2 Go de nettoyage au total. Pro coûte $12.99 une seule fois, supprime la limite et ajoute le Désinstalleur, le Nettoyeur de confidentialité, le Gestionnaire de démarrage, le Moniteur complet et les Analyses planifiées.' },
           { q: 'J’ai payé. Comment débloquer Pro ?', a: 'Si vous avez acheté dans l’app, Pro se débloque tout seul en quelques secondes. Votre clé de licence est aussi envoyée par e-mail : cliquez sur l’icône de clé dans la barre latérale (ou Réglages → Licence → Saisir la clé) et collez-la.' },
           { q: 'Comment transférer ma licence sur un nouveau Mac ?', a: 'Sur l’ancien Mac, ouvrez Réglages → Licence → Gérer… et choisissez Désactiver sur ce Mac. Saisissez ensuite la même clé sur le nouveau Mac. Si vous n’avez plus l’ancien Mac, écrivez au support et nous libérerons la clé.' },
           { q: 'Puis-je être remboursé ?', a: 'Oui, dans les 30 jours suivant l’achat. Écrivez-nous depuis la page Contact (macdiskcleaner.com/contact) avec l’adresse e-mail utilisée pour l’achat.' },
@@ -321,6 +345,7 @@ export const helpCopy: Localized<HelpCopy> = {
           { q: 'La fenêtre de paiement ne s’est pas ouverte.', a: 'Vérifiez que vous avez la dernière version (MacDiskCleaner → Rechercher des mises à jour…). Dans la fenêtre de paiement, vous pouvez aussi cliquer sur Ouvrir dans le navigateur. Après paiement, Pro se débloque automatiquement, ou saisissez la clé reçue par e-mail.' },
           { q: 'Un dossier paraît vide ou les résultats sont faibles.', a: 'macOS masque probablement des dossiers protégés. Autorisez l’accès complet au disque (voir Premiers pas) et relancez l’analyse.' },
           { q: 'Comment mettre à jour l’app ?', a: 'Choisissez MacDiskCleaner → Rechercher des mises à jour… dans la barre des menus, ou activez la vérification automatique dans Réglages → Mises à jour.' },
+          { q: 'Ma mise à jour reste sur « Installation ». Que faire ?', a: 'Cela peut arriver avec les versions 1.2.0 à 1.2.2. Appuyez sur Option-Commande-Échap, choisissez MacDiskCleaner et cliquez sur Forcer à quitter. La mise à jour se termine ensuite toute seule.' },
           { q: 'Comment désinstaller MacDiskCleaner ?', a: 'Quittez-le puis glissez-le d’Applications vers la Corbeille. Ses réglages et son historique d’analyses sont dans ~/Library/Application Support/MacStorageOptimizer si vous voulez aussi les supprimer.' },
         ],
       },
@@ -339,4 +364,25 @@ export const helpCopy: Localized<HelpCopy> = {
     contactButton: 'Contacter le support',
     guidesLink: 'Lire les guides de stockage',
   },
+  ja: ja.helpCopy,
+  it: it.helpCopy,
+  'pt-br': ptBr.helpCopy,
+  ko: ko.helpCopy,
+  'zh-hant': zhHant.helpCopy,
+  tr: tr.helpCopy,
+  nl: nl.helpCopy,
+  ka: kaCopy.helpCopy,
+  ca: caCopy.helpCopy,
+  ms: msCopy.helpCopy,
+  sr: srCopy.helpCopy,
+  hr: hrCopy.helpCopy,
+  ru: ruCopy.helpCopy,
+  ro: roCopy.helpCopy,
+  he: heCopy.helpCopy,
+  th: thCopy.helpCopy,
+  id: idCopy.helpCopy,
+  sv: svCopy.helpCopy,
+  pl: plCopy.helpCopy,
+  ar: arCopy.helpCopy,
+  'zh-hans': zhHansCopy.helpCopy,
 }

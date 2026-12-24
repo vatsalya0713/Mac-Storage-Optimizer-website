@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "homeTitle": "MacDiskCleaner — rensa Mac och frigör diskutrymme på macOS",
+    "homeDescription": "Rensningsappen som är byggd för macOS: ta bort skräp, hitta dubbletter, avinstallera appar helt och frigör gigabyte på några minuter. Gratis att hämta.",
+    "siteName": "MacDiskCleaner"
+  },
+  "nav": {
+    "product": "Produkt",
+    "features": "Funktioner",
+    "howit": "Så fungerar det",
+    "pricing": "Pris",
+    "freeMacCleaner": "Vad som är gratis",
+    "compare": "vs. CleanMyMac",
+    "resources": "Resurser",
+    "support": "Vanliga frågor",
+    "blog": "Blog",
+    "contact": "Kontakt",
+    "download": "Hämta gratis"
+  },
+  "hero": {
+    "badge": "macOS 12+ · Inbyggt stöd för Apple Silicon och Intel",
+    "titleLine1": "Mac-rensaren",
+    "titleAccent": "byggd för Mac.",
+    "subtitle": "Frigör gigabyte av lagring, ta bort dolt skräp och dubbletter, hitta vilken fil som helst genom att beskriva den och se processor, minne och batteri direkt i menyraden.",
+    "ctaPrimary": "Hämta gratis",
+    "ctaSecondary": "Se hur det fungerar",
+    "trust": [
+      "Ingen prenumeration",
+      "Engångsköp",
+      "Allt hamnar först i papperskorgen",
+      "30 dagars återbetalning"
+    ],
+    "scanLabel": "Skanningen är klar",
+    "scanValue": "23.4 GB",
+    "scanSub": "utrymme att återfå",
+    "scanRows": [
+      [
+        "Skräpfiler",
+        "2.1 GB"
+      ],
+      [
+        "Dubbletter",
+        "1.3 GB"
+      ],
+      [
+        "Loggar",
+        "0.8 GB"
+      ]
+    ],
+    "scanCta": "Rensa nu"
+  },
+  "stats": {
+    "items": [
+      {
+        "num": "$12.99",
+        "label": "Pro för alltid, ingen prenumeration"
+      },
+      {
+        "num": "2 GB",
+        "label": "Gratis rensning, ingen provperiod"
+      },
+      {
+        "num": "100%",
+        "label": "Skanning på din egen dator"
+      },
+      {
+        "num": "30 dagar",
+        "label": "Pengarna tillbaka-garanti"
+      }
+    ]
+  },
+  "features": {
+    "label": "Funktioner",
+    "title": "Alla verktyg din Mac behöver.",
+    "subtitle": "En komplett verktygslåda för macOS, gjord med samma omsorg som Apple lägger på sin hårdvara.",
+    "items": [
+      {
+        "title": "Rensning av skräpfiler",
+        "desc": "Bli av med cachefiler, loggar och systemskräp automatiskt. Få tillbaka gigabyte på några sekunder utan att lyfta ett finger."
+      },
+      {
+        "title": "Hitta dubbletter",
+        "desc": "Hittar exakta kopior genom att jämföra filernas innehåll, så filer som bara liknar varandra tas aldrig med. Behåll den bästa kopian och skicka resten till papperskorgen."
+      },
+      {
+        "title": "Lagringsanalys och utrymmeskarta",
+        "desc": "Se disken som en färgkarta där varje mapp är lika stor som utrymmet den tar. Klicka för att gå djupare, högerklicka för att visa eller ta bort."
+      },
+      {
+        "title": "Integritetsskydd",
+        "desc": "Rensa webbläsarhistorik, kakor och spår från appar på ett säkert sätt. Din integritet, helt i dina händer."
+      },
+      {
+        "title": "Rensning för utvecklare och AI",
+        "desc": "Rensa Xcodes byggdata, node_modules, paketcache och lokala AI-modeller (Ollama, Hugging Face, LM Studio), med en notis om vad som hämtas igen."
+      },
+      {
+        "title": "Skanner för stora filer",
+        "desc": "Hitta och ta bort gamla hämtningar, arkiv och bortglömda filer som har tagit plats i åratal."
+      },
+      {
+        "title": "Smart sökning",
+        "desc": "Beskriv med egna ord vad du letar efter, till exempel ”pdf-filer från gmail” eller ”videor över 1 GB äldre än 6 månader”, på svenska eller något av appens 25 språk. Söker i namn, i filernas text och efter var de kom ifrån."
+      },
+      {
+        "title": "Menyrad och smarta notiser",
+        "desc": "Ledigt utrymme, processor, minne, nätverk eller batteri bredvid klockan. Få en notis när en app belastar processorn, minnet tar slut, datorn blir varm eller disken fylls."
+      },
+      {
+        "title": "Systemövervakning i realtid",
+        "desc": "Processor, minnestryck, disk, nätverk, batterihälsa och temperatur i realtid, plus apparna som använder mest. Uppdateras varannan sekund."
+      },
+      {
+        "title": "Ångra och radera säkert",
+        "desc": "Allt hamnar i papperskorgen först. Lägg tillbaka med ett klick, eller radera för gott när du är säker."
+      },
+      {
+        "title": "Avinstallera appar",
+        "desc": "Ta bort en app tillsammans med dolda stödfiler, cachefiler och inställningar, så att inget blir kvar."
+      },
+      {
+        "title": "Startobjekt",
+        "desc": "Se alla appar och hjälpprogram som startar vid inloggning eller körs i bakgrunden, och stäng av det som gör din Mac långsam."
+      }
+    ]
+  },
+  "lifestyle": {
+    "label": "Smidig upplevelse",
+    "title": "Känns som en riktig Mac-app.",
+    "titleAccent": "För det är den.",
+    "body": "MacDiskCleaner är byggd från grunden för macOS. Den använder systemets egna API:er, respekterar säkerhetsmodellen och körs inbyggt på Mac-datorer med både Apple Silicon och Intel.",
+    "points": [
+      "Designspråk som hör hemma i macOS",
+      "Optimerad för Apple Silicon och Intel",
+      "Lokal skanning som värnar om integriteten",
+      "Schemalagda skanningar körs tyst i bakgrunden"
+    ]
+  },
+  "howit": {
+    "label": "Så fungerar det",
+    "title": "Tre steg. Riktiga resultat.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Hämta och installera",
+        "desc": "En liten hämtning (under 10 MB) som körs inbyggt på Apple Silicon och Intel, macOS 12 eller senare. Dra den till Appar så är du klar."
+      },
+      {
+        "num": "02",
+        "title": "Kör en smart skanning",
+        "desc": "Ett klick startar en djup, smart skanning av hela din Mac: skräp, dubbletter, stora filer och mer."
+      },
+      {
+        "num": "03",
+        "title": "Rensa med gott samvete",
+        "desc": "Gå igenom vad som hittades, välj vad som ska bort och få tillbaka utrymmet på ett säkert sätt. Inga överraskningar."
+      }
+    ]
+  },
+  "screenshots": {
+    "label": "Titta på appen",
+    "titleStart": "Se varje skärm.",
+    "titleAccent": "Älska varje detalj.",
+    "subtitle": "Utforska MacDiskCleaners riktiga gränssnitt, gjort för att vara snyggt, enkelt och effektivt.",
+    "tabs": [
+      {
+        "id": "dashboard",
+        "label": "Översikt",
+        "title": "Smart översikt",
+        "desc": "Hela bilden av din Macs lagring: en ring för diskanvändningen, en räknare för utrymme att återfå och personliga rekommendationer, allt på ett ställe."
+      },
+      {
+        "id": "duplicates",
+        "label": "Dubbletter",
+        "title": "Hitta dubbletter",
+        "desc": "Hitta och ta bort exakta dubbletter på hela din Mac. Smart gruppering låter dig behålla originalen och radera kopiorna."
+      },
+      {
+        "id": "largefiles",
+        "label": "Stora filer",
+        "title": "Skanner för stora filer",
+        "desc": "Hitta direkt de enorma filer som i det tysta har tagit upp din lagring. Sortera efter storlek och få snabbt tillbaka utrymme."
+      },
+      {
+        "id": "oldfiles",
+        "label": "Gamla filer",
+        "title": "Rensa gamla filer",
+        "desc": "Hitta filer du inte har öppnat på månader eller år. Arkivera eller radera dem säkert och frigör gigabyte av bortkastat utrymme."
+      },
+      {
+        "id": "cleanup",
+        "label": "Smart rensning",
+        "title": "Rensa med ett klick",
+        "desc": "Ta bort skräp med ett klick. Cachefiler, utvecklarcache, tillfälliga filer, loggar, hämtningar och dubbletter hittas och rensas säkert i ett svep."
+      },
+      {
+        "id": "uninstaller",
+        "label": "Avinstallation",
+        "title": "Avinstallera appar",
+        "desc": "Se varje apps verkliga storlek med dess data, hitta de du inte har öppnat på 90 dagar och ta bort en app tillsammans med cachefiler, inställningar och stödfiler."
+      },
+      {
+        "id": "privacy",
+        "label": "Integritetsrensning",
+        "title": "Integritetsrensning",
+        "desc": "Rensa webbläsarhistorik, cache och kakor, plus miniatyrerna i Överblick, på ett och samma ställe."
+      },
+      {
+        "id": "startup",
+        "label": "Startobjekt",
+        "title": "Startobjekt",
+        "desc": "Se allt som är inställt på att starta automatiskt vid inloggning och stäng av det du inte behöver, för en snabbare och tystare Mac."
+      }
+    ]
+  },
+  "pricing": {
+    "label": "Pris",
+    "title": "Enkelt. Ärligt. Ett pris.",
+    "subtitle": "Inga prenumerationer. Inga dolda avgifter. Den är din för alltid.",
+    "free": {
+      "name": "Gratis",
+      "price": "$0",
+      "sub": "Gratis för alltid.",
+      "features": [
+        "Skanna hela din Mac, inget är dolt eller suddigt",
+        "Dubbletter, stora och gamla filer, hämtningar och skräp, allt syns",
+        "Gratis rensning av upp till 2 GB totalt (engångspott)",
+        "Obegränsade skanningar",
+        "Auto-Clean (automatisk rensning), smarta notiser och widget i menyraden",
+        "Systemövervakning i realtid"
+      ],
+      "cta": "Hämta gratis"
+    },
+    "pro": {
+      "badge": "MEST FÖR PENGARNA",
+      "name": "Pro",
+      "price": "$12.99",
+      "sub": "Engångspris. Aldrig någon prenumeration.",
+      "features": [
+        "Obegränsad rensning, ingen gräns på 2 GB",
+        "Ta bort stora filer och utvecklarskräp (Xcode, node_modules)",
+        "Avinstallera appar: tar bort kvarlämnade stödfiler",
+        "Integritetsrensning: webbläsarhistorik, cache, kakor, miniatyrer",
+        "Obegränsad Auto-Clean: var 7:e dag eller varje månad",
+        "Startobjekt: ta bort startobjekt och hjälpprogram i bakgrunden",
+        "Full övervakning: 15 minuters historik, alla appar, avsluta tunga appar",
+        "Schemalagda skanningar: automatiskt i bakgrunden",
+        "Uppdateringar för alltid"
+      ],
+      "cta": "Skaffa Pro — $12.99",
+      "macs": "För 1 Mac"
+    },
+    "family": {
+      "badge": "5 MAC-DATORER",
+      "name": "Familj",
+      "price": "$24.99",
+      "sub": "Engångspris. Upp till 5 Mac-datorer på en nyckel.",
+      "features": [
+        "Allt i Pro",
+        "Använd på upp till 5 Mac-datorer",
+        "En licensnyckel för hela hushållet",
+        "Byt Mac-datorer när du vill",
+        "Uppdateringar för alltid"
+      ],
+      "cta": "Skaffa Familj — $24.99"
+    }
+  },
+  "faq": {
+    "label": "Vanliga frågor",
+    "title": "Vanliga frågor.",
+    "items": [
+      {
+        "q": "Är det säkert att använda?",
+        "a": "Ja. MacDiskCleaner raderar bara filer du uttryckligen godkänner. Allt flyttas till papperskorgen innan det tas bort permanent, så det går att få tillbaka, och appen rör aldrig systemfiler som inte har bekräftats som säkra att ta bort."
+      },
+      {
+        "q": "Fungerar det på min Mac?",
+        "a": "Ja. MacDiskCleaner stöder macOS 12 Monterey och senare, även den senaste versionen av macOS, på både Apple Silicon (M1 och nyare) och Intel, utan Rosetta."
+      },
+      {
+        "q": "Kan jag se processor- och RAM-användning i menyraden?",
+        "a": "Ja, gratis. I Settings → Alerts & Menu Bar (Inställningar → Notiser och menyrad) väljer du vad som visas bredvid symbolen: ledigt utrymme, processor, minne, nätverk eller batteri. Ett klick öppnar processor, minne, disk, nätverk, batteri och de tre appar som använder mest."
+      },
+      {
+        "q": "Kan den hitta PDF-, ZIP- eller Word-filer?",
+        "a": "Ja. Sökningen hittar filer efter namn, text i filen, storlek, datum och var de hämtades ifrån. Prova ”pdfs from gmail”, ”zips bigger than 500 MB” (zip-filer större än 500 MB) eller ”excel from last year” (Excel-filer från förra året). Sökningen är gratis."
+      },
+      {
+        "q": "Är gratisversionen verkligen gratis?",
+        "a": "Ja. Det finns ingen provperiod och inget går ut: att skanna och bläddra i alla resultat är gratis för alltid, och du kan rensa 2 GB totalt utan kostnad. Efter 2 GB frågar appen efter Pro eller en licensnyckel innan den raderar mer."
+      },
+      {
+        "q": "Vad låser Pro upp?",
+        "a": "Pro tar bort gränsen på 2 GB gratis rensning och låser upp rensning av stora filer och utvecklardata, avinstallation av appar, integritetsrensning, startobjekt, schemalagda skanningar, obegränsad Auto-Clean och full övervakning (alla appar, 15 minuters historik, avsluta tunga appar), plus uppdateringar för alltid och prioriterad support. En betalning: $12.99 för 1 Mac eller $24.99 för upp till 5 Mac-datorer."
+      },
+      {
+        "q": "Fungerar det på äldre Mac-datorer?",
+        "a": "MacDiskCleaner kräver macOS 12 Monterey eller senare, på Intel eller Apple Silicon, och en och samma hämtning fungerar på alla Mac-datorer som stöds. På macOS 11 Big Sur eller äldre öppnas den inte. Våra guider visar hur du kontrollerar om din Mac kan uppdateras och hur du frigör utrymme för hand."
+      },
+      {
+        "q": "Är det en prenumeration?",
+        "a": "Nej. Pro är en engångsbetalning på $12.99, utan återkommande debitering. Licensen är din."
+      },
+      {
+        "q": "Hur många Mac-datorer kan jag använda en licens på?",
+        "a": "Pro aktiveras på 1 Mac. Familj ($24.99, engångspris) aktiveras på upp till 5 Mac-datorer med samma nyckel. Ny Mac? Välj Deactivate License (avaktivera licensen) på den gamla och aktivera nyckeln på den nya."
+      },
+      {
+        "q": "Kan jag få pengarna tillbaka?",
+        "a": "Ja, full återbetalning inom 30 dagar utan frågor för alla köp av Pro. Skicka ett meddelande via kontaktsidan (macdiskcleaner.com/contact) med din licensnyckel."
+      },
+      {
+        "q": "Hur skiljer den sig från CleanMyMac eller OnyX?",
+        "a": "MacDiskCleaner är ett engångsköp utan prenumeration, till skillnad från CleanMyMacs återkommande planer, och har en lättanvänd dubblettsökning och skanner för stora filer som OnyX saknar. Se vår fullständiga jämförelse funktion för funktion."
+      },
+      {
+        "q": "Samlar den in eller laddar upp mina data?",
+        "a": "Nej. Skanning, dubblettsökning och rensning sker på din Mac. Filinnehåll, namn och mappsökvägar skickas aldrig någonstans. Appen går bara ut på nätet för att aktivera licensen, söka efter uppdateringar, hålla räkningen på dina 2 GB gratis och skicka en anonym daglig användningsräkning (appversion, macOS, språk, Gratis eller Pro) som du kan stänga av i Settings (Inställningar)."
+      },
+      {
+        "q": "Vad kostar Pro?",
+        "a": "Pro kostar $12.99 och betalas en gång. Slutbeloppet visas i kassan innan du betalar."
+      },
+      {
+        "q": "Vad händer om jag behöver hjälp?",
+        "a": "Använd kontaktsidan (macdiskcleaner.com/contact) för att nå supporten direkt. Vi svarar på alla meddelanden, och Pro-kunder får förtur."
+      },
+      {
+        "q": "Behöver jag internet för att använda den?",
+        "a": "Bara en kort stund: för att aktivera Pro-licensen första gången och för att söka efter uppdateringar. Skanning och rensning fungerar helt offline."
+      }
+    ],
+    "moreTitle": "Har du fortfarande en fråga?",
+    "moreText": "Vi läser varje meddelande och svarar inom 1–2 arbetsdagar.",
+    "moreCta": "Kontakta oss"
+  },
+  "footer": {
+    "privacy": "Integritetspolicy",
+    "terms": "Villkor",
+    "tagline": "Gjord med <heart></heart> för Mac-användare i hela världen.",
+    "copyright": "© 2026 MacDiskCleaner. All rights reserved."
+  },
+  "success": {
+    "title": "Allt är klart.",
+    "subtitle": "Din licensnyckel för MacDiskCleaner Pro är redo. Vi har också mejlat den till dig.",
+    "keyLabel": "Din licensnyckel",
+    "copy": "Kopiera",
+    "copied": "Kopierad",
+    "instructionsTitle": "Nästa steg",
+    "step1": "Hämta och öppna MacDiskCleaner på din Mac.",
+    "step2": "I appen väljer du MacDiskCleaner › Enter License Key… (ange licensnyckel) och klistrar in nyckeln ovan.",
+    "step3": "Klicka på Activate (aktivera), så har du Pro direkt.",
+    "downloadCta": "Hämta MacDiskCleaner",
+    "supportNote": "Fick du inget mejl? Kolla skräpposten eller skriv till oss på macdiskcleaner.com/contact.",
+    "appNote": "Köpte du inifrån appen? Gå tillbaka till MacDiskCleaner. Pro låses upp automatiskt inom några sekunder. Du behöver inte klistra in något."
+  },
+  "common": {
+    "home": "MacDiskCleaner",
+    "download": "Hämta gratis",
+    "downloadForMac": "Hämta gratis för Mac",
+    "ctaTitle": "Redo att städa din Mac?",
+    "ctaSubtitle": "Gratis att hämta. Du behöver inget konto för att börja.",
+    "versionLine": "Version {version} · {size} MB · macOS 12 eller senare · Apple Silicon och Intel",
+    "faqTitle": "Vanliga frågor och svar",
+    "relatedTitle": "Relaterade guider",
+    "updated": "Uppdaterad {date}",
+    "readTime": "{minutes} min läsning",
+    "quickAnswer": "Snabbt svar",
+    "inlineCtaTitle": "Gör det med en skanning i MacDiskCleaner",
+    "inlineCtaText": "Hittar skräp, dubbletter och stora filer på hela din Mac, visar allt gratis och flyttar det du väljer till papperskorgen först, så att inget försvinner av misstag.",
+    "allGuides": "Alla guider",
+    "blogTitle": "Rensa Mac: guider och lagringstips",
+    "blogDescription": "Praktiska och korrekta guider för att frigöra utrymme på Mac: skräpfiler, Systemdata, dubbletter, stora filer, papperskorgen och mer.",
+    "blogH1": "Guider för att rensa din Mac",
+    "blogLead": "Praktiska och korrekta guider för att frigöra utrymme och hålla din Mac snabb.",
+    "blogBreadcrumb": "Blog",
+    "moreInEnglish": "Fler guider på engelska"
+  },
+  "footerLinks": {
+    "developers": "För utvecklare",
+    "changelog": "Ändringslogg",
+    "safety": "Säkerhet",
+    "vsCleanMyMac": "vs. CleanMyMac",
+    "contact": "Kontakt",
+    "help": "Hjälp",
+    "download": "Hämta",
+    "guides": "Guider",
+    "systemData": "Systemdata",
+    "macCleaner": "Rensa Mac",
+    "diskAnalyzer": "Diskanalys",
+    "macOptimizer": "Optimera Mac",
+    "macStorageCleaner": "Rensa Mac-lagring",
+    "macMemoryCleaner": "Rensa Mac-minne",
+    "systemMonitor": "Systemövervakning",
+    "fileSearch": "Filsökning på Mac",
+    "uninstaller": "Avinstallation",
+    "duplicates": "Hitta dubbletter",
+    "largeFiles": "Stora filer",
+    "noSubscription": "Utan prenumeration"
+  },
+  "downloadStarter": {
+    "started": "Hämtningen har börjat",
+    "notStarted": "Startade den inte? <link>Klicka här för att hämta</link>.",
+    "firstTime": "Installera på under en minut:",
+    "step1": "Öppna den hämtade filen <b>MacDiskCleaner.dmg</b> och dra <b>MacDiskCleaner</b> till mappen <b>Appar</b>.",
+    "step2": "Öppna MacDiskCleaner från Appar. Första gången ber macOS dig bekräfta att du vill öppna en app som hämtats från internet. Klicka på <b>Öppna</b>. Appen är signerad och notariserad av Apple.",
+    "step3": "Det var allt. När en ny version kommer säger appen till och uppdaterar med ett klick."
+  },
+  "contact": {
+    "metaTitle": "Kontakta MacDiskCleaners support",
+    "metaDescription": "Kontakta supporten om licensnycklar, flytt av Pro till en ny Mac, återbetalning, felrapporter eller idéer. Vi svarar inom 1–2 arbetsdagar.",
+    "title": "Hör av dig",
+    "lead": "Frågor, felrapporter eller idéer: vi läser allt och svarar inom 1–2 arbetsdagar.",
+    "sentTitle": "Meddelandet har skickats",
+    "sentText": "Tack, vi hör av oss snart.",
+    "sendAnother": "Skicka ett nytt meddelande",
+    "name": "Namn",
+    "email": "E-post",
+    "topic": "Ämne",
+    "message": "Meddelande",
+    "send": "Skicka meddelande",
+    "catGeneral": "Allmän fråga",
+    "catSupport": "Support / tekniskt problem",
+    "catBug": "Rapportera ett fel",
+    "catSuggestion": "Förslag på funktion",
+    "errorGeneric": "Något gick fel. Försök igen eller mejla oss direkt nedan.",
+    "errorNetwork": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen, eller mejla oss direkt nedan.",
+    "emailNote": "Pro-kunder: ta med licensnyckeln i meddelandet för prioriterad hjälp. Vi svarar via mejl, oftast inom 1–2 arbetsdagar.",
+    "helpTitle": "Snabba svar",
+    "helpLead": "Många frågor får svar på en minut. Hittar du inte din här kan du skicka ett meddelande ovan.",
+    "faq": [
+      {
+        "q": "Jag köpte Pro men hittar inte min licensnyckel",
+        "a": "Köpte du inifrån appen låses Pro upp av sig självt inom några sekunder. Nyckeln mejlas också till adressen du använde i kassan, från license@macdiskcleaner.com, så kolla även skräpposten. Saknas den fortfarande? Skicka ett meddelande med den e-postadressen så skickar vi den igen."
+      },
+      {
+        "q": "Hur flyttar jag licensen till en ny Mac?",
+        "a": "På den gamla datorn öppnar du Settings → License → Manage… (Inställningar → Licens → Hantera) och väljer Deactivate on This Mac (avaktivera på denna Mac). Ange sedan samma nyckel på den nya. Om den gamla datorn är borta eller raderad skickar du oss nyckeln så frigör vi den."
+      },
+      {
+        "q": "Det står att min nyckel redan används",
+        "a": "Varje Pro-nyckel gäller en Mac (Familj gäller fem). Om du har bytt eller återställt en Mac kan den gamla fortfarande uppta platsen. Skicka nyckeln och namnet på den Mac du vill använda, så frigör vi den gamla platsen."
+      },
+      {
+        "q": "Kan jag få pengarna tillbaka?",
+        "a": "Ja. Alla köp av Pro och Familj har 30 dagars återbetalning. Välj ”Support / tekniskt problem” ovan och ta med e-postadressen du köpte med."
+      },
+      {
+        "q": "Hur rapporterar jag ett fel?",
+        "a": "Välj ”Rapportera ett fel” och berätta vilken Mac-modell du har, vilken version av macOS, vilken version av MacDiskCleaner (MacDiskCleaner → About, det vill säga ”Om”) och vilka steg som orsakar problemet. En skärmavbild hjälper mycket."
+      }
+    ],
+    "linksTitle": "Mer hjälp",
+    "linkHelp": "Hjälpcenter: kom igång, rensning, notiser och licenser",
+    "linkPricing": "Planer och priser: Gratis, Pro och Familj",
+    "linkSecurity": "Säkerhet och integritet: vad appen läser och skickar",
+    "linkDownloads": "Hämta den senaste versionen"
+  },
+  "notFound": {
+    "title": "Den sidan finns inte här.",
+    "text": "Länken kan vara gammal eller felskriven. Här är de ställen de flesta letar efter:",
+    "home": "Hem",
+    "pricing": "Pris",
+    "guides": "Guider",
+    "contact": "Kontakta support"
+  },
+  "cookie": {
+    "text": "Med ditt tillstånd använder den här webbplatsen Google Analytics för att se vilka sidor som är till nytta. Inga annonser, inga sålda data. Se vår <link>integritetspolicy</link>.",
+    "decline": "Avböj",
+    "accept": "Godkänn",
+    "label": "Inställningar för kakor"
+  },
+  "macCheck": {
+    "supported": "Din Mac: {mac}. MacDiskCleaner fungerar på den.",
+    "tooOldTitle": "Din Mac kör {mac}",
+    "tooOldText": "MacDiskCleaner kräver macOS 12 Monterey eller senare, så den öppnas inte på den här datorn. Du kan ändå frigöra utrymme för hand med de här gratisguiderna:",
+    "guide1": "Kan din Mac uppdateras till Monterey? Kontrollera modellen",
+    "guide2": "Frigör utrymme för hand på Big Sur eller Catalina",
+    "downloadAnyway": "Hämta ändå",
+    "unknown": "Fungerar på macOS 12 Monterey eller senare, på Apple Silicon och Intel. Så kontrollerar du: Apple-menyn → Om den här datorn.",
+    "otherTitle": "MacDiskCleaner är en Mac-app",
+    "otherText": "Öppna den här sidan på din Mac för att hämta den: macdiskcleaner.com/downloads"
+  },
+  "homeMore": {
+    "menubar": {
+      "label": "Övervakning i menyraden",
+      "title": "Din Macs hälsa,",
+      "titleAccent": "ett klick bort.",
+      "body": "Se vad din Mac gör utan att öppna ett enda fönster. MacDiskCleaner sitter bredvid klockan och säger till innan små problem gör datorn långsam.",
+      "points": [
+        "Processor, minne, ledigt utrymme, nätverk eller batteri bredvid symbolen",
+        "De 3 tyngsta apparna för processor, minne eller disk med ett klick",
+        "Notiser om en upptagen app, lite minne, värme och full disk",
+        "Öppnas vid inloggning och håller koll även när fönstret är stängt"
+      ],
+      "cta": "Utforska systemövervakningen",
+      "alt": "MacDiskCleaners övervakning med processor, minne, disk, nätverk och batteri"
+    },
+    "search": {
+      "label": "Smart sökning",
+      "title": "Hitta vilken fil som helst.",
+      "titleAccent": "Beskriv den bara.",
+      "body": "Slipp leta i mappar. Skriv det du minns (filtyp, storlek, datum eller var den kom ifrån) så hittar MacDiskCleaner den på ett ögonblick, även ord inuti pdf-filer och dokument.",
+      "examples": [
+        "videos over 1 GB older than 6 months",
+        "zips bigger than 500 MB",
+        "dmgs older than a month",
+        "pdfs from gmail",
+        "screenshots from last year",
+        "screen recordings over 500 MB"
+      ],
+      "cta": "Se allt sökningen kan göra",
+      "alt": "Sökningen i MacDiskCleaner med exempel på sökningar och genvägar"
+    },
+    "pros": {
+      "label": "För alla sorters arbete",
+      "title": "Anpassad efter hur du jobbar.",
+      "subtitle": "Praktiska guider som håller din Mac snabb och rymlig, vad du än gör på den.",
+      "items": [
+        {
+          "title": "Utvecklare",
+          "desc": "Hitta skenande byggen, filbevakare och Docker, och rensa cachen för Xcode och npm.",
+          "href": "/blog/mac-performance-for-developers"
+        },
+        {
+          "title": "Videoredigerare",
+          "desc": "Håll koll på värme och ledigt utrymme under export, och arkivera gammalt material.",
+          "href": "/blog/mac-performance-for-video-editors"
+        },
+        {
+          "title": "Musikproducenter",
+          "desc": "Hitta bakgrundsappar innan de orsakar knaster och avbrott i ljudet.",
+          "href": "/blog/mac-performance-for-music-producers"
+        },
+        {
+          "title": "Formgivare",
+          "desc": "Håll minne och arbetsdisk fria för Photoshop och Figma.",
+          "href": "/blog/mac-performance-for-designers"
+        },
+        {
+          "title": "Distansarbetare",
+          "desc": "Se på några sekunder om det hackiga samtalet beror på din Mac eller nätverket.",
+          "href": "/blog/mac-performance-for-remote-workers"
+        },
+        {
+          "title": "Fotografer",
+          "desc": "Hitta dubbla foton och enorma RAW-filer som äter upp disken.",
+          "href": "/blog/mac-storage-for-photographers"
+        },
+        {
+          "title": "Studenter",
+          "desc": "Frigör plats på en liten MacBook-SSD utan att förlora skolarbeten.",
+          "href": "/blog/mac-storage-for-students"
+        },
+        {
+          "title": "Äldre Mac-datorer",
+          "desc": "Få en äldre Mac att kännas snabb igen, steg för steg.",
+          "href": "/blog/speed-up-old-mac"
+        }
+      ]
+    },
+    "guides": {
+      "label": "Guider",
+      "title": "Populära Mac-guider.",
+      "all": "Bläddra bland alla guider",
+      "compare": "Jämför du appar?",
+      "vs": "MacDiskCleaner vs"
+    }
+  },
+  "a11y": {
+    "toggleMenu": "Öppna eller stäng menyn",
+    "changeLanguage": "Byt språk",
+    "breadcrumb": "Sökväg",
+    "yes": "Ja",
+    "no": "Nej",
+    "love": "kärlek",
+    "laptopAlt": "MacDiskCleaner på en MacBook Pro",
+    "deskAlt": "MacBook Pro på ett skrivbord"
+  }
+}

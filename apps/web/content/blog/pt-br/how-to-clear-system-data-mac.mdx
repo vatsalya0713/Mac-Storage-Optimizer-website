@@ -1,0 +1,99 @@
+---
+title: "Por que os Dados do Sistema são tão grandes no Mac? (100 GB+)"
+description: "Dados do Sistema com mais de 100 GB? As causas comuns são instantâneos do Time Machine, backups do iPhone, Xcode, caches e Docker. Veja como reduzir cada uma com segurança."
+date: "2026-01-20"
+updated: "2026-10-09"
+keywords: ["dados do sistema mac", "dados do sistema mac muito grande", "apagar dados do sistema mac", "dados do sistema mac 100 gb", "limpar dados do sistema mac", "reduzir dados do sistema mac", "armazenamento mac dados do sistema"]
+tldr: "Quando os Dados do Sistema passam de 100 GB no Mac, a causa quase sempre é uma destas cinco: instantâneos locais do Time Machine, backups antigos de iPhone/iPad, dados do Xcode e dos simuladores, a imagem de disco do Docker ou de uma máquina virtual, ou caches de apps grandes demais. Verifique cada uma com os comandos abaixo, remova o que você não precisa, esvazie o Lixo e reinicie. Não mexa em /System nem em arquivos protegidos."
+related: ["apple-intelligence-storage-mac", "mac-running-out-of-storage-fix-guide", "clear-cache-mac"]
+faq:
+  - q: "É normal os Dados do Sistema terem 100 GB?"
+    a: "Dezenas de gigabytes são comuns. Acima de 100 GB quase sempre há um responsável específico (instantâneos, backups de dispositivos, Xcode ou a imagem de uma máquina virtual)."
+  - q: "Por que os Dados do Sistema aumentaram de repente?"
+    a: "Os motivos típicos são um download ou uma atualização grande, um novo backup do iPhone, o Time Machine que acabou de ser ativado, a instalação do Xcode ou de um simulador, ou uma máquina virtual ou imagem do Docker que cresceu."
+  - q: "Posso apagar os Dados do Sistema no Mac?"
+    a: "Não como um item único, mas você pode apagar o que faz parte deles: instantâneos antigos, backups, caches, registros, dados de desenvolvimento e restos de apps apagados."
+  - q: "Reinstalar o macOS reduz os Dados do Sistema?"
+    a: "Raramente vale a pena. Reinstalar o macOS mantém os seus dados, e os itens grandes quase sempre ficam na sua Biblioteca de usuário, então o número costuma voltar."
+---
+
+“Dados do Sistema” (“Outros” em versões antigas do macOS) é a categoria em que a tela de armazenamento do Mac coloca tudo o que não se encaixa em outro lugar. Algumas dezenas de gigabytes são normais. Quando chega a **100 GB ou mais**, quase sempre há uma causa específica. Este guia ajuda a encontrá-la. Para o passo a passo completo da remoção, veja [como limpar os Dados do Sistema](/clear-system-data-mac).
+
+## Primeiro: obtenha um número confiável
+
+Abra **Ajustes do Sistema → Geral → Armazenamento** e espere o cálculo terminar; o primeiro número costuma ser alto demais. Depois, reinicie o Mac e confira de novo. Reiniciar limpa o swap e os arquivos temporários e permite que o macOS remova instantâneos de que não precisa mais.
+
+## Causa 1: instantâneos locais do Time Machine
+
+Com o Time Machine ativado, o macOS guarda **instantâneos locais** de hora em hora no disco interno, principalmente quando o disco de backup não está conectado. Eles contam como Dados do Sistema.
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+Se aparecerem muitas entradas, conecte o disco de backup e deixe um backup terminar, ou apague as antigas pela data:
+
+```bash
+sudo tmutil deletelocalsnapshots 2026-09-15-101500
+```
+
+O macOS remove instantâneos sozinho quando precisa de espaço, mas a barra de Armazenamento nem sempre mostra isso na hora.
+
+## Causa 2: backups antigos de iPhone e iPad
+
+Cada backup local de um dispositivo pode ter **dezenas de gigabytes**, e os antigos nunca são removidos automaticamente. Verifique:
+
+`~/Library/Application Support/MobileSync/Backup`
+
+Ou conecte o dispositivo, selecione-o na barra lateral do Finder e clique em **Gerenciar Backups** para apagar os antigos.
+
+## Causa 3: Xcode, simuladores e ferramentas de desenvolvimento
+
+Se você já instalou o Xcode, verifique `~/Library/Developer`. DerivedData, arquivos do iOS DeviceSupport e runtimes antigos de simuladores passam facilmente de 50 GB.
+
+```bash
+du -sh ~/Library/Developer/* 2>/dev/null
+xcrun simctl delete unavailable
+```
+
+Nossa [página de limpeza para desenvolvedores](/developers) explica quais pastas podem ser removidas com segurança.
+
+## Causa 4: Docker, máquinas virtuais e emuladores
+
+O Docker Desktop guarda contêineres e imagens em um único arquivo de imagem de disco, que cresce e raramente diminui, e o UTM, o Parallels e o VMware salvam máquinas virtuais inteiras como arquivos. Confira o tamanho nos ajustes de cada app e recupere o espaço do Docker com:
+
+```bash
+docker system prune
+```
+
+(Leia o que será apagado antes de confirmar: o comando remove contêineres parados e imagens sem uso.)
+
+## Causa 5: caches e registros
+
+Navegadores, apps de streaming, ferramentas de design e apps de mensagens podem guardar vários gigabytes cada um em `~/Library/Caches`. Registros e relatórios de falhas ficam em `~/Library/Logs`. Veja [como limpar o cache com segurança](/blog/clear-cache-mac).
+
+<DownloadCTA />
+
+## Causa 6: restos de apps apagados
+
+Quando você arrasta um app para o Lixo, os arquivos de suporte dele continuam em `~/Library/Application Support` e `~/Library/Containers`. Jogos, editores de vídeo e instrumentos virtuais podem deixar pastas enormes.
+
+## Encontre você mesmo as maiores pastas
+
+Este comando lista as maiores pastas da sua Biblioteca, com a maior por último:
+
+```bash
+du -sh ~/Library/* 2>/dev/null | sort -h | tail -15
+```
+
+Comece pelas maiores, mas nunca apague `Keychains`, `Preferences` nem contêineres de apps que você ainda usa.
+
+## O que não fazer
+
+- **Não desative a Proteção da Integridade do Sistema** nem apague nada em `/System`. Isso não reduz os Dados do Sistema de forma útil e pode danificar o macOS.
+- **Não apague o disco inteiro** só para mudar o número, a menos que você tenha um backup completo e um bom motivo.
+- **Não confie em “limpadores” que prometem apagar os Dados do Sistema com um clique** sem mostrar o que há neles.
+
+## O jeito mais rápido
+
+Uma análise do MacDiskCleaner separa os caches do usuário, os registros, os dados de desenvolvimento e os restos de apps que formam a maior parte dos Dados do Sistema, mostra os tamanhos e move para o Lixo o que você selecionar. A análise é grátis, então você vê para onde o espaço foi antes de decidir.

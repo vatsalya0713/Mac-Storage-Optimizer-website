@@ -86,7 +86,7 @@ export default async function ClearSystemDataMacPage({ params }: { params: Promi
               <h3 className="flex items-center gap-2 text-[16px] font-bold text-[#1D1D1F] mb-3">
                 <AlertTriangle size={17} className="text-[#C2410C]" /> {c.avoidTitle}
               </h3>
-              <ul className="space-y-2 list-disc pl-5 text-[14px] text-[#424245]">
+              <ul className="space-y-2 list-disc ps-5 text-[14px] text-[#424245]">
                 {c.avoid.map((a) => (
                   <li key={a}>{a}</li>
                 ))}

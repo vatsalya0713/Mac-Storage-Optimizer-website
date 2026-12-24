@@ -1,0 +1,63 @@
+---
+title: "Mac'te yinelenen fotoğraflar nasıl bulunur ve silinir"
+description: "Fotoğraflar'daki Yinelenenler albümüyle Mac'inizdeki yinelenen fotoğrafları kaldırın: birleştirme nasıl çalışır, albüm görünmezse ne yapmalı ve Fotoğraflar dışındakiler."
+date: "2026-02-14"
+updated: "2026-12-24"
+keywords: ["mac yinelenen fotoğraflar", "mac yinelenen fotoğrafları silme", "mac fotoğraflar yinelenenler", "mac aynı fotoğrafları silme", "mac çift fotoğrafları bulma"]
+tldr: "Arşivinizdeki fotoğraflar için Fotoğraflar'ı açın, kenar çubuğunda Diğer altındaki Yinelenenler'i seçin ve Birleştir'i tıklayın; macOS en kaliteli kopyayı tutar ve ayrıntıları birleştirir. Fotoğraflar dışındaki yinelenen dosyalar (İndirilenler, Belgeler, harici diskler) için MacDiskCleaner gibi hash tabanlı bir yinelenen dosya bulucu kullanın; yalnızca adları değil dosya içeriğini karşılaştırır ve fazla kopyaları Çöp Sepeti'ne taşır."
+related: ["find-duplicate-files-mac", "find-delete-large-files-mac", "how-to-clean-up-mac-hard-drive", "best-free-mac-cleaner-apps-2026"]
+faq:
+  - q: "Mac'teki Fotoğraflar yinelenenleri bulur mu?"
+    a: "Evet. macOS Ventura'dan beri Fotoğraflar yinelenen fotoğraf ve videoları algılar ve kenar çubuğunda Diğer altındaki Yinelenenler albümünde listeler. Güncelleme veya içe aktarmadan sonra görünmesi biraz sürebilir."
+  - q: "Fotoğraflar'da yinelenenleri birleştirince ne olur?"
+    a: "Fotoğraflar en yüksek kaliteli sürümü tutar, albüm, açıklama ve anahtar sözcük gibi ilgili verileri birleştirir ve diğer kopyaları 30 günlüğüne Son Silinenler albümüne taşır."
+  - q: "Fotoğraflar dışındaki yinelenen dosyaları nasıl bulurum?"
+    a: "Dosya içeriğini (hash) karşılaştıran bir yinelenen dosya bulucu kullanın. Finder yinelenenleri içeriğe göre bulamaz; ada göre arama da adı değiştirilmiş kopyaları kaçırır ve aynı adlı farklı dosyaları gösterir."
+  - q: "Mac'te yinelenen dosyaları silmek güvenli mi?"
+    a: "Evet, dosyalar bayt bayt aynıysa ve bir kopyayı tutuyorsanız. Uygulamaların, arşivlerin (Fotoğraflar, Müzik) ve sistem klasörlerinin içindeki yinelenenlere dikkat edin; bunları ait oldukları uygulamadan silin."
+---
+
+Yinelenenler, güvenle yer açmanın en kolay yollarından biridir: tanımı gereği elinizde bir kopya kalır. Doğru araç nerede durduklarına bağlıdır.
+
+## Yinelenenler neden oluşur
+
+- Aynı fotoğrafları telefondan, kameradan veya karttan birden çok kez içe aktarmak.
+- Aynı eki birkaç kez indirmek (`file (1).pdf`, `file (2).pdf`).
+- Düzenlemek için klasörleri kopyalayıp asıllarını hiç silmemek.
+- Birkaç aygıtı veya bulut servisini aynı Mac'e eşzamanlamak.
+
+## Bölüm 1: Fotoğraflar uygulamasındaki yinelenen fotoğraflar
+
+Fotoğraflar'da yerleşik bir yinelenen algılayıcı vardır (macOS Ventura ve sonrası).
+
+1. **Fotoğraflar**'ı açın.
+2. Kenar çubuğunda **Diğer** altında **Yinelenenler**'i seçin.
+3. Her grubu gözden geçirin; tek grup için **Birleştir**'i tıklayın ya da birkaçını seçip **Öğeyi Birleştir** komutunu kullanın.
+
+Fotoğraflar en iyi kaliteli sürümü tutar, albümleri, anahtar sözcükleri ve açıklamaları birleştirir, fazla kopyaları da 30 gün kalacakları **Son Silinenler**'e taşır.
+
+**Yinelenenler albümü görünmüyorsa:** Fotoğraflar yinelenenleri arka planda algılar ve bir güncellemeden veya büyük bir içe aktarmadan sonra bu saatler, hatta günler sürebilir. Fotoğraflar'ı açık, Mac'i güce bağlı bırakın.
+
+**Not:** Fotoğraflar yalnızca kendi arşivine bakar; aynı görüntülerin İndirilenler'de, Masaüstü'nde veya harici bir diskteki kopyalarına bakmaz.
+
+## Bölüm 2: diğer her yerdeki yinelenen dosyalar
+
+Finder'da yinelenen dosya araması yoktur ve ada göre aramak güvenilir değildir: adı değişen kopyalar kaçar, aynı adlı farklı dosyalar listelenir. Güvenilir yinelenen dosya bulucular **dosya içeriğini** bir hash ile (verinin parmak iziyle) karşılaştırır.
+
+MacDiskCleaner böyle çalışır: içeriği aynı olan dosyaları gruplar, her kopyanın konumunu, boyutunu ve tarihini gösterir ve birini tutarak fazla kopyaları önceden seçer. Kaldırdığınız her şey Çöp Sepeti'ne gider, yani yerine koyabilirsiniz. Yinelenen dosya taraması ücretsiz sürüme dahildir.
+
+Finder ve Terminal dahil tüm ücretsiz yöntemler için [MacBook'ta yinelenen dosyalar nasıl bulunur](/blog/find-duplicate-files-mac) yazısına bakın.
+
+<DownloadCTA />
+
+## Güvenle kaldırma kontrol listesi
+
+1. **Gerçekten kullandığınız yerdeki kopyayı tutun** (örneğin İndirilenler değil, Belgeler).
+2. **Arşivlerin içinden silmeyin.** Fotoğraflar, Müzik, iMovie ve Final Cut arşivleri kendi dosyalarını yönetir. Uygulamanın kendisini kullanın.
+3. **Uygulamaların içini ve sistem klasörlerini atlayın.** Uygulamaların içinde aynı dosyaların olması normaldir.
+4. **Bulut klasörlerine dikkat edin** (iCloud Drive, Dropbox, Google Drive): orada silmek her aygıtta siler.
+5. **Çöp Sepeti'ni** yalnızca emin olduğunuzda **boşaltın**. Alan gerçekten o zaman açılır.
+
+## Benzer fotoğraflar ve yinelenen fotoğraflar
+
+Yinelenen, aynı (Fotoğraflar'da neredeyse aynı) demektir. Seri çekimler veya aynı sahnenin birkaç karesi gibi *benzer* fotoğraflar yinelenen değildir ve hangisini tutacağınız kişisel bir tercihtir. Bunları Fotoğraflar arşivinizde kendiniz gözden geçirin.

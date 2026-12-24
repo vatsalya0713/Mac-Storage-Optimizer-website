@@ -1,0 +1,160 @@
+import type { ToolCopy } from '@/content/pages/tools/types'
+
+export const macMemoryCleanerCopy: ToolCopy = {
+  metaTitle: 'MacBook 免费内存清理：找出占用内存的 App',
+  metaDescription: '适用于 MacBook Air 和 MacBook Pro 的免费 Mac 内存清理工具：查看内存压力，找出占用内存最多的 App，并在内存不足时收到提醒。无需订阅。',
+  keywords: [
+    'macbook 内存清理',
+    'macbook 内存清理 免费',
+    'macbook 清理运行内存',
+    'macbook air 内存清理',
+    'macbook pro 内存清理',
+    'mac 内存清理',
+    'mac 内存清理 免费',
+    'mac 内存清理软件下载',
+    'mac 释放内存',
+    'mac 清理内存',
+    'mac 内存清理工具',
+    '苹果电脑清理软件',
+    'mac 免费清理软件推荐',
+  ],
+  breadcrumb: 'Mac 内存清理',
+  h1: '能告诉你什么真正在占用内存的',
+  h1Accent: 'Mac 内存清理工具。',
+  lead: 'MacDiskCleaner 以 macOS 的衡量方式显示内存压力，按内存用量排列 App，并在 Mac 变得迟缓之前提醒你。在菜单栏点按一下即可退出对应的 App，并留出足够的可用磁盘空间供 macOS 交换内存。',
+  heroPoints: ['免费下载', '实时内存压力', '内存不足提醒', '无需订阅'],
+  imageAlt: 'MacDiskCleaner 显示 Mac 的内存用量、内存压力和占用内存最多的 App',
+  whatIsTitle: 'Mac 内存清理工具有什么用？',
+  whatIsText: 'macOS 会有意使用空闲内存来缓存文件、让 App 保持快速，因此“可用”内存很少是正常的。真正拖慢 Mac 的是内存压力：当 App 需要的内存超过现有容量时，macOS 会压缩内存并交换到磁盘。好的内存清理工具会显示这种压力，指出造成压力的 App，并让你退出它。只会“清空”内存的工具不过是丢掉缓存，macOS 过一会儿又会重新载入。',
+  featuresTitle: '控制内存所需的一切',
+  featuresLead: '实时数据、背后的 App，以及在变慢之前的提醒。',
+  features: [
+    { title: '实时内存压力', text: '已使用、已压缩和已交换的内存，以及与“活动监视器”相同的绿、黄、红压力等级。' },
+    { title: '占用内存最多的 App', text: '查看当前占用内存最多的 App 和辅助程序，已为你排序。' },
+    { title: '内存不足提醒', text: '内存不足时发送简短通知，让你在 Mac 卡住之前关掉一些内容。' },
+    { title: '菜单栏小组件', text: '点按一下就能查看内存、CPU、电池和网络，也可以在图标旁显示内存百分比。' },
+    { title: '一键退出高占用 App', text: '直接在菜单栏面板退出占用内存最多的 App。', pro: true },
+    { title: '为交换留出磁盘空间', text: 'macOS 需要可用磁盘空间来交换内存。清除垃圾、重复文件和大文件，让它始终有足够的空间。' },
+  ],
+  stepsTitle: '三步释放 Mac 内存',
+  steps: [
+    { title: '查看', text: '打开监视器或点按菜单栏图标，查看内存压力和占用最多的 App。' },
+    { title: '退出', text: '关闭占用内存最多的 App 或浏览器标签页。有未保存的内容时会先提示你。' },
+    { title: '腾出空间', text: '如果交换量很高、磁盘又快满了，请清理空间，让 macOS 交换时不会变慢。' },
+  ],
+  compareTitle: '在内存方面，MacDiskCleaner 与其他 Mac 清理工具对比',
+  compareLead: '客观看待大家最常比较的 App。',
+  rows: [
+    { label: '价格', values: ['免费版 + $12.99 一次买断 Pro', '订阅（约 $39.95/年起）', '免费版', '$9.99 一次买断'] },
+    { label: '实时内存压力', values: [true, true, false, false] },
+    { label: '显示占用内存最多的 App', values: [true, true, false, false] },
+    { label: '内存不足提醒', values: [true, true, false, false] },
+    { label: '为交换释放磁盘空间', values: [true, true, '部分支持', true] },
+    { label: '无需订阅', values: [true, false, true, true] },
+  ],
+  faq: [
+    {
+      q: '有免费的 Mac 内存清理工具吗？',
+      a: '有。MacDiskCleaner 可免费下载：实时内存监视、菜单栏小组件和内存不足提醒都免费。Pro 一次付款 $12.99，增加从菜单栏退出高占用 App、完整的监视历史记录和无限清理。',
+    },
+    {
+      q: '如何释放 Mac 的内存？',
+      a: '退出占用内存最多的 App（通常是开了很多标签页的浏览器），重新启动已打开好几天的 App，并移除不需要的登录项。如果内存压力每天都很高，这台 Mac 可能确实需要更大的内存才能胜任你的工作。',
+    },
+    {
+      q: 'Mac 内存清理工具真的有用吗？',
+      a: '不像它们宣传的那样。“清空”内存只是清掉缓存，macOS 几分钟内又会填满，还可能让 Mac 短暂变慢。真正有用的是看出哪个 App 造成内存压力并退出它。',
+    },
+    { q: '为什么 Mac 显示可用内存很少？', a: 'macOS 有意让内存充满缓存文件，因为闲置的内存就是浪费。请看内存压力：绿色表示正常，黄色表示正在吃力运行，红色表示 App 需要的内存超过现有容量。' },
+    { q: '磁盘空间不足会让 Mac 变慢吗？', a: '会。内存不足时，macOS 会交换到启动磁盘。可用空间很少时，交换会拖慢一切。请至少保留磁盘的 10–15% 可用。' },
+    { q: '下载 MacDiskCleaner 安全吗？', a: '是的。它由 Apple 签名并公证，只在你的 Mac 上运行，清理的内容都会移到废纸篓，方便放回。' },
+    {
+      q: '最好的 MacBook 内存清理工具是哪一款？',
+      a: '是能显示内存压力和占用内存最多的 App，而不是清空内存的那一款。MacDiskCleaner 通过菜单栏小组件免费提供这些功能，并在内存不足时提醒你。Pro 一次付款 $12.99，增加从菜单栏退出高占用 App 和更长的历史记录。',
+    },
+    {
+      q: '8 GB 的 MacBook Air 需要内存清理工具吗？',
+      a: '内存监视工具会很有帮助。8 GB 内存会被浏览器和几个聊天 App 占满，因此看到内存压力和占用最高的 App，能帮你在 Mac 变慢之前决定关掉什么。',
+    },
+  ],
+  related: [
+    { href: '/blog/macbook-memory-cleaner', label: 'MacBook 内存清理：分步指南' },
+    { href: '/mac-storage-cleaner', label: 'Mac 储存空间清理' },
+    { href: '/mac-system-monitor', label: 'Mac 系统监视器' },
+    { href: '/blog/how-to-free-up-memory-on-mac', label: '如何释放 Mac 的内存' },
+    { href: '/blog/mac-memory-pressure-explained', label: 'Mac 内存压力详解' },
+    { href: '/blog/best-mac-memory-cleaner-free', label: '最好的免费 Mac 内存清理工具' },
+    { href: '/blog/run-out-of-application-memory-mac', label: '“您的系统已耗尽应用程序内存”' },
+    { href: '/blog/speed-up-mac', label: '如何让变慢的 Mac 提速' },
+  ],
+  ctaTitle: '看看什么真正在占用 Mac 的内存',
+  ctaText: '免费下载，点按菜单栏图标，找出拖慢 Mac 的 App，无需账户。',
+  stats: [
+    { value: '免费版', label: '内存监视和提醒' },
+    { value: '实时', label: '内存压力，与“活动监视器”一致' },
+    { value: '$12.99', label: 'Pro 一次买断，无需订阅' },
+    { value: 'M1+ 和 Intel', label: 'macOS 12 或更高版本' },
+  ],
+  highlights: {
+    title: 'MacBook 上什么在占用内存',
+    lead: '以下是我们常见的用量。监视器会实时显示你 Mac 上的真实数字。',
+    items: [
+      { title: '浏览器标签页', size: '通常 2–8 GB', text: '每个标签页都像一个小 App。视频、网页 App 和几十个打开的标签页很快就会累积起来。' },
+      { title: '聊天和会议 App', size: '通常每个 0.5–2 GB', text: 'Slack、Teams、Discord 和 Zoom 整天开着，占用会越来越大。' },
+      { title: '照片、视频和设计 App', size: '通常 4–16 GB', text: 'Photoshop、Lightroom、Final Cut 和 Premiere 会尽可能多地使用内存。' },
+      { title: '开发者工具', size: '通常 4–20 GB', text: 'Xcode、模拟器、Docker 和本地 AI 模型是最占内存的一类。' },
+      { title: '后台辅助程序', size: '通常 0.5–3 GB', text: '随 Mac 启动、从不退出的更新程序、同步工具和登录项。' },
+      { title: '占用不断增长的 App', size: '不固定', text: '打开了好几天、占用内存越来越多的 App。重新启动它通常就能解决。' },
+    ],
+  },
+  guide: {
+    title: 'MacBook 内存清理指南：如何正确释放内存',
+    lead: '清理 MacBook 的内存，不是把“可用内存”的数字推高，而是找出造成内存压力的 App，并给 macOS 留出运行的空间。',
+    sections: [
+      {
+        h: '为什么 MacBook 会内存不足',
+        p: [
+          '配备 Apple 芯片的 MacBook 使用统一内存：App 和图形处理共用同一块内存。许多 MacBook Air 和 MacBook Pro 机型为 8 GB，较新的机型从 16 GB 起。浏览器、聊天 App 和创作工具自己就能用掉大部分。',
+          '这些 MacBook 之后无法加装内存，因此留意什么在占用内存，是让 MacBook 保持流畅的实用方法。',
+        ],
+      },
+      {
+        h: '看内存压力，而不是可用内存',
+        p: [
+          'macOS 会有意用缓存填满空闲内存，因此“几乎没有可用内存”是正常的。内存压力才反映真实情况：绿色表示正常，黄色表示 macOS 正在压缩内存，红色表示 App 需要的内存超过现有容量，Mac 正在交换到磁盘。',
+        ],
+      },
+      {
+        h: '好的 MacBook 内存清理工具应该做什么',
+        p: ['它应该解释内存状况，而不是掩盖它：'],
+        list: ['实时显示内存压力、交换和已压缩的内存', '列出当前占用内存最多的 App', '内存不足时提醒你', '让你安全地退出高占用 App，并先询问是否保存工作', '绝不声称清空内存就能“提速”'],
+        after: ['清空内存的 App 只是丢掉缓存，macOS 过一会儿又会重新载入。MacDiskCleaner 显示原因，由你决定退出什么。'],
+      },
+      {
+        h: '不用任何 App 释放 MacBook 内存',
+        p: ['以下步骤适用于所有 Mac：'],
+        list: [
+          '退出不用的 App，从“活动监视器”中占用最大的开始',
+          '关闭不需要的浏览器标签页，尤其是视频和网页 App',
+          '重新启动已打开好几天的 App',
+          '在系统设置 → 通用 → 登录项中移除不需要的登录项',
+          '时不时重新启动 Mac，清掉所有内容',
+        ],
+      },
+      {
+        h: '内存和储存空间相互影响',
+        p: [
+          '内存不足时，macOS 会交换到启动磁盘。如果磁盘快满了，交换会变慢，整台 Mac 都会卡住。请至少保留磁盘的 10–15% 可用；MacDiskCleaner 的储存空间清理会找出缓存、重复文件和大文件，为你腾出空间。',
+        ],
+      },
+      {
+        h: 'MacBook 确实需要更大内存的时候',
+        p: [
+          '如果只打开平时使用的 App，内存压力每天仍是黄色或红色，就说明这台 Mac 的内存不够胜任你的工作。关闭 App 能暂时缓解，但对繁重的视频、设计或开发工作来说，16 GB 或更大内存的 MacBook 才是长久之计。',
+        ],
+      },
+    ],
+    ctaTitle: '看看哪个 App 拖慢了你的 MacBook',
+    ctaText: '免费下载。内存监视、菜单栏小组件和内存不足提醒都免费。',
+  },
+}

@@ -1,0 +1,99 @@
+---
+title: "Mac'te Sistem Verileri neden bu kadar büyük? (100 GB üstü)"
+description: "Sistem Verileri 100 GB'ı mı geçti? Sık görülen nedenler Time Machine anlık görüntüleri, iPhone yedekleri, Xcode, önbellekler ve Docker. Her birini güvenle küçültün."
+date: "2026-01-20"
+updated: "2026-10-09"
+keywords: ["mac sistem verileri", "mac sistem verileri çok büyük", "mac sistem verileri silme", "mac sistem verileri 100 gb", "mac sistem verileri temizleme", "macbook sistem verileri nedir", "mac saklama alanı sistem verileri"]
+tldr: "Mac'te Sistem Verileri 100 GB'ı geçtiğinde neden genellikle şu beşinden biridir: yerel Time Machine anlık görüntüleri, eski iPhone/iPad yedekleri, Xcode ve simülatör verileri, Docker veya sanal makine disk görüntüsü ya da aşırı büyümüş uygulama önbellekleri. Her birini aşağıdaki komutlarla kontrol edin, gerekmeyenleri kaldırın, Çöp Sepeti'ni boşaltın ve yeniden başlatın. /System klasörüne ve korunan dosyalara dokunmayın."
+related: ["apple-intelligence-storage-mac", "mac-running-out-of-storage-fix-guide", "clear-cache-mac"]
+faq:
+  - q: "Sistem Verileri'nin 100 GB olması normal mi?"
+    a: "Onlarca gigabayt yaygındır. 100 GB'ın üzerinde neredeyse her zaman belirli bir sorumlu vardır (anlık görüntüler, aygıt yedekleri, Xcode veya bir sanal makine görüntüsü)."
+  - q: "Sistem Verileri neden birden büyüdü?"
+    a: "Olağan nedenler büyük bir indirme veya güncelleme, yeni bir iPhone yedeği, Time Machine'in yeni açılması, Xcode veya bir simülatörün yüklenmesi ya da büyüyen bir sanal makine veya Docker görüntüsüdür."
+  - q: "Mac'te Sistem Verileri'ni silebilir miyim?"
+    a: "Tek bir öğe olarak silemezsiniz, ama içindekileri silebilirsiniz: eski anlık görüntüler, yedekler, önbellekler, günlükler, geliştirici verileri ve silinen uygulamaların kalıntıları."
+  - q: "macOS'i yeniden yüklemek Sistem Verileri'ni küçültür mü?"
+    a: "Nadiren uğraşmaya değer. macOS'i yeniden yüklemek kullanıcı verilerinizi korur ve büyük öğeler neredeyse her zaman kullanıcı Arşiv klasörünüzdedir, bu yüzden sayı çoğunlukla geri gelir."
+---
+
+“Sistem Verileri” (eski macOS sürümlerinde “Diğer”), Mac'in saklama alanı ekranında başka bir yere uymayan her şeyin toplandığı kategoridir. Birkaç on gigabayt normaldir. **100 GB veya üzerine** çıktığında neredeyse her zaman belirli bir neden vardır. Bu kılavuz o nedeni bulmanıza yardım eder. Adım adım tam temizlik için [Sistem Verileri nasıl temizlenir](/clear-system-data-mac) yazısına bakın.
+
+## Önce doğru bir sayı alın
+
+**Sistem Ayarları → Genel → Saklama Alanı** bölümünü açın ve hesaplamanın bitmesini bekleyin; ilk görünen sayı çoğu zaman fazla yüksektir. Sonra Mac'inizi yeniden başlatıp tekrar bakın. Yeniden başlatmak takas ve geçici dosyaları temizler, macOS'in artık gerekmeyen anlık görüntüleri kaldırmasına da izin verir.
+
+## Neden 1: yerel Time Machine anlık görüntüleri
+
+Time Machine açıksa macOS iç diskte saatlik **yerel anlık görüntüler** tutar, özellikle de yedekleme diski bağlı değilken. Bunlar Sistem Verileri'ne sayılır.
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+Çok sayıda kayıt görürseniz yedekleme diskinizi bağlayıp bir yedeklemenin bitmesini bekleyin ya da eskileri tarihe göre silin:
+
+```bash
+sudo tmutil deletelocalsnapshots 2026-09-15-101500
+```
+
+macOS yer gerektiğinde anlık görüntüleri kendisi kaldırır, ama Saklama Alanı çubuğu bunu her zaman hemen göstermez.
+
+## Neden 2: eski iPhone ve iPad yedekleri
+
+Yerel aygıt yedeklerinin her biri **onlarca gigabayt** olabilir ve eskileri hiçbir zaman otomatik silinmez. Şuraya bakın:
+
+`~/Library/Application Support/MobileSync/Backup`
+
+Ya da aygıtı bağlayın, Finder kenar çubuğunda seçin ve eskileri silmek için **Yedeklemeleri Yönet**'i tıklayın.
+
+## Neden 3: Xcode, simülatörler ve geliştirici araçları
+
+Xcode'u bir kez bile yüklediyseniz `~/Library/Developer` klasörüne bakın. DerivedData, iOS DeviceSupport dosyaları ve eski simülatör çalışma ortamları kolayca 50 GB'ı aşar.
+
+```bash
+du -sh ~/Library/Developer/* 2>/dev/null
+xcrun simctl delete unavailable
+```
+
+Hangi klasörlerin güvenle kaldırılabileceğini [geliştiriciler için temizlik sayfamız](/developers) anlatıyor.
+
+## Neden 4: Docker, sanal makineler ve emülatörler
+
+Docker Desktop, konteynerleri ve görüntüleri büyüyen ama nadiren küçülen tek bir disk görüntüsünde tutar; UTM, Parallels ve VMware ise sanal makineleri bütün olarak dosya halinde saklar. Boyutlarını her uygulamanın ayarlarından kontrol edin ve Docker alanını şununla geri alın:
+
+```bash
+docker system prune
+```
+
+(Onaylamadan önce neyin silineceğini okuyun: komut durdurulmuş konteynerleri ve kullanılmayan görüntüleri kaldırır.)
+
+## Neden 5: önbellekler ve günlükler
+
+Tarayıcılar, yayın uygulamaları, tasarım araçları ve mesajlaşma uygulamaları `~/Library/Caches` içinde birkaçar gigabayt tutabilir. Günlükler ve çökme raporları `~/Library/Logs` içindedir. [Önbellek nasıl güvenle temizlenir](/blog/clear-cache-mac) yazısına bakın.
+
+<DownloadCTA />
+
+## Neden 6: silinen uygulamaların kalıntıları
+
+Bir uygulamayı Çöp Sepeti'ne sürüklediğinizde destek dosyaları `~/Library/Application Support` ve `~/Library/Containers` içinde kalır. Oyunlar, video düzenleyiciler ve sanal enstrümanlar çok büyük klasörler bırakabilir.
+
+## En büyük klasörleri kendiniz bulun
+
+Bu komut Arşiv klasörünüzdeki en büyük klasörleri listeler, en büyüğü en sondadır:
+
+```bash
+du -sh ~/Library/* 2>/dev/null | sort -h | tail -15
+```
+
+En büyüklerden başlayın, ama `Keychains`, `Preferences` veya hâlâ kullandığınız uygulamaların kapsayıcılarını asla silmeyin.
+
+## Yapılmaması gerekenler
+
+- **Sistem Bütünlüğü Koruması'nı kapatmayın** ve `/System` içinde hiçbir şey silmeyin. Bu, Sistem Verileri'ni işe yarar ölçüde küçültmez ve macOS'i bozabilir.
+- **Yalnızca sayı değişsin diye diski silmeyin**; bunun için tam bir yedek ve gerçek bir neden gerekir.
+- **Sistem Verileri'ni tek tıkla silme sözü veren “temizleyicilere” güvenmeyin**, içinde ne olduğunu göstermiyorlarsa.
+
+## Daha hızlı yol
+
+MacDiskCleaner taraması, Sistem Verileri'nin çoğunu oluşturan kullanıcı önbelleklerini, günlükleri, geliştirici verilerini ve uygulama kalıntılarını boyutlarıyla ayrı ayrı gösterir ve seçtiklerinizi Çöp Sepeti'ne taşır. Tarama ücretsizdir; karar vermeden önce alanın nereye gittiğini görebilirsiniz.

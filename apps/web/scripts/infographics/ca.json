@@ -1,0 +1,82 @@
+{
+  "duplicate-check": [
+    "És realment un duplicat?",
+    [
+      [
+        "El mateix nom?",
+        "No demostra res. Dos arxius diferents poden tenir el mateix nom."
+      ],
+      [
+        "Els mateixos bytes?",
+        "Una bona pista. Ara compara el contingut."
+      ],
+      [
+        "La mateixa suma?",
+        "És la prova. El contingut és igual: conserva'n un, elimina la resta."
+      ]
+    ]
+  ],
+  "duplicate-where": [
+    "On pots eliminar duplicats?",
+    [
+      [
+        "Descàrregues, Escriptori, Documents",
+        "Sí, quan el contingut coincideix."
+      ],
+      [
+        "iCloud Drive, Dropbox, projectes",
+        "Amb cura. L'arxiu també marxa dels altres dispositius i els projectes es poden espatllar."
+      ],
+      [
+        "Biblioteques de Fotos i Música",
+        "Només dins de l'app Fotos o Música."
+      ],
+      [
+        "System, Library, dins de les apps",
+        "Mai. El macOS i les apps els necessiten."
+      ]
+    ]
+  ],
+  "large-files-where": [
+    "On s'amaguen els arxius grans al Mac",
+    [
+      [
+        "Descàrregues",
+        "Instal·ladors, zips, vídeos antics"
+      ],
+      [
+        "Pel·lícules",
+        "Gravacions de pantalla, exportacions, biblioteques de vídeo"
+      ],
+      [
+        "Còpies de l'iPhone",
+        "Library → Application Support → MobileSync"
+      ],
+      [
+        "Màquines virtuals i Docker",
+        "Una imatge de disc pot ocupar desenes de GB"
+      ],
+      [
+        "Arxius de desenvolupament",
+        "Library → Developer: simuladors, compilacions"
+      ]
+    ]
+  ],
+  "large-files-safe": [
+    "Pots eliminar aquest arxiu gran?",
+    [
+      [
+        "Eliminar",
+        "Instal·ladors antics, zips oberts, vídeos vistos, còpies sobreres"
+      ],
+      [
+        "Mirar abans",
+        "Els teus vídeos, còpies de l'iPhone, màquines virtuals. Mou el que calgui a un disc extern."
+      ],
+      [
+        "Conservar",
+        "Arxius del sistema, tot el de dins de les apps, biblioteques de fotos i vídeo"
+      ]
+    ]
+  ]
+}

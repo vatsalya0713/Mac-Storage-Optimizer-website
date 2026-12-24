@@ -53,8 +53,17 @@ export function getPostLocales(slug: string): string[] {
 }
 
 function readTime(content: string) {
-  const words = content.replace(/[#*_`>|-]/g, ' ').split(/\s+/).filter(Boolean).length
-  return Math.max(1, Math.round(words / 220))
+  const text = content.replace(/[#*_`>|-]/g, ' ')
+  // Japanese and Chinese have no spaces between words, so they are counted by
+  // character (about 450 a minute). Korean uses spaces and is counted as words.
+  const cjk = /[\u3040-\u30ff\u3400-\u9fff]/g
+  const characters = text.match(cjk)?.length ?? 0
+  // Thai has no spaces either, but its words are longer: about 1,000 letters a minute.
+  const thai = /[\u0e00-\u0e7f]/g
+  const thaiLetters = text.match(thai)?.length ?? 0
+  if (thaiLetters) return Math.max(1, Math.round(thaiLetters / 1000 + text.replace(thai, ' ').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length / 220))
+  const words = text.replace(cjk, ' ').split(/\s+/).filter((w) => (characters ? /[\p{L}\p{N}]/u.test(w) : w)).length
+  return Math.max(1, Math.round(words / 220 + characters / 450))
 }
 
 export function getPost(locale: string, slug: string) {
@@ -83,7 +92,10 @@ export function getAllPosts(locale: string): BlogPostMeta[] {
 
 /** Hand-picked related posts first, then posts sharing the most keywords. */
 export function getRelatedPosts(post: BlogPostMeta, limit = 3): BlogPostMeta[] {
-  const all = getAllPosts(post.locale).filter((p) => p.slug !== post.slug)
+  // Suggest posts in the reader's language; English ones only fill a gap.
+  const others = getAllPosts(post.locale).filter((p) => p.slug !== post.slug)
+  const own = others.filter((p) => p.locale === post.locale)
+  const all = own.length >= limit ? own : others
   const picked = (post.related ?? [])
     .map((slug) => all.find((p) => p.slug === slug))
     .filter((p): p is BlogPostMeta => Boolean(p))

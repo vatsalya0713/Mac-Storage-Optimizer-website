@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { ToolCopy } from './types'
+import * as ja from '@/content/pages/i18n/ja/mac-file-search'
+import * as it from '@/content/pages/i18n/it/mac-file-search'
+import * as ptBr from '@/content/pages/i18n/pt-br/mac-file-search'
+import * as ko from '@/content/pages/i18n/ko/mac-file-search'
+import * as zhHant from '@/content/pages/i18n/zh-hant/mac-file-search'
+import * as tr from '@/content/pages/i18n/tr/mac-file-search'
+import * as nl from '@/content/pages/i18n/nl/mac-file-search'
+import * as kaCopy from '@/content/pages/i18n/ka/mac-file-search'
+import * as caCopy from '@/content/pages/i18n/ca/mac-file-search'
+import * as msCopy from '@/content/pages/i18n/ms/mac-file-search'
+import * as srCopy from '@/content/pages/i18n/sr/mac-file-search'
+import * as hrCopy from '@/content/pages/i18n/hr/mac-file-search'
+import * as ruCopy from '@/content/pages/i18n/ru/mac-file-search'
+import * as roCopy from '@/content/pages/i18n/ro/mac-file-search'
+import * as heCopy from '@/content/pages/i18n/he/mac-file-search'
+import * as thCopy from '@/content/pages/i18n/th/mac-file-search'
+import * as idCopy from '@/content/pages/i18n/id/mac-file-search'
+import * as svCopy from '@/content/pages/i18n/sv/mac-file-search'
+import * as plCopy from '@/content/pages/i18n/pl/mac-file-search'
+import * as arCopy from '@/content/pages/i18n/ar/mac-file-search'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/mac-file-search'
 
 // Targets "mac file search", "find files on mac", "search files by size mac",
 // "find lost files mac" and "spotlight alternative" searches. Describes the
@@ -40,7 +61,7 @@ export const macFileSearchCopy: Localized<ToolCopy> = {
       { title: 'Quick access', text: 'Video files over 1 GB, old installers, archives, large images, every screenshot and forgotten files.' },
       { title: 'Sort and scope', text: 'Search your Home folder or the whole Mac, sorted by largest, newest, oldest or name.' },
       { title: 'Act on results', text: 'Reveal in Finder or Move to Trash, one file or many. Everything goes to the Trash first and can be put back.' },
-      { title: 'Works in four languages', text: 'Type in English, Spanish, German or French: “PDFs von Gmail” or “captures d’écran de l’année dernière” work too. Screen recordings are found by their macOS name in every language.' },
+      { title: 'Works in 25 languages', text: 'Type in your own language: “PDFs von Gmail”, “captures d’écran de l’année dernière” or “gmailからのpdf” work too. Screen recordings are found by their macOS name in every language.' },
     ],
     stepsTitle: 'Find a lost file in three steps',
     steps: [
@@ -63,7 +84,7 @@ export const macFileSearchCopy: Localized<ToolCopy> = {
       { q: 'Why doesn’t a file show up?', a: 'Spotlight skips hidden folders and parts of Library, and needs Full Disk Access to include Desktop, Documents and Downloads. Space Lens in MacDiskCleaner reads the disk directly and shows those folders too.' },
       { q: 'Is the search free?', a: 'Yes, Search is free. Moving results to the Trash counts toward the 2 GB free cleanup; Pro ($12.99 once) removes the limit.' },
       { q: 'Does it upload my files anywhere?', a: 'No. Search runs on your Mac only. MacDiskCleaner never uploads file names, paths or contents.' },
-      { q: 'Can I search in Spanish, German or French?', a: 'Yes. Search understands sizes, ages, kinds and sources in all four languages, for example “vídeos de más de 1 GB”, “PDFs von Gmail” or “zip de plus de 500 Mo”.' },
+      { q: 'Can I search in languages other than English?', a: 'Yes. Search understands sizes, ages, kinds and sources in all 25 languages of the app, for example “vídeos de más de 1 GB”, “PDFs von Gmail” or “zip de plus de 500 Mo”.' },
       { q: 'Can it find files I downloaded from Gmail or WhatsApp?', a: 'Yes. macOS remembers where every download came from, and Search uses it: type “pdfs from gmail”, “from whatsapp” or “zips from github”, even if you moved or renamed the file.' },
     ],
     related: [
@@ -103,7 +124,7 @@ export const macFileSearchCopy: Localized<ToolCopy> = {
       { title: 'Acceso rápido', text: 'Vídeos de más de 1 GB, instaladores antiguos, archivos comprimidos, imágenes grandes, capturas y archivos olvidados.' },
       { title: 'Ordena y elige dónde', text: 'Busca en tu carpeta de inicio o en todo el Mac, por tamaño, más nuevos, más antiguos o nombre.' },
       { title: 'Actúa sobre los resultados', text: 'Mostrar en el Finder o Mover a la Papelera, uno o varios. Todo va primero a la Papelera.' },
-      { title: 'Funciona en cuatro idiomas', text: 'Escribe en español, inglés, alemán o francés: «pdfs descargados de gmail» o «capturas de pantalla del año pasado» funcionan. Las grabaciones de pantalla se encuentran por su nombre de macOS en cualquier idioma.' },
+      { title: 'Funciona en 25 idiomas', text: 'Escribe en español o en cualquiera de los 25 idiomas de la app: «pdfs descargados de gmail» o «capturas de pantalla del año pasado» funcionan. Las grabaciones de pantalla se encuentran por su nombre de macOS en cualquier idioma.' },
     ],
     stepsTitle: 'Encuentra un archivo perdido en tres pasos',
     steps: [
@@ -114,7 +135,7 @@ export const macFileSearchCopy: Localized<ToolCopy> = {
     compareTitle: 'Encontrar archivos: MacDiskCleaner frente a otras apps',
     compareLead: 'Lo que cada app te ayuda a encontrar.',
     rows: [
-      { label: 'Precio', values: ['Plan gratis + Pro por 12,99 $ (pago único)', 'Suscripción (desde unos 39,95 $/año)', 'Gratis', '9,99 $ pago único'] },
+      { label: 'Precio', values: ['Plan gratis + Pro por $12.99 (pago único)', 'Suscripción (desde unos $39.95/año)', 'Gratis', '$9.99 pago único'] },
       { label: 'Buscador de archivos grandes y antiguos', values: [true, true, false, 'A mano, con el mapa'] },
       { label: 'Mapa visual de carpetas', values: [true, true, false, true] },
       { label: 'Buscador de duplicados', values: [true, true, false, false] },
@@ -124,9 +145,9 @@ export const macFileSearchCopy: Localized<ToolCopy> = {
       { q: '¿Cómo busco un archivo en mi Mac?', a: 'Pulsa ⌘ Espacio para Spotlight y escribe parte del nombre. Si no sabes el nombre, abre Buscar en MacDiskCleaner y descríbelo, por ejemplo «pdfs from gmail».' },
       { q: '¿Encuentra texto dentro de documentos?', a: 'Sí. Usa el índice de Spotlight, que incluye el texto de PDF, Pages, Word y otros documentos, además de etiquetas y comentarios.' },
       { q: '¿Por qué no aparece un archivo?', a: 'Spotlight se salta carpetas ocultas y partes de la Biblioteca, y necesita Acceso total al disco para incluir Escritorio, Documentos y Descargas. Space Lens lee el disco directamente.' },
-      { q: '¿La búsqueda es gratis?', a: 'Sí. Mover resultados a la Papelera cuenta para los 2 GB de limpieza gratis; Pro (12,99 $ una vez) quita el límite.' },
+      { q: '¿La búsqueda es gratis?', a: 'Sí. Mover resultados a la Papelera cuenta para los 2 GB de limpieza gratis; Pro ($12.99 una vez) quita el límite.' },
       { q: '¿Sube mis archivos a algún sitio?', a: 'No. Todo ocurre en tu Mac. MacDiskCleaner nunca sube nombres, rutas ni contenido.' },
-      { q: '¿Puedo buscar en español?', a: 'Sí. Buscar entiende tamaños, fechas, tipos y orígenes en español, inglés, alemán y francés, por ejemplo «vídeos de más de 1 GB más antiguos que 6 meses» o «pdfs descargados de gmail».' },
+      { q: '¿Puedo buscar en español?', a: 'Sí. Buscar entiende tamaños, fechas, tipos y orígenes en español y en los 25 idiomas de la app, por ejemplo «vídeos de más de 1 GB más antiguos que 6 meses» o «pdfs descargados de gmail».' },
       { q: '¿Encuentra archivos descargados de Gmail o WhatsApp?', a: 'Sí. macOS recuerda de dónde viene cada descarga y Buscar lo usa: escribe «pdfs descargados de gmail», «descargados de whatsapp» o «zip descargados de github», aunque hayas movido o renombrado el archivo.' },
     ],
     related: [
@@ -166,7 +187,7 @@ export const macFileSearchCopy: Localized<ToolCopy> = {
       { title: 'Schnellzugriff', text: 'Videos über 1 GB, alte Installer, Archive, große Bilder, alle Bildschirmfotos und vergessene Dateien.' },
       { title: 'Sortieren und Bereich', text: 'Im Benutzerordner oder auf dem ganzen Mac suchen, nach Größe, neueste, älteste oder Name.' },
       { title: 'Mit Treffern arbeiten', text: 'Im Finder zeigen oder In den Papierkorb – eine Datei oder viele. Alles geht zuerst in den Papierkorb.' },
-      { title: 'Funktioniert in vier Sprachen', text: 'Tippe auf Deutsch, Englisch, Spanisch oder Französisch: „PDFs von Gmail“ oder „Bildschirmfotos letztes Jahr“ klappen. Bildschirmaufnahmen werden an ihrem macOS-Namen in jeder Sprache erkannt.' },
+      { title: 'Funktioniert in 25 Sprachen', text: 'Tippe auf Deutsch oder in einer der 25 Sprachen der App: „PDFs von Gmail“ oder „Bildschirmfotos letztes Jahr“ klappen. Bildschirmaufnahmen werden an ihrem macOS-Namen in jeder Sprache erkannt.' },
     ],
     stepsTitle: 'Eine verlorene Datei in drei Schritten finden',
     steps: [
@@ -177,7 +198,7 @@ export const macFileSearchCopy: Localized<ToolCopy> = {
     compareTitle: 'Dateien finden: MacDiskCleaner und andere Mac-Apps',
     compareLead: 'Was jede App dir finden hilft.',
     rows: [
-      { label: 'Preis', values: ['Gratis-Version + Pro für 12,99 $ (einmalig)', 'Abo (ab ca. 39,95 $/Jahr)', 'Kostenlos', '9,99 $ einmalig'] },
+      { label: 'Preis', values: ['Gratis-Version + Pro für $12.99 (einmalig)', 'Abo (ab ca. $39.95/Jahr)', 'Kostenlos', '$9.99 einmalig'] },
       { label: 'Große & alte Dateien finden', values: [true, true, false, 'Manuell, über die Karte'] },
       { label: 'Visuelle Ordnerkarte', values: [true, true, false, true] },
       { label: 'Duplikatsuche', values: [true, true, false, false] },
@@ -187,9 +208,9 @@ export const macFileSearchCopy: Localized<ToolCopy> = {
       { q: 'Wie suche ich eine Datei auf dem Mac?', a: 'Drücke ⌘ Leertaste für Spotlight und tippe einen Teil des Namens. Kennst du den Namen nicht, öffne Suchen in MacDiskCleaner und beschreibe sie, etwa „pdfs from gmail“.' },
       { q: 'Findet sie Text in Dokumenten?', a: 'Ja. Die Suche nutzt den Spotlight-Index mit dem Text von PDFs, Pages-, Word- und anderen Dokumenten sowie Tags und Kommentaren.' },
       { q: 'Warum erscheint eine Datei nicht?', a: 'Spotlight überspringt versteckte Ordner und Teile der Library und braucht Festplattenvollzugriff für Schreibtisch, Dokumente und Downloads. Space Lens liest das Volume direkt.' },
-      { q: 'Ist die Suche kostenlos?', a: 'Ja. In den Papierkorb legen zählt zu den 2 GB kostenloser Bereinigung; Pro (einmalig 12,99 $) hebt die Grenze auf.' },
+      { q: 'Ist die Suche kostenlos?', a: 'Ja. In den Papierkorb legen zählt zu den 2 GB kostenloser Bereinigung; Pro (einmalig $12.99) hebt die Grenze auf.' },
       { q: 'Werden Dateien hochgeladen?', a: 'Nein. Alles läuft auf deinem Mac. MacDiskCleaner lädt nie Dateinamen, Pfade oder Inhalte hoch.' },
-      { q: 'Kann ich auf Deutsch suchen?', a: 'Ja. Die Suche versteht Größen, Alter, Arten und Quellen auf Deutsch, Englisch, Spanisch und Französisch, etwa „Videos größer als 1 GB älter als 6 Monate“ oder „PDFs von Gmail“.' },
+      { q: 'Kann ich auf Deutsch suchen?', a: 'Ja. Die Suche versteht Größen, Alter, Arten und Quellen auf Deutsch und in allen 25 Sprachen der App, etwa „Videos größer als 1 GB älter als 6 Monate“ oder „PDFs von Gmail“.' },
       { q: 'Findet es Downloads von Gmail oder WhatsApp?', a: 'Ja. macOS merkt sich, woher jeder Download stammt, und die Suche nutzt das: Tippe „PDFs von Gmail“, „von WhatsApp“ oder „ZIPs von GitHub“ – auch wenn du die Datei verschoben oder umbenannt hast.' },
     ],
     related: [
@@ -229,7 +250,7 @@ export const macFileSearchCopy: Localized<ToolCopy> = {
       { title: 'Accès rapide', text: 'Vidéos de plus de 1 Go, anciens installeurs, archives, grandes images, captures et fichiers oubliés.' },
       { title: 'Tri et étendue', text: 'Cherchez dans Départ ou sur tout le Mac, par taille, plus récents, plus anciens ou nom.' },
       { title: 'Agir sur les résultats', text: 'Afficher dans le Finder ou Placer dans la Corbeille, un ou plusieurs. Tout passe d’abord par la Corbeille.' },
-      { title: 'Fonctionne en quatre langues', text: 'Tapez en français, anglais, espagnol ou allemand : « pdf venant de gmail » ou « captures d’écran de l’année dernière » fonctionnent. Les enregistrements d’écran sont reconnus par leur nom macOS dans chaque langue.' },
+      { title: 'Fonctionne en 25 langues', text: 'Tapez en français ou dans l’une des 25 langues de l’app : « pdf venant de gmail » ou « captures d’écran de l’année dernière » fonctionnent. Les enregistrements d’écran sont reconnus par leur nom macOS dans chaque langue.' },
     ],
     stepsTitle: 'Retrouver un fichier perdu en trois étapes',
     steps: [
@@ -240,7 +261,7 @@ export const macFileSearchCopy: Localized<ToolCopy> = {
     compareTitle: 'Trouver des fichiers : MacDiskCleaner et les autres apps Mac',
     compareLead: 'Ce que chaque app vous aide à trouver.',
     rows: [
-      { label: 'Prix', values: ['Version gratuite + Pro à 12,99 $ (une fois)', 'Abonnement (dès environ 39,95 $/an)', 'Gratuit', '9,99 $ une fois'] },
+      { label: 'Prix', values: ['Version gratuite + Pro à $12.99 (une fois)', 'Abonnement (dès environ $39.95/an)', 'Gratuit', '$9.99 une fois'] },
       { label: 'Gros fichiers et anciens fichiers', values: [true, true, false, 'À la main, via la carte'] },
       { label: 'Carte visuelle des dossiers', values: [true, true, false, true] },
       { label: 'Recherche de doublons', values: [true, true, false, false] },
@@ -250,9 +271,9 @@ export const macFileSearchCopy: Localized<ToolCopy> = {
       { q: 'Comment rechercher un fichier sur mon Mac ?', a: 'Appuyez sur ⌘ Espace pour Spotlight et tapez une partie du nom. Sans le nom, ouvrez Rechercher dans MacDiskCleaner et décrivez-le, par exemple « pdfs from gmail ».' },
       { q: 'Trouve-t-elle du texte dans les documents ?', a: 'Oui. Elle utilise l’index Spotlight, qui comprend le texte des PDF, Pages, Word et autres documents, ainsi que les tags et commentaires.' },
       { q: 'Pourquoi un fichier n’apparaît-il pas ?', a: 'Spotlight ignore les dossiers cachés et une partie de la Bibliothèque, et a besoin de l’accès complet au disque pour Bureau, Documents et Téléchargements. Space Lens lit le disque directement.' },
-      { q: 'La recherche est-elle gratuite ?', a: 'Oui. Placer des résultats dans la Corbeille compte dans les 2 Go de nettoyage gratuit ; Pro (12,99 $ une fois) supprime la limite.' },
+      { q: 'La recherche est-elle gratuite ?', a: 'Oui. Placer des résultats dans la Corbeille compte dans les 2 Go de nettoyage gratuit ; Pro ($12.99 une fois) supprime la limite.' },
       { q: 'Mes fichiers sont-ils envoyés quelque part ?', a: 'Non. Tout se passe sur votre Mac. MacDiskCleaner n’envoie jamais noms, chemins ou contenus.' },
-      { q: 'Puis-je chercher en français ?', a: 'Oui. Rechercher comprend tailles, dates, types et provenances en français, anglais, espagnol et allemand, par exemple « vidéos de plus de 1 Go plus anciennes que 6 mois » ou « pdf venant de gmail ».' },
+      { q: 'Puis-je chercher en français ?', a: 'Oui. Rechercher comprend tailles, dates, types et provenances en français et dans les 25 langues de l’app, par exemple « vidéos de plus de 1 Go plus anciennes que 6 mois » ou « pdf venant de gmail ».' },
       { q: 'Retrouve-t-il les fichiers téléchargés depuis Gmail ou WhatsApp ?', a: 'Oui. macOS retient la provenance de chaque téléchargement, et Rechercher s’en sert : tapez « pdf depuis gmail », « depuis whatsapp » ou « zip venant de github », même si le fichier a été déplacé ou renommé.' },
     ],
     related: [
@@ -268,4 +289,25 @@ export const macFileSearchCopy: Localized<ToolCopy> = {
     ctaTitle: 'Arrêtez de fouiller dans les dossiers',
     ctaText: 'Téléchargez gratuitement, ouvrez Rechercher et tapez ce dont vous vous souvenez. Sans compte.',
   },
+  ja: ja.macFileSearchCopy,
+  it: it.macFileSearchCopy,
+  'pt-br': ptBr.macFileSearchCopy,
+  ko: ko.macFileSearchCopy,
+  'zh-hant': zhHant.macFileSearchCopy,
+  tr: tr.macFileSearchCopy,
+  nl: nl.macFileSearchCopy,
+  ka: kaCopy.macFileSearchCopy,
+  ca: caCopy.macFileSearchCopy,
+  ms: msCopy.macFileSearchCopy,
+  sr: srCopy.macFileSearchCopy,
+  hr: hrCopy.macFileSearchCopy,
+  ru: ruCopy.macFileSearchCopy,
+  ro: roCopy.macFileSearchCopy,
+  he: heCopy.macFileSearchCopy,
+  th: thCopy.macFileSearchCopy,
+  id: idCopy.macFileSearchCopy,
+  sv: svCopy.macFileSearchCopy,
+  pl: plCopy.macFileSearchCopy,
+  ar: arCopy.macFileSearchCopy,
+  'zh-hans': zhHansCopy.macFileSearchCopy,
 }

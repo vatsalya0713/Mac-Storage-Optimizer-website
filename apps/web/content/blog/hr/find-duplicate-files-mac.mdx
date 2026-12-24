@@ -1,0 +1,189 @@
+---
+title: "Kako pronaći duplikate datoteka na MacBooku (besplatno i sigurno)"
+description: "Pronađite duplikate na svakom Macu uz Finder, Fotografije, Glazbu i Terminal, provjerite jesu li stvarno isti i sigurno izbrišite suvišne kopije."
+date: "2026-12-24"
+keywords: ["kako pronaći duplikate na macbooku", "duplikati datoteka mac", "pronalaženje istih datoteka mac", "brisanje duplikata datoteka mac", "duplikati terminal mac", "pametna mapa duplikati mac", "program za duplikate macbook"]
+tldr: "macOS nema jedan gumb koji pronalazi duplikate datoteka. Za slike koristite Fotografije → Uslužni programi → Duplikati, a za pjesme Glazba → Datoteka → Medijateka → prikaz duplikata. Za sve ostalo poredajte Pametnu mapu u Finderu po veličini da vidite vjerojatne kopije ili usporedite sadržaj kontrolnim zbrojem u Terminalu odnosno aplikacijom poput MacDiskCleanera. Kopiju izbrišite samo kad se sadržaj podudara i uvijek zadržite jednu."
+related: ["duplicate-photos-mac", "find-delete-large-files-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Ima li MacBook ugrađen pronalazač duplikata?"
+    a: "Samo za dvije vrste datoteka. Fotografije imaju zbirku Duplikati (macOS Ventura i noviji), a Glazba može prikazati iste pjesme. Finder ne može usporediti sadržaj običnih datoteka, pa za dokumente, videozapise i preuzimanja trebate Pametnu mapu i ručnu provjeru, naredbu u Terminalu ili aplikaciju za duplikate."
+  - q: "Kako besplatno pronaći duplikate na Macu?"
+    a: "Poredajte Pametnu mapu u Finderu po veličini i potražite susjede iste veličine ili u Terminalu pokrenite naredbu s kontrolnim zbrojem. I MacDiskCleaner besplatno pronalazi duplikate, a u besplatnom planu možete ukloniti do ukupno 2 GB."
+  - q: "Je li sigurno brisati duplikate na Macu?"
+    a: "Da, ako im je sadržaj isti, zadržite jednu kopiju i riječ je o vašim dokumentima, preuzimanjima ili medijskim datotekama. Ne dirajte duplikate unutar aplikacija, sistemskih mapa, ~/Library ni medijateka fotografija i glazbe."
+  - q: "Zašto nakon brisanja duplikata nisam dobio/la prostor?"
+    a: "Ili još niste ispraznili Smeće ili su kopije napravljene u Finderu na istom disku. Na APFS disku macOS takvim kopijama daje isti prostor, pa brisanje jedne oslobađa malo ili ništa."
+  - q: "Mogu li datoteke različitih naziva biti duplikati?"
+    a: "Da. Naziv nije dio sadržaja datoteke, pa invoice.pdf i scan-0042.pdf mogu biti ista datoteka. Zato je usporedba sadržaja bolja od pretraživanja po nazivu."
+  - q: "Kako pronaći duplikate na vanjskom disku?"
+    a: "Usmjerite alat na disk umjesto na osobnu mapu. U Terminalu zamijenite ~/Downloads putanjom diska pod /Volumes. U MacDiskCleaneru u prozoru za skeniranje odaberite Choose folder… (Odaberi mapu) i zatim disk."
+---
+
+Isti PDF preuzmete dvaput, mapu projekta kopirate „za svaki slučaj” i spremite videozapis koji je već u drugoj mapi. Nakon godinu dana MacBook je pun datoteka koje imate dva ili tri puta. Ovaj vodič pokazuje kako ih pronaći alatima koje Mac već ima, kako se uvjeriti da su dvije datoteke stvarno iste i koje kopije nikad ne treba dirati.
+
+## Što se smatra duplikatom?
+
+Duplikat je datoteka čiji je **sadržaj** bajt po bajt isti kao u druge datoteke. Naziv, mapa i datum mogu biti različiti. Iz toga slijede tri jednostavna pravila:
+
+- **Isti naziv** ne dokazuje ništa. Svaki projekt ima `notes.txt`.
+- **Ista veličina** je naznaka. Dvije velike datoteke s potpuno istim brojem bajtova često su kopije, ali ne uvijek.
+- **Isti sadržaj** je dokaz. Provjerava se kontrolnim zbrojem, kratkim otiskom izračunatim iz svega u datoteci.
+
+<Figure src="/infographics/duplicate-check-it.svg" width="640" height="688" alt="Tri provjere duplikata: isti naziv ne dokazuje ništa, ista veličina je naznaka, isti kontrolni zbroj je dokaz" caption="Samo treća provjera kaže da datoteku možete smatrati kopijom." />
+
+Dvije uređene inačice fotografije ili Word datoteka i njezin PDF izvoz su *slične*, a ne duplikati. Nijedan alat ne može umjesto vas odlučiti koju zadržati.
+
+## Koji način odabrati?
+
+| Gdje su kopije | Najbolji alat | Uspoređuje sadržaj? | Cijena |
+|---|---|---|---|
+| Medijateka Fotografije | Fotografije → Duplikati | Da, to rade Fotografije | Ugrađeno |
+| Medijateka Glazba | Glazba → prikaz duplikata | Ne, po podacima o pjesmi | Ugrađeno |
+| Jedna mapa, npr. Preuzimanja | Finder poredan po veličini | Ne, provjeravate sami | Ugrađeno |
+| Nekoliko mapa | Kontrolni zbroj u Terminalu | Da | Ugrađeno |
+| Cijela osobna mapa ili vanjski disk | Aplikacija za duplikate | Da | Besplatno skeniranje uz MacDiskCleaner |
+
+## 1. način: vjerojatne kopije u Finderu
+
+Finder ne može usporediti sadržaj, ali može sumnjive datoteke staviti jednu pokraj druge.
+
+### Potražite nazive kopija
+
+Kad duplicirate datoteku, macOS joj doda riječ poput „kopija” (ili „copy” u engleskom sustavu), a preglednici dodaju broj kad nešto preuzmete dvaput.
+
+1. Otvorite **Finder** i pritisnite <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Kliknite **Ovaj Mac** ili naziv trenutačne mape da tražite samo ondje.
+3. Prvi izbornik promijenite iz **Vrsta** u **Naziv**, odaberite **sadrži** i upišite `kopija` ili `copy`.
+4. Ponovite pretraživanje s `(1)` i `-1`.
+
+Brzo je, ali propušta svaku preimenovanu kopiju.
+
+### Napravite Pametnu mapu poredanu po veličini
+
+Pametna mapa je spremljeno pretraživanje koje se samo ažurira. Dobra je za duplikate jer iste datoteke uvijek imaju istu veličinu.
+
+1. U Finderu odaberite **Datoteka → Nova pametna mapa**.
+2. Kliknite gumb **+** ispod polja za pretraživanje.
+3. **Vrsta** postavite na **Dokument**, **Film**, **Slika** ili ono što želite provjeriti.
+4. Odaberite **Prikaz → kao popis** i pritisnite <Kbd>⌘</Kbd> <Kbd>J</Kbd>. Provjerite je li označena **Veličina**.
+5. Kliknite zaglavlje stupca **Veličina**. Datoteke iste veličine sada su jedna uz drugu.
+6. Kliknite **Spremi** da Pametna mapa ostane u rubnom stupcu.
+
+Kad dva susjeda imaju istu veličinu, odaberite oba i pritisnite <Kbd>Space</Kbd> da ih pogledate u Brzom pregledu. Finder zaokružuje veličine, pa na svakoj datoteci pritisnite <Kbd>⌘</Kbd> <Kbd>I</Kbd> i usporedite točan broj bajtova.
+
+## 2. način: duplikati u aplikaciji Fotografije
+
+Fotografije su jedino mjesto na kojem macOS sve radi umjesto vas. Trebate macOS Ventura ili noviji.
+
+1. Otvorite **Fotografije**.
+2. U rubnom stupcu otvorite **Uslužni programi** i kliknite **Duplikati**.
+3. Odaberite kopije u jednom ili više redova.
+4. Kliknite **Spoji** i potvrdite.
+
+Jedna stavka ostaje u medijateci, a ostale idu u **Nedavno obrisano**, odakle ih možete vratiti 30 dana. Ako Duplikata nema ili su prazni, pričekajte: aplikacija medijateku provjerava u pozadini, a velikoj treba vremena.
+
+Fotografije gledaju samo svoju medijateku. Slika koja je i u Preuzimanjima ili na Radnoj površini ovdje se ne pojavljuje. Više o medijatekama piše u vodiču o [duplikatima fotografija na Macu](/blog/duplicate-photos-mac).
+
+## 3. način: iste pjesme u Glazbi
+
+1. Otvorite **Glazbu** i kliknite **Pjesme** u rubnom stupcu.
+2. Odaberite **Datoteka → Medijateka** i prikaz duplikata (Show Duplicate Items) za pjesme istog naslova i izvođača.
+3. Uz otvoren izbornik držite <Kbd>⌥</Kbd> Option i odaberite prikaz točnih duplikata (Show Exact Duplicate Items), da se podudaraju i album i inačica.
+
+Prije brisanja koristite drugu mogućnost. Prva prikazuje i koncertnu i studijsku inačicu iste pjesme, a vjerojatno želite zadržati obje.
+
+## 4. način: usporedite sadržaj u Terminalu
+
+Ovo je najtočniji besplatan način za obične datoteke. Naredba u nastavku čita svaku datoteku veću od 1 MB u Preuzimanjima i Dokumentima, računa joj kontrolni zbroj SHA-256 i ispisuje samo grupe koje se podudaraju:
+
+```bash
+find ~/Downloads ~/Documents -type f -size +1M -exec shasum -a 256 {} + 2>/dev/null | awk '{a[$1]=a[$1] $0 "\n"; n[$1]++} END {for (h in n) if (n[h]>1) print a[h]}'
+```
+
+Svaki blok redaka je jedan skup istih datoteka. Dugi kod na početku je kontrolni zbroj, a iza njega putanja. Naredba **samo ispisuje datoteke i ništa ne briše**. Ako Terminal traži pristup mapama, dopustite ga, inače se te mape preskaču.
+
+Za provjeru samo dviju datoteka koristite `cmp`. Ako ništa ne ispiše, iste su:
+
+```bash
+cmp ~/Downloads/video.mov ~/Movies/video.mov
+```
+
+<Callout type="note">
+**Koristite iCloud Drive uz optimizaciju pohrane Maca?** Datoteke s ikonom oblaka nisu pohranjene na Macu. Da bi im usporedio sadržaj, macOS ih najprije mora preuzeti, pa lokalne mape provjerite prije sinkroniziranih.
+</Callout>
+
+## 5. način: pronađite duplikate MacDiskCleanerom
+
+Terminal je točan, ali i dalje morate čitati duge putanje i odlučivati što odlazi. [Pronalazač duplikata MacDiskCleanera](/duplicate-file-finder-mac) istu usporedbu radi u prozoru i uvijek ostavlja jednu kopiju na mjestu. Radi na macOS-u 12 Monterey i novijima, na Apple siliconu i Intelu.
+
+![Nadzorna ploča MacDiskCleanera s karticom duplikata koja se popuni nakon dubinskog skeniranja](/real-app-dashboard-v2.png)
+
+1. [Preuzmite MacDiskCleaner](/downloads) i otvorite ga. Dopustite **Puni pristup disku** ako želite uključiti Radnu površinu, Dokumente i Preuzimanja.
+2. Pokrenite skeniranje i odaberite **Deep scan** (Dubinsko skeniranje). Quick scan (Brzo skeniranje) preskače duplikate jer je usporedba sadržaja najsporiji korak.
+3. Pod **Where** (Gdje) odaberite osobnu mapu, Preuzimanja, Radnu površinu i Dokumente ili **Choose folder…** (Odaberi mapu) za jednu mapu ili vanjski disk.
+4. U rubnom stupcu otvorite **Duplicates** (Duplikati). Na vrhu su grupe koje oslobađaju najviše prostora.
+5. Provjerite kopiju s oznakom **Keep** (Zadrži). Aplikacija je predlaže prema mjestu, datumu i nazivima poput „kopija”. Ako želite drugu, u njezinu retku kliknite **Keep This** (Zadrži ovu).
+6. U grupi kliknite **Select Duplicates** (Odaberi duplikate), zatim **Move to Trash** (Premjesti u Smeće) i potvrdite.
+7. Pregledajte Smeće, a zatim ga ispraznite da vratite prostor.
+
+Kopiju s oznakom Keep nije moguće odabrati, pa ne možete slučajno ukloniti cijelu grupu. **Smart Clean All** (Pametno očisti sve) odjednom skuplja suvišne kopije iz svih grupa. Slijedi prijedloge aplikacije, pa ako ste s Keep This odabrali drugu kopiju, tu grupu čistite njezinim gumbom.
+
+**Što je besplatno, a što Pro?** Pronalaženje duplikata je besplatno. Besplatni plan može u Smeće premjestiti do ukupno 2 GB, u cijeloj aplikaciji. Pro je jednokratno plaćanje od $12.99 i ukida to ograničenje.
+
+**Što skeniranje izostavlja.** Datoteke manje od 100 KB, skrivene datoteke, mape predmemorije i sadržaj aplikacija i medijateka fotografija namjerno se preskaču. Datoteke veće od 500 MB uspoređuju se po točnoj veličini i uzorcima s početka, sredine i kraja, jer bi čitanje cijelih trajalo jako dugo. Prije brisanja velikog nezamjenjivog videozapisa kao zadnju provjeru pokrenite gornju naredbu `cmp`.
+
+<DownloadCTA />
+
+## Koje duplikate smijete sigurno izbrisati?
+
+<Figure src="/infographics/duplicate-where-it.svg" width="640" height="846" alt="Gdje se smiju brisati duplikati: Preuzimanja, Radna površina i Dokumenti da, sinkronizirane mape oprezno, medijateke fotografija i glazbe samo u njihovoj aplikaciji, sistemske mape i mape aplikacija nikad" caption="O riziku više govori mjesto nego vrsta datoteke." />
+
+**Obično sigurno**, kad se sadržaj podudara:
+
+- Instalacije i arhive preuzete dvaput (`.dmg`, `.pkg`, `.zip`)
+- Isti privitak spremljen iz više poruka e-pošte
+- Videozapisi i slike koji su i u Preuzimanjima i u svojoj mapi
+- Stare kopije „za svaki slučaj” već dovršenog projekta
+
+**Najprije provjerite:**
+
+- **Sinkronizirane mape.** Ako datoteku izbrišete iz iCloud Drivea, Dropboxa ili Google Drivea, nestaje i s drugih uređaja.
+- **Mape projekata.** Dizajnerski, video i programski projekti često trebaju datoteku baš na tom mjestu. Uklanjanje „kopije” kvari projekt.
+- **Sigurnosne kopije.** Druga kopija na vanjskom disku nije suvišna. Zbog nje i dalje imate datoteke kad Mac zakaže.
+
+**Ne dirajte:**
+
+- Ništa u `/System` i `/Library` te većinu mape `~/Library`
+- Datoteke unutar aplikacije. Mnoge sadrže iste datoteke, a bez jedne se aplikacija možda neće otvoriti.
+- Datoteke unutar medijateke Fotografija, Glazbe, iMovieja ili Final Cuta. Koristite aplikaciju kojoj medijateka pripada.
+
+Naš popis [što smijete izbrisati na Macu](/blog/what-is-safe-to-delete-on-mac) prolazi još mapa.
+
+## Zašto brisanje duplikata ponekad ne oslobađa prostor
+
+To mnoge iznenadi. Današnja Mac računala koriste datotečni sustav APFS. Kad datoteku duplicirate u Finderu na istom disku, macOS ne zapisuje podatke drugi put. Obje datoteke pokazuju na isti prostor dok jednu ne promijenite. Finder ipak za svaku prikazuje punu veličinu, pa videozapis od 4 GB i njegova kopija izgledaju kao 8 GB, a koriste oko 4 GB.
+
+Što to znači u praksi:
+
+- Kopije koje su **preuzete dvaput**, uvezene dvaput ili došle s drugog diska zauzimaju stvaran prostor. Počnite s njima.
+- Kopije napravljene naredbom **Dupliciraj** u Finderu mogu vratiti malo ili ništa. Uklanjanje je dobro radi reda, ali ne očekujte gigabajte.
+- Zato je ukupna brojka u svakom pronalazaču duplikata procjena. Stvaran rezultat je slobodan prostor u **Postavke sustava → Općenito → Pohrana** nakon pražnjenja Smeća.
+
+## Pet čestih pogrešaka
+
+1. **Vjerovati nazivu datoteke.** `contract.pdf` i `contract (1).pdf` mogu biti dvije različite inačice. Usporedite sadržaj.
+2. **Izbrisati obje kopije.** Lako se dogodi kad čistite dvije mape jednu za drugom. Najprije odlučite koja je mapa „dom” datoteke.
+3. **Početi od mape Biblioteka.** Ondje je mnogo duplikata i gotovo svi pripadaju aplikacijama.
+4. **Odmah isprazniti Smeće.** Najprije dan-dva radite normalno. Ako nešto nedostaje, odaberite **Vrati**.
+5. **Loviti sitne datoteke.** Tisuću istih ikona zauzima manje od jednog videozapisa. Poredajte po veličini i stanite kad brojke postanu male.
+
+## Kako spriječiti povratak duplikata
+
+- **Jednom mjesečno ispraznite Preuzimanja.** Ondje nastaje najviše slučajnih kopija. [Vodič za čišćenje Preuzimanja](/blog/clean-up-downloads-folder-mac) traje desetak minuta.
+- **Premještajte datoteke umjesto kopiranja.** Povlačenje na drugi disk stvara kopiju. Držite <Kbd>⌘</Kbd> dok povlačite da je premjestite.
+- **Fotografije uvezite jednom.** Neka aplikacija Fotografije preskoči ono što već ima, a karticu fotoaparata ispraznite kad imate sigurnosnu kopiju.
+- **Šaljite poveznice umjesto privitaka** za datoteke koje tim zajedno uređuje.
+- **Za povijest koristite Time Machine,** a ne mape „konačno”, „konačno 2” i „stvarno konačno”.
+
+Ako je disk i nakon toga pun, duplikati nisu bili glavni problem. Potražite [najveće datoteke na Macu](/blog/find-delete-large-files-mac), jer jedan zaboravljeni videozapis često teži više od stotina kopija.

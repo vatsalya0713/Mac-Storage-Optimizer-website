@@ -1,7 +1,9 @@
 import { defineRouting } from 'next-intl/routing'
 
 export const routing = defineRouting({
-  locales: ['en', 'es', 'de', 'fr'],
+  // Lower case, because these are also the URL prefixes. Names, language tags
+  // and Open Graph codes live in i18n/locales.ts.
+  locales: ['en', 'es', 'de', 'fr', 'it', 'pt-br', 'nl', 'tr', 'ja', 'ko', 'zh-hant', 'zh-hans', 'ar', 'pl', 'sv', 'id', 'th', 'he', 'ro', 'ru', 'hr', 'sr', 'ms', 'ca', 'ka'],
   defaultLocale: 'en',
   localePrefix: 'as-needed',
   // No automatic redirects based on Accept-Language or a remembered cookie:
@@ -12,7 +14,7 @@ export const routing = defineRouting({
   localeDetection: false,
   // hreflang is emitted per page in the HTML (lib/seo.ts), which knows which
   // pages are really translated. The middleware's automatic Link header would
-  // advertise /es|/de|/fr versions of English-only pages too, contradicting
+  // advertise translated versions of English-only pages too, contradicting
   // their canonicals.
   alternateLinks: false,
 })

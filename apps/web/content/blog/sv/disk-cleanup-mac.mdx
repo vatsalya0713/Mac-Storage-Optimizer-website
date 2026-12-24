@@ -1,0 +1,77 @@
+---
+title: "Diskrensning på Mac: motsvarigheten till Diskrensning i Windows"
+description: "Mac har ingen Diskrensning som Windows. Här är motsvarigheten steg för steg: inställningarna för Lagring, Finder och ett rensningsprogram."
+date: "2026-10-09"
+keywords: ["diskrensning mac", "diskrensning imac", "rensa disk mac", "rensa hårddisk mac", "diskrensare mac", "städa disk mac", "bästa diskrensare mac", "städa mac", "rensa mac gratis"]
+tldr: "Det finns ingen app som heter ”Diskrensning” på Mac. Den inbyggda motsvarigheten är Systeminställningar → Allmänt → Lagring, som ger rekommendationer (lagra på iCloud, optimera lagring, töm papperskorgen automatiskt) och låter dig granska stora filer, hämtningar och appar. För cache, dubbletter och rester som Lagring inte visar använder du Finder och Terminal eller ett rensningsprogram som MacDiskCleaner."
+related: ["how-to-clean-up-mac-hard-drive", "how-to-clean-junk-files-mac", "defragment-mac"]
+faq:
+  - q: "Har Mac en Diskrensning som Windows?"
+    a: "Nej. Det närmaste inbyggda verktyget är Systeminställningar → Allmänt → Lagring. Det visar vad som använder utrymme och ger rekommendationer, men rensar inte cache, dubbletter eller apprester."
+  - q: "Hur gör jag diskrensning på en iMac?"
+    a: "På samma sätt som på en MacBook: öppna Systeminställningar → Allmänt → Lagring, följ rekommendationerna, granska Dokument och Appar och töm papperskorgen. För en djupare rensning letar du efter cache, dubbletter och stora filer."
+  - q: "Är Skivverktyg ett diskrensningsverktyg?"
+    a: "Egentligen inte. Första hjälpen i Skivverktyg kontrollerar och reparerar diskfel. Det raderar inget skräp och frigör inget utrymme."
+  - q: "Hur ofta ska jag rensa disken på min Mac?"
+    a: "Titta på Lagring varannan månad, eller när det lediga utrymmet sjunker under ungefär 15–20 % av disken. Då finns plats för macOS-uppdateringar och vanliga tillfälliga filer."
+---
+
+Kommer du från Windows letar du kanske efter **Diskrensning**, verktyget som rensar tillfälliga filer med några kryssrutor. macOS har ingen app med det namnet, men det finns motsvarigheter. Så här gör du en ordentlig diskrensning på vilken Mac som helst, även MacBook Air, MacBook Pro och iMac.
+
+## Diskrensning i Windows och det en Mac har
+
+| Post i Windows Diskrensning | Motsvarighet på Mac |
+|---|---|
+| Tillfälliga filer | Rensas automatiskt vid omstart; appcache i `~/Library/Caches` |
+| Papperskorgen i Windows | Papperskorgen: töm med <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> |
+| Hämtade programfiler | Gamla installationsfiler (`.dmg` och `.pkg`) i Hämtningar |
+| Cache för miniatyrer | Cache för Överblick (byggs upp automatiskt) |
+| Minnesdumpar vid systemfel | `~/Library/Logs/DiagnosticReports` |
+| Rensning av Windows Update | Sköts av macOS; lokala ögonblicksbilder från Time Machine tas bort när utrymme behövs |
+
+## Steg 1: använd de inbyggda inställningarna för Lagring
+
+Öppna **Systeminställningar → Allmänt → Lagring** (macOS Ventura och senare; i äldre: Apple-menyn → Om den här datorn → Lagringsutrymme → Hantera). Vänta tills stapeln räknat klart och gå igenom **Rekommendationer**:
+
+- **Lagra på iCloud**: Skrivbord, Dokument och Bilder lagras på iCloud och hämtas bara vid behov.
+- **Optimera lagring**: tar bort filmer och tv-program i Apple TV som du har sett.
+- **Töm papperskorgen automatiskt**: raderar objekt efter 30 dagar i papperskorgen.
+
+Under rekommendationerna klickar du på **ⓘ** bredvid varje kategori (Appar, Dokument, iOS-filer, Mail…) för att granska och radera objekt. **Dokument → Stora filer** är den snabbaste vinsten.
+
+## Steg 2: rensa gamla hämtningar och installationsfiler
+
+Öppna **Hämtningar** i Finder, byt till listvy (<Kbd>⌘</Kbd> <Kbd>2</Kbd>) och sortera efter **Storlek**. Installationsfiler (`.dmg`, `.pkg`, `.zip`) är säkra att radera när appen är installerad.
+
+## Steg 3: ta bort appcache och loggar
+
+Cache och loggar är Macens ”tillfälliga filer”. Välj **Gå → Gå till mapp…** i Finder och öppna:
+
+- `~/Library/Caches`: flytta mapparna för appar du använder mycket till papperskorgen (avsluta apparna först).
+- `~/Library/Logs`: gamla loggar och kraschrapporter.
+
+Apparna återskapar det de behöver. Vår [guide om cache](/blog/clear-cache-mac) förklarar vad som är säkert.
+
+## Steg 4: avinstallera appar du inte använder
+
+Dra oanvända appar från **Appar** till papperskorgen. Många lämnar inställningar och cache i `~/Library/Application Support` och `~/Library/Containers`. Ta bort de mapparna också, eller använd ett avinstallationsprogram som hittar dem.
+
+<DownloadCTA />
+
+## Steg 5: hitta dubbletter och stora filer
+
+Inställningarna för Lagring letar inte efter dubbletter, och många stora filer inne i mappar syns inte. Använd Finders sökning (<Kbd>⌘</Kbd> <Kbd>F</Kbd> → **Filstorlek** → **är större än** 1 GB) eller en skanner, se [så hittar du stora filer](/blog/find-delete-large-files-mac).
+
+## Steg 6: töm papperskorgen och starta om
+
+Utrymmet frigörs först när papperskorgen är tömd. En omstart rensar sedan tillfälliga filer och växlingsfiler. Kontrollera Lagring igen. Det kan ta några minuter att uppdatera.
+
+## Allt i ett svep
+
+MacDiskCleaner är en diskrensare för Mac som kombinerar stegen: en skanning visar skräp och cache, dubbletter, stora och gamla filer, gamla hämtningar och utvecklardata, med storlekar. Du väljer vad som ska bort och allt flyttas till papperskorgen först. Skanningen är gratis, liksom upp till 2 GB rensning. [Se vad som ingår](/free-mac-cleaner).
+
+## Det här ska du inte ”rensa”
+
+- Något i `/System` eller `/Library/Apple`: skyddas av macOS.
+- Nyckelringar och inställningar i `~/Library`.
+- **Rensbart** utrymme som visas i Lagring: macOS frigör det automatiskt när det behövs.

@@ -1,0 +1,65 @@
+---
+title: "Què pots eliminar amb seguretat al Mac? Llista clara"
+description: "Una llista senzilla d'arxius i carpetes que pots eliminar amb seguretat al Mac: memòria cau, registres, instal·ladors, còpies. I què no has de tocar."
+date: "2026-12-14"
+keywords: ["què puc eliminar del mac", "quins arxius puc eliminar del mac", "què es pot esborrar al mac", "carpetes que es poden eliminar mac", "puc eliminar library caches", "què no s'ha d'eliminar al mac", "eliminar arxius per alliberar espai mac"]
+tldr: "Al Mac pots eliminar amb seguretat: el contingut de ~/Library/Caches i ~/Library/Logs, els instal·ladors .dmg/.pkg i els zips antics de Descàrregues, les apps “Install macOS” després d'actualitzar, les còpies de l'iPhone de dispositius que ja no fas servir, Xcode DerivedData i els simuladors que no necessites, i les restes d'apps eliminades. No eliminis mai /System, /Library/Extensions, ~/Library/Keychains, les preferències d'apps que fas servir ni res que no reconeguis. Trasllada-ho primer a la paperera per poder-ho desfer."
+related: ["delete-log-files-mac", "is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "És segur eliminar la carpeta Library Caches?"
+    a: "Els arxius de dins de ~/Library/Caches es poden eliminar amb seguretat; les apps els tornen a crear. No eliminis la carpeta Caches mateixa i tanca abans les apps."
+  - q: "Puc eliminar còpies antigues de l'iPhone?"
+    a: "Sí, de dispositius que ja no fas servir o que tenen còpia a l'iCloud. Elimina-les al Finder ▸ el teu dispositiu ▸ gestionar les còpies de seguretat."
+  - q: "És segur eliminar “Install macOS” d'Aplicacions?"
+    a: "Sí, un cop instal·lada l'actualització. El pots tornar a descarregar de l'App Store o d'Actualització de programari."
+  - q: "Què no s'ha d'eliminar mai al Mac?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, les bases de dades del Mail i Missatges, i les carpetes Preferences i Application Support d'apps que encara fas servir."
+---
+
+Si elimines l'arxiu equivocat al Mac, pots espatllar una app o perdre dades. Si elimines els correctes, pots alliberar desenes de gigabytes. Aquí tens una llista clara.
+
+## ✅ Es pot eliminar amb seguretat
+
+| Què | On | Mida habitual |
+|---|---|---|
+| Memòria cau de les apps | ~/Library/Caches (els arxius de dins) | 2–20 GB |
+| Registres | ~/Library/Logs | menys d'1 GB |
+| Instal·ladors antics (.dmg, .pkg) i zips | ~/Downloads | 1–30 GB |
+| Apps “Install macOS …” | /Applications | ~13 GB cadascuna |
+| Còpies de l'iPhone/iPad de dispositius antics | Finder ▸ dispositiu ▸ gestionar les còpies | 5–100 GB |
+| Xcode DerivedData, simuladors antics | ~/Library/Developer | 10–100 GB |
+| node_modules de projectes antics | les teves carpetes de projectes | 1–20 GB |
+| Restes d'apps eliminades | ~/Library/Application Support, Containers | 1–10 GB |
+| Arxius duplicats | a qualsevol lloc | variable |
+| Descàrregues del Mail ja desades en un altre lloc | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+Guies: [memòria cau de la Biblioteca](/blog/is-it-safe-to-delete-library-caches), [memòria cau de l'Xcode](/blog/clear-xcode-cache), [còpies de l'iPhone](/blog/iphone-backups-location-mac), [desinstal·lar apps del tot](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Elimina-ho amb cura
+
+- **Instantànies locals del Time Machine**: el macOS les elimina sol; mira [instantànies locals](/blog/time-machine-local-snapshots).
+- **Fotos i vídeos**: comprova abans que són a l'iCloud o en una còpia de seguretat.
+- **Adjunts de Missatges**: elimina'ls dins de l'app Missatges perquè la conversa continuï coherent.
+- **Imatges del Docker i màquines virtuals**: elimina-les des del Docker o des de l'app de màquines virtuals.
+
+## ❌ No ho eliminis mai
+
+- **/System**, **/usr**, **/bin**, **/sbin**: el mateix macOS.
+- **/Library/Extensions** i els serveis d'inici del sistema.
+- **~/Library/Keychains**: les teves contrasenyes.
+- Les carpetes **Preferences** i **Application Support** d'apps que encara fas servir.
+- Res de la Biblioteca que no reconeguis.
+
+## Com fer-ho amb seguretat
+
+1. **Trasllada-ho a la paperera, no ho eliminis definitivament.** Així ho pots recuperar.
+2. **Tanca les apps** abans de buidar-ne la memòria cau.
+3. **Reinicia el Mac** després, perquè les apps tornin a crear el que necessiten.
+
+[MacDiskCleaner](/downloads) ho fa per tu: **Cleanup** (neteja) només mostra ítems de la llista segura, cadascun amb el motiu i la ubicació. Els llocs protegits, com les carpetes del sistema, els clauers i les preferències, estan bloquejats, i tot va primer a la paperera, amb **Recently Deleted** (eliminats fa poc) per recuperar-ho.
+
+![La pantalla de neteja de MacDiskCleaner mostra la memòria cau i per què es pot eliminar cada ítem amb seguretat](/real-app-cleanup-v2.png)
+
+## En resum
+
+La memòria cau, els registres, els instal·ladors, les còpies antigues, les dades de desenvolupament i les restes d'apps es poden eliminar. Les carpetes del sistema, els clauers i tot el que no reconeguis, no. [Descarrega MacDiskCleaner gratis](/downloads) i mira la llista segura del teu Mac.

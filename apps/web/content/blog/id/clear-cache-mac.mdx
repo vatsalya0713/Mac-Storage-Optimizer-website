@@ -1,0 +1,78 @@
+---
+title: "Cara membersihkan cache di Mac dengan aman (aplikasi, browser, sistem)"
+description: "Di mana cache Mac berada, mana yang aman dihapus, dan cara membersihkan cache aplikasi, Safari, Chrome, Firefox, dan DNS tanpa merusak apa pun."
+date: "2026-10-09"
+keywords: ["cara membersihkan cache di mac", "hapus cache mac", "clear cache mac", "cara hapus cache macbook", "hapus cache safari mac", "flush dns mac"]
+tldr: "Untuk membersihkan cache aplikasi di Mac, tutup aplikasinya, buka Finder → Buka → Buka Folder…, ketik ~/Library/Caches, dan pindahkan folder aplikasi itu ke Tong Sampah. Untuk browser, pakai pengaturannya sendiri: Safari dengan Kembangkan → Kosongkan Cache (⌥⌘E), Chrome dengan Hapus data penjelajahan → Gambar dan file dalam cache. Cache terbentuk lagi otomatis, jadi membersihkannya mengosongkan ruang sementara dan memperbaiki masalah, tetapi tidak mempercepat Mac secara permanen."
+related: ["clear-browser-cache-mac", "how-to-clean-junk-files-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "Apakah aman menghapus file cache di Mac?"
+    a: "Membersihkan cache aplikasi pengguna di ~/Library/Caches aman, karena aplikasi membuatnya lagi. Tutup aplikasi dulu, pindahkan folder ke Tong Sampah alih-alih langsung menghapusnya, dan biarkan cache sistem di /System."
+  - q: "Apakah membersihkan cache mempercepat Mac?"
+    a: "Biasanya tidak lama. Cache ada untuk mempercepat, jadi aplikasi bisa terasa lebih lambat sesudahnya. Membersihkan membantu saat cache rusak (aplikasi bermasalah) atau saat Anda butuh ruang disk segera."
+  - q: "Bagaimana cara membersihkan cache Safari di Mac?"
+    a: "Nyalakan Safari → Pengaturan → Lanjutan → “Tampilkan fitur untuk pengembang web”, lalu pilih Kembangkan → Kosongkan Cache, atau tekan Option-Command-E."
+  - q: "Bagaimana cara membersihkan cache DNS di Mac?"
+    a: "Di Terminal, jalankan: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder lalu masukkan kata sandi Anda."
+  - q: "Berapa ruang yang dipakai cache?"
+    a: "Sangat beragam: beberapa ratus megabyte di Mac baru, banyak gigabyte di Mac yang sering memakai browser, musik streaming, aplikasi desain, atau pengembangan."
+---
+
+Cache adalah file yang disimpan aplikasi agar tidak perlu mengunduh atau menghitung hal yang sama dua kali. Berguna, tetapi terus membesar, bisa rusak, dan dihitung dalam “Data Sistem” serta “Lainnya” di penyimpanan. Begini cara membersihkannya dengan aman.
+
+## Lokasi cache di Mac
+
+| Cache | Lokasi | Aman dibersihkan? |
+|---|---|---|
+| Cache aplikasi Anda | `~/Library/Caches` | Ya, tutup aplikasi dulu |
+| Cache browser | Di dalam tiap browser (lihat di bawah) | Ya |
+| Cache aplikasi seluruh sistem | `/Library/Caches` | Sebagian besar; perlu admin, pilih dengan hati-hati |
+| Cache sistem macOS | `/System/Library/Caches` | Tidak, dilindungi dan dikelola macOS |
+| Cache developer (Xcode, npm, Gradle…) | `~/Library/Developer`, `~/.npm`, `~/.gradle` | Ya, dibuat ulang oleh alatnya |
+
+Tanda `~` berarti folder rumah Anda. `~/Library` tersembunyi secara default. Buka di Finder dengan **Buka → Buka Folder…** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>).
+
+## Membersihkan cache aplikasi
+
+1. Tutup aplikasi yang cache-nya ingin dibersihkan.
+2. Di Finder, tekan <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>, ketik `~/Library/Caches`, dan tekan Return.
+3. Beralih ke tampilan daftar dan nyalakan **Lihat → Tampilkan Pilihan Tampilan → Hitung semua ukuran** untuk melihat folder terbesar.
+4. Pindahkan folder aplikasi itu (dengan nama seperti `com.spotify.client`) ke Tong Sampah.
+5. Buka lagi aplikasinya, dan kosongkan Tong Sampah setelah semuanya berfungsi.
+
+Tips: pindahkan **isi** foldernya, bukan `~/Library/Caches` itu sendiri.
+
+## Membersihkan cache browser
+
+- **Safari:** Safari → **Pengaturan → Lanjutan** → centang **Tampilkan fitur untuk pengembang web**. Lalu **Kembangkan → Kosongkan Cache** (<Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>E</Kbd>). Untuk menghapus riwayat dan cookie juga, pakai **Riwayat → Bersihkan Riwayat**.
+- **Chrome:** tekan <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> untuk membuka **Hapus data penjelajahan**, pilih rentang waktu, dan centang **Gambar dan file dalam cache**.
+- **Firefox:** **Pengaturan → Privasi & Keamanan → Kuki dan Data Situs → Hapus Data…** dan centang **Konten Web Tembolok**.
+- **Edge:** **Pengaturan → Privasi, pencarian, dan layanan → Hapus data penelusuran → Pilih yang ingin dihapus**.
+
+Membersihkan cache saja tidak mengeluarkan Anda dari akun. Menghapus cookie akan membuat Anda keluar dari situs web.
+
+<DownloadCTA />
+
+## Membersihkan cache DNS
+
+Jika situs web tidak terbuka setelah pergantian jaringan, membersihkan DNS sering membantu:
+
+```bash
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
+
+Ini tidak mengosongkan ruang disk, hanya mengatur ulang daftar alamat situs yang diingat Mac.
+
+## Cache developer
+
+DerivedData Xcode, file simulator, dan cache pengelola paket (npm, Yarn, CocoaPods, Gradle, Cargo) sering jadi yang terbesar di Mac developer. Semuanya aman dihapus karena alatnya membuatnya lagi. Lihat [MacDiskCleaner untuk developer](/developers) untuk mengetahui apa masing-masing dan cara kembalinya.
+
+## Yang tidak diatasi dengan membersihkan cache
+
+- **Mac lambat karena memori penuh**: periksa Monitor Aktivitas saja.
+- **Disk penuh file besar**: cache jarang jadi penyebab terbesar. Biasanya duplikat, video, cadangan lama, dan Data Sistem.
+- **Kecepatan jangka panjang**: cache tumbuh lagi begitu aplikasi dipakai.
+
+## Bersihkan cache dengan aman dalam satu langkah
+
+Pemindaian MacDiskCleaner menemukan cache aplikasi, log, dan cache developer di seluruh Mac, menampilkan ukuran masing-masing, dan memindahkan pilihan Anda ke Tong Sampah. Jika ada aplikasi yang bermasalah sesudahnya, cache-nya bisa dikembalikan. Cache sistem yang dilindungi tidak pernah disentuh.

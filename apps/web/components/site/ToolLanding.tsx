@@ -14,6 +14,7 @@ import { DownloadCTA } from '@/components/site/DownloadCTA'
 import { DownloadButton } from '@/components/site/DownloadButton'
 import { CellView } from '@/components/site/ComparisonPage'
 import { JsonLd } from '@/components/site/JsonLd'
+import { languageTag } from '@/i18n/locales'
 
 /**
  * Shared layout for the feature landing pages (disk analyzer, uninstaller,
@@ -47,7 +48,7 @@ export async function ToolLanding({
           url,
           name: c.metaTitle,
           description: c.metaDescription,
-          inLanguage: locale,
+          inLanguage: languageTag(locale),
           isPartOf: { '@id': 'https://www.macdiskcleaner.com/#website' },
           about: { '@id': `${absoluteUrl(locale, '/').replace(/\/$/, '')}/#software` },
           primaryImageOfPage: `https://www.macdiskcleaner.com${image.src}`,
@@ -58,7 +59,7 @@ export async function ToolLanding({
           '@context': 'https://schema.org',
           '@type': 'HowTo',
           name: c.stepsTitle,
-          inLanguage: locale,
+          inLanguage: languageTag(locale),
           step: c.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })),
         }}
       />
@@ -112,7 +113,7 @@ export async function ToolLanding({
 
         {/* Short, quotable answer for search snippets and AI answers. */}
         <section className="px-6 pb-20">
-          <div className="max-w-[760px] mx-auto bento-card p-7 border-l-4 border-l-[#007AFF]">
+          <div className="max-w-[760px] mx-auto bento-card p-7 border-s-4 border-s-[#007AFF]">
             <h2 className="text-[20px] font-bold text-[#1D1D1F] mb-2">{c.whatIsTitle}</h2>
             <p className="text-[16px] text-[#3A3A3C] leading-relaxed">{c.whatIsText}</p>
           </div>
@@ -127,7 +128,7 @@ export async function ToolLanding({
                 <div key={item.title} className="bento-card p-7">
                   <h3 className="text-[17px] font-bold text-[#1D1D1F] mb-2">
                     {item.title}
-                    {item.pro && <span className="ml-2 align-middle text-[11px] font-semibold text-[#007AFF] bg-[#EBF4FF] px-1.5 py-0.5 rounded">PRO</span>}
+                    {item.pro && <span className="ms-2 align-middle text-[11px] font-semibold text-[#007AFF] bg-[#EBF4FF] px-1.5 py-0.5 rounded">PRO</span>}
                   </h3>
                   <p className="text-[14px] text-[#6E6E73] leading-relaxed">{item.text}</p>
                 </div>
@@ -210,7 +211,7 @@ export async function ToolLanding({
               <table className="w-full border-collapse bento-card overflow-hidden min-w-[680px]">
                 <thead>
                   <tr className="bg-white border-b border-[rgba(0,0,0,0.06)]">
-                    <th className="text-left p-4 text-[13px] font-semibold text-[#6E6E73]">&nbsp;</th>
+                    <th className="text-start p-4 text-[13px] font-semibold text-[#6E6E73]">&nbsp;</th>
                     {TOOL_COLUMNS.map((col, i) => (
                       <th key={col} scope="col" className={`p-4 text-[14px] font-bold ${i === 0 ? 'text-[#007AFF]' : 'text-[#1D1D1F]'}`}>
                         {col}
@@ -221,7 +222,7 @@ export async function ToolLanding({
                 <tbody>
                   {c.rows.map((row) => (
                     <tr key={row.label} className="border-b border-[rgba(0,0,0,0.06)] last:border-0 bg-white">
-                      <th scope="row" className="p-4 text-left text-[14px] text-[#1D1D1F] font-medium">{row.label}</th>
+                      <th scope="row" className="p-4 text-start text-[14px] text-[#1D1D1F] font-medium">{row.label}</th>
                       {row.values.map((v, i) => (
                         <td key={i} className="p-4 text-center">
                           <CellView value={v} />

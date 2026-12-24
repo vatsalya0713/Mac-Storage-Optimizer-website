@@ -1,0 +1,193 @@
+---
+title: "MacBook veya Mac'te büyük dosyalar nasıl bulunur (büyüklüğe göre arama)"
+description: "Finder, Saklama Alanı ayarları, Spotlight ve Terminal ile MacBook'ta büyük dosyaları arayın. Hangileri silinebilir ve nasıl yer açılır, öğrenin."
+date: "2026-02-11"
+updated: "2026-12-24"
+keywords: ["mac büyük dosyaları bulma", "macbook büyük dosyalar", "mac dosya boyutuna göre arama", "mac en büyük dosyalar", "mac büyük dosya silme", "mac terminal büyük dosya bulma", "macbook yer kaplayan dosyalar"]
+tldr: "Finder'da Command-F tuşlarına basın, Bu Mac'i tıklayın, Tür'ü Diğer… → Dosya Büyüklüğü olarak değiştirin ve 1 GB'dan “büyük” olarak ayarlayın. Ya da Sistem Ayarları → Genel → Saklama Alanı bölümünü açın, Belgeler'in yanındaki ⓘ düğmesini tıklayın ve büyük dosyalara orada bakın. İkisi de ücretsiz ve yerleşiktir. Finder aramasının atladığı klasörleri de katmak için Terminal'i veya bir disk tarayıcı kullanın. Dosyaları önce Çöp Sepeti'ne taşıyın ve eksik bir şey olmadığından emin olunca boşaltın."
+related: ["find-duplicate-files-mac", "how-to-clean-up-mac-hard-drive", "what-is-taking-up-space-on-mac"]
+faq:
+  - q: "MacBook'umdaki en büyük dosyaları nasıl görürüm?"
+    a: "Sistem Ayarları → Genel → Saklama Alanı bölümünü açın, Belgeler'in yanındaki ⓘ düğmesini tıklayın ve büyük dosyalar görüntüsünü seçin ya da dosya tarayıcısını büyüklüğe göre sıralayın. Finder'da Bu Mac içinde Dosya Büyüklüğü 1 GB'dan “büyük” olarak arayın ve sonuçları büyüklüğe göre sıralayın."
+  - q: "Finder'da dosyaları büyüklüğe göre nasıl ararım?"
+    a: "Command-F tuşlarına basın, Bu Mac'i tıklayın, ilk menüyü açın, Diğer…'i seçin, Dosya Büyüklüğü'nü işaretleyin ve Tamam'ı tıklayın. Sonra “büyük”ü seçin, bir sayı girin ve MB veya GB'yi belirleyin."
+  - q: "Mac'te hangi büyük dosyalar silinebilir?"
+    a: "Eski yükleyiciler (.dmg, .pkg), zaten açtığınız zip arşivleri, izlediğiniz videolar, biten dışa aktarmalar ve yinelenen kopyalar. /System içinde, bir uygulamanın içinde veya bir fotoğraf ya da video arşivinin içinde hiçbir şey silmeyin."
+  - q: "Finder bazı büyük dosyaları neden bulmuyor?"
+    a: "Finder araması Spotlight dizinini kullanır ve sistem dosyalarını ve Arşiv klasörünün çoğunu dışarıda bırakır. “Sistem dosyaları” “dahil” ölçütünü ekleyin ya da Terminal'i veya bir disk tarayıcı kullanın."
+  - q: "Mac'te gizli büyük dosyaları nasıl bulurum?"
+    a: "Terminal'de find ~ -type f -size +1G komutunu çalıştırın. Gizli dosyaları ve Arşiv klasörünü de kapsar. Finder'da Shift-Command-Nokta açık klasördeki gizli dosyaları gösterir."
+  - q: "Büyük dosyaları sildikten sonra Mac'im neden hâlâ dolu?"
+    a: "Alan ancak Çöp Sepeti'ni boşaltınca açılır. Sonrasında da açılmadıysa yerel Time Machine anlık görüntüleri veriyi bir güne kadar tutuyor olabilir ya da alan tek tek dosyalarda değil Sistem Verileri'ndedir."
+---
+
+Unutulmuş on dosya, MacBook'ta on bin belgeden fazla yer kaplayabilir. Bu yüzden büyüklüğe göre aramak, özellikle 256 GB'lık bir modelde, yer açmanın en hızlı yoludur. Ayarlar'da iki tıklamadan her şeyi gören bir Terminal komutuna kadar beş yolu, ardından da neyi silebileceğinizi anlatıyoruz.
+
+## Hangi yöntemi kullanmalı?
+
+| Yöntem | En uygun olduğu iş | Gizli dosyaları ve Arşiv'i görür mü? | Süre |
+|---|---|---|---|
+| Saklama Alanı ayarları | Hızlı bir ilk bakış | Hayır | 1 dakika |
+| Finder araması | Belirli boyut, tür veya tarih | Kısmen | 2 dakika |
+| Finder'da klasör boyutları | Ağır klasörü bulmak | Yalnızca açtığınız klasörlerde | 5 dakika |
+| Terminal | Gizli dosyalar dahil her şey | Evet | 5 dakika |
+| MacDiskCleaner | Sıralı liste, harita ve güvenli kaldırma | Arşiv evet, gizli dosyalar Space Lens'te | Birkaç dakika |
+
+## Yöntem 1: Saklama Alanı ayarlarına bakın
+
+Başlamak için en kolay yer burasıdır; macOS Ventura ve sonraki tüm sürümlerde çalışır.
+
+1. **Apple menüsü → Sistem Ayarları → Genel → Saklama Alanı** bölümünü açın.
+2. Renkli çubuğun hesaplamayı bitirmesini bekleyin.
+3. **Belgeler**'in yanındaki **ⓘ** düğmesini tıklayın.
+4. **Büyük Dosyalar** görüntüsünü açın. **İndirilenler** için de bir tane vardır; **dosya tarayıcısı** ise klasörleri boyutlarıyla gösterir.
+5. Sıralamak için listenin üstündeki **Büyüklük**'ü tıklayın. **Son Erişim** uzun süredir kullanmadıklarınızı gösterir.
+
+Bir şey kaldırmadan önce dosyanın ne olduğunu ve neye ait olduğunu görmek için **Finder'da Göster**'i tıklayın. Buradaki **Sil** düğmesi dosyayı her zamanki gibi Çöp Sepeti'nde bekletmez, bu yüzden kalıcı sayın.
+
+**macOS Monterey'de** aynı araç **Apple menüsü → Bu Mac Hakkında → Saklama Alanı → Yönet** içindedir.
+
+Disk dolu olduğu halde büyük dosyalar görüntüsü boşsa dosya tarayıcısını kullanın veya Yöntem 2'ye geçin. Başka Mac kullanıcıları da aynı boş listeyi bildirdi.
+
+## Yöntem 2: Finder'da büyük dosyaları arayın
+
+En çok denetimi Finder araması verir, çünkü boyutu dosya türü ve tarihle birleştirebilirsiniz.
+
+1. **Finder**'ı açın ve <Kbd>⌘</Kbd> <Kbd>F</Kbd> tuşlarına basın.
+2. **Ara** yazısının yanında **Bu Mac**'i tıklayın.
+3. **Tür** yazan ilk menüyü tıklayın ve **Diğer…**'i seçin.
+4. **Dosya Büyüklüğü**'nü işaretleyin ve **Tamam**'ı tıklayın.
+5. Sonraki menüleri **büyük**, `1` ve **GB** olarak ayarlayın.
+6. **Görüntü → Liste Olarak**'ı seçin ve en büyük dosyaları üste almak için **Büyüklük** sütununu tıklayın.
+
+Sonuç çıkmazsa 500 MB, sonra 100 MB deneyin.
+
+### Boyutu tür ve tarihle birleştirin
+
+Bir satır daha eklemek için **+** düğmesini tıklayın. Yararlı birleşimler:
+
+- **Dosya Büyüklüğü** 500 MB üstü ve **Tür** **Film**: eski videolar ve ekran kayıtları
+- **Dosya Büyüklüğü** 200 MB üstü ve **Ad** `.dmg` içeriyor: geride kalan yükleyiciler
+- **Dosya Büyüklüğü** 1 GB üstü ve **Son açılış tarihi** bir yıldan önce: unutulmuş dosyalar
+
+### Aramayı akıllı klasör olarak kaydedin
+
+Arama alanının altındaki **Kaydet**'i tıklayın, “Büyük dosyalar” adını verin ve **Kenar Çubuğuna Ekle**'yi işaretli bırakın. Bundan sonra tek tıklama Mac'inizdeki tüm büyük dosyaları güncel olarak gösterir.
+
+### Sistem dosyalarını da katın
+
+Finder sistem dosyalarını sonuçların dışında tutar. Görmek için **+** düğmesini tıklayın, **Diğer…**'i seçin, **Sistem dosyaları**'nı işaretleyin ve **dahil** olarak ayarlayın. Bunu silinecekler listesi olarak değil, alanın nereye gittiğini anlamak için kullanın.
+
+## Yöntem 3: Finder klasör boyutlarını göstersin
+
+Bazen tek bir dev dosya değil, binlerce orta boy dosyalı bir klasör vardır. Finder normalde klasörlerin yanında yalnızca çizgi gösterir.
+
+1. Ana klasörünüzü <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>H</Kbd> ile açın.
+2. **Görüntü → Liste Olarak**'ı seçin.
+3. <Kbd>⌘</Kbd> <Kbd>J</Kbd> tuşlarına basın ve **Tüm büyüklükleri hesapla**'yı işaretleyin.
+4. **Büyüklük**'e göre sıralayın, en büyük klasörü açın ve yineleyin.
+
+Sayıların görünmesi birkaç dakika sürebilir. **Filmler**, **Belgeler** ve **İndirilenler** için iyi çalışır.
+
+## Yöntem 4: Terminal ile büyük dosyaları bulun
+
+Terminal gizli dosyaları ve Arşiv klasörünü görür. Aşağıdaki komutlar **yalnızca dosyaları listeler, hiçbir şeyi silmez**.
+
+Ana klasörünüzde 1 GB'dan büyük en büyük 30 dosya:
+
+```bash
+find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -hr | head -30
+```
+
+Ana klasörünüzdeki ve Arşiv'deki en büyük klasörler:
+
+```bash
+du -sh ~/* ~/Library/* 2>/dev/null | sort -hr | head -20
+```
+
+Spotlight dizinini kullanan çok daha hızlı bir arama; ama Finder ile aynı eksikleri vardır:
+
+```bash
+mdfind -onlyin ~ 'kMDItemFSSize > 1000000000'
+```
+
+Daha küçük dosyaları katmak için `+1G` yerine `+500M` yazın. Terminal Masaüstü, Belgeler veya İndirilenler'e erişmek isterse izin verin, yoksa o klasörler dışarıda kalır.
+
+<Callout type="note">
+**Terminal ile Finder neden bazen anlaşmaz.** Bazı dosyalar olduklarından büyük görünür. Bir Docker veya sanal makine diski Finder'da 60 GB görünüp yalnızca 12 GB kullanabilir. İlk komut, diskte gerçekten kullanılan alanı bildiren `du` komutunu kullanır. Aynı şekilde, bulut simgeli bir iCloud dosyasının boyutu vardır ama Mac'inizde yer kaplamaz.
+</Callout>
+
+## Yöntem 5: MacDiskCleaner ile büyük dosyaları bulun ve kaldırın
+
+[MacDiskCleaner'ın büyük dosya bulucusu](/large-file-finder-mac) bunların hepsini tek pencerede toplar ve ağır dosyaları aramak için üç yol sunar.
+
+### Large Files (büyük dosyalar) listesi
+
+1. [MacDiskCleaner'ı indirin](/downloads), açın ve Masaüstü, Belgeler ve İndirilenler de dahil olsun diye **Tam Disk Erişimi**'ne izin verin.
+2. Taramayı başlatın. Büyük dosyalar için **Quick scan** (hızlı tarama) yeter.
+3. Kenar çubuğunda **Large Files**'ı (büyük dosyalar) açın. 100 MB ve üstü dosyaları en büyükten başlayarak listeler.
+4. Filtreyi **> 500 MB**, **> 1 GB** veya **> 5 GB** yapın.
+5. Artık kullanmadığınız dosyaları bulmak için **Last Opened**'ı (son açılış) tıklayın. Bir dosyayı açmak için çift tıklayın ya da sağ tıklayıp **Reveal in Finder**'ı (Finder'da göster) seçin.
+6. Gerekmeyenleri seçin, **Move to Trash**'i (Çöp Sepeti'ne taşı) tıklayın ve onaylayın.
+
+### Sade sözcüklerle arayın
+
+**Search**'ü (arama) açın ve aradığınızı yazın, örneğin `1 GB’tan büyük, 6 aydan eski videolar`. Arama, Türkçe dahil uygulamanın 25 dilinin hepsini anlar. Büyük videolar, yükleyiciler, arşivler ve bir yıldır kimsenin dokunmadığı dosyalar için hazır kısayollar vardır.
+
+![MacDiskCleaner Search ekranı: boyuta ve yaşa göre arama örnekleri ile videolar, yükleyiciler, arşivler ve unutulmuş dosyalar için kısayollar](/real-app-search.png)
+
+### Space Lens ve Storage (saklama alanı)
+
+**Space Lens**, klasörlerinizi harita gibi çizer; Finder aramasının atladığı yerler dahil en ağırı göze çarpar. **Storage**, diskin belgeler, uygulamalar, uygulama verileri, geliştirici dosyaları ve önbellekler arasında nasıl bölündüğünü gösterir.
+
+![MacDiskCleaner Storage ekranı: disk kullanımı belgeler, uygulama verileri, geliştirici dosyaları, önbellekler ve uygulamalar olarak ayrılmış](/real-app-storage.png)
+
+**Ne ücretsiz, ne Pro?** Taramak ve her sonucu görmek ücretsizdir. Dosyaları doğrudan Large Files listesinden kaldırmak için Pro gerekir, bir kez $12.99. Ücretsiz planda Search, Space Lens ve Old Files (eski dosyalar) üzerinden toplam 2 GB'a kadar dosya kaldırabilir ya da **Reveal in Finder** ile bulup kendiniz silebilirsiniz.
+
+Size sorulmadan hiçbir şey Çöp Sepeti'ni atlamaz. Fikrinizi değiştirirseniz, Çöp Sepeti'ni boşaltmadığınız sürece uygulamada **Recently Deleted**'ı (son silinenler) açıp **Put Back**'i (yerine koy) tıklayın. Large Files listesi uygulamaların ve fotoğraf arşivlerinin içini, ayrıca geliştirici ve önbellek klasörlerini dışarıda bırakır, çünkü içlerindeki tek tek dosyalar elle kaldırılmamalıdır.
+
+<DownloadCTA />
+
+## MacBook'ta büyük dosyalar nerede saklanır
+
+<Figure src="/infographics/large-files-where-it.svg" width="640" height="994" alt="Mac'te büyük dosyaların sık bulunduğu yerler: İndirilenler, Filmler, MobileSync içindeki iPhone yedekleri, sanal makineler ve Docker, geliştirici dosyaları" caption="Önce bu beş yere bakın. Dolu MacBook'ların çoğunu bunlar açıklar." />
+
+- **İndirilenler:** bir kez gereken yükleyiciler, zip arşivleri ve videolar
+- **Filmler:** ekran kayıtları, dışa aktarmalar ve iMovie veya Final Cut arşivleri
+- **iPhone ve iPad yedekleri:** `~/Library/Application Support/MobileSync/Backup` içinde. Finder'da kaldırın: aygıtı bağlayın, **Genel → Yedeklemeleri Yönet**'i açın ve eskileri orada silin. [iPhone yedekleri nerede saklanır](/blog/iphone-backups-location-mac) yazısına bakın.
+- **Sanal makineler ve Docker:** tek bir disk görüntüsü onlarca gigabayt olabilir. Onu oluşturan uygulamadan silin.
+- **Geliştirici dosyaları:** `~/Library/Developer` içindeki Xcode simülatörleri ve derleme verileri
+- **Mail ve Mesajlar:** pek çok dosyaya dağılmış yılların ekleri
+
+Arşiv'deki bir klasörü açmak için Finder'da <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> tuşlarına basın ve yolu yapıştırın.
+
+## Hangi büyük dosyaları silmek güvenli?
+
+<Figure src="/infographics/large-files-safe-it.svg" width="640" height="722" alt="Büyük dosyalar için trafik ışığı: eski yükleyicileri ve açılmış arşivleri silin, videoları, yedekleri ve sanal makineleri taşıyın veya kontrol edin, sistem dosyalarını, uygulama ve arşiv içeriğini asla silmeyin" caption="Yeşil gidebilir, sarıya bir bakılmalı, kırmızı kalır." />
+
+| Dosya | Ne yapmalı | Neden |
+|---|---|---|
+| `.dmg` ve `.pkg` yükleyiciler | Sil | Uygulama zaten yüklü ve yeniden indirilebilir |
+| Açtığınız `.zip` arşivleri | Sil | İçindekiler zaten sizde |
+| İzlenen filmler ve diziler | Sil | Satın alınanlar genellikle yeniden indirilebilir |
+| Kendi videolarınız ve dışa aktarmalar | Harici diske taşı | Yerleri doldurulamaz |
+| iPhone yedekleri | Tarihe bakın, sonra Finder'da kaldırın | Eski biri kayıp bir telefonun tek kopyası olabilir |
+| Sanal makine diskleri | Sanal makine uygulamasında sil | İçindeki her şey gider |
+| `.photoslibrary`, `.fcpbundle` | Tutun, uygulamanın içinde temizleyin | Tüm arşiviniz tek dosyadadır |
+| `/System`, uyku görüntüsü, takas dosyaları | Dokunmayın | macOS yönetir |
+
+## Büyük dosyalar nasıl güvenle silinir
+
+1. **Ne olduğunu öğrenin.** Ön izleme için <Kbd>Space</Kbd> tuşuna basın veya tam adını web'de arayın.
+2. <Kbd>⌘</Kbd> <Kbd>I</Kbd> ile **en son ne zaman açıldığına bakın**.
+3. **Yeri doldurulamayanları** harici bir diske veya buluta **taşıyın**. Aslını silmeden önce kopyayı bir kez açın. [Dosyaları harici diske taşıma](/blog/move-files-external-drive-mac) kılavuzu nasıl yapılacağını gösterir.
+4. **Geri kalanı** <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> ile **Çöp Sepeti'ne taşıyın**.
+5. **Mac'inizi bir gün kullanın**, sonra Çöp Sepeti'ni boşaltın. Alan ancak şimdi açılır.
+
+## Sık yapılan hatalar
+
+- **Adı tuhaf diye dosya silmek.** Uzun, rastgele adlar genellikle bir uygulamaya aittir. Hangi klasörde durduğuna bakın.
+- **Yer kazanmak için iCloud Drive'dan silmek.** Dosya tüm aygıtlarınızdan kaybolur. Bunun yerine sağ tıklayıp **İndirileni Sil**'i seçin: iCloud'da kalır, Mac'ten gider.
+- **Bir arşivi Paket İçeriğini Göster ile açıp** en büyük dosyaları kaldırmak. Bu arşive zarar verir.
+- **Yalnızca büyük dosyaları aramak.** Önbellekler, e-postalar ve yinelenenler küçük dosyalardan oluşur. Bu arama az şey bulursa [yinelenen dosyaları](/blog/find-duplicate-files-mac) arayın ve [Sistem Verileri'ne](/clear-system-data-mac) bakın.
+- **Bir daha hiç yapmamak.** “Büyük dosyalar” akıllı klasörünüze ayda bir bakın, disk siz fark etmeden dolmaz.

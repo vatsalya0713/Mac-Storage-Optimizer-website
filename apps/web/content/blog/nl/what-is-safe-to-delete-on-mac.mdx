@@ -1,0 +1,65 @@
+---
+title: "Wat kun je veilig verwijderen op een Mac? (En wat niet)"
+description: "Een eenvoudige lijst met bestanden en mappen die je veilig kunt verwijderen op je Mac (caches, logs, installatiebestanden, oude back-ups), en wat je nooit moet wissen."
+date: "2026-12-14"
+keywords: ["wat kan ik verwijderen op mijn mac", "mac bestanden veilig verwijderen", "welke bestanden verwijderen mac", "mac mappen verwijderen", "bibliotheek caches mac verwijderen", "wat niet verwijderen mac", "mac opslag vrijmaken"]
+tldr: "Veilig te verwijderen op een Mac: de inhoud van ~/Library/Caches en ~/Library/Logs, oude .dmg/.pkg-installatiebestanden en zips in Downloads, ‘Installeer macOS’-apps na de update, back-ups van iPhones die je niet meer gebruikt, Xcode DerivedData en simulators die je niet nodig hebt, en resten van verwijderde apps. Verwijder nooit /System, /Library/Extensions, ~/Library/Keychains, Preferences van apps die je gebruikt of iets wat je niet herkent. Verplaats alles eerst naar de prullenmand, zodat je het kunt terugzetten."
+related: ["delete-log-files-mac", "is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "Kan ik de map Caches in de Bibliotheek veilig verwijderen?"
+    a: "De bestanden in ~/Library/Caches verwijderen is veilig: apps maken ze opnieuw. Verwijder de map Caches zelf niet en stop eerst de apps."
+  - q: "Kan ik oude iPhone-back-ups verwijderen?"
+    a: "Ja, van apparaten die je niet meer gebruikt of waarvan al een back-up in iCloud staat. Verwijder ze via Finder ▸ je apparaat ▸ Beheer back-ups."
+  - q: "Kan ik ‘Installeer macOS’ uit Apps verwijderen?"
+    a: "Ja, als de update is geïnstalleerd. Je kunt het opnieuw downloaden via de App Store of Software-update."
+  - q: "Wat moet ik nooit verwijderen op een Mac?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, de databases van Mail en Berichten, en de mappen Preferences of Application Support van apps die je nog gebruikt."
+---
+
+Het verkeerde bestand verwijderen kan een app kapotmaken of gegevens kosten. De juiste bestanden verwijderen kan tientallen gigabytes opleveren. Hier is een duidelijke lijst.
+
+## ✅ Veilig te verwijderen
+
+| Wat | Waar | Gebruikelijke grootte |
+|---|---|---|
+| App-caches | ~/Library/Caches (de bestanden erin) | 2–20 GB |
+| Logs | ~/Library/Logs | minder dan 1 GB |
+| Oude installatiebestanden (.dmg, .pkg) en zips | ~/Downloads | 1–30 GB |
+| ‘Installeer macOS …’-apps | /Applications | ~13 GB per stuk |
+| Back-ups van oude iPhones en iPads | Finder ▸ apparaat ▸ Beheer back-ups | 5–100 GB |
+| Xcode DerivedData, oude simulators | ~/Library/Developer | 10–100 GB |
+| node_modules in oude projecten | je projectmappen | 1–20 GB |
+| Resten van verwijderde apps | ~/Library/Application Support, Containers | 1–10 GB |
+| Dubbele bestanden | overal | wisselt |
+| Mail-bijlagen die je al elders hebt bewaard | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+Gidsen: [Bibliotheek-cache](/blog/is-it-safe-to-delete-library-caches), [Xcode-caches](/blog/clear-xcode-cache), [iPhone-back-ups](/blog/iphone-backups-location-mac), [apps volledig verwijderen](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Voorzichtig verwijderen
+
+- **Lokale Time Machine-snapshots**: macOS verwijdert ze zelf, zie [lokale snapshots](/blog/time-machine-local-snapshots).
+- **Foto's en video's**: controleer eerst of ze in iCloud of in een back-up staan.
+- **Bijlagen in Berichten**: verwijder ze in de app Berichten, zodat het gesprek blijft kloppen.
+- **Docker-images en virtuele machines**: verwijder ze in Docker of in de app van de virtuele machine.
+
+## ❌ Nooit verwijderen
+
+- **/System**, **/usr**, **/bin**, **/sbin**: dit is macOS zelf.
+- **/Library/Extensions** en de opstartdaemons van het systeem.
+- **~/Library/Keychains**: je wachtwoorden.
+- De mappen **Preferences** en **Application Support** van apps die je nog gebruikt.
+- Alles in de Bibliotheek wat je niet herkent.
+
+## Zo doe je het veilig
+
+1. **Verplaats naar de prullenmand, wis niet meteen.** Dan kun je bestanden terugzetten.
+2. **Stop apps** voordat je hun caches wist.
+3. **Herstart** als je klaar bent, zodat apps opnieuw maken wat ze nodig hebben.
+
+[MacDiskCleaner](/downloads) doet dit voor je: **Cleanup** (opschonen) toont alleen onderdelen van de veilige lijst, met de reden en de locatie. Beschermde plekken zoals systeemmappen, Keychains en Preferences zijn geblokkeerd, en alles gaat eerst naar de prullenmand, met **Recently Deleted** (recent verwijderd) om het terug te zetten.
+
+![Cleanup-scherm van MacDiskCleaner met caches en de reden waarom elke cache veilig is](/real-app-cleanup-v2.png)
+
+## Kort samengevat
+
+Caches, logs, installatiebestanden, oude back-ups, developerdata en app-resten zijn veilig. Systeemmappen, Keychains en alles wat je niet herkent niet. [Download MacDiskCleaner gratis](/downloads) en zie wat je op jouw Mac veilig kunt verwijderen.

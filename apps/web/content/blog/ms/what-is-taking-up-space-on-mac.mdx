@@ -1,0 +1,67 @@
+---
+title: "Apa yang menggunakan storan Mac saya? Ketahui dalam 2 minit"
+description: "Lihat dengan tepat apa yang memenuhi cakera Mac (aplikasi, dokumen, Data Sistem, cache, muat turun, sandaran) dan folder yang selamat dibersihkan dahulu."
+date: "2026-12-14"
+keywords: ["apa yang menggunakan storan mac", "storan mac penuh", "cakera mac penuh", "semak storan mac", "analisis storan mac", "penganalisis cakera mac", "cara tengok storan mac", "peta cakera mac"]
+tldr: "Untuk melihat apa yang menggunakan storan Mac, buka Seting Sistem ▸ Umum ▸ Storan untuk pembahagian kasar mengikut kategori. Untuk jawapan sebenar, gunakan penganalisis cakera: skrin Storage dalam MacDiskCleaner menunjukkan ruang mengikut kategori, dan Space Lens melukis setiap folder sebagai blok sebesar ruang yang digunakannya, jadi puncanya jelas kelihatan. Punca biasa: muat turun dan pemasang lama, sandaran iPhone, Xcode dan data pembangun, cache aplikasi, lampiran Mail dan Mesej, serta snapshot setempat Time Machine."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Bagaimana melihat apa yang menggunakan storan Mac?"
+    a: "Untuk kategori, buka Seting Sistem ▸ Umum ▸ Storan. Untuk paparan mengikut folder, gunakan penganalisis cakera seperti Space Lens dalam MacDiskCleaner, yang menunjukkan setiap folder mengikut ruang yang digunakannya."
+  - q: "Mengapa Data Sistem pada Mac saya begitu besar?"
+    a: "Data Sistem merangkumi cache, fail log, snapshot setempat Time Machine, sandaran iPhone, mesin maya dan fail pembangun. Lihat panduan memadam Data Sistem untuk mengetahui apa yang boleh dibuang."
+  - q: "Apakah penganalisis storan percuma terbaik untuk Mac?"
+    a: "Cari yang menunjukkan folder sebenar dan membolehkan anda bertindak dengan selamat. Skrin Storage dan Space Lens dalam MacDiskCleaner adalah percuma; DaisyDisk ialah peta cakera berbayar yang terkenal."
+  - q: "Selamatkah memadam apa yang ditemui penganalisis?"
+    a: "Padam yang anda kenali sahaja. MacDiskCleaner melabel apa yang selamat (cache, pemasang lama), memindahkan semuanya ke Sampah dahulu dan membolehkan anda memulihkannya dari Recently Deleted (Terbaru Dipadam)."
+---
+
+“Cakera anda hampir penuh.” Anda membuka Seting Sistem, melihat bar besar *Data Sistem* atau *Dokumen*, dan masih tidak tahu apa yang perlu dipadam. Inilah cara mengetahui dengan tepat apa yang menggunakan storan Mac dan apa yang selamat dibersihkan.
+
+## Langkah 1: gambaran pantas dalam macOS
+
+Buka **Seting Sistem ▸ Umum ▸ Storan**. Anda melihat bar berwarna mengikut kategori (Aplikasi, Dokumen, Foto, Mesej, Data Sistem…) dengan cadangan di bawahnya. Permulaan yang baik, tetapi kategori tidak memberitahu *folder mana* yang menjadi masalah, dan Data Sistem ialah kotak hitam.
+
+## Langkah 2: lihat setiap folder dengan penganalisis storan
+
+![Skrin Storage dalam MacDiskCleaner menunjukkan ruang mengikut kategori](/real-app-storage.png)
+
+
+Penganalisis storan (atau cakera) membaca cakera dan menunjukkan ke mana ruang sebenarnya pergi.
+
+Dalam [MacDiskCleaner](/disk-space-analyzer-mac):
+
+- **Storage** (Storan) menunjukkan cakera mengikut kategori (aplikasi, dokumen, muat turun, pembangun, Mail, foto dan lain-lain) dengan saiz setiap satu; klik kategori untuk melihat isinya.
+- **Space Lens** (peta cakera) melukis folder peribadi atau seluruh cakera sebagai blok berwarna sebesar ruang yang digunakan. Blok terbesar ialah masalah terbesar. Klik blok untuk memasukinya, lihat bila ia dicipta dan terakhir dibuka, dan bukanya dalam Finder.
+
+Kedua-duanya percuma dan hanya membaca cakera sehingga anda sendiri memutuskan untuk membuang sesuatu.
+
+## Langkah 3: semak punca biasa
+
+Pada kebanyakan Mac, ruang pergi ke tempat yang sama:
+
+| Apa | Di mana | Saiz biasa |
+|---|---|---|
+| Muat turun lama, pemasang (.dmg, .zip) | ~/Downloads | 2–30 GB |
+| Sandaran iPhone dan iPad | ~/Library/Application Support/MobileSync | 5–100 GB |
+| Data pembangun (Xcode, node_modules, cache) | ~/Library/Developer, projek | 10–100 GB |
+| Cache aplikasi | ~/Library/Caches | 2–20 GB |
+| Lampiran Mail dan Mesej | ~/Library/Mail, ~/Library/Messages | 1–50 GB |
+| Snapshot setempat Time Machine | Data Sistem | 5–100 GB |
+| Foto dan fail pendua | di merata tempat | berbeza-beza |
+
+Panduan untuk setiap item: [sandaran iPhone](/blog/iphone-backups-location-mac), [cache Xcode](/blog/clear-xcode-cache), [lampiran Mail](/blog/mail-attachments-storage-mac), [snapshot setempat](/blog/time-machine-local-snapshots), [foto pendua](/blog/duplicate-photos-mac).
+
+## Langkah 4: bersihkan yang selamat dahulu
+
+Mulakan dengan ruang yang anda tidak akan rindui: cache, fail log, pemasang lama dan sisa aplikasi yang telah dipadam. Skrin **Cleanup** (Pembersihan) dalam MacDiskCleaner menyenaraikannya dengan sebab setiap satu, dan semuanya ke Sampah dahulu. Kemudian teruskan ke [fail besar](/blog/find-delete-large-files-mac) dan pendua, di mana anda memutuskan fail demi fail.
+
+## Langkah 5: elakkan ia penuh semula
+
+- Hidupkan **Auto-Clean** (pembersihan automatik) untuk membersihkan cache dan fail log setiap 7 hari atau setiap bulan; lihat [cara membersihkan Mac secara automatik](/blog/auto-clean-mac-automatically).
+- Hidupkan amaran **cakera permulaan hampir penuh** supaya anda tahu sebelum macOS memberitahu.
+- Jika ruang terus hilang, baca [mengapa cakera Mac sentiasa penuh](/blog/mac-storage-keeps-filling-up).
+
+## Ringkasnya
+
+macOS memberitahu kategori, penganalisis storan memberitahu folder. [Muat turun MacDiskCleaner secara percuma](/downloads), buka **Space Lens** dan mulakan dengan blok terbesar.

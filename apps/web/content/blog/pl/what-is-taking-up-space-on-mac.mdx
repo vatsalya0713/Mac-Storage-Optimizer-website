@@ -1,0 +1,67 @@
+---
+title: "Co zajmuje miejsce na moim Macu? Sprawdź w 2 minuty"
+description: "Zobacz dokładnie, co zapełnia dysk Maca (aplikacje, dokumenty, Dane systemowe, pamięć podręczna, pobrane pliki, backupy) i od których folderów bezpiecznie zacząć."
+date: "2026-12-14"
+keywords: ["co zajmuje miejsce na macu", "co zajmuje pamięć mac", "pełny dysk mac co to", "podział miejsca na dysku mac", "analiza dysku mac", "analizator dysku mac", "jak sprawdzić co zajmuje miejsce mac", "mapa dysku mac"]
+tldr: "Aby sprawdzić, co zajmuje miejsce na Macu, otwórz Ustawienia systemowe → Ogólne → Miejsce i zobacz przybliżony podział na kategorie. Prawdziwą odpowiedź da analizator dysku: ekran Storage (Miejsce) w MacDiskCleaner pokazuje kategorie, a Space Lens (mapa miejsca) rysuje każdy folder jako blok o wielkości odpowiadającej zajętemu miejscu, więc największych winowajców widać od razu. Zwykli podejrzani: stare pobrane pliki i instalatory, backupy iPhone’a, Xcode i dane deweloperskie, pamięć podręczna aplikacji, załączniki Poczty i Wiadomości oraz lokalne migawki Time Machine."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Jak sprawdzić, co zajmuje miejsce na Macu?"
+    a: "Otwórz Ustawienia systemowe → Ogólne → Miejsce, by zobaczyć kategorie. Szczegóły na poziomie folderów pokaże analizator dysku, np. Space Lens w MacDiskCleaner, w którym każdy folder ma wielkość zajmowanego miejsca."
+  - q: "Dlaczego Dane systemowe na moim Macu są tak duże?"
+    a: "Dane systemowe obejmują pamięć podręczną, logi, lokalne migawki Time Machine, backupy iPhone’a oraz pliki maszyn wirtualnych i deweloperskie. Co można bezpiecznie usunąć, wyjaśnia nasz poradnik o Danych systemowych."
+  - q: "Jaki jest najlepszy darmowy analizator dysku na Maca?"
+    a: "Szukaj takiego, który pokazuje prawdziwe foldery i pozwala bezpiecznie działać. Ekran Storage i Space Lens w MacDiskCleaner są darmowe; DaisyDisk to znana płatna mapa."
+  - q: "Czy można bezpiecznie usunąć to, co znajdzie analizator?"
+    a: "Usuwaj tylko to, co rozpoznajesz. MacDiskCleaner oznacza bezpieczne rzeczy (pamięć podręczna, stare instalatory), przenosi wszystko najpierw do Kosza i pozwala przywrócić z Recently Deleted (Ostatnio usunięte)."
+---
+
+„Dysk jest prawie pełny”. Otwierasz Ustawienia systemowe, widzisz duży pasek z napisem *Dane systemowe* lub *Dokumenty* i dalej nie wiesz, co usunąć. Oto jak dokładnie sprawdzić, co zajmuje miejsce na Macu, i co można bezpiecznie wyczyścić.
+
+## Krok 1: szybki przegląd w macOS
+
+Otwórz **Ustawienia systemowe → Ogólne → Miejsce**. Zobaczysz kolorowy pasek z kategoriami (Aplikacje, Dokumenty, Zdjęcia, Wiadomości, Dane systemowe…), a pod nim zalecenia. To początek, ale kategorie nie mówią, *który folder* jest problemem, a „Dane systemowe” to czarna skrzynka.
+
+## Krok 2: zobacz każdy folder w analizatorze dysku
+
+![Ekran Storage w MacDiskCleaner pokazujący miejsce według kategorii](/real-app-storage.png)
+
+
+Analizator dysku odczytuje dysk i pokazuje, gdzie naprawdę znika miejsce.
+
+W [MacDiskCleaner](/disk-space-analyzer-mac):
+
+- **Storage** pokazuje dysk według kategorii (Aplikacje, Dokumenty, Pobrane, Deweloper, Poczta, Zdjęcia i inne) z rozmiarem każdej; kliknij kategorię, by zobaczyć, co w niej jest.
+- **Space Lens** rysuje folder domowy lub cały dysk jako kolorowe bloki o wielkości zajętego miejsca. Największy blok to największy problem. Kliknij, by wejść do środka, zobacz, kiedy powstał i kiedy ostatnio go otwarto, i otwórz go w Finderze.
+
+Oba są darmowe i tylko do odczytu, dopóki nie zdecydujesz się czegoś usunąć.
+
+## Krok 3: sprawdź zwykłych podejrzanych
+
+Na większości Maców miejsce znika w tych samych kilku miejscach:
+
+| Co | Gdzie | Typowy rozmiar |
+|---|---|---|
+| Stare pobrane pliki, instalatory (.dmg, .zip) | ~/Downloads | 2–30 GB |
+| Backupy iPhone’a i iPada | ~/Library/Application Support/MobileSync | 5–100 GB |
+| Dane deweloperskie (Xcode, node_modules, pamięć podręczna) | ~/Library/Developer, projekty | 10–100 GB |
+| Pamięć podręczna aplikacji | ~/Library/Caches | 2–20 GB |
+| Załączniki Poczty i Wiadomości | ~/Library/Mail, ~/Library/Messages | 1–50 GB |
+| Lokalne migawki Time Machine | Dane systemowe | 5–100 GB |
+| Zduplikowane zdjęcia i pliki | wszędzie | różnie |
+
+Poradniki: [backupy iPhone’a](/blog/iphone-backups-location-mac), [pamięć podręczna Xcode](/blog/clear-xcode-cache), [załączniki Poczty](/blog/mail-attachments-storage-mac), [lokalne migawki](/blog/time-machine-local-snapshots), [zduplikowane zdjęcia](/blog/duplicate-photos-mac).
+
+## Krok 4: najpierw wyczyść to, co bezpieczne
+
+Zacznij od miejsca, za którym nie zatęsknisz: pamięci podręcznej, logów, starych instalatorów i pozostałości po usuniętych aplikacjach. Ekran **Cleanup** (Czyszczenie) w MacDiskCleaner pokazuje je z uzasadnieniem, a wszystko trafia najpierw do Kosza. Potem zajmij się [dużymi plikami](/blog/find-delete-large-files-mac) i duplikatami, decydując plik po pliku.
+
+## Krok 5: nie pozwól, by znów się zapełnił
+
+- Włącz **Auto-Clean** (automatyczne czyszczenie), by usuwać pamięć podręczną i logi co 7 dni lub co miesiąc; zobacz, [jak automatycznie czyścić Maca](/blog/auto-clean-mac-automatically).
+- Włącz alert o **prawie pełnym dysku startowym**, by dowiedzieć się przed macOS.
+- Jeśli miejsce ciągle znika, przeczytaj, [dlaczego dysk Maca wciąż się zapełnia](/blog/mac-storage-keeps-filling-up).
+
+## W skrócie
+
+macOS mówi, jaka to kategoria, a analizator dysku, jaki to folder. [Pobierz MacDiskCleaner za darmo](/downloads), otwórz **Space Lens** i zacznij od największego bloku.

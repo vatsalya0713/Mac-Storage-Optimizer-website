@@ -1,0 +1,63 @@
+---
+title: "Cara menemukan dan menghapus foto duplikat di Mac"
+description: "Hapus foto duplikat di Mac dengan album Duplikat di aplikasi Foto: cara kerja penggabungan, yang dilakukan jika tidak muncul, dan foto di luar Foto."
+date: "2026-02-14"
+updated: "2026-12-24"
+keywords: ["foto duplikat mac", "hapus foto duplikat mac", "album duplikat di foto mac", "menggabungkan foto duplikat mac", "cara menghapus foto ganda di macbook"]
+tldr: "Untuk foto di perpustakaan Foto, buka Foto, pilih Duplikat di bagian Utilitas pada bar samping, dan klik Gabung. macOS menyimpan salinan berkualitas terbaik dan menggabungkan informasinya. Untuk duplikat di luar Foto (Unduhan, Dokumen, drive eksternal), pakai pencari duplikat yang membandingkan checksum, seperti MacDiskCleaner, yang membandingkan isi file dan bukan hanya nama, lalu memindahkan salinan berlebih ke Tong Sampah."
+related: ["find-duplicate-files-mac", "find-delete-large-files-mac", "how-to-clean-up-mac-hard-drive", "best-free-mac-cleaner-apps-2026"]
+faq:
+  - q: "Apakah Foto di Mac menemukan duplikat?"
+    a: "Ya. Sejak macOS Ventura, Foto mendeteksi foto dan video duplikat dan menampilkannya di album Duplikat pada bagian Utilitas di bar samping. Bisa perlu waktu sebelum muncul setelah pembaruan atau impor."
+  - q: "Apa yang terjadi saat duplikat digabung di Foto?"
+    a: "Foto menyimpan versi berkualitas tertinggi, menggabungkan informasi terkait seperti album, keterangan, dan kata kunci, lalu memindahkan salinan lain ke album Baru Dihapus selama 30 hari."
+  - q: "Bagaimana menemukan file duplikat di luar Foto?"
+    a: "Pakai pencari duplikat yang membandingkan isi file (checksum). Finder tidak bisa menemukan duplikat menurut isi, dan mencari menurut nama melewatkan salinan yang sudah berganti nama serta menandai file berbeda yang namanya sama."
+  - q: "Apakah aman menghapus file duplikat di Mac?"
+    a: "Aman, jika file identik byte demi byte dan Anda menyimpan satu salinan. Hati-hati dengan duplikat di dalam paket aplikasi, perpustakaan (Foto, Musik), dan folder sistem. Hapus lewat aplikasi pemiliknya."
+---
+
+Duplikat adalah salah satu cara paling mudah mendapatkan ruang dengan aman: menurut definisinya, Anda masih punya satu salinan. Alat yang tepat tergantung di mana duplikat itu berada.
+
+## Mengapa duplikat muncul
+
+- Foto yang sama diimpor beberapa kali dari ponsel, kamera, atau kartu memori.
+- Lampiran yang sama diunduh berulang (`file (1).pdf`, `file (2).pdf`).
+- Folder disalin saat merapikan dan yang asli tidak pernah dihapus.
+- Beberapa perangkat atau layanan awan disinkronkan ke Mac yang sama.
+
+## Bagian 1: foto duplikat di aplikasi Foto
+
+Foto punya pencari duplikat bawaan (macOS Ventura dan lebih baru).
+
+1. Buka **Foto**.
+2. Di bar samping, pada bagian **Utilitas**, pilih **Duplikat**.
+3. Tinjau tiap grup dan klik **Gabung** untuk satu grup, atau pilih beberapa dan klik **Gabungkan Item**.
+
+Foto menyimpan versi berkualitas terbaik, menggabungkan album, kata kunci, dan keterangan, serta memindahkan salinan berlebih ke **Baru Dihapus** selama 30 hari.
+
+**Jika album Duplikat tidak muncul:** Foto memindai di latar belakang, dan itu bisa berjam-jam atau berhari-hari setelah pembaruan atau impor besar. Biarkan Foto terbuka dengan Mac tersambung ke daya.
+
+**Catatan:** Foto hanya memeriksa perpustakaannya sendiri, bukan salinan gambar yang sama di Unduhan, Desktop, atau drive eksternal.
+
+## Bagian 2: file duplikat di tempat lain
+
+Finder tidak punya pencari duplikat, dan mencari menurut nama tidak bisa diandalkan: salinan berganti nama terlewat, dan file berbeda dengan nama sama ikut tertandai. Pencari yang andal membandingkan **isi file** dengan checksum (sidik jari data).
+
+Cara kerja MacDiskCleaner: mengelompokkan file yang isinya identik, menampilkan lokasi, ukuran, dan tanggal tiap salinan, serta memilih salinan berlebih lebih dulu sambil menyimpan satu. Semua yang dihapus masuk ke Tong Sampah, jadi bisa dikembalikan. Pemindaian duplikat termasuk dalam versi gratis.
+
+Untuk semua cara gratis, termasuk Finder dan Terminal, lihat [cara menemukan file duplikat di MacBook](/blog/find-duplicate-files-mac).
+
+<DownloadCTA />
+
+## Daftar periksa penghapusan aman
+
+1. **Simpan salinan di lokasi yang benar-benar Anda pakai** (misalnya Dokumen, bukan Unduhan).
+2. **Jangan hapus di dalam perpustakaan.** Perpustakaan Foto, Musik, iMovie, dan Final Cut mengelola filenya sendiri. Pakai aplikasinya.
+3. **Lewati paket aplikasi dan folder sistem.** File identik di dalam aplikasi itu normal.
+4. **Periksa folder awan** (iCloud Drive, Dropbox, Google Drive): menghapus di sana menghapusnya dari semua perangkat.
+5. **Kosongkan Tong Sampah** hanya setelah yakin. Saat itulah ruangnya benar-benar kosong.
+
+## Foto mirip vs duplikat
+
+Duplikat berarti identik (atau hampir identik, dalam kasus Foto). Foto *mirip*, seperti foto beruntun atau beberapa jepretan pemandangan yang sama, bukan duplikat, dan memilih mana yang disimpan adalah keputusan Anda. Tinjau sendiri di perpustakaan Foto.

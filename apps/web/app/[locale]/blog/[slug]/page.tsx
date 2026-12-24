@@ -15,6 +15,7 @@ import { DownloadCTA } from '@/components/site/DownloadCTA'
 import { FaqSection } from '@/components/site/FaqSection'
 import { JsonLd } from '@/components/site/JsonLd'
 import { mdxComponents } from '@/components/site/MdxComponents'
+import { languageTag } from '@/i18n/locales'
 
 type Params = { locale: string; slug: string }
 
@@ -76,7 +77,7 @@ export default async function BlogPost({ params }: { params: Promise<Params> }) 
             description: meta.description,
             datePublished: meta.date,
             dateModified: modified,
-            inLanguage: contentLocale,
+            inLanguage: languageTag(contentLocale),
             keywords: meta.keywords.join(', '),
             image: `${SITE_URL}/hero-macbook.jpg`,
             mainEntityOfPage: absoluteUrl(contentLocale, pathname),
@@ -89,7 +90,7 @@ export default async function BlogPost({ params }: { params: Promise<Params> }) 
             about: { '@id': `${SITE_URL}/#software` },
           }}
         />
-        <article className="max-w-[720px] mx-auto px-6 break-words hyphens-auto" lang={contentLocale}>
+        <article className="max-w-[720px] mx-auto px-6 break-words hyphens-auto" lang={languageTag(contentLocale)}>
           <Breadcrumbs
             locale={locale}
             pathname={pathname}

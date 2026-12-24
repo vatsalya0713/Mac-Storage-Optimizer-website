@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
@@ -12,7 +13,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/terms' },
 }
 
-export default function TermsPage() {
+export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  // Without this the page is rendered on every visit.
+  setRequestLocale(locale)
   return (
     <>
       <Navbar />

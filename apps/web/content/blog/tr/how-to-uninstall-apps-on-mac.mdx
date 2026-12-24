@@ -1,0 +1,136 @@
+---
+title: "Mac ve MacBook'ta uygulama nasıl kaldırılır (işe yarayan 5 yol)"
+description: "Her Mac'te uygulama kaldırın veya silin: Finder, Launchpad, Saklama Alanı, uygulamanın kendi kaldırıcısı, Homebrew ve silinmeyen uygulamalar için çözümler."
+date: "2026-12-19"
+keywords: ["mac uygulama kaldırma", "mac uygulama silme", "macbook program silme", "mac'te program nasıl kaldırılır", "macbook uygulama silme", "mac uygulama silinmiyor"]
+tldr: "Uygulamadan çıkın, Finder → Uygulamalar'ı açıp uygulamayı Çöp Sepeti'ne sürükleyin (veya Command-Delete tuşlarına basın), sonra Çöp Sepeti'ni boşaltın. App Store uygulamaları Launchpad'den, macOS Ventura veya sonrasında Sistem Ayarları → Genel → Saklama Alanı → Uygulamalar bölümünden de kaldırılabilir. Uygulamanın kendi kaldırıcısı varsa onu kullanın. Bir uygulamayı Çöp Sepeti'ne sürüklemek ayarları ve önbellekleri geride bırakır; uygulamayı bir daha kullanmayacaksanız onları da kaldırın."
+related: ["uninstall-apps-completely-mac", "how-to-delete-files-mac-wont-delete", "mac-startup-items"]
+faq:
+  - q: "Mac'te bir uygulamayı nasıl kaldırırım?"
+    a: "Uygulamadan çıkın, Finder'ı açın, kenar çubuğunda Uygulamalar'ı tıklayın, uygulamayı Çöp Sepeti'ne sürükleyin (veya seçip Command-Delete tuşlarına basın), sonra Çöp Sepeti'ni boşaltın. MacBook Air ve MacBook Pro dahil her Mac'te aynıdır."
+  - q: "Mac'te uygulama silmek kaldırmakla aynı şey mi?"
+    a: "Evet. Çoğu Mac uygulamasında ayrı bir kaldırma adımı yoktur: uygulamayı Çöp Sepeti'ne taşıyıp boşaltınca kaldırılmış olur. Fark kalıntılardadır: ayarlar, önbellekler ve destek dosyaları siz kaldırana kadar Arşiv klasöründe kalır."
+  - q: "MacBook'ta Çöp Sepeti'ne gitmeyen bir uygulamayı nasıl silerim?"
+    a: "Önce, menü çubuğu simgesi dahil, uygulamadan çıkın. macOS açık olduğunu söylüyorsa Çıkmaya Zorla'yı (Option-Command-Esc) veya Etkinlik Monitörü'nü kullanın ve yeniden deneyin. Uygulamanın macOS için gerekli olduğunu söylüyorsa bu, kaldırılamayan yerleşik bir Apple uygulamasıdır."
+  - q: "Launchpad'de uygulamanın üzerinde neden X yok?"
+    a: "Launchpad yalnızca App Store'dan yüklenen uygulamalarda X gösterir. Bir web sitesinden indirilen uygulamaların Finder'da Uygulamalar klasöründen kaldırılması gerekir."
+  - q: "Uygulamayı silmek aboneliği iptal eder mi?"
+    a: "Hayır. Uygulamayı sildikten sonra da abonelik sürer. App Store'da (adınızı, sonra Hesap Ayarları → Abonelikler'i tıklayın) veya ödeme yaptığınız şirketten iptal edin."
+  - q: "Bir uygulamayı Dock'tan nasıl çıkarırım?"
+    a: "Simgeyi Sil yazısı görünene kadar Dock'tan dışarı sürükleyin ya da sağ tıklayıp Seçenekler → Dock'tan Çıkar'ı seçin. Bu yalnızca kestirmeyi kaldırır, uygulamayı değil."
+  - q: "Sildiğim bir uygulamayı yeniden yükleyebilir miyim?"
+    a: "Evet. App Store uygulamaları hesabınızın Satın Alınan listesindedir, diğerleri geliştiricinin sitesinden yeniden indirilebilir. Ayarlarınız ancak uygulamanın Arşiv'deki dosyalarını tuttuysanız geri gelir."
+---
+
+Mac'te uygulama kaldırmak çoğunlukla sürüklemekten ibarettir. Çoğu uygulamada denetim masası veya kaldırma sihirbazı yoktur: uygulamayı Çöp Sepeti'ne taşırsınız, boşaltırsınız ve biter. İnsanları takılan yer geri kalanıdır: silinmek istemeyen uygulamalar, kendi kaldırıcısı olanlar ve bir uygulamanın Arşiv klasöründe bıraktığı dosyalar.
+
+Bu kılavuz Mac veya MacBook'ta bir uygulamayı kaldırmanın ya da silmenin her yolunu, hangisini kullanacağınızı ve uygulama gitmek istemediğinde ne yapacağınızı gösterir.
+
+## Kaldırmadan önce: uygulamadan çıkın
+
+macOS, çalışan bir uygulamayı Çöp Sepeti'ne taşımaz. Önce çıkın:
+
+- Menü çubuğunda **Uygulama adı → Çık**'ı seçin veya <Kbd>⌘</Kbd> <Kbd>Q</Kbd> tuşlarına basın.
+- Menü çubuğunun sağ tarafına bakın. Birçok uygulama penceresi kapandıktan sonra orada çalışmaya devam eder.
+- Çıkmıyorsa <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>Esc</Kbd> tuşlarına basın, uygulamayı seçin ve **Çıkmaya Zorla**'yı tıklayın.
+
+## Yöntem 1: Finder'da uygulamayı Çöp Sepeti'ne sürükleyin (her uygulamada çalışır)
+
+Mac'te uygulama silmenin standart yoludur ve hem App Store hem de web'den indirilen uygulamalarda çalışır.
+
+1. **Finder**'ı açın ve kenar çubuğunda **Uygulamalar**'ı tıklayın (veya <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>A</Kbd> tuşlarına basın).
+2. Uygulamayı bulun. Bazıları kendi adını taşıyan bir klasördedir; klasörü açın, içinde bir kaldırıcı varsa Yöntem 4'ü kullanın.
+3. Uygulamayı Dock'taki Çöp Sepeti'ne sürükleyin veya seçip <Kbd>⌘</Kbd> <Kbd>Delete</Kbd> tuşlarına basın.
+4. İstenirse Mac'inizin parolasını girin. Tüm kullanıcılar için yüklenen uygulamaları yalnızca bir yönetici kaldırabilir.
+5. Emin olduğunuzda Çöp Sepeti'ni sağ tıklayın ve **Çöp Sepeti'ni Boşalt**'ı seçin.
+
+Çöp Sepeti'ni boşaltana kadar geri alabilirsiniz: Çöp Sepeti'ni açın, uygulamayı sağ tıklayın ve **Yerine Koy**'u seçin.
+
+## Yöntem 2: App Store uygulamalarını Launchpad'den silin
+
+macOS Sequoia ve öncesinde App Store'dan gelen bir uygulamayı silmenin en hızlı yolu Launchpad'dir:
+
+1. **Launchpad**'i Dock'tan ya da izleme dörtgeninde başparmağınızı ve üç parmağınızı birleştirerek açın.
+2. <Kbd>⌥</Kbd> Option tuşunu basılı tutun ya da simgeler titremeye başlayana kadar bir simgeyi basılı tutun.
+3. Uygulamanın üzerindeki **✕** işaretini tıklayın ve **Sil** ile onaylayın.
+
+Uygulama Çöp Sepeti'nden geçmeden hemen kaldırılır. ✕ görmüyorsanız uygulama App Store'dan gelmemiştir; Finder'ı kullanın. macOS Tahoe'da Launchpad'in yerini Uygulamalar görüntüsü aldı, bu yüzden Finder'ı veya Saklama Alanı ayarlarını kullanın.
+
+## Yöntem 3: Sistem Ayarları → Saklama Alanı'ndan kaldırın
+
+Bu yöntem her uygulamanın ne kadar yer kapladığını gösterir; yer açmak için uygulama silerken yararlıdır. macOS Ventura veya sonrası gerekir.
+
+1. **Apple menüsü → Sistem Ayarları → Genel → Saklama Alanı** bölümünü açın.
+2. **Uygulamalar**'ın yanındaki **ⓘ** düğmesini tıklayın.
+3. En büyük ve en az kullanılan uygulamaları görmek için **Büyüklük** veya **Son Erişim**'e göre sıralayın.
+4. Bir uygulama seçin ve **Sil**'i tıklayın.
+
+macOS Monterey ve öncesinde aynı liste **Apple menüsü → Bu Mac Hakkında → Saklama Alanı → Yönet → Uygulamalar** içindedir.
+
+## Yöntem 4: uygulamanın kendi kaldırıcısını kullanın
+
+Bazı uygulamalar kendilerinden fazlasını yükler: sürücüler, sistem genişletmeleri, arka plan servisleri veya bir menü çubuğu yardımcısı. Bunlar genellikle kendi kaldırıcılarıyla gelir ve onu kullanmalısınız, çünkü uygulamayı Çöp Sepeti'ne sürüklemek o parçaları çalışır durumda bırakır. Şunları arayın:
+
+- Uygulamalar içinde uygulamanın klasöründeki **Uninstall [Uygulama]** uygulaması.
+- Uygulamanın kendi menüsünde veya ayarlarında bir kaldırma seçeneği.
+- İlk yükleyici (.dmg veya .pkg): bazılarında bir kaldırma betiği bulunur.
+- Geliştiricinin destek sitesi; genellikle kaldırma adımları yazar.
+
+Bu durum güvenlik yazılımlarında, VPN'lerde, ses ve video sürücülerinde, yazıcı yazılımlarında ve büyük yaratıcı paketlerde yaygındır.
+
+## Yöntem 5: Homebrew ile yüklenen uygulamaları kaldırın
+
+Bir uygulamayı Homebrew ile yüklediyseniz yine Homebrew ile kaldırın; böylece onu izlemeyi bırakır:
+
+```bash
+brew uninstall --cask app-name
+```
+
+Homebrew'ın bildiği ayarları ve önbellekleri de kaldırmak için `--zap` ekleyin. Homebrew ile yüklenen komut satırı araçlarında `--cask` seçeneğini kullanmayın. Homebrew'ın yönettiklerini `brew list --cask` ile listeleyebilirsiniz.
+
+## Hangi yöntemi kullanmalı?
+
+| Durum | En iyi yöntem |
+|---|---|
+| Herhangi bir uygulama, herhangi bir Mac | Finder → Uygulamalar → Çöp Sepeti |
+| App Store uygulaması, macOS Sequoia veya öncesi | Launchpad, simgeler titreyene kadar basılı tutun, ✕ |
+| Yer açmak ve uygulama boyutlarını görmek | Sistem Ayarları → Genel → Saklama Alanı → Uygulamalar |
+| Sürücülü, genişletmeli uygulama veya VPN | Uygulamanın kendi kaldırıcısı |
+| Homebrew ile yüklendi | `brew uninstall --cask` |
+| Kalıntılar da gitsin istiyorsunuz | Kaldırın, sonra Arşiv dosyalarını temizleyin (aşağıda) |
+
+<DownloadCTA />
+
+## Uygulama silinmiyorsa
+
+**Öğenin açık olduğu için Çöp Sepeti'ne taşınamadığını söylüyor.** Uygulama veya çalıştırdığı bir yardımcı hâlâ açıktır. Menü çubuğundan çıkın, sonra **Etkinlik Monitörü**'nde (Uygulamalar → İzlenceler) uygulamanın adını taşıyan işlemleri arayın, seçin ve kapatmak için ✕ düğmesini tıklayın. Geri gelmeye devam ediyorsa **Sistem Ayarları → Genel → Oturum Açma Öğeleri ve Genişletmeler** bölümünde de kapatın ve yeniden başlatın.
+
+**macOS için gerekli olduğundan uygulamanın değiştirilemeyeceğini veya silinemeyeceğini söylüyor.** Bu, Safari, Mail veya Fotoğraflar gibi sistemin parçası olan bir Apple uygulamasıdır. Korunurlar ve kaldırılamazlar, bu normaldir. Pages veya iMovie gibi App Store'dan kendiniz yüklediğiniz Apple uygulamaları silinebilir.
+
+**Bilmediğiniz bir parola istiyor.** Uygulama tüm kullanıcılar için yüklenmiştir ve onu yalnızca bir yönetici hesabı kaldırabilir. İş veya okul Mac'inde kurumun yüklediği uygulamalar kilitli olabilir; BT ekibinize sorun.
+
+**Uygulama sürekli geri geliyor.** Bir şey onu yeniden yüklüyor: genellikle oturum açma öğelerinde kalmış bir yardımcı ya da iş Mac'indeki bir yönetim profili. Oturum açma öğesini kaldırın, yardımcıyı uygulamanın kendi kaldırıcısıyla silin, sonra uygulamayı yeniden silin. Nerede saklandıklarını [Mac başlangıç öğeleri](/blog/mac-startup-items) kılavuzumuz gösterir.
+
+**Uygulama Çöp Sepeti'nde ama Çöp Sepeti boşalmıyor.** [Mac'te dosyalar silinmediğinde ne yapmalı](/blog/how-to-delete-files-mac-wont-delete) yazısına bakın.
+
+## Uygulamayı Çöp Sepeti'ne sürükledikten sonra geride ne kalır
+
+Uygulamayı silmek, Uygulamalar klasöründeki paketi kaldırır. Kullanırken oluşturduğu dosyalar kullanıcı Arşiv klasörünüzde kalır:
+
+- **Application Support**: uygulama verileri ve ayarları
+- **Caches**: geçici dosyalar, bazen birkaç gigabayt
+- **Preferences**: küçük `.plist` ayar dosyaları
+- **Containers** ve **Group Containers**: korumalı alandaki ve App Store'dan gelen uygulamaların verileri
+- **Logs**, **Saved Application State** ve **LaunchAgents** (oturum açarken başlayan yardımcılar)
+
+Bir daha kullanmayacağınız uygulama için bunları silmek güvenlidir ve büyük uygulamalarda uygulamanın kendisinden fazla yer kaplayabilirler. Yeniden yükleyebilir ve ayarlarınızı geri isteyebilirseniz tutun. [Mac'te uygulama kalıntılarını kaldırma](/blog/uninstall-apps-completely-mac) kılavuzu her klasörü ve neyin güvenle kaldırılabileceğini adım adım gösterir.
+
+## MacBook'ta uygulama kaldırma
+
+Yukarıdakilerin hepsi MacBook Air, MacBook Pro, iMac ve Mac mini'de, Apple Silicon ve Intel'de aynı şekilde çalışır. MacBook'ta yer açmak için uygulama silmeniz daha olasıdır, çünkü iç disk genellikle daha küçüktür. O zaman en büyük uygulamaları görmek için Yöntem 3'ten başlayın ve başka nelerin yer kapladığı için [MacBook'ta nasıl yer açılır](/blog/macbook-storage-cleaner) yazısına bakın.
+
+## Uygulamayı ve kalıntılarını tek seferde silin
+
+[MacDiskCleaner'ın kaldırıcısı](/mac-uninstaller) her uygulamayı kalıntılar dahil tam boyutuyla listeler, destek dosyalarını, önbelleklerini, tercihlerini ve kapsayıcılarını bulur ve kaldırmadan önce tutmak istediklerinizin işaretini kaldırmanıza izin verir. Her şey önce Çöp Sepeti'ne gider, yani yerine koyabilirsiniz. Yerleşik Apple uygulamaları korunur ve kaldırılamaz. Kaldırıcı Pro'nun parçasıdır (bir kez $12.99); ücretsiz sürüm hangi uygulamaların en çok yer kapladığını gösterir.
+
+<DownloadCTA />

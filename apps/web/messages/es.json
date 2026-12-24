@@ -27,7 +27,7 @@
     "trust": [
       "Sin suscripción",
       "Pago único",
-      "100% seguro y confiable",
+      "Todo pasa antes por la papelera",
       "Reembolso de 30 días"
     ],
     "scanLabel": "Escaneo completo",
@@ -100,7 +100,7 @@
       },
       {
         "title": "Búsqueda inteligente",
-        "desc": "Describe lo que buscas, como «pdfs descargados de gmail» o «vídeos de más de 1 GB más antiguos que 6 meses», en español, inglés, alemán o francés. Busca en nombres, en el texto de los archivos y en su origen."
+        "desc": "Describe lo que buscas, como «pdfs descargados de gmail» o «vídeos de más de 1 GB más antiguos que 6 meses», en español o en cualquiera de los 25 idiomas de la app. Busca en nombres, en el texto de los archivos y en su origen."
       },
       {
         "title": "Barra de menús y alertas",
@@ -203,7 +203,7 @@
         "id": "privacy",
         "label": "Limpiador de privacidad",
         "title": "Limpiador de privacidad",
-        "desc": "Borra el historial, la caché y las cookies del navegador, además de los elementos recientes de Finder y la caché de miniaturas de Quick Look, todo en un solo lugar."
+        "desc": "Borra el historial, la caché y las cookies del navegador, además de la caché de miniaturas de Quick Look, todo en un solo lugar."
       },
       {
         "id": "startup",
@@ -240,7 +240,7 @@
         "Limpieza ilimitada, sin el límite de 2 GB",
         "Elimina archivos grandes y restos de desarrollo (Xcode, node_modules)",
         "Desinstalador: elimina también los archivos residuales",
-        "Limpiador de privacidad: historial, caché y cookies del navegador, ítems recientes",
+        "Limpiador de privacidad: historial, caché y cookies del navegador, miniaturas",
         "Limpieza automática ilimitada: cada 7 días o cada mes",
         "Gestor de inicio: quita ítems de inicio y asistentes en segundo plano",
         "Monitor completo: historial de 15 min, todas las apps, cerrar apps pesadas",
@@ -253,7 +253,7 @@
     "family": {
       "badge": "5 MACS",
       "name": "Familia",
-      "price": "24,99 $",
+      "price": "$24.99",
       "sub": "Pago único. Hasta 5 Macs con una clave.",
       "features": [
         "Todo lo de Pro",
@@ -262,7 +262,7 @@
         "Cambia de Mac cuando quieras",
         "Actualizaciones de por vida"
       ],
-      "cta": "Obtener Familia — 24,99 $"
+      "cta": "Obtener Familia — $24.99"
     }
   },
   "faq": {
@@ -271,11 +271,11 @@
     "items": [
       {
         "q": "¿Es seguro usarlo?",
-        "a": "Totalmente. MacDiskCleaner solo elimina los archivos que tú apruebas explícitamente. Todo se mueve a la papelera antes de eliminarse de forma permanente, así que nunca es irrecuperable."
+        "a": "Sí. MacDiskCleaner solo elimina los archivos que tú apruebas explícitamente. Todo se mueve a la papelera antes de eliminarse de forma permanente, así que puedes recuperarlo mientras no la vacíes."
       },
       {
         "q": "¿Funcionará en mi Mac?",
-        "a": "Sí. MacDiskCleaner es compatible desde macOS 12 Monterey y versiones posteriores, tanto en Macs con Apple Silicon (M1, M2, M3, M4) como con Intel."
+        "a": "Sí. MacDiskCleaner es compatible desde macOS 12 Monterey y versiones posteriores, tanto en Macs con Apple Silicon (M1 y posteriores) como con Intel."
       },
       {
         "q": "¿Puedo ver el uso de CPU y RAM en la barra de menús?",
@@ -291,7 +291,7 @@
       },
       {
         "q": "¿Qué desbloquea exactamente Pro?",
-        "a": "Pro quita el límite gratuito de 2 GB y desbloquea la limpieza de archivos grandes y de desarrollo, el Desinstalador, el Limpiador de privacidad, el Gestor de inicio, los análisis programados, la Limpieza automática ilimitada y el Monitor completo (todas las apps, 15 minutos de historial, cerrar apps pesadas), además de actualizaciones de por vida y soporte prioritario. Un solo pago: 12,99 $ para 1 Mac o 24,99 $ para hasta 5 Mac."
+        "a": "Pro quita el límite gratuito de 2 GB y desbloquea la limpieza de archivos grandes y de desarrollo, el Desinstalador, el Limpiador de privacidad, el Gestor de inicio, los análisis programados, la Limpieza automática ilimitada y el Monitor completo (todas las apps, 15 minutos de historial, cerrar apps pesadas), además de actualizaciones de por vida y soporte prioritario. Un solo pago: $12.99 para 1 Mac o $24.99 para hasta 5 Mac."
       },
       {
         "q": "¿Funciona en Mac antiguos?",
@@ -303,7 +303,7 @@
       },
       {
         "q": "¿En cuántos Mac puedo usar una licencia?",
-        "a": "Pro se activa en 1 Mac. El plan Familiar (24,99 $, pago único) se activa en hasta 5 Mac con la misma clave. ¿Mac nuevo? Elige Desactivar licencia en el antiguo y activa la clave en el nuevo."
+        "a": "Pro se activa en 1 Mac. El plan Familiar ($24.99, pago único) se activa en hasta 5 Mac con la misma clave. ¿Mac nuevo? Elige Desactivar licencia en el antiguo y activa la clave en el nuevo."
       },
       {
         "q": "¿Puedo obtener un reembolso?",
@@ -318,8 +318,8 @@
         "a": "No. El análisis, la búsqueda de duplicados y la limpieza ocurren en tu Mac; nunca se envían contenidos, nombres ni rutas de archivos. La app solo se conecta para activar tu licencia, buscar actualizaciones, llevar el contador gratuito de 2 GB y enviar un recuento de uso anónimo diario (versión, macOS, idioma, Free o Pro) que puedes desactivar en Ajustes."
       },
       {
-        "q": "¿El precio es el mismo para clientes en EE. UU.?",
-        "a": "Sí — $12.99 USD en todas partes, pago único, con tarjeta, Apple Pay y Google Pay disponibles en el checkout."
+        "q": "¿Cuánto cuesta Pro?",
+        "a": "Pro cuesta $12.99, en un pago único. El importe final se muestra en el checkout antes de pagar."
       },
       {
         "q": "¿Qué hago si necesito ayuda?",
@@ -373,7 +373,8 @@
     "blogDescription": "Guías prácticas y precisas para liberar espacio en un Mac: archivos basura, Datos del sistema, duplicados, archivos grandes, la Papelera y más.",
     "blogH1": "Guías para limpiar tu Mac",
     "blogLead": "Guías prácticas y precisas para liberar espacio y mantener tu Mac rápido.",
-    "blogBreadcrumb": "Blog"
+    "blogBreadcrumb": "Blog",
+    "moreInEnglish": "Más guías en inglés"
   },
   "footerLinks": {
     "developers": "Para desarrolladores",
@@ -464,7 +465,7 @@
     "contact": "Contactar con soporte"
   },
   "cookie": {
-    "text": "Este sitio usa analítica respetuosa con la privacidad para saber qué páginas son útiles: sin anuncios y sin vender datos. Consulta nuestra <link>Política de privacidad</link>.",
+    "text": "Con tu permiso, este sitio usa Google Analytics para saber qué páginas son útiles: sin anuncios y sin vender datos. Consulta nuestra <link>Política de privacidad</link>.",
     "decline": "Rechazar",
     "accept": "Aceptar",
     "label": "Preferencias de cookies"
@@ -565,5 +566,15 @@
       "compare": "¿Comparando apps?",
       "vs": "MacDiskCleaner vs"
     }
+  },
+  "a11y": {
+    "toggleMenu": "Abrir o cerrar el menú",
+    "changeLanguage": "Cambiar idioma",
+    "breadcrumb": "Ruta de navegación",
+    "yes": "Sí",
+    "no": "No",
+    "love": "amor",
+    "laptopAlt": "MacDiskCleaner en un MacBook Pro",
+    "deskAlt": "MacBook Pro sobre un escritorio"
   }
 }

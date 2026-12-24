@@ -1,0 +1,99 @@
+---
+title: "Waarom is Systeemgegevens zo groot op je Mac? (100 GB+)"
+description: "Systeemgegevens groter dan 100 GB? Vaak zijn het Time Machine-snapshots, iPhone-back-ups, Xcode, caches of Docker. Zo maak je elk onderdeel veilig kleiner."
+date: "2026-01-20"
+updated: "2026-10-09"
+keywords: ["systeemgegevens mac", "systeemgegevens mac te groot", "systeemgegevens mac verwijderen", "systeemgegevens mac 100 gb", "mac systeemgegevens opschonen", "macbook systeemgegevens", "mac opslag systeemgegevens"]
+tldr: "Als Systeemgegevens op een Mac groter is dan 100 GB, is de oorzaak bijna altijd een van deze vijf: lokale Time Machine-snapshots, oude iPhone- of iPad-back-ups, data van Xcode en simulators, de schijfkopie van Docker of een virtuele machine, of veel te grote app-caches. Controleer ze een voor een met de commando's hieronder, verwijder wat je niet nodig hebt, leeg de prullenmand en herstart. Blijf van /System en beveiligde bestanden af."
+related: ["apple-intelligence-storage-mac", "mac-running-out-of-storage-fix-guide", "clear-cache-mac"]
+faq:
+  - q: "Is 100 GB aan Systeemgegevens normaal?"
+    a: "Tientallen gigabytes zijn gewoon. Boven de 100 GB is er bijna altijd één duidelijke boosdoener (snapshots, apparaatback-ups, Xcode of een virtuele machine)."
+  - q: "Waarom is Systeemgegevens plotseling gegroeid?"
+    a: "Meestal door een grote download of update, een nieuwe iPhone-back-up, Time Machine dat net is ingeschakeld, de installatie van Xcode of een simulator, of een virtuele machine of Docker-image die is gegroeid."
+  - q: "Kan ik Systeemgegevens op mijn Mac verwijderen?"
+    a: "Niet als één onderdeel, maar je kunt wel verwijderen waaruit het bestaat: oude snapshots, back-ups, caches, logs, developerdata en resten van verwijderde apps."
+  - q: "Wordt Systeemgegevens kleiner als ik macOS opnieuw installeer?"
+    a: "Dat is zelden de moeite waard. Bij een nieuwe installatie van macOS blijven je gegevens staan, en de grote onderdelen zitten bijna altijd in je eigen Bibliotheek. Het getal komt dus meestal terug."
+---
+
+‘Systeemgegevens’ (‘Overig’ in oudere macOS-versies) is de categorie waarin het opslagscherm van je Mac alles zet wat nergens anders past. Een paar tientallen gigabytes zijn normaal. Bij **100 GB of meer** is er bijna altijd een duidelijke oorzaak. Deze gids helpt je die te vinden. Voor het volledige stappenplan zie [Systeemgegevens opschonen](/clear-system-data-mac).
+
+## Eerst: een betrouwbaar getal
+
+Open **Systeeminstellingen → Algemeen → Opslag** en wacht tot de berekening klaar is; het eerste getal is vaak te hoog. Herstart daarna je Mac en kijk opnieuw. Bij een herstart verdwijnen swap- en tijdelijke bestanden en kan macOS snapshots opruimen die niet meer nodig zijn.
+
+## Oorzaak 1: lokale Time Machine-snapshots
+
+Staat Time Machine aan, dan bewaart macOS elk uur **lokale snapshots** op de interne schijf, vooral als je back-upschijf niet is aangesloten. Die tellen mee als Systeemgegevens.
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+Zie je veel regels, sluit dan je back-upschijf aan en laat een back-up afronden, of verwijder oude snapshots op datum:
+
+```bash
+sudo tmutil deletelocalsnapshots 2026-09-15-101500
+```
+
+macOS verwijdert snapshots zelf als er ruimte nodig is, maar de balk in Opslag laat dat niet altijd meteen zien.
+
+## Oorzaak 2: oude iPhone- en iPad-back-ups
+
+Elke lokale back-up van een apparaat kan **tientallen gigabytes** groot zijn, en oude worden nooit automatisch verwijderd. Kijk in:
+
+`~/Library/Application Support/MobileSync/Backup`
+
+Of sluit het apparaat aan, selecteer het in de navigatiekolom van de Finder en klik op **Beheer back-ups** om oude te verwijderen.
+
+## Oorzaak 3: Xcode, simulators en ontwikkeltools
+
+Heb je ooit Xcode geïnstalleerd, kijk dan in `~/Library/Developer`. DerivedData, iOS DeviceSupport-bestanden en oude simulator-runtimes zijn samen al snel groter dan 50 GB.
+
+```bash
+du -sh ~/Library/Developer/* 2>/dev/null
+xcrun simctl delete unavailable
+```
+
+Onze [opschoonpagina voor developers](/developers) legt uit welke mappen je veilig kunt verwijderen.
+
+## Oorzaak 4: Docker, virtuele machines en emulators
+
+Docker Desktop bewaart containers en images in één schijfkopiebestand dat groeit en zelden krimpt. UTM, Parallels en VMware bewaren hele virtuele machines als bestand. Bekijk de grootte in de instellingen van elke app en win Docker-ruimte terug met:
+
+```bash
+docker system prune
+```
+
+(Lees wat er wordt verwijderd voordat je bevestigt: het commando verwijdert gestopte containers en ongebruikte images.)
+
+## Oorzaak 5: caches en logs
+
+Browsers, streaming-apps, ontwerpprogramma's en chat-apps kunnen elk meerdere gigabytes in `~/Library/Caches` bewaren. Logs en crashrapporten staan in `~/Library/Logs`. Zie [cache veilig wissen](/blog/clear-cache-mac).
+
+<DownloadCTA />
+
+## Oorzaak 6: resten van verwijderde apps
+
+Als je een app naar de prullenmand sleept, blijven de ondersteunende bestanden achter in `~/Library/Application Support` en `~/Library/Containers`. Games, videobewerkers en virtuele instrumenten kunnen enorme mappen achterlaten.
+
+## Vind zelf de grootste mappen
+
+Dit commando toont de grootste mappen in je Bibliotheek, met de grootste onderaan:
+
+```bash
+du -sh ~/Library/* 2>/dev/null | sort -h | tail -15
+```
+
+Begin bij de grootste, maar verwijder nooit `Keychains`, `Preferences` of containers van apps die je nog gebruikt.
+
+## Wat je niet moet doen
+
+- **Schakel Systeemintegriteitsbeveiliging niet uit** en verwijder niets in `/System`. Dat maakt Systeemgegevens nauwelijks kleiner en kan macOS beschadigen.
+- **Wis niet je hele schijf** alleen om het getal te veranderen, tenzij je een volledige back-up en een goede reden hebt.
+- **Vertrouw geen ‘cleaners’ die beloven Systeemgegevens met één klik te verwijderen** zonder te laten zien wat erin zit.
+
+## De snellere manier
+
+Een scan met MacDiskCleaner splitst de caches, logs, developerdata en app-resten uit waaruit het grootste deel van Systeemgegevens bestaat, toont de grootte en verplaatst wat je selecteert naar de prullenmand. Scannen is gratis, dus je ziet eerst waar de ruimte is gebleven en beslist daarna.

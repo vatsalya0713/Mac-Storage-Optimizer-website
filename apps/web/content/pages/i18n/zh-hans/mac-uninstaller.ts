@@ -1,0 +1,71 @@
+import type { ToolCopy } from '@/content/pages/tools/types'
+
+export const macUninstallerCopy: ToolCopy = {
+  metaTitle: 'Mac 卸载工具：移除 App 和残留文件 | MacDiskCleaner',
+  metaDescription: '彻底卸载 Mac App：MacDiskCleaner 找出 App 留下的缓存、偏好设置、容器和支持文件，并一并移除。',
+  keywords: ['mac 卸载软件', 'mac 彻底卸载软件', 'mac app 卸载工具', 'mac 清理软件残留', 'mac 怎么彻底卸载软件', 'mac 删除软件残留文件', 'mac 软件卸载工具'],
+  breadcrumb: 'Mac 卸载工具',
+  h1: '卸载 Mac App',
+  h1Accent: '和它们留下的一切。',
+  lead: '将 App 拖到废纸篓后，它的缓存、偏好设置和支持文件仍会留在 Mac 上。MacDiskCleaner 会找出这些残留，显示各自的大小，并与 App 一起移除。',
+  heroPoints: ['找出残留文件', '先显示每个文件', '先移到废纸篓', 'Apple 芯片和 Intel'],
+  imageAlt: 'MacDiskCleaner 卸载器，显示 App 的版本、上次打开日期，以及按 Application Support、Caches、Preferences 和 Logs 分组的残留文件',
+  whatIsTitle: '什么是 Mac 卸载工具？',
+  whatIsText: 'Mac 卸载工具会移除 App，以及它在 App 包之外创建的文件，这些文件位于 Application Support、Caches、Preferences、Containers、Group Containers 和 Logs。将 App 拖到废纸篓只会移除 App 本身，因此残留日积月累可能达到数 GB。',
+  featuresTitle: '逐个文件，干净卸载',
+  featuresLead: '移除之前，先看清 App 真正占用多少。',
+  features: [
+    { title: 'App 的完整大小', text: '每个 App 都显示“App + 数据”的总大小，让你知道实际能找回多少空间。' },
+    {
+      title: '残留查找',
+      text: '根据 App 名称和包标识符，匹配 Application Support、Caches、Preferences、Containers、Group Containers 和 Logs 中的文件。',
+    },
+    { title: '选择要移除的内容', text: '残留按类型分组，并显示位置和大小。取消勾选想保留的内容，或只移除残留来重置 App。' },
+    { title: '找出不用的 App', text: '按 Unused（90 天没有打开）或 Large（1 GB 或以上）筛选，按名称或大小排序，并查看每个 App 上次打开的时间。' },
+    { title: '先移到废纸篓', text: 'App 及其文件会移到废纸篓，在清倒之前都可以放回。' },
+    { title: '保护 Apple 自带 App', text: '不会列出 Apple 内置的 App，因此不会误删。每个文件也会经过与 App 其他功能相同的安全检查。' },
+  ],
+  stepsTitle: '三步彻底卸载 App',
+  steps: [
+    { title: '选择 App', text: '打开 Uninstaller（卸载器），选择一个 App。使用 Unused、Large 或搜索栏找出值得移除的。' },
+    { title: '查看残留', text: '查看 App 的版本、位置、上次打开日期，以及它保留的每个支持文件、缓存和偏好设置，按类型分组。' },
+    { title: '卸载', text: '点按 Uninstall…（卸载）并确认。App 和你选择的文件会一起移到废纸篓。' },
+  ],
+  compareTitle: 'MacDiskCleaner 与其他卸载方法对比',
+  compareLead: '大家最常比较的 App 如何处理卸载。',
+  rows: [
+    { label: '价格', values: ['免费版 + $12.99 一次买断 Pro', '订阅（约 $39.95/年起）', '免费版', '$9.99 一次买断'] },
+    { label: 'App 卸载器（移除残留）', values: ['Pro', true, false, false] },
+    { label: '移除前显示每个残留', values: [true, true, false, false] },
+    { label: '垃圾和缓存清理', values: [true, true, true, false] },
+    { label: '重复文件查找', values: [true, true, false, false] },
+    { label: '恶意软件扫描', values: [false, true, false, false] },
+  ],
+  faq: [
+    {
+      q: '如何在 Mac 上彻底卸载 App？',
+      a: '退出 App，将它从“应用程序”拖到废纸篓，然后移除 ~/Library 中的残留：Application Support、Caches、Preferences、Containers、Group Containers 和 Logs。MacDiskCleaner 的卸载器会为你找出这些文件，并一步与 App 一起移除。',
+    },
+    { q: '将 App 拖到废纸篓就算卸载了吗？', a: '这会移除 App，但不会移除它在“资源库”文件夹中创建的文件。这些缓存、偏好设置和支持文件会留在 Mac 上，直到你删除它们。' },
+    { q: '卸载器免费吗？', a: '卸载器属于 Pro（一次付款 $12.99）。在免费版中，仪表盘仍会显示你有多少个 App，以及它们连同数据占用多少空间。' },
+    { q: '可以卸载 Apple 内置的 App 吗？', a: '不可以。Safari 等属于 macOS 的 App 受系统保护，MacDiskCleaner 不会移除它们。' },
+    {
+      q: '卸载器能找到哪些 App？',
+      a: '“应用程序”文件夹和你个人“应用程序”文件夹中的 App，包括往下一层文件夹中的 App。Apple 自己的 App 会被跳过，MacDiskCleaner 运行时也无法卸载自己。',
+    },
+    { q: '可以只重置 App 而不卸载吗？', a: '可以。取消勾选 App 本身，保留选中残留，然后点按 Remove Selected…（移除所选项）。App 仍会保留，并像首次打开一样重新开始。' },
+    { q: '误删了怎么办？', a: '所有内容都会先进入废纸篓。在访达中打开废纸篓，选择项目，然后选择“放回原处”。' },
+    {
+      q: '删除残留文件安全吗？',
+      a: '对于已移除的 App，是安全的，这些是它的缓存、设置和数据。如果可能重新安装该 App 并想保留设置，请在卸载前取消勾选 Preferences 和 Application Support 文件夹。',
+    },
+  ],
+  related: [
+    { href: '/blog/how-to-delete-files-mac-wont-delete', label: 'Mac 上无法删除的文件' },
+    { href: '/blog/how-to-uninstall-apps-on-mac', label: '如何在 Mac 上卸载 App' },
+    { href: '/mac-cleaner', label: 'Mac 清理软件' },
+    { href: '/mac-optimizer', label: 'Mac 储存空间优化' },
+  ],
+  ctaTitle: '彻底移除 App',
+  ctaText: '免费下载，看看每个 App 及其残留真正占用多少空间。',
+}

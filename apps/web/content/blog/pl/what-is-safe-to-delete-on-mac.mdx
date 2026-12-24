@@ -1,0 +1,65 @@
+---
+title: "Co można bezpiecznie usunąć z Maca? Lista (i czego unikać)"
+description: "Prosta lista plików i folderów, które można bezpiecznie usunąć z Maca, by zwolnić miejsce (pamięć podręczna, logi, instalatory, stare backupy), i tych, których nie wolno."
+date: "2026-12-14"
+keywords: ["co można usunąć z maca", "co usunąć z maca żeby zwolnić miejsce", "jakie pliki można usunąć mac", "foldery do usunięcia mac", "czy można usunąć library caches", "czego nie usuwać z maca", "usuwanie plików mac zwolnić miejsce"]
+tldr: "Bezpiecznie usuniesz z Maca: zawartość ~/Library/Caches i ~/Library/Logs, stare instalatory .dmg i .pkg oraz pliki zip w Pobranych, aplikacje „Instalacja macOS” po uaktualnieniu, backupy iPhone’a dla nieużywanych urządzeń, Xcode DerivedData i zbędne symulatory oraz pozostałości po usuniętych aplikacjach. Nigdy nie usuwaj /System, /Library/Extensions, ~/Library/Keychains, preferencji używanych aplikacji ani niczego, czego nie rozpoznajesz. Najpierw przenoś rzeczy do Kosza, by można to było cofnąć."
+related: ["delete-log-files-mac", "is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "Czy można bezpiecznie usunąć folder Library Caches?"
+    a: "Usuwanie plików wewnątrz ~/Library/Caches jest bezpieczne, bo aplikacje je odtwarzają. Nie usuwaj samego folderu Caches i najpierw zamknij aplikacje."
+  - q: "Czy mogę usunąć stare backupy iPhone’a?"
+    a: "Tak, dla urządzeń, których już nie używasz lub które mają backup w iCloud. Usuń je w Finder → Twoje urządzenie → Zarządzaj backupami."
+  - q: "Czy można bezpiecznie usunąć „Instalację macOS” z Aplikacji?"
+    a: "Tak, po zainstalowaniu uaktualnienia. Pobierzesz ją ponownie z App Store lub sekcji Uaktualnienia."
+  - q: "Czego nigdy nie usuwać z Maca?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, baz danych Poczty i Wiadomości oraz folderów Preferences i Application Support aplikacji, których nadal używasz."
+---
+
+Usunięcie niewłaściwego pliku na Macu może zepsuć aplikację lub kosztować utratę danych. Usunięcie właściwych zwalnia dziesiątki gigabajtów. Oto przejrzysta lista.
+
+## ✅ Można bezpiecznie usunąć
+
+| Co | Gdzie | Typowy rozmiar |
+|---|---|---|
+| Pamięć podręczna aplikacji | ~/Library/Caches (pliki w środku) | 2–20 GB |
+| Logi | ~/Library/Logs | poniżej 1 GB |
+| Stare instalatory (.dmg, .pkg) i pliki zip | ~/Downloads | 1–30 GB |
+| Aplikacje „Instalacja macOS …” | /Applications | ok. 13 GB każda |
+| Backupy starych iPhone’ów i iPadów | Finder → urządzenie → Zarządzaj backupami | 5–100 GB |
+| Xcode DerivedData, stare symulatory | ~/Library/Developer | 10–100 GB |
+| node_modules starych projektów | foldery projektów | 1–20 GB |
+| Pozostałości po usuniętych aplikacjach | ~/Library/Application Support, Containers | 1–10 GB |
+| Duplikaty plików | wszędzie | różnie |
+| Załączniki Poczty zapisane też gdzie indziej | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+Poradniki: [pamięć podręczna w Bibliotece](/blog/is-it-safe-to-delete-library-caches), [pamięć podręczna Xcode](/blog/clear-xcode-cache), [backupy iPhone’a](/blog/iphone-backups-location-mac), [całkowite odinstalowanie aplikacji](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Usuwaj ostrożnie
+
+- **Lokalne migawki Time Machine**: macOS usuwa je sam; zobacz [lokalne migawki](/blog/time-machine-local-snapshots).
+- **Zdjęcia i filmy**: najpierw sprawdź, czy są w iCloud lub w backupie.
+- **Załączniki Wiadomości**: usuwaj w aplikacji Wiadomości, by rozmowa pozostała spójna.
+- **Obrazy Dockera i maszyny wirtualne**: usuwaj w Dockerze lub aplikacji maszyny wirtualnej.
+
+## ❌ Nigdy nie usuwaj
+
+- **/System**, **/usr**, **/bin**, **/sbin**: to sam macOS.
+- **/Library/Extensions** i systemowych usług działających w tle.
+- **~/Library/Keychains**: to Twoje hasła.
+- Folderów **Preferences** i **Application Support** aplikacji, których nadal używasz.
+- Niczego w Bibliotece, czego nie rozpoznajesz.
+
+## Jak robić to bezpiecznie
+
+1. **Przenoś do Kosza, nie wymazuj.** Rzeczy da się przywrócić.
+2. **Zamknij aplikacje** przed czyszczeniem ich pamięci podręcznej.
+3. **Uruchom Maca ponownie**, by aplikacje odtworzyły to, czego potrzebują.
+
+[MacDiskCleaner](/downloads) robi to za Ciebie: **Cleanup** (Czyszczenie) pokazuje tylko rzeczy z bezpiecznej listy, każdą z powodem i położeniem. Chronione miejsca, takie jak foldery systemowe, pęki kluczy i preferencje, są zablokowane, a wszystko trafia najpierw do Kosza, z możliwością cofnięcia w **Recently Deleted** (Ostatnio usunięte).
+
+![Ekran Cleanup w MacDiskCleaner z pamięcią podręczną i powodem, dla którego każda jest bezpieczna](/real-app-cleanup-v2.png)
+
+## W skrócie
+
+Pamięć podręczna, logi, instalatory, stare backupy, dane deweloperskie i pozostałości aplikacji są bezpieczne. Foldery systemowe, pęki kluczy i wszystko, czego nie rozpoznajesz, już nie. [Pobierz MacDiskCleaner za darmo](/downloads), by zobaczyć bezpieczną listę dla swojego Maca.

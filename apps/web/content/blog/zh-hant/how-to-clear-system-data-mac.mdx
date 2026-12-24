@@ -1,0 +1,99 @@
+---
+title: "Mac 的「系統資料」為什麼這麼大？（超過 100 GB 的原因與解法）"
+description: "系統資料超過 100 GB？常見原因有時光機快照、iPhone 備份、Xcode、快取和 Docker。這篇說明如何安全地逐一縮小。"
+date: "2026-01-20"
+updated: "2026-10-09"
+keywords: ["mac 系統資料 太大", "mac 系統資料 刪除", "mac 系統資料 清理", "macbook 系統資料 佔空間", "系統資料 100gb mac", "mac 儲存空間 系統資料", "mac 系統資料 是什麼"]
+tldr: "Mac 的系統資料超過 100 GB 時，原因通常是以下五項之一：時光機的本機快照、舊的 iPhone/iPad 備份、Xcode 與模擬器資料、Docker 或虛擬機的磁碟映像檔，或過大的 App 快取。用下面的指令逐一檢查，移除不需要的項目，清空垃圾桶並重新開機。不要動 /System 和受保護的檔案。"
+related: ["apple-intelligence-storage-mac", "mac-running-out-of-storage-fix-guide", "clear-cache-mac"]
+faq:
+  - q: "系統資料有 100 GB 正常嗎？"
+    a: "幾十 GB 很常見。超過 100 GB 時，幾乎都有一個特定的原因（快照、裝置備份、Xcode、虛擬機映像檔）。"
+  - q: "系統資料為什麼突然變大？"
+    a: "常見的觸發原因是大型下載或更新、新的 iPhone 備份、開始使用時光機、安裝 Xcode 或模擬器，或虛擬機、Docker 映像檔變大。"
+  - q: "可以刪除 Mac 的系統資料嗎？"
+    a: "不能一次整個刪除，但可以刪除它的組成部分：舊快照、備份、快取、記錄檔、開發資料，以及已刪除 App 的殘留檔案。"
+  - q: "重新安裝 macOS 會讓系統資料變小嗎？"
+    a: "通常不值得。重新安裝 macOS 會保留你的使用者資料，而佔空間的大項目幾乎都在你的使用者「資源庫」裡，所以數字通常會回來。"
+---
+
+「系統資料」（舊版 macOS 稱為「其他」）是 Mac 儲存空間畫面中，用來收納無法歸類項目的類別。幾十 GB 是正常的。達到 **100 GB 以上**時，幾乎都有特定的原因。這篇指南說明如何找出原因。完整的逐步移除方法，請看[如何清理系統資料](/clear-system-data-mac)。
+
+## 首先：取得準確的數字
+
+打開**系統設定 → 一般 → 儲存空間**，等它計算完成，一開始顯示的數字常常偏高。然後重新啟動 Mac 再檢查一次：重新開機會清除置換檔和暫存檔案，也讓 macOS 有機會清掉不再需要的快照。
+
+## 原因 1：時光機的本機快照
+
+如果開啟了時光機，macOS 會每小時在內建磁碟保留**本機快照**，備份磁碟沒有連接時尤其如此。這些快照會算在系統資料裡。
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+如果看到很多項目，請接上備份磁碟，讓備份完成，或依日期刪除舊的快照：
+
+```bash
+sudo tmutil deletelocalsnapshots 2026-09-15-101500
+```
+
+需要空間時，macOS 會自動移除快照，但儲存空間的長條圖不一定會馬上反映。
+
+## 原因 2：舊的 iPhone 和 iPad 備份
+
+每一份存在 Mac 上的裝置備份都可能有**幾十 GB**，而且舊的備份不會自動移除。請查看：
+
+`~/Library/Application Support/MobileSync/Backup`
+
+也可以接上裝置，在 Finder 側邊欄選取它，按一下**管理備份**，刪除舊的備份。
+
+## 原因 3：Xcode、模擬器和開發工具
+
+如果你安裝過 Xcode，請檢查 `~/Library/Developer`。DerivedData、iOS DeviceSupport 檔案和舊的模擬器執行環境，很容易就達到 50 GB 以上。
+
+```bash
+du -sh ~/Library/Developer/* 2>/dev/null
+xcrun simctl delete unavailable
+```
+
+哪些檔案夾可以安全移除，請看我們的[開發者清理頁面](/developers)。
+
+## 原因 4：Docker、虛擬機和模擬器
+
+Docker Desktop 把容器和映像檔存在單一的磁碟映像檔裡，這個檔案會變大，卻很少縮小；UTM、Parallels 和 VMware 則把整台虛擬機存成檔案。請在各 App 的設定中查看大小，並用以下指令收回 Docker 的空間：
+
+```bash
+docker system prune
+```
+
+（確認前請先看清楚會刪除什麼：它會移除已停止的容器和未使用的映像檔。）
+
+## 原因 5：快取和記錄檔
+
+瀏覽器、串流 App、設計工具和聊天 App，各自都可能在 `~/Library/Caches` 裡存放好幾 GB。記錄檔和當機報告則在 `~/Library/Logs`。請參考[如何安全清除快取](/blog/clear-cache-mac)。
+
+<DownloadCTA />
+
+## 原因 6：已刪除 App 的殘留檔案
+
+把 App 拖到垃圾桶後，支援檔案仍會留在 `~/Library/Application Support` 和 `~/Library/Containers`。遊戲、影片剪輯軟體和虛擬樂器可能會留下非常大的檔案夾。
+
+## 自己找出最大的檔案夾
+
+以下指令會列出「資源庫」中最大的檔案夾，最大的排在最後：
+
+```bash
+du -sh ~/Library/* 2>/dev/null | sort -h | tail -15
+```
+
+從最大的開始處理，但絕對不要刪除 `Keychains`、`Preferences`，或你仍在使用的 App 的容器。
+
+## 不該做的事
+
+- **不要停用「系統完整保護」**，也不要刪除 `/System` 裡的任何東西。這對縮小系統資料幾乎沒有幫助，還可能弄壞 macOS。
+- **不要為了改變數字而清除整個磁碟**，除非你有完整備份和真正的理由。
+- **不要相信那些保證一鍵刪除系統資料**，卻不讓你看到內容的「清理工具」。
+
+## 更快的方法
+
+MacDiskCleaner 的掃描會列出構成系統資料大部分的使用者快取、記錄檔、開發資料和 App 殘留檔案，並標示大小，再把你選取的項目移到垃圾桶。掃描是免費的，所以你可以先看清楚空間用在哪裡，再做決定。

@@ -1,0 +1,189 @@
+---
+title: "Jak znaleźć duplikaty plików na MacBooku (darmowe i bezpieczne sposoby)"
+description: "Znajdź duplikaty plików na MacBooku lub Macu w Finderze, Zdjęciach, Muzyce i Terminalu, sprawdź, czy są identyczne, i bezpiecznie usuń nadmiarowe kopie."
+date: "2026-12-24"
+keywords: ["jak znaleźć duplikaty plików na macbooku", "duplikaty plików mac", "jak znaleźć duplikaty mac za darmo", "usuwanie duplikatów plików mac", "duplikaty plików terminal mac", "folder inteligentny mac duplikaty", "program do duplikatów macbook"]
+tldr: "macOS nie ma jednego przycisku, który znajduje duplikaty plików. Dla zdjęć użyj Zdjęcia → Narzędzia → Duplikaty, a dla utworów Muzyka → Plik → Biblioteka → Pokaż duplikaty rzeczy. Do całej reszty posortuj folder inteligentny w Finderze według wielkości, by wyłapać prawdopodobne kopie, albo porównaj zawartość sumą kontrolną w Terminalu lub programem takim jak MacDiskCleaner. Usuwaj kopię tylko wtedy, gdy zawartość się zgadza, i zawsze zostaw jedną."
+related: ["duplicate-photos-mac", "find-delete-large-files-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Czy MacBook ma wbudowane wyszukiwanie duplikatów?"
+    a: "Tylko dla dwóch rodzajów plików. Zdjęcia mają kolekcję Duplikaty (macOS Ventura i nowsze), a Muzyka pokazuje zduplikowane utwory. Finder nie porówna zawartości zwykłych plików, więc do dokumentów, filmów i pobranych plików potrzebujesz folderu inteligentnego i ręcznego sprawdzania, polecenia w Terminalu lub programu do duplikatów."
+  - q: "Jak znaleźć duplikaty plików na Macu za darmo?"
+    a: "Posortuj folder inteligentny w Finderze według wielkości i szukaj sąsiadów o tym samym rozmiarze albo uruchom polecenie z sumą kontrolną w Terminalu. MacDiskCleaner też znajduje duplikaty za darmo, a w darmowym planie usunie łącznie do 2 GB."
+  - q: "Czy usuwanie duplikatów na Macu jest bezpieczne?"
+    a: "Tak, jeśli zawartość jest identyczna, zachowujesz jedną kopię, a pliki to Twoje dokumenty, pobrane rzeczy lub multimedia. Nie ruszaj duplikatów w aplikacjach, folderach systemowych, ~/Library ani bibliotekach zdjęć i muzyki."
+  - q: "Dlaczego po usunięciu duplikatów nie przybyło miejsca?"
+    a: "Albo Kosz nie został jeszcze opróżniony, albo kopie powstały w Finderze na tym samym dysku. Na dysku APFS macOS pozwala takim kopiom współdzielić to samo miejsce, więc usunięcie jednej zwalnia niewiele lub nic."
+  - q: "Czy dwa pliki o różnych nazwach mogą być duplikatami?"
+    a: "Tak. Nazwa nie jest częścią zawartości, więc invoice.pdf i scan-0042.pdf mogą być tym samym plikiem. Dlatego porównywanie zawartości działa lepiej niż szukanie nazw."
+  - q: "Jak znaleźć duplikaty na dysku zewnętrznym?"
+    a: "Wskaż narzędziu dysk zamiast folderu domowego. W Terminalu zamień ~/Downloads na ścieżkę dysku w /Volumes. W MacDiskCleaner wybierz w oknie skanowania Choose folder… (wybierz folder) i wskaż dysk."
+---
+
+Pobierasz ten sam PDF dwa razy, kopiujesz folder projektu „na wszelki wypadek” i zapisujesz film, który już jest w innym folderze. Rok później MacBook jest pełen plików, które masz po dwa lub trzy razy. Ten poradnik pokazuje, jak je znaleźć narzędziami, które już masz na Macu, jak upewnić się, że dwa pliki są naprawdę takie same, i których kopii nigdy nie ruszać.
+
+## Co to jest duplikat pliku?
+
+Duplikat to plik, którego **zawartość** jest identyczna z zawartością innego, bajt po bajcie. Nazwa, folder i data mogą być różne. Wynikają z tego trzy proste zasady:
+
+- **Ta sama nazwa** niczego nie dowodzi. Każdy projekt ma jakieś `notes.txt`.
+- **Ta sama wielkość** to wskazówka. Dwa duże pliki o dokładnie tej samej liczbie bajtów to często kopie, ale nie zawsze.
+- **Ta sama zawartość** to dowód. Sprawdza się ją sumą kontrolną, krótkim odciskiem obliczonym z całego pliku.
+
+<Figure src="/infographics/duplicate-check-it.svg" width="640" height="688" alt="Trzy testy na duplikat pliku: ta sama nazwa niczego nie dowodzi, ta sama wielkość to wskazówka, ta sama suma kontrolna to dowód" caption="Dopiero trzeci test mówi, że plik można bezpiecznie uznać za kopię." />
+
+Dwie edytowane wersje zdjęcia albo plik Word i jego eksport do PDF są *podobne*, ale nie są duplikatami. Żadne narzędzie nie zdecyduje za Ciebie, którą zachować.
+
+## Który sposób wybrać?
+
+| Gdzie są kopie | Najlepsze narzędzie | Porównuje zawartość? | Koszt |
+|---|---|---|---|
+| Biblioteka Zdjęć | Zdjęcia → Duplikaty | Tak, robią to Zdjęcia | Wbudowane |
+| Biblioteka Muzyki | Muzyka → Pokaż duplikaty rzeczy | Nie, według danych utworu | Wbudowane |
+| Jeden folder, np. Pobrane | Finder posortowany według wielkości | Nie, sprawdzasz wzrokiem | Wbudowane |
+| Kilka folderów | Suma kontrolna w Terminalu | Tak | Wbudowane |
+| Cały folder domowy lub dysk zewnętrzny | Program do duplikatów | Tak | Skanowanie za darmo w MacDiskCleaner |
+
+## Sposób 1: wyłap prawdopodobne kopie w Finderze
+
+Finder nie porówna zawartości, ale może ustawić podejrzane pliki obok siebie.
+
+### Szukaj po nazwach kopii
+
+macOS dodaje słowo „kopia” („copy” w angielskim systemie), gdy powielasz plik, a przeglądarki dopisują numer, gdy pobierasz coś dwa razy.
+
+1. Otwórz **Finder** i naciśnij <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Kliknij **Ten Mac** albo nazwę bieżącego folderu, by szukać tylko w nim.
+3. Zmień pierwsze menu z **Rodzaj** na **Nazwa**, wybierz **zawiera** i wpisz `kopia`.
+4. Powtórz wyszukiwanie z `(1)` i `-1`.
+
+To szybkie, ale pomija każdą kopię o zmienionej nazwie.
+
+### Utwórz folder inteligentny posortowany według wielkości
+
+Folder inteligentny to zapisane wyszukiwanie, które samo się aktualizuje. Nadaje się do duplikatów, bo identyczne pliki zawsze mają identyczną wielkość.
+
+1. W Finderze wybierz **Plik → Nowy folder inteligentny**.
+2. Kliknij przycisk **+** pod polem wyszukiwania.
+3. Ustaw **Rodzaj** na **Dokument**, **Film**, **Obrazek** lub to, co chcesz sprawdzić.
+4. Wybierz **Widok → Lista** i naciśnij <Kbd>⌘</Kbd> <Kbd>J</Kbd>. Upewnij się, że zaznaczono **Wielkość**.
+5. Kliknij nagłówek kolumny **Wielkość**. Pliki o tym samym rozmiarze są teraz obok siebie.
+6. Kliknij **Zachowaj**, by mieć folder inteligentny na pasku bocznym.
+
+Gdy dwa sąsiednie pliki mają tę samą wielkość, zaznacz oba i naciśnij <Kbd>Space</Kbd>, by obejrzeć je w Szybkim przeglądzie. Finder zaokrągla rozmiary, więc naciśnij <Kbd>⌘</Kbd> <Kbd>I</Kbd> na każdym pliku, by porównać dokładną liczbę bajtów.
+
+## Sposób 2: usuń zduplikowane zdjęcia w aplikacji Zdjęcia
+
+Zdjęcia to jedyne miejsce, gdzie macOS robi całą pracę za Ciebie. Wymaga macOS Ventura lub nowszego.
+
+1. Otwórz **Zdjęcia**.
+2. Na pasku bocznym otwórz **Narzędzia** i kliknij **Duplikaty**.
+3. Zaznacz kopie w jednym lub kilku wierszach.
+4. Kliknij **Złącz rzeczy** i potwierdź.
+
+Jedna rzecz zostaje w bibliotece, a reszta trafia do **Ostatnio usunięte**, skąd odzyskasz je przez 30 dni. Jeśli Duplikatów nie ma lub są puste, daj Zdjęciom czas: analizują bibliotekę w tle, a duża zajmuje chwilę.
+
+Zdjęcia szukają tylko we własnej bibliotece. Zdjęcie, które leży też w Pobranych lub na Biurku, się tu nie pojawi. Więcej o bibliotekach w naszym poradniku [zduplikowane zdjęcia na Macu](/blog/duplicate-photos-mac).
+
+## Sposób 3: znajdź zduplikowane utwory w Muzyce
+
+1. Otwórz **Muzykę** i kliknij **Utwory** na pasku bocznym.
+2. Wybierz **Plik → Biblioteka → Pokaż duplikaty rzeczy**, by zobaczyć utwory o tym samym tytule i wykonawcy.
+3. Przytrzymaj <Kbd>⌥</Kbd> Option przy otwartym menu i wybierz **Pokaż dokładne duplikaty rzeczy**, by dopasować też album i wersję.
+
+Przed usunięciem czegokolwiek użyj drugiej opcji. Pierwsza pokazuje także wersję koncertową i studyjną tego samego utworu, a te pewnie chcesz zachować.
+
+## Sposób 4: porównaj zawartość plików w Terminalu
+
+To najdokładniejsza darmowa metoda dla zwykłych plików. Poniższe polecenie czyta każdy plik powyżej 1 MB w Pobranych i Dokumentach, oblicza sumę SHA-256 każdego i wypisuje tylko pasujące grupy:
+
+```bash
+find ~/Downloads ~/Documents -type f -size +1M -exec shasum -a 256 {} + 2>/dev/null | awk '{a[$1]=a[$1] $0 "\n"; n[$1]++} END {for (h in n) if (n[h]>1) print a[h]}'
+```
+
+Każdy blok linii to jeden zestaw identycznych plików. Długi kod na początku to suma kontrolna, a po nim jest ścieżka. Polecenie **tylko wypisuje pliki i niczego nie usuwa**. Jeśli Terminal prosi o dostęp do folderów, zezwól, inaczej zostaną pominięte.
+
+Aby sprawdzić tylko dwa pliki, użyj `cmp`. Jeśli nic nie wypisze, są identyczne:
+
+```bash
+cmp ~/Downloads/video.mov ~/Movies/video.mov
+```
+
+<Callout type="note">
+**Używasz iCloud Drive z optymalizacją miejsca na Macu?** Pliki z ikoną chmury nie są zapisane na Macu. By porównać zawartość, macOS musi je najpierw pobrać, więc sprawdź foldery lokalne przed synchronizowanymi.
+</Callout>
+
+## Sposób 5: znajdź duplikaty z MacDiskCleaner
+
+Terminal jest precyzyjny, ale nadal trzeba czytać długie ścieżki i decydować, co usunąć. [Wyszukiwanie duplikatów w MacDiskCleaner](/duplicate-file-finder-mac) robi takie samo porównanie w oknie i zawsze zostawia jedną kopię. Działa na macOS 12 Monterey i nowszych, z Apple silicon i Intelem.
+
+![Panel MacDiskCleaner z kartą Duplicates, która wypełnia się po głębokim skanowaniu](/real-app-dashboard-v2.png)
+
+1. [Pobierz MacDiskCleaner](/downloads) i otwórz go. Zezwól na **pełny dostęp do dysku**, jeśli chcesz uwzględnić Biurko, Dokumenty i Pobrane.
+2. Rozpocznij skanowanie i wybierz **Deep scan** (głębokie skanowanie). Quick scan (szybkie) pomija duplikaty, bo porównywanie zawartości trwa najdłużej.
+3. W **Where** (Gdzie) wybierz folder domowy, Pobrane, Biurko i Dokumenty albo **Choose folder…** (wybierz folder) dla jednego folderu lub dysku zewnętrznego.
+4. Otwórz **Duplicates** (Duplikaty) na pasku bocznym. Na górze są grupy, które zwrócą najwięcej miejsca.
+5. Sprawdź kopię oznaczoną **Keep** (zachowaj). Aplikacja proponuje ją na podstawie położenia, daty i nazw w rodzaju „copy”. Kliknij **Keep This** (zachowaj tę) w innym wierszu, jeśli wolisz inną.
+6. Kliknij **Select Duplicates** (zaznacz duplikaty) w grupie, potem **Move to Trash** (przenieś do Kosza) i potwierdź.
+7. Przejrzyj Kosz, a potem go opróżnij, by odzyskać miejsce.
+
+Kopii oznaczonej Keep nie da się zaznaczyć, więc nie usuniesz przypadkiem całej grupy. **Smart Clean All** (inteligentnie wyczyść wszystko) zbiera nadmiarowe kopie ze wszystkich grup naraz. Kieruje się jednak własnymi sugestiami aplikacji, więc jeśli wybrałeś inną kopię przez Keep This, wyczyść tę grupę jej własnym przyciskiem.
+
+**Co jest darmowe, a co w Pro?** Znajdowanie duplikatów jest darmowe. Darmowy plan przeniesie do Kosza łącznie do 2 GB w całej aplikacji. Pro to jednorazowa płatność $12.99, która znosi ten limit.
+
+**Co skanowanie pomija.** Pliki poniżej 100 KB, pliki ukryte, foldery pamięci podręcznej oraz zawartość aplikacji i bibliotek zdjęć są pomijane celowo. Pliki powyżej 500 MB są dopasowywane po dokładnej wielkości i próbkach z początku, środka i końca, bo czytanie ich w całości trwałoby bardzo długo. Zanim usuniesz duży, niezastąpiony film, uruchom na koniec powyższe polecenie `cmp`.
+
+<DownloadCTA />
+
+## Które duplikaty można bezpiecznie usunąć?
+
+<Figure src="/infographics/duplicate-where-it.svg" width="640" height="846" alt="Gdzie można bezpiecznie usuwać duplikaty: Pobrane, Biurko i Dokumenty tak, foldery synchronizowane ostrożnie, biblioteki zdjęć i muzyki tylko w ich aplikacji, foldery systemowe i aplikacji nigdy" caption="Położenie mówi o ryzyku więcej niż typ pliku." />
+
+**Zwykle bezpieczne**, gdy zawartość się zgadza:
+
+- Instalatory i archiwa pobrane dwa razy (`.dmg`, `.pkg`, `.zip`)
+- Ten sam załącznik zapisany z kilku e-maili
+- Filmy i zdjęcia, które są i w Pobranych, i we właściwym folderze
+- Stare kopie „na wszelki wypadek” projektu, który już zakończono
+
+**Najpierw sprawdź:**
+
+- **Foldery synchronizowane.** Usunięcie pliku z iCloud Drive, Dropboxa lub Google Drive usuwa go też z innych urządzeń.
+- **Foldery projektów.** Projekty graficzne, wideo i programistyczne często potrzebują pliku dokładnie w tym miejscu. Usunięcie „kopii” psuje projekt.
+- **Kopie zapasowe.** Druga kopia na dysku zewnętrznym to nie marnotrawstwo. To dzięki niej masz pliki, gdy Mac zawiedzie.
+
+**Zostaw w spokoju:**
+
+- Wszystko w `/System` i `/Library` oraz większość `~/Library`
+- Pliki wewnątrz aplikacji. Wiele zawiera identyczne pliki, a usunięcie jednego może uniemożliwić jej otwarcie.
+- Pliki w bibliotece Zdjęć, Muzyki, iMovie lub Final Cut. Użyj aplikacji, do której należy biblioteka.
+
+Więcej folderów omawia nasza lista [co można bezpiecznie usunąć z Maca](/blog/what-is-safe-to-delete-on-mac).
+
+## Dlaczego usunięcie duplikatów czasem nie zwalnia miejsca
+
+To zaskakuje wiele osób. Obecne Maki używają systemu plików APFS. Gdy powielasz plik w Finderze na tym samym dysku, macOS nie zapisuje danych drugi raz. Oba pliki wskazują to samo miejsce, dopóki jednego nie zmienisz. Finder pokazuje jednak pełną wielkość każdego, więc film o wielkości 4 GB i jego kopia wyglądają jak 8 GB, a zajmują około 4 GB.
+
+Co to oznacza w praktyce:
+
+- Kopie **pobrane dwa razy**, dwukrotnie zaimportowane lub otrzymane z innego dysku zajmują prawdziwe miejsce. Zacznij od nich.
+- Kopie utworzone poleceniem **Powiel** w Finderze mogą oddać niewiele lub nic. Ich usunięcie porządkuje, ale nie licz na gigabajty.
+- Dlatego suma pokazywana przez każdy program do duplikatów jest szacunkiem. Prawdziwy wynik to wolne miejsce w **Ustawienia systemowe → Ogólne → Miejsce** po opróżnieniu Kosza.
+
+## Pięć częstych błędów
+
+1. **Ufanie nazwie pliku.** `contract.pdf` i `contract (1).pdf` mogą być dwiema różnymi wersjami. Porównaj zawartość.
+2. **Usunięcie obu kopii.** Łatwo o to, gdy czyścisz dwa foldery jeden po drugim. Najpierw zdecyduj, który folder jest „domem” pliku.
+3. **Zaczynanie od folderu Biblioteka.** Jest tam dużo powtórzeń, ale prawie wszystkie należą do aplikacji.
+4. **Natychmiastowe opróżnianie Kosza.** Najpierw popracuj normalnie dzień lub dwa. Jeśli czegoś brakuje, wybierz **Przywróć z Kosza**.
+5. **Polowanie na drobne pliki.** Tysiąc zduplikowanych ikon zajmuje mniej niż jeden film. Sortuj według wielkości i przestań, gdy liczby robią się małe.
+
+## Jak zapobiec powrotowi duplikatów
+
+- **Opróżniaj Pobrane raz w miesiącu.** Tam zaczyna się większość przypadkowych kopii. Nasz [poradnik porządkowania Pobranych](/blog/clean-up-downloads-folder-mac) zajmuje około dziesięciu minut.
+- **Przenoś pliki, zamiast je kopiować.** Przeciągnięcie na inny dysk tworzy kopię. Przytrzymaj <Kbd>⌘</Kbd> podczas przeciągania, by przenieść plik.
+- **Importuj zdjęcia raz.** Pozwól Zdjęciom pominąć to, co już mają, i wyczyść kartę aparatu, gdy masz backup.
+- **Wysyłaj linki zamiast załączników** do plików, które zespół edytuje wspólnie.
+- **Do historii używaj Time Machine,** a nie folderów „final”, „final 2” i „final naprawdę”.
+
+Jeśli dysk nadal jest pełny, duplikaty nie były głównym problemem. Poszukaj teraz [największych plików na Macu](/blog/find-delete-large-files-mac), bo jeden zapomniany film często waży więcej niż setki kopii.

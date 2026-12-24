@@ -1,0 +1,65 @@
+---
+title: "O que é seguro apagar no Mac? Uma lista clara (e o que não apagar)"
+description: "Uma lista simples de arquivos e pastas que você pode apagar com segurança para liberar espaço no Mac (caches, registros, instaladores, backups antigos) e do que nunca apagar."
+date: "2026-12-14"
+keywords: ["o que posso apagar no mac", "arquivos que posso apagar no mac", "quais arquivos apagar no mac", "pastas mac que posso apagar", "posso apagar cache biblioteca mac", "o que não apagar no mac", "liberar espaço mac"]
+tldr: "No Mac é seguro apagar: o conteúdo de ~/Library/Caches e ~/Library/Logs, instaladores .dmg/.pkg antigos e zips em Downloads, os apps “Instalar macOS” depois da atualização, backups de iPhones que você não usa mais, o DerivedData do Xcode e simuladores de que não precisa, e restos de apps apagados. Nunca apague /System, /Library/Extensions, ~/Library/Keychains, as Preferences de apps que você usa nem nada que não reconheça. Mova tudo primeiro para o Lixo, para poder desfazer."
+related: ["delete-log-files-mac", "is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "É seguro apagar a pasta Caches da Biblioteca?"
+    a: "Apagar os arquivos dentro de ~/Library/Caches é seguro: os apps os recriam. Não apague a própria pasta Caches e encerre os apps antes."
+  - q: "Posso apagar backups antigos do iPhone?"
+    a: "Sim, de dispositivos que você não usa mais ou que já têm backup no iCloud. Apague em Finder ▸ seu dispositivo ▸ Gerenciar Backups."
+  - q: "É seguro apagar “Instalar macOS” de Aplicativos?"
+    a: "Sim, depois que a atualização estiver instalada. Você pode baixar de novo pela App Store ou pela Atualização de Software."
+  - q: "O que eu nunca devo apagar no Mac?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, os bancos de dados do Mail e do Mensagens, e as pastas Preferences ou Application Support de apps que você ainda usa."
+---
+
+Apagar o arquivo errado no Mac pode estragar um app ou causar perda de dados. Apagar os certos pode liberar dezenas de gigabytes. Aqui está uma lista clara.
+
+## ✅ Seguro para apagar
+
+| O quê | Onde | Tamanho típico |
+|---|---|---|
+| Caches de apps | ~/Library/Caches (os arquivos dentro) | 2–20 GB |
+| Registros | ~/Library/Logs | menos de 1 GB |
+| Instaladores antigos (.dmg, .pkg) e zips | ~/Downloads | 1–30 GB |
+| Apps “Instalar macOS …” | /Applications | ~13 GB cada |
+| Backups de iPhones e iPads antigos | Finder ▸ dispositivo ▸ Gerenciar Backups | 5–100 GB |
+| DerivedData do Xcode, simuladores antigos | ~/Library/Developer | 10–100 GB |
+| node_modules de projetos antigos | as pastas dos seus projetos | 1–20 GB |
+| Restos de apps apagados | ~/Library/Application Support, Containers | 1–10 GB |
+| Arquivos duplicados | qualquer lugar | varia |
+| Anexos do Mail que você já salvou em outro lugar | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+Guias: [cache da Biblioteca](/blog/is-it-safe-to-delete-library-caches), [caches do Xcode](/blog/clear-xcode-cache), [backups do iPhone](/blog/iphone-backups-location-mac), [desinstalar apps por completo](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Apague com cuidado
+
+- **Instantâneos locais do Time Machine**: o macOS os remove sozinho, veja [instantâneos locais](/blog/time-machine-local-snapshots).
+- **Fotos e vídeos**: primeiro confira se estão no iCloud ou em um backup.
+- **Anexos do Mensagens**: apague pelo app Mensagens, para a conversa continuar consistente.
+- **Imagens do Docker e máquinas virtuais**: remova pelo Docker ou pelo app da máquina virtual.
+
+## ❌ Nunca apague
+
+- **/System**, **/usr**, **/bin**, **/sbin**: são o próprio macOS.
+- **/Library/Extensions** e os daemons de inicialização do sistema.
+- **~/Library/Keychains**: suas senhas.
+- As pastas **Preferences** e **Application Support** de apps que você ainda usa.
+- Qualquer coisa na Biblioteca que você não reconheça.
+
+## O jeito seguro de fazer
+
+1. **Mova para o Lixo, não apague direto.** Assim você pode colocar os arquivos de volta.
+2. **Encerre os apps** antes de limpar os caches deles.
+3. **Reinicie** no final, para os apps recriarem o que precisam.
+
+O [MacDiskCleaner](/downloads) faz isso por você: **Cleanup** (limpeza) lista só itens da relação segura, cada um com o motivo e o local. Locais protegidos, como pastas do sistema, Keychains e Preferences, são bloqueados, e tudo vai primeiro para o Lixo, com **Recently Deleted** (apagados recentemente) para desfazer.
+
+![Tela Cleanup do MacDiskCleaner com a lista de caches e o motivo de cada um ser seguro](/real-app-cleanup-v2.png)
+
+## Resumindo
+
+Caches, registros, instaladores, backups antigos, dados de desenvolvimento e restos de apps são seguros. Pastas do sistema, Keychains e tudo o que você não reconhece não são. [Baixe o MacDiskCleaner grátis](/downloads) e veja o que pode ser apagado com segurança no seu Mac.

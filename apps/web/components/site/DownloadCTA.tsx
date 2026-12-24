@@ -20,7 +20,7 @@ export async function DownloadCTA({
   const size = (latest.sizeBytes / 1_048_576).toFixed(1)
   return (
     <div
-      className={`not-prose bento-card p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left ${
+      className={`not-prose bento-card p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-start ${
         variant === 'highlight' ? 'border-2 border-[#007AFF]/20 bg-[#F5F9FF]' : ''
       } ${className}`}
     >

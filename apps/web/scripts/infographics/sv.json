@@ -1,0 +1,25 @@
+{
+  "duplicate-check": ["Är det verkligen en dubblett?", [
+    ["Samma namn?", "Bevisar inget. Två olika filer kan heta likadant."],
+    ["Samma antal byte?", "En bra ledtråd. Jämför innehållet härnäst."],
+    ["Samma kontrollsumma?", "Bevis. Innehållet är identiskt: behåll en, ta bort den andra."]
+  ]],
+  "duplicate-where": ["Var kan du radera dubbletter?", [
+    ["Hämtningar, Skrivbord, Dokument", "Ja, när innehållet stämmer."],
+    ["iCloud Drive, Dropbox, projekt", "Försiktigt. Filen försvinner även från andra enheter och kan förstöra ett projekt."],
+    ["Bibliotek i Bilder och Musik", "Bara i appen Bilder eller Musik."],
+    ["System, Library, inuti appar", "Aldrig. macOS och apparna behöver filerna."]
+  ]],
+  "large-files-where": ["Där stora filer gömmer sig på Mac", [
+    ["Hämtningar", "Installationsfiler, zip-arkiv, gamla videor"],
+    ["Filmer", "Skärminspelningar, exporter, videobibliotek"],
+    ["Säkerhetskopior av iPhone", "Library → Application Support → MobileSync"],
+    ["Virtuella maskiner och Docker", "En skivavbild kan vara tiotals GB"],
+    ["Utvecklarfiler", "Library → Developer: simulatorer, byggen"]
+  ]],
+  "large-files-safe": ["Kan jag radera den stora filen?", [
+    ["Radera", "Gamla installationsfiler, uppackade zip-arkiv, videor du sett, extra kopior"],
+    ["Kontrollera först", "Egna videor, iPhone-kopior, virtuella maskiner. Flytta det du behöver till en extern disk."],
+    ["Behåll", "Systemfiler, allt inuti en app, foto- och videobibliotek"]
+  ]]
+}

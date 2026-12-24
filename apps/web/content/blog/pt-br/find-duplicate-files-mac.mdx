@@ -1,0 +1,189 @@
+---
+title: "Como encontrar arquivos duplicados no MacBook (formas grátis e seguras)"
+description: "Encontre arquivos duplicados em qualquer MacBook ou Mac com Finder, Fotos, Música e Terminal, confirme que são mesmo iguais e apague as cópias extras com segurança."
+date: "2026-12-24"
+keywords: ["arquivos duplicados mac", "encontrar arquivos duplicados macbook", "apagar arquivos duplicados mac", "arquivos duplicados mac grátis", "arquivos duplicados mac terminal", "pasta inteligente duplicados mac", "localizar arquivos repetidos mac"]
+tldr: "O macOS não tem um botão único para encontrar arquivos duplicados. Use Fotos → Mais Itens → Duplicatas para imagens e Música → Arquivo → Biblioteca → Mostrar Itens Duplicados para músicas. Para o resto, ordene por tamanho uma pasta inteligente do Finder para achar prováveis cópias, ou compare o conteúdo dos arquivos com uma soma de verificação no Terminal ou com um localizador de duplicados como o MacDiskCleaner. Só apague uma cópia quando o conteúdo for igual e sempre mantenha uma."
+related: ["duplicate-photos-mac", "find-delete-large-files-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "O MacBook tem um localizador de duplicados integrado?"
+    a: "Só para dois tipos de arquivo. O Fotos tem a coleção Duplicatas (macOS Ventura e posterior), e o Música pode mostrar músicas duplicadas. O Finder não compara o conteúdo de arquivos comuns, então para documentos, vídeos e downloads você precisa de uma pasta inteligente com verificação manual, de um comando no Terminal ou de um localizador de duplicados."
+  - q: "Como encontro arquivos duplicados no Mac de graça?"
+    a: "Ordene uma pasta inteligente do Finder por tamanho e procure arquivos vizinhos do mesmo tamanho, ou execute um comando de soma de verificação no Terminal. O MacDiskCleaner também encontra duplicados de graça, e o plano grátis pode remover até 2 GB no total."
+  - q: "É seguro apagar arquivos duplicados no Mac?"
+    a: "Sim, se o conteúdo for idêntico, você mantiver uma cópia e os arquivos forem documentos, downloads ou mídias seus. Não mexa em duplicados dentro de apps, pastas do sistema, ~/Library e bibliotecas de fotos ou música."
+  - q: "Por que não ganhei espaço depois de apagar duplicados?"
+    a: "Ou o Lixo ainda não foi esvaziado, ou as cópias foram feitas no Finder no mesmo disco. Em um disco APFS, o macOS faz essas cópias compartilharem o mesmo espaço, então remover uma libera pouco ou nada."
+  - q: "Dois arquivos com nomes diferentes podem ser duplicados?"
+    a: "Sim. O nome não faz parte do conteúdo de um arquivo, então invoice.pdf e scan-0042.pdf podem ser o mesmo arquivo. Por isso, comparar o conteúdo funciona melhor do que procurar nomes."
+  - q: "Como encontro arquivos duplicados em um disco externo?"
+    a: "Aponte a ferramenta para o disco em vez da sua Pasta Pessoal. No Terminal, troque ~/Downloads pelo caminho do disco em /Volumes. No MacDiskCleaner, escolha Choose folder… (escolher pasta) na janela de análise e selecione o disco."
+---
+
+Você baixa o mesmo PDF duas vezes, copia a pasta de um projeto “por garantia” e salva um vídeo que já está em outra pasta. Um ano depois, o MacBook está cheio de arquivos que você tem duas ou três vezes. Este guia mostra como encontrá-los com as ferramentas que já estão no Mac, como ter certeza de que dois arquivos são mesmo iguais e em quais cópias nunca mexer.
+
+## O que conta como arquivo duplicado?
+
+Um duplicado é um arquivo cujo **conteúdo** é igual ao de outro, byte a byte. O nome, a pasta e a data podem ser diferentes. Daí vêm três regras simples:
+
+- **Mesmo nome** não prova nada. Todo projeto tem um `notes.txt`.
+- **Mesmo tamanho** é uma pista. Dois arquivos grandes com exatamente o mesmo número de bytes costumam ser cópias, mas nem sempre.
+- **Mesmo conteúdo** é a prova. Isso se verifica com uma soma de verificação, uma impressão digital curta calculada a partir de tudo o que há no arquivo.
+
+<Figure src="/infographics/duplicate-check-it.svg" width="640" height="688" alt="Três verificações para um arquivo duplicado: mesmo nome não prova nada, mesmo tamanho é uma pista, mesma soma de verificação é a prova" caption="Só a terceira verificação diz que um arquivo pode ser tratado como cópia com segurança." />
+
+Duas versões editadas de uma foto, ou um arquivo do Word e o PDF dele, são *parecidas*, não duplicadas. Nenhuma ferramenta pode decidir por você qual manter.
+
+## Qual método usar?
+
+| Onde estão as cópias | Melhor ferramenta | Compara o conteúdo? | Custo |
+|---|---|---|---|
+| Fototeca do Fotos | Fotos → Duplicatas | Sim, o Fotos faz isso | Integrado |
+| Biblioteca do Música | Música → Mostrar Itens Duplicados | Não, pelos dados da música | Integrado |
+| Uma pasta, como Downloads | Finder ordenado por tamanho | Não, você confere no olho | Integrado |
+| Várias pastas | Soma de verificação no Terminal | Sim | Integrado |
+| Toda a Pasta Pessoal ou um disco externo | App localizador de duplicados | Sim | Análise grátis com o MacDiskCleaner |
+
+## Método 1: use o Finder para achar prováveis cópias
+
+O Finder não compara conteúdo, mas pode colocar os arquivos suspeitos lado a lado.
+
+### Procure por nomes de cópias
+
+O macOS adiciona a palavra “cópia” quando você duplica um arquivo, e os navegadores adicionam um número quando você baixa algo duas vezes.
+
+1. Abra o **Finder** e pressione <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Clique em **Este Mac**, ou no nome da pasta atual para procurar só nela.
+3. Mude o primeiro menu de **Tipo** para **Nome**, escolha **contém** e digite `cópia`.
+4. Procure de novo com `(1)` e `-1`.
+
+É rápido, mas perde todas as cópias que foram renomeadas.
+
+### Crie uma pasta inteligente ordenada por tamanho
+
+Uma pasta inteligente é uma busca salva que se atualiza sozinha. Ela funciona bem para duplicados porque arquivos idênticos sempre têm o mesmo tamanho.
+
+1. No Finder, escolha **Arquivo → Nova Pasta Inteligente**.
+2. Clique no botão **+** abaixo do campo de busca.
+3. Defina **Tipo** como **Documento**, **Filme**, **Imagem** ou o que quiser verificar.
+4. Escolha **Visualizar → como Lista** e pressione <Kbd>⌘</Kbd> <Kbd>J</Kbd>. Confira se **Tamanho** está marcado.
+5. Clique no título da coluna **Tamanho**. Arquivos do mesmo tamanho agora ficam lado a lado.
+6. Clique em **Salvar** para manter a pasta inteligente na barra lateral.
+
+Quando dois vizinhos mostrarem o mesmo tamanho, selecione os dois e pressione <Kbd>Space</Kbd> para vê-los na Visualização Rápida. O Finder arredonda os tamanhos, então pressione <Kbd>⌘</Kbd> <Kbd>I</Kbd> em cada arquivo para comparar o número exato de bytes.
+
+## Método 2: remova fotos duplicadas no app Fotos
+
+O Fotos é o único lugar em que o macOS faz o trabalho todo por você. É preciso ter o macOS Ventura ou posterior.
+
+1. Abra o **Fotos**.
+2. Na barra lateral, abra **Mais Itens** e clique em **Duplicatas**.
+3. Selecione as cópias em uma linha ou em várias linhas.
+4. Clique em **Combinar Itens** e confirme.
+
+Um item fica na sua fototeca, e os outros vão para **Apagados**, de onde você pode recuperá-los por 30 dias. Se Duplicatas não aparecer ou estiver vazio, dê tempo ao Fotos: ele analisa a fototeca em segundo plano, e uma grande demora.
+
+O Fotos só olha a própria fototeca. Uma imagem que também está em Downloads ou na Mesa não aparece aqui. Para saber mais sobre fototecas, veja o guia de [fotos duplicadas no Mac](/blog/duplicate-photos-mac).
+
+## Método 3: encontre músicas duplicadas no Música
+
+1. Abra o **Música** e clique em **Músicas** na barra lateral.
+2. Escolha **Arquivo → Biblioteca → Mostrar Itens Duplicados** para listar músicas com o mesmo título e artista.
+3. Segure <Kbd>⌥</Kbd> Option com o menu aberto e escolha **Mostrar Itens Duplicados Exatos** para comparar também o álbum e a versão.
+
+Use a segunda opção antes de apagar qualquer coisa. A primeira também lista a versão ao vivo e a de estúdio da mesma música, e você provavelmente quer as duas.
+
+## Método 4: compare o conteúdo dos arquivos no Terminal
+
+É o método grátis mais preciso para arquivos comuns. O comando abaixo lê cada arquivo acima de 1 MB em Downloads e Documentos, calcula uma soma de verificação SHA-256 para cada um e mostra só os grupos iguais:
+
+```bash
+find ~/Downloads ~/Documents -type f -size +1M -exec shasum -a 256 {} + 2>/dev/null | awk '{a[$1]=a[$1] $0 "\n"; n[$1]++} END {for (h in n) if (n[h]>1) print a[h]}'
+```
+
+Cada bloco de linhas é um grupo de arquivos idênticos. O código longo no início é a soma de verificação, seguida do caminho. O comando **só lista arquivos e não apaga nada**. Se o Terminal pedir acesso às suas pastas, permita, senão essas pastas serão puladas.
+
+Para verificar só dois arquivos, use `cmp`. Se ele não mostrar nada, são idênticos:
+
+```bash
+cmp ~/Downloads/video.mov ~/Movies/video.mov
+```
+
+<Callout type="note">
+**Você usa o iCloud Drive com “Otimizar Armazenamento do Mac”?** Arquivos com um ícone de nuvem não estão guardados no Mac. Para comparar o conteúdo, o macOS precisa baixá-los antes, então verifique as pastas locais antes das sincronizadas.
+</Callout>
+
+## Método 5: encontre arquivos duplicados com o MacDiskCleaner
+
+O Terminal é preciso, mas você ainda precisa ler caminhos longos e decidir o que apagar. O [localizador de duplicados do MacDiskCleaner](/duplicate-file-finder-mac) faz o mesmo tipo de comparação em uma janela e sempre deixa uma cópia no lugar. Funciona no macOS 12 Monterey e posterior, com Apple Silicon e Intel.
+
+![Dashboard do MacDiskCleaner com o cartão Duplicates (duplicados), que é preenchido depois de uma Deep scan](/real-app-dashboard-v2.png)
+
+1. [Baixe o MacDiskCleaner](/downloads) e abra. Permita o **Acesso Total ao Disco** se quiser incluir Mesa, Documentos e Downloads.
+2. Inicie uma análise e escolha **Deep scan** (análise completa). A Quick scan (análise rápida) pula os duplicados porque comparar conteúdo é a etapa mais lenta.
+3. Em **Where** (onde), escolha a Pasta Pessoal, Downloads, Mesa e Documentos, ou **Choose folder…** (escolher pasta) para uma pasta ou um disco externo.
+4. Abra **Duplicates** (duplicados) na barra lateral. Os grupos que devolvem mais espaço ficam no topo.
+5. Confira a cópia marcada como **Keep** (manter). O app sugere uma pelo local, pela data e por nomes como “copy”. Se preferir outra, clique em **Keep This** (manter esta) na linha dela.
+6. Clique em **Select Duplicates** (selecionar duplicados) no grupo, depois em **Move to Trash** (mover para o Lixo) e confirme.
+7. Dê uma olhada no Lixo e esvazie-o para recuperar o espaço.
+
+A cópia marcada como Keep não pode ser selecionada, então você não remove um grupo inteiro por engano. **Smart Clean All** (limpar tudo) reúne de uma vez as cópias extras de todos os grupos. Ele segue as sugestões do próprio app; se você escolheu outra cópia com Keep This, limpe esse grupo pelo botão dele.
+
+**O que é grátis e o que é Pro?** Encontrar duplicados é grátis. O plano grátis pode mover até 2 GB no total para o Lixo, somando o app inteiro. O Pro é um pagamento único de $12.99 e tira esse limite.
+
+**O que a análise deixa de fora.** Arquivos com menos de 100 KB, arquivos ocultos, pastas de cache e o conteúdo de apps e fototecas são pulados de propósito. Arquivos acima de 500 MB são comparados pelo tamanho exato e por amostras do início, do meio e do fim, porque ler tudo demoraria muito. Antes de apagar um vídeo grande e insubstituível, execute o comando `cmp` acima como verificação final.
+
+<DownloadCTA />
+
+## Quais duplicados podem ser apagados com segurança?
+
+<Figure src="/infographics/duplicate-where-it.svg" width="640" height="846" alt="Onde é seguro apagar duplicados: Downloads, Mesa e Documentos sim, pastas sincronizadas com cuidado, bibliotecas de fotos e música só no próprio app, pastas do sistema e de apps nunca" caption="O local diz mais sobre o risco do que o tipo de arquivo." />
+
+**Em geral seguro**, se o conteúdo for igual:
+
+- Instaladores e arquivos compactados baixados duas vezes (`.dmg`, `.pkg`, `.zip`)
+- O mesmo anexo salvo de vários e-mails
+- Vídeos e fotos que estão em Downloads e também na pasta certa
+- Cópias antigas “por garantia” de um projeto que você já terminou
+
+**Confira antes:**
+
+- **Pastas sincronizadas.** Apagar um arquivo no iCloud Drive, Dropbox ou Google Drive também o remove dos seus outros dispositivos.
+- **Pastas de projeto.** Projetos de design, vídeo e código muitas vezes precisam de um arquivo exatamente naquele lugar. Remover “a cópia” quebra o projeto.
+- **Backups.** Uma segunda cópia em um disco externo não é desperdício. É por causa dela que você ainda terá seus arquivos se o Mac falhar.
+
+**Não mexa:**
+
+- Qualquer coisa em `/System` ou `/Library` e a maior parte de `~/Library`
+- Arquivos dentro de um app. Muitos apps contêm arquivos idênticos, e remover um pode impedir o app de abrir.
+- Arquivos dentro de uma biblioteca do Fotos, do Música, do iMovie ou do Final Cut. Use o app que gerencia a biblioteca.
+
+Nossa lista do [que é seguro apagar no Mac](/blog/what-is-safe-to-delete-on-mac) cobre mais pastas.
+
+## Por que apagar duplicados às vezes não libera espaço
+
+Isso surpreende muita gente. Os Macs atuais usam o sistema de arquivos APFS. Quando você duplica um arquivo no Finder no mesmo disco, o macOS não grava os dados pela segunda vez. Os dois arquivos apontam para o mesmo espaço até você alterar um deles. O Finder ainda mostra o tamanho completo de cada um, então um vídeo de 4 GB e a cópia parecem ter 8 GB, mas usam cerca de 4 GB.
+
+Na prática, isso significa:
+
+- Cópias que foram **baixadas duas vezes**, importadas duas vezes ou que vieram de outro disco ocupam espaço de verdade. Comece por elas.
+- Cópias feitas com **Duplicar** no Finder podem devolver pouco ou nada. Removê-las organiza, mas não espere gigabytes.
+- Por isso, o total mostrado por qualquer localizador de duplicados é uma estimativa. O resultado real é o espaço livre em **Ajustes do Sistema → Geral → Armazenamento** depois de esvaziar o Lixo.
+
+## Cinco erros comuns
+
+1. **Confiar no nome do arquivo.** `contract.pdf` e `contract (1).pdf` podem ser duas versões diferentes. Compare o conteúdo.
+2. **Apagar as duas cópias.** Acontece fácil quando você limpa duas pastas, uma depois da outra. Decida antes qual pasta é a “casa” do arquivo.
+3. **Começar pela pasta Biblioteca.** Há muitos duplicados ali, e quase todos pertencem a apps.
+4. **Esvaziar o Lixo na hora.** Trabalhe normalmente por um ou dois dias antes. Se faltar algo, escolha **Colocar de Volta**.
+5. **Caçar arquivos minúsculos.** Mil ícones duplicados ocupam menos espaço que um vídeo. Ordene por tamanho e pare quando os números ficarem pequenos.
+
+## Como evitar que os duplicados voltem
+
+- **Esvazie a pasta Downloads uma vez por mês.** É ali que começa a maioria das cópias acidentais. Nosso [guia de limpeza de Downloads](/blog/clean-up-downloads-folder-mac) leva uns dez minutos.
+- **Mova arquivos em vez de copiar.** Arrastar para outro disco cria uma cópia. Segure <Kbd>⌘</Kbd> enquanto arrasta para mover o arquivo.
+- **Importe fotos uma vez só.** Deixe o Fotos pular os itens que já tem e limpe o cartão da câmera depois de um backup.
+- **Envie links em vez de anexos** para arquivos que a equipe edita junto.
+- **Use o Time Machine para o histórico,** não pastas chamadas “final”, “final 2” e “final de verdade”.
+
+Se o disco continuar cheio depois disso, os duplicados não eram o problema principal. Procure agora os [maiores arquivos do Mac](/blog/find-delete-large-files-mac), porque um único vídeo esquecido muitas vezes pesa mais que centenas de cópias.

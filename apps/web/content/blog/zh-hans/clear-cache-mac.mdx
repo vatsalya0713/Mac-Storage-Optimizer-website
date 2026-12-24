@@ -1,0 +1,78 @@
+---
+title: "如何安全清除 Mac 的缓存（App、浏览器和系统缓存）"
+description: "Mac 的缓存在哪里、哪些可以安全删除，以及如何清除 App、Safari、Chrome、Firefox 和 DNS 缓存而不出问题。"
+date: "2026-10-09"
+keywords: ["mac 清理缓存", "mac 怎么清除缓存", "mac 清除缓存", "mac 删除缓存文件", "mac safari 清除缓存", "mac 刷新 dns"]
+tldr: "要清除 Mac 上的 App 缓存，请退出 App，打开访达 → 前往 → 前往文件夹…，输入 ~/Library/Caches，将该 App 的文件夹移到废纸篓。浏览器有自己的设置：在 Safari 中使用开发 → 清空缓存（⌥⌘E），在 Chrome 中使用“删除浏览数据”→“缓存的图片和文件”。缓存会自动重建，因此清除后只是暂时释放空间并解决小问题，并不能永久提速。"
+related: ["clear-browser-cache-mac", "how-to-clean-junk-files-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "删除 Mac 的缓存文件安全吗？"
+    a: "清除 ~/Library/Caches 中的用户 App 缓存是安全的，App 会重建它们。请先退出 App，将文件夹移到废纸篓而不是抹掉，并且不要碰 /System 中的系统缓存。"
+  - q: "清除缓存会让 Mac 变快吗？"
+    a: "通常不会持续很久。缓存本来就是为了提速，所以刚清除后 App 可能反而更慢。当缓存损坏（App 运行异常）或急需磁盘空间时才有帮助。"
+  - q: "如何清除 Mac 上 Safari 的缓存？"
+    a: "打开 Safari 浏览器 → 设置 → 高级 → “显示网页开发者功能”，然后选择开发 → 清空缓存，或按 Option-Command-E。"
+  - q: "如何刷新 Mac 的 DNS 缓存？"
+    a: "在终端中运行：sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder，然后输入密码。"
+  - q: "缓存占用多少空间？"
+    a: "差别很大：新 Mac 上只有几百 MB，大量使用浏览器、音乐流媒体、设计或开发 App 的 Mac 上则有好几 GB。"
+---
+
+缓存是 App 保留的一组文件，让它不用重复下载或计算同样的内容。缓存很有用，但会变大、可能损坏，并计入储存空间中的“系统数据”和“其他”。以下是安全清除的方法。
+
+## Mac 的缓存储存在哪里
+
+| 缓存 | 位置 | 可以安全清除吗？ |
+|---|---|---|
+| 你的 App 缓存 | `~/Library/Caches` | 可以，先退出 App |
+| 浏览器缓存 | 在各个浏览器内（见下文） | 可以 |
+| 全系统共用的 App 缓存 | `/Library/Caches` | 大多可以，需要管理员权限；请有选择地清除 |
+| macOS 系统缓存 | `/System/Library/Caches` | 不可以，受 macOS 保护和管理 |
+| 开发缓存（Xcode、npm、Gradle 等） | `~/Library/Developer`、`~/.npm`、`~/.gradle` | 可以，工具会重建 |
+
+`~` 代表你的个人文件夹。`~/Library` 默认隐藏；在访达中使用**前往 → 前往文件夹…**（<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>）打开它。
+
+## 清除 App 缓存
+
+1. 退出要清除缓存的 App。
+2. 在访达中按 <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>，输入 `~/Library/Caches`，然后按 Return 键。
+3. 切换到列表视图，打开**显示 → 查看显示选项 → 计算所有大小**，看看哪些文件夹最大。
+4. 将该 App 的文件夹（名称类似 `com.spotify.client`）移到废纸篓。
+5. 重新打开 App，确认一切正常后再清倒废纸篓。
+
+提示：移动文件夹里的**内容**，而不是 `~/Library/Caches` 本身。
+
+## 清除浏览器缓存
+
+- **Safari：**Safari 浏览器 → **设置 → 高级** → 勾选**显示网页开发者功能**。然后选择**开发 → 清空缓存**（<Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>E</Kbd>）。如果也要清除历史记录和 Cookie，请使用**历史记录 → 清除历史记录**。
+- **Chrome：**按 <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> 打开**删除浏览数据**，选择时间范围，并勾选**缓存的图片和文件**。
+- **Firefox：****设置 → 隐私与安全 → Cookie 和网站数据 → 清除数据…**，并勾选**已缓存网络数据**。
+- **Edge：****设置 → 隐私、搜索和服务 → 清除浏览数据 → 选择要清除的内容**。
+
+只清除缓存会保持登录状态；清除 Cookie 则会让你退出网站登录。
+
+<DownloadCTA />
+
+## 刷新 DNS 缓存
+
+如果更换网络后网站无法载入，刷新 DNS 往往能解决：
+
+```bash
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
+
+这不会释放磁盘空间，只会重置 Mac 记住的网站地址列表。
+
+## 开发缓存
+
+Xcode 的 DerivedData、模拟器文件和软件包管理器缓存（npm、Yarn、CocoaPods、Gradle、Cargo）往往是开发者 Mac 上最大的缓存。它们可以安全删除，因为工具会重建。每一项是什么、如何恢复，请看[面向开发者的 MacDiskCleaner](/developers)。
+
+## 清除缓存解决不了的问题
+
+- **因内存已满而变慢的 Mac**：请改为查看“活动监视器”。
+- **被大文件填满的磁盘**：缓存很少是最大的元凶，通常是重复文件、视频、旧备份和系统数据。
+- **长期的速度**：只要使用 App，缓存就会重新增长。
+
+## 一步安全清除缓存
+
+MacDiskCleaner 的清理扫描会找出整台 Mac 上的 App 缓存、日志和开发缓存，显示各自占用多少空间，并把你选择的内容移到废纸篓。如果之后某个 App 运行异常，可以把它的缓存放回。它绝不会碰受保护的系统缓存。

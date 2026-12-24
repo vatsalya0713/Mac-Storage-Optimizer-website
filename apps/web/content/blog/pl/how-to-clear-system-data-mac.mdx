@@ -1,0 +1,99 @@
+---
+title: "Dlaczego Dane systemowe na Macu są tak duże? (100 GB+ wyjaśnione)"
+description: "Dane systemowe mają ponad 100 GB? Typowe przyczyny (migawki Time Machine, backupy iPhone’a, Xcode, pamięć podręczna, Docker) i jak bezpiecznie zmniejszyć każdą."
+date: "2026-01-20"
+updated: "2026-10-09"
+keywords: ["dane systemowe mac", "dane systemowe mac jak usunąć", "jak wyczyścić dane systemowe mac", "dane systemowe macbook 100 gb", "czyszczenie danych systemowych mac", "dane systemowe mac co to", "macos zajmuje dużo miejsca", "dane systemowe mac za duże", "jak zmniejszyć dane systemowe mac"]
+tldr: "Gdy Dane systemowe na Macu przekraczają 100 GB, przyczyną jest zwykle jedna z pięciu rzeczy: lokalne migawki Time Machine, stare backupy iPhone’a lub iPada, dane Xcode i symulatorów, obraz dysku Dockera lub maszyny wirtualnej albo przerośnięta pamięć podręczna aplikacji. Sprawdź każdą poniższymi poleceniami, usuń to, czego nie potrzebujesz, opróżnij Kosz i uruchom Maca ponownie. Nie ruszaj /System ani chronionych plików."
+related: ["apple-intelligence-storage-mac", "mac-running-out-of-storage-fix-guide", "clear-cache-mac"]
+faq:
+  - q: "Czy 100 GB Danych systemowych to norma?"
+    a: "Dziesiątki gigabajtów to częsty widok. Powyżej 100 GB prawie zawsze winna jest jedna konkretna rzecz (migawki, backupy urządzeń, Xcode, obraz maszyny wirtualnej)."
+  - q: "Dlaczego Dane systemowe nagle wzrosły?"
+    a: "Typowe powody to duże pobranie lub uaktualnienie, nowy backup iPhone’a, włączenie Time Machine, instalacja Xcode lub symulatora albo rosnąca maszyna wirtualna czy obraz Dockera."
+  - q: "Czy mogę usunąć Dane systemowe na Macu?"
+    a: "Nie jako całość, ale możesz usunąć to, z czego się składają: stare migawki, backupy, pamięć podręczną, logi, dane deweloperskie i pozostałości po usuniętych aplikacjach."
+  - q: "Czy ponowna instalacja macOS zmniejsza Dane systemowe?"
+    a: "Rzadko warto. Ponowna instalacja macOS zachowuje dane użytkownika, a duże rzeczy prawie zawsze leżą w Twojej Bibliotece, więc liczba zwykle wraca."
+---
+
+„Dane systemowe” (w starszych wersjach macOS „Inne”) to zbiorcza kategoria w widoku miejsca na Macu. Kilkadziesiąt gigabajtów to norma. Gdy sięgają **100 GB lub więcej**, prawie zawsze winne jest coś konkretnego. Ten poradnik pokazuje, jak to znaleźć. Pełną instrukcję usuwania krok po kroku znajdziesz w tekście [jak wyczyścić Dane systemowe](/clear-system-data-mac).
+
+## Najpierw: dokładna liczba
+
+Otwórz **Ustawienia systemowe → Ogólne → Miejsce** i poczekaj na koniec obliczeń, bo pierwsza liczba jest często zawyżona. Potem uruchom Maca ponownie i sprawdź jeszcze raz: restart usuwa pliki wymiany i tymczasowe i daje macOS okazję do pozbycia się niepotrzebnych migawek.
+
+## Przyczyna 1: lokalne migawki Time Machine
+
+Jeśli Time Machine jest włączone, macOS co godzinę zapisuje **lokalne migawki** na dysku wewnętrznym, zwłaszcza gdy dysk do backupu nie jest podłączony. Liczą się one jako Dane systemowe.
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+Jeśli widzisz wiele wpisów, podłącz dysk do backupu i pozwól dokończyć backup albo usuń stare według daty:
+
+```bash
+sudo tmutil deletelocalsnapshots 2026-09-15-101500
+```
+
+macOS usuwa migawki sam, gdy potrzebuje miejsca, ale pasek Miejsce nie zawsze od razu to pokazuje.
+
+## Przyczyna 2: stare backupy iPhone’a i iPada
+
+Każdy lokalny backup urządzenia może mieć **dziesiątki gigabajtów**, a stare nigdy nie są usuwane automatycznie. Zajrzyj do:
+
+`~/Library/Application Support/MobileSync/Backup`
+
+Albo podłącz urządzenie, zaznacz je na pasku bocznym Findera i kliknij **Zarządzaj backupami**, by usunąć stare.
+
+## Przyczyna 3: Xcode, symulatory i narzędzia deweloperskie
+
+Jeśli kiedykolwiek instalowałeś Xcode, sprawdź `~/Library/Developer`. DerivedData, pliki iOS DeviceSupport i stare środowiska symulatorów łatwo dochodzą do 50 GB lub więcej.
+
+```bash
+du -sh ~/Library/Developer/* 2>/dev/null
+xcrun simctl delete unavailable
+```
+
+Nasza [strona o czyszczeniu dla deweloperów](/developers) wyjaśnia, które foldery można bezpiecznie usunąć.
+
+## Przyczyna 4: Docker, maszyny wirtualne i emulatory
+
+Docker Desktop trzyma kontenery i obrazy w jednym pliku dysku, który rośnie, ale rzadko maleje; UTM, Parallels i VMware zapisują całe maszyny wirtualne jako pliki. Sprawdź ich rozmiar w ustawieniach aplikacji, a miejsce Dockera odzyskaj poleceniem:
+
+```bash
+docker system prune
+```
+
+(Przed potwierdzeniem przeczytaj, co usunie: znikną zatrzymane kontenery i nieużywane obrazy.)
+
+## Przyczyna 5: pamięć podręczna i logi
+
+Przeglądarki, aplikacje do streamingu, programy graficzne i komunikatory mogą trzymać po kilka gigabajtów w `~/Library/Caches`. Logi i raporty awarii są w `~/Library/Logs`. Zobacz, [jak bezpiecznie wyczyścić pamięć podręczną](/blog/clear-cache-mac).
+
+<DownloadCTA />
+
+## Przyczyna 6: pozostałości po usuniętych aplikacjach
+
+Przeciągnięcie aplikacji do Kosza zostawia jej pliki pomocnicze w `~/Library/Application Support` i `~/Library/Containers`. Gry, edytory wideo i wirtualne instrumenty potrafią zostawić bardzo duże foldery.
+
+## Znajdź największe foldery samodzielnie
+
+To polecenie pokazuje największe foldery w Bibliotece, największy na końcu:
+
+```bash
+du -sh ~/Library/* 2>/dev/null | sort -h | tail -15
+```
+
+Zacznij od największych, ale nigdy nie usuwaj `Keychains`, `Preferences` ani kontenerów aplikacji, których nadal używasz.
+
+## Czego nie robić
+
+- **Nie wyłączaj ochrony integralności systemu (SIP)** ani nie usuwaj niczego z `/System`: nie zmniejszy to sensownie Danych systemowych, a może zepsuć macOS.
+- **Nie wymazuj dysku**, by poprawić liczbę, jeśli nie masz pełnego backupu i prawdziwego powodu.
+- **Nie ufaj „czyścikom”, które obiecują usunąć Dane systemowe jednym kliknięciem**, nie pokazując, co jest w środku.
+
+## Szybszy sposób
+
+Skanowanie MacDiskCleaner rozkłada na części pamięć podręczną, logi, dane deweloperskie i pozostałości aplikacji użytkownika, czyli większość Danych systemowych, podaje rozmiary i przenosi zaznaczone rzeczy do Kosza. Skanowanie jest darmowe, więc zobaczysz, gdzie zniknęło miejsce, zanim cokolwiek zdecydujesz.

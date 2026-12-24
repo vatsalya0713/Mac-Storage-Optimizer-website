@@ -1,0 +1,77 @@
+---
+title: "Čišćenje diska na Macu: zamjena za Disk Cleanup iz Windowsa"
+description: "Mac nema aplikaciju Čišćenje diska kao Windows. Evo zamjene, korak po korak: postavke Pohrane, Finder i aplikacija za čišćenje diska."
+date: "2026-10-09"
+keywords: ["čišćenje diska mac", "čišćenje diska imac", "disk cleanup mac", "kako očistiti disk na macu", "program za čišćenje diska mac", "najbolja aplikacija za čišćenje diska mac", "čišćenje maca", "čišćenje maca besplatno"]
+tldr: "Na Macu nema aplikacije „Čišćenje diska”. Ugrađena zamjena su Postavke sustava → Općenito → Pohrana, s preporukama (spremanje na iCloud, optimizacija memorije, automatsko pražnjenje Smeća) i pregledom velikih datoteka, preuzimanja i aplikacija. Za predmemorije, duplikate i ostatke koje Pohrana ne prikazuje koristite Finder i Terminal ili aplikaciju poput MacDiskCleanera."
+related: ["how-to-clean-up-mac-hard-drive", "how-to-clean-junk-files-mac", "defragment-mac"]
+faq:
+  - q: "Ima li Mac Čišćenje diska kao Windows?"
+    a: "Ne. Najbliži ugrađeni alat su Postavke sustava → Općenito → Pohrana. Pokazuje što zauzima prostor i nudi preporuke, ali ne čisti predmemorije, duplikate ni ostatke aplikacija."
+  - q: "Kako očistiti disk na iMacu?"
+    a: "Isto kao na MacBooku: otvorite Postavke sustava → Općenito → Pohrana, slijedite preporuke, pregledajte Dokumente i Aplikacije i ispraznite Smeće. Za temeljitije čišćenje potražite predmemorije, duplikate i velike datoteke."
+  - q: "Je li Uslužni program diska alat za čišćenje?"
+    a: "Ne baš. Prva pomoć u Uslužnom programu diska provjerava i popravlja pogreške diska; ne briše nepotrebne datoteke i ne oslobađa prostor."
+  - q: "Koliko često čistiti disk Maca?"
+    a: "Provjerite Pohranu svakih mjesec ili dva ili kad slobodni prostor padne ispod otprilike 15–20% diska. Tako ostaje mjesta za ažuriranja macOS-a i uobičajene privremene datoteke."
+---
+
+Ako dolazite s Windowsa, možda tražite **Čišćenje diska** (Disk Cleanup), alat koji s nekoliko kvačica briše privremene datoteke. macOS nema aplikaciju tog imena, ali ima zamjene. Evo kako temeljito očistiti disk na svakom Macu, uključujući MacBook Air, MacBook Pro i iMac.
+
+## Čišćenje diska u Windowsu i što ima Mac
+
+| Stavka Čišćenja diska u Windowsu | Zamjena na Macu |
+|---|---|
+| Privremene datoteke | Brišu se same pri ponovnom pokretanju; predmemorije aplikacija u `~/Library/Caches` |
+| Koš za smeće | Smeće; praznite ga s <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> |
+| Preuzete programske datoteke | Stare instalacije `.dmg` i `.pkg` u Preuzimanjima |
+| Predmemorija sličica | Predmemorija Brzog pregleda (sama se ponovno stvara) |
+| Datoteke ispisa memorije | `~/Library/Logs/DiagnosticReports` |
+| Čišćenje ažuriranja Windowsa | Brine se macOS; lokalne snimke stanja Time Machinea uklanjaju se kad treba prostora |
+
+## 1. korak: ugrađene postavke Pohrane
+
+Otvorite **Postavke sustava → Općenito → Pohrana** (macOS Ventura i noviji; u starijim inačicama: Apple izbornik → O ovom Mac računalu → Pohrana → Upravljaj). Pričekajte da traka završi izračun i prođite kroz **preporuke**:
+
+- **Spremi na iCloud**: Radnu površinu, Dokumente i Fotografije čuva na iCloudu i preuzima samo po potrebi.
+- **Optimiziraj memoriju**: uklanja već odgledane filmove i serije s Apple TV-a.
+- **Automatsko pražnjenje Smeća**: briše stavke 30 dana nakon što dospiju u Smeće.
+
+Ispod preporuka kliknite **ⓘ** pokraj svake kategorije (Aplikacije, Dokumenti, iOS datoteke, Mail…) da pregledate i izbrišete stavke. Najbrži dobitak su velike datoteke pod **Dokumenti**.
+
+## 2. korak: izbrišite stara preuzimanja i instalacije
+
+Otvorite **Preuzimanja** u Finderu, prijeđite na prikaz popisa (<Kbd>⌘</Kbd> <Kbd>2</Kbd>) i poredajte po **Veličini**. Instalacije (`.dmg`, `.pkg`, `.zip`) možete izbrisati kad je aplikacija instalirana.
+
+## 3. korak: uklonite predmemorije i zapisnike aplikacija
+
+Predmemorije i zapisnici su „privremene datoteke” Maca. U Finderu odaberite **Idi → Idi na mapu…** i otvorite:
+
+- `~/Library/Caches`: premjestite u Smeće mape aplikacija koje puno koristite (najprije ih zatvorite).
+- `~/Library/Logs`: stari zapisnici i izvješća o rušenju.
+
+Aplikacije ponovno stvaraju što im treba. Što je sigurno, objašnjava naš [vodič o predmemoriji](/blog/clear-cache-mac).
+
+## 4. korak: deinstalirajte aplikacije koje ne koristite
+
+U mapi **Aplikacije** nekorištene aplikacije povucite u Smeće. Mnoge ostavljaju postavke i predmemorije u `~/Library/Application Support` i `~/Library/Containers`. Uklonite i te mape ili koristite alat za deinstalaciju koji ih pronalazi.
+
+<DownloadCTA />
+
+## 5. korak: pronađite duplikate i velike datoteke
+
+Postavke Pohrane ne traže duplikate, a mnoge velike datoteke ostaju skrivene u mapama. Koristite pretraživanje Findera (<Kbd>⌘</Kbd> <Kbd>F</Kbd> → **Veličina datoteke** → **je veće od** 1 GB) ili skener; pogledajte [kako pronaći velike datoteke](/blog/find-delete-large-files-mac).
+
+## 6. korak: ispraznite Smeće i ponovno pokrenite Mac
+
+Prostor se oslobađa tek kad ispraznite Smeće. Ponovno pokretanje zatim uklanja privremene i swap datoteke. Opet provjerite Pohranu; ažuriranje može potrajati nekoliko minuta.
+
+## Sve u jednom prolazu
+
+MacDiskCleaner je aplikacija za čišćenje diska Maca koja spaja ove korake: jedno skeniranje prikazuje nepotrebne datoteke i predmemorije, duplikate, velike i stare datoteke, stara preuzimanja i razvojne podatke s veličinama. Vi birate što odlazi, a sve najprije ide u Smeće. Skeniranje je besplatno, kao i čišćenje do 2 GB; [pogledajte što je uključeno](/free-mac-cleaner).
+
+## Što ne treba „čistiti”
+
+- Ništa u `/System` i `/Library/Apple`, koje macOS štiti.
+- Privjesak ključeva i postavke u `~/Library`.
+- Prostor koji Pohrana prikazuje kao **onaj koji se može ukloniti**: macOS ga oslobađa sam kad ga treba, pa ne morate ništa raditi.

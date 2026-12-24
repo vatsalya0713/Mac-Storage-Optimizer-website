@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { Check, ChevronRight, X } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
@@ -9,8 +10,9 @@ import { FaqSection } from './FaqSection'
 import { DownloadCTA } from './DownloadCTA'
 
 export function CellView({ value }: { value: Cell }) {
-  if (value === true) return <Check size={18} className="text-[#34C759] mx-auto" strokeWidth={2.5} aria-label="Yes" />
-  if (value === false) return <X size={18} className="text-[#D1D1D6] mx-auto" strokeWidth={2.5} aria-label="No" />
+  const t = useTranslations('a11y')
+  if (value === true) return <Check size={18} className="text-[#34C759] mx-auto" strokeWidth={2.5} aria-label={t('yes')} />
+  if (value === false) return <X size={18} className="text-[#D1D1D6] mx-auto" strokeWidth={2.5} aria-label={t('no')} />
   return <span className="text-[13px] text-[#1D1D1F] font-medium">{value}</span>
 }
 
@@ -30,7 +32,7 @@ export async function ComparisonPage({ locale, pathname, copy: c }: { locale: st
             <table className="w-full border-collapse bento-card overflow-hidden min-w-[560px]">
               <thead>
                 <tr className="bg-[#F5F5F7] border-b border-[rgba(0,0,0,0.06)]">
-                  <th className="text-left p-4 text-[13px] font-semibold text-[#6E6E73]">&nbsp;</th>
+                  <th className="text-start p-4 text-[13px] font-semibold text-[#6E6E73]">&nbsp;</th>
                   {c.columns.map((col, i) => (
                     <th key={col} scope="col" className={`p-4 text-[14px] font-bold ${i === 0 ? 'text-[#007AFF]' : 'text-[#1D1D1F]'}`}>
                       {col}
@@ -41,7 +43,7 @@ export async function ComparisonPage({ locale, pathname, copy: c }: { locale: st
               <tbody>
                 {c.rows.map((row) => (
                   <tr key={row.label} className="border-b border-[rgba(0,0,0,0.06)] last:border-0">
-                    <th scope="row" className="p-4 text-left text-[14px] text-[#1D1D1F] font-medium">{row.label}</th>
+                    <th scope="row" className="p-4 text-start text-[14px] text-[#1D1D1F] font-medium">{row.label}</th>
                     {row.values.map((v, i) => (
                       <td key={i} className="p-4 text-center">
                         <CellView value={v} />

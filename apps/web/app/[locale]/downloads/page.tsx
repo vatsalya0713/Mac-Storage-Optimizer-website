@@ -94,7 +94,7 @@ export default async function DownloadsPage({ params }: { params: Promise<Params
               {c.afterSteps.map((s, i) => (
                 <li key={s.title} className="bento-card p-6">
                   <p className="text-[15px] font-semibold text-[#1D1D1F] mb-1">
-                    <span className="text-[#007AFF] mr-1.5">{i + 1}.</span>
+                    <span className="text-[#007AFF] me-1.5">{i + 1}.</span>
                     {s.title}
                   </p>
                   <p className="text-[14px] text-[#6E6E73] leading-relaxed">{s.text}</p>

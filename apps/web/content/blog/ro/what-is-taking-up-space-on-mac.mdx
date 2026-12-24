@@ -1,0 +1,67 @@
+---
+title: "Ce ocupă spațiu pe Mac-ul meu? Află în 2 minute"
+description: "Vezi exact ce umple stocarea Mac-ului (aplicații, documente, Date de sistem, cache, descărcări, backupuri) și ce dosare cureți întâi, în siguranță."
+date: "2026-12-14"
+keywords: ["ce ocupa spatiu pe mac", "ce imi ocupa stocarea mac", "stocare plina mac", "detalii stocare mac", "analiza stocare mac", "analiza disc mac", "cum vad ce ocupa spatiu mac", "harta stocare mac"]
+tldr: "Ca să vezi ce ocupă spațiu pe un Mac, deschide Configurări sistem ▸ General ▸ Stocare pentru o împărțire aproximativă pe categorii. Pentru răspunsul adevărat, folosește un analizor de disc: ecranul Storage din MacDiskCleaner arată spațiul pe categorii, iar Space Lens arată fiecare dosar ca un bloc cât spațiul pe care îl ocupă, așa că vinovații sar în ochi. Suspecții obișnuiți: descărcări și programe de instalare vechi, backupuri de iPhone, Xcode și date de dezvoltare, cache de aplicații, atașamente Mail și Mesaje și instantanee locale Time Machine."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Cum văd ce ocupă spațiu pe Mac?"
+    a: "Deschide Configurări sistem ▸ General ▸ Stocare pentru categorii. Pentru detalii la nivel de dosar, folosește un analizor de disc precum Space Lens din MacDiskCleaner, care arată fiecare dosar după spațiul ocupat."
+  - q: "De ce sunt atât de mari Date de sistem pe Mac-ul meu?"
+    a: "Date de sistem includ cache, jurnale, instantanee locale Time Machine, backupuri de iPhone, mașini virtuale și fișiere de dezvoltare. Vezi ghidul nostru despre ștergerea Datelor de sistem ca să știi ce poți elimina."
+  - q: "Care este cel mai bun analizor gratuit de stocare pentru Mac?"
+    a: "Caută unul care arată dosare reale și te lasă să acționezi în siguranță. Ecranul Storage și Space Lens din MacDiskCleaner sunt gratuite; DaisyDisk este o hartă plătită, bine cunoscută."
+  - q: "Este sigur să șterg ce găsește un analizor de stocare?"
+    a: "Șterge doar ce recunoști. MacDiskCleaner marchează ce e sigur (cache, programe de instalare vechi), mută totul întâi la Coș și te lasă să pui la loc din Recently Deleted (Șterse recent)."
+---
+
+„Discul este aproape plin.” Deschizi Configurări sistem, vezi o bară mare numită *Date de sistem* sau *Documente* și tot nu știi ce să ștergi. Iată cum afli exact ce ocupă spațiu pe Mac și ce poți curăța în siguranță.
+
+## Pasul 1: privirea rapidă din macOS
+
+Deschide **Configurări sistem ▸ General ▸ Stocare**. Vezi o bară colorată pe categorii (Aplicații, Documente, Poze, Mesaje, Date de sistem…) și, sub ea, recomandări. E un început, dar categoriile nu îți spun *care dosar* e problema, iar „Date de sistem” e o cutie neagră.
+
+## Pasul 2: vezi fiecare dosar cu un analizor de stocare
+
+![Ecranul Storage din MacDiskCleaner arată spațiul pe categorii](/real-app-storage.png)
+
+
+Un analizor de stocare (sau de disc) citește discul și arată unde se duce cu adevărat spațiul.
+
+În [MacDiskCleaner](/disk-space-analyzer-mac):
+
+- **Storage** (Stocare) arată discul pe categorii (Aplicații, Documente, Descărcări, Dezvoltator, Mail, Poze și altele), cu dimensiunea fiecăreia; dai clic pe o categorie ca să vezi ce conține.
+- **Space Lens** (harta spațiului) desenează dosarul tău personal sau tot discul ca blocuri colorate, cât spațiul pe care îl ocupă. Cel mai mare bloc e cea mai mare problemă. Dă clic pe un bloc ca să intri în el, să vezi când a fost creat și deschis ultima dată și să îl deschizi în Finder.
+
+Ambele sunt gratuite și doar citesc discul, până alegi tu să elimini ceva.
+
+## Pasul 3: verifică suspecții obișnuiți
+
+Pe majoritatea Mac-urilor, spațiul se duce în aceleași câteva locuri:
+
+| Ce | Unde | Dimensiune tipică |
+|---|---|---|
+| Descărcări vechi, programe de instalare (.dmg, .zip) | ~/Downloads | 2–30 GB |
+| Backupuri de iPhone și iPad | ~/Library/Application Support/MobileSync | 5–100 GB |
+| Date de dezvoltare (Xcode, node_modules, cache) | ~/Library/Developer, proiecte | 10–100 GB |
+| Cache de aplicații | ~/Library/Caches | 2–20 GB |
+| Atașamente Mail și Mesaje | ~/Library/Mail, ~/Library/Messages | 1–50 GB |
+| Instantanee locale Time Machine | Date de sistem | 5–100 GB |
+| Poze și fișiere duplicate | peste tot | variază |
+
+Ghiduri pentru fiecare: [backupuri de iPhone](/blog/iphone-backups-location-mac), [cache Xcode](/blog/clear-xcode-cache), [atașamente Mail](/blog/mail-attachments-storage-mac), [instantanee locale](/blog/time-machine-local-snapshots), [poze duplicate](/blog/duplicate-photos-mac).
+
+## Pasul 4: curăță întâi ce e sigur
+
+Începe cu spațiul căruia nu îi vei duce dorul: cache, jurnale, programe de instalare vechi și resturi de aplicații șterse. Ecranul **Cleanup** (Curățare) din MacDiskCleaner le afișează cu un motiv pentru fiecare, iar totul ajunge întâi la Coș. Apoi treci la [fișierele mari](/blog/find-delete-large-files-mac) și la duplicate, unde decizi fișier cu fișier.
+
+## Pasul 5: nu îl lăsa să se umple din nou
+
+- Activează **Auto-Clean** (curățare automată) ca să cureți cache-ul și jurnalele la fiecare 7 zile sau lunar; vezi [cum îți cureți automat Mac-ul](/blog/auto-clean-mac-automatically).
+- Activează alerta de **disc de pornire aproape plin**, ca să afli înaintea lui macOS.
+- Dacă spațiul tot dispare, citește [de ce se tot umple stocarea Mac-ului](/blog/mac-storage-keeps-filling-up).
+
+## Pe scurt
+
+macOS îți spune categoria; un analizor de stocare îți spune dosarul. [Descarcă gratuit MacDiskCleaner](/downloads), deschide **Space Lens** și începe cu cel mai mare bloc.

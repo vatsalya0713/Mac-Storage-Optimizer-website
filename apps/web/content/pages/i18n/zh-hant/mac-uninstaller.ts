@@ -1,0 +1,82 @@
+import type { ToolCopy } from '@/content/pages/tools/types'
+
+export const macUninstallerCopy: ToolCopy = {
+  metaTitle: 'Mac 解除安裝工具：移除 App 與殘留檔案 | MacDiskCleaner',
+  metaDescription: '徹底解除安裝 Mac App：MacDiskCleaner 會找出 App 留下的快取、偏好設定、容器和支援檔案，並一起移除。',
+  keywords: [
+    'mac 解除安裝工具',
+    'mac 徹底刪除 app',
+    'mac 解除安裝 app',
+    'mac app 殘留檔案 刪除',
+    'mac 如何完全移除 app',
+    'mac application support 刪除',
+    'mac 移除程式',
+  ],
+  breadcrumb: 'Mac 解除安裝工具',
+  h1: '解除安裝 Mac App，',
+  h1Accent: '連同留下的一切。',
+  lead: '把 App 拖到垃圾桶，快取、偏好設定和支援檔案仍會留在 Mac 上。MacDiskCleaner 會找出這些殘留、逐一顯示大小，並與 App 一起移除。',
+  heroPoints: ['找出殘留檔案', '先顯示每個檔案', '先移到垃圾桶', 'Apple Silicon 與 Intel'],
+  imageAlt: 'MacDiskCleaner 解除安裝畫面，顯示 App 的版本、上次打開日期，以及依 Application Support、Caches、Preferences 和 Logs 分組的殘留檔案',
+  whatIsTitle: '什麼是 Mac 解除安裝工具？',
+  whatIsText: '它會將 App 連同建立在 App 套件之外的檔案一起移除，包括 Application Support、Caches、Preferences、Containers、Group Containers 和 Logs。把 App 拖到垃圾桶只會移除 App 本身，殘留檔案長期下來可能累積到數 GB。',
+  featuresTitle: '逐一檔案的乾淨解除安裝',
+  featuresLead: '移除之前，先看清楚 App 真正佔用多少空間。',
+  features: [
+    { title: 'App 完整大小', text: '每個 App 都會顯示「App + 資料」的總大小，讓你知道實際能找回多少。' },
+    {
+      title: '殘留檔案搜尋',
+      text: '依 App 名稱和套件識別碼，比對 Application Support、Caches、Preferences、Containers、Group Containers 和 Logs 中的檔案。',
+    },
+    { title: '選擇要移除的項目', text: '殘留檔案依類型分組，並顯示位置和大小。取消勾選想保留的項目，或只移除殘留檔案來重置 App。' },
+    { title: '找出沒在用的 App', text: '依「Unused」（90 天未打開）或「Large」（1 GB 以上）篩選，依名稱或大小排序，並查看每個 App 上次打開的時間。' },
+    { title: '先進垃圾桶', text: 'App 和它的檔案會進垃圾桶，在清空之前都能還原。' },
+    { title: '保護 Apple App', text: 'Apple 內建的 App 不會列出，所以不會被誤刪。每個檔案也都會通過與其他功能相同的安全檢查。' },
+  ],
+  stepsTitle: '三個步驟徹底解除安裝 App',
+  steps: [
+    { title: '選擇 App', text: '打開「Uninstaller」（解除安裝）並選擇 App。可用「Unused」、「Large」或搜尋欄位找出值得移除的 App。' },
+    { title: '檢視殘留檔案', text: '查看 App 的版本、位置、上次打開日期，以及依類型分組的所有支援檔案、快取和偏好設定。' },
+    { title: '解除安裝', text: '按一下「Uninstall…」（解除安裝）並確認。App 和你選取的檔案會一起移到垃圾桶。' },
+  ],
+  compareTitle: 'MacDiskCleaner 與其他解除安裝方法',
+  compareLead: '大家最常比較的 App 如何處理解除安裝。',
+  rows: [
+    { label: '價格', values: ['免費版 + Pro 一次買斷 $12.99', '訂閱（每年約 $39.95 起）', '免費版', '$9.99 一次買斷'] },
+    { label: 'App 解除安裝（移除殘留）', values: ['Pro', true, false, false] },
+    { label: '移除前逐一顯示殘留檔案', values: [true, true, false, false] },
+    { label: '垃圾與快取清理', values: [true, true, true, false] },
+    { label: '重複檔案搜尋', values: [true, true, false, false] },
+    { label: '惡意軟體掃描', values: [false, true, false, false] },
+  ],
+  faq: [
+    {
+      q: '如何在 Mac 上徹底解除安裝 App？',
+      a: '結束 App，把它從「應用程式」拖到垃圾桶，再從 ~/Library 移除殘留：Application Support、Caches、Preferences、Containers、Group Containers 和 Logs。MacDiskCleaner 的解除安裝功能會替你找出這些檔案，並與 App 一次移除。',
+    },
+    { q: '把 App 拖到垃圾桶就算解除安裝嗎？', a: 'App 會被移除，但它在「資源庫」檔案夾建立的檔案不會。這些快取、偏好設定和支援檔案會留在 Mac 上，直到你刪除為止。' },
+    { q: '解除安裝功能免費嗎？', a: '解除安裝屬於 Pro（$12.99 一次買斷）。免費版的儀表板仍會顯示你有多少 App，以及連同資料共佔用多少空間。' },
+    { q: '可以解除安裝 Apple 內建的 App 嗎？', a: '不行。Safari 等屬於 macOS 的 App 受系統保護，MacDiskCleaner 也不會移除它們。' },
+    {
+      q: '解除安裝功能會找到哪些 App？',
+      a: '「應用程式」檔案夾和你個人「應用程式」檔案夾中的 App，也包括下一層檔案夾中的 App。Apple 自家的 App 會略過，而 MacDiskCleaner 無法在執行時解除安裝自己。',
+    },
+    {
+      q: '可以不解除安裝就重置 App 嗎？',
+      a: '可以。取消勾選 App 本身，保留殘留檔案的選取，再按「Remove Selected…」（移除所選項目）。App 仍會安裝在 Mac 上，並像第一次打開一樣重新開始。',
+    },
+    { q: '如果不小心移除了什麼呢？', a: '一切都會先進垃圾桶。在 Finder 打開垃圾桶，選取項目並選擇「還原」。' },
+    {
+      q: '殘留檔案可以安全刪除嗎？',
+      a: '對已移除的 App 來說可以，它們是該 App 的快取、設定和資料。如果你可能重新安裝並想保留設定，請在解除安裝前取消勾選 Preferences 和 Application Support 檔案夾。',
+    },
+  ],
+  related: [
+    { href: '/blog/how-to-delete-files-mac-wont-delete', label: 'Mac 上無法刪除的檔案' },
+    { href: '/blog/how-to-uninstall-apps-on-mac', label: '如何在 Mac 上解除安裝 App' },
+    { href: '/mac-cleaner', label: 'Mac 清理 App' },
+    { href: '/mac-optimizer', label: 'Mac 儲存空間最佳化' },
+  ],
+  ctaTitle: '徹底移除 App',
+  ctaText: '免費下載，看看每個 App 和殘留檔案實際佔用多少空間。',
+}

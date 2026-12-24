@@ -1,0 +1,65 @@
+---
+title: "Mac 上哪些文件可以安全删除？清楚的列表（以及不要碰的）"
+description: "为释放空间，Mac 上可以安全删除的文件和文件夹列表：缓存、日志、安装包、旧备份，以及绝对不要删除的内容。"
+date: "2026-12-14"
+keywords: ["mac 哪些文件可以删除", "mac 可以安全删除的文件", "mac 哪些文件夹可以删除", "mac 资源库 caches 可以删除吗", "mac 不能删除的文件", "mac 删除文件释放空间", "mac 清理哪些文件"]
+tldr: "Mac 上可以安全删除的有：~/Library/Caches 和 ~/Library/Logs 中的内容、“下载”中旧的 .dmg/.pkg 安装包和 zip、更新完成后的“安装 macOS”App、不再使用的设备的 iPhone 备份、不需要的 Xcode DerivedData 和模拟器，以及已删除 App 的残留。绝不要删除 /System、/Library/Extensions、~/Library/Keychains、仍在使用的 App 的偏好设置，或任何你不认识的内容。先移到废纸篓，这样可以撤销。"
+related: ["delete-log-files-mac", "is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "删除“资源库”中的 Caches 文件夹安全吗？"
+    a: "删除 ~/Library/Caches 里面的文件是安全的，App 会重建它们。不要删除 Caches 文件夹本身，并请先退出 App。"
+  - q: "可以删除旧的 iPhone 备份吗？"
+    a: "可以，前提是设备已不再使用，或已备份到 iCloud。在访达 ▸ 你的设备 ▸ 管理备份中删除。"
+  - q: "从“应用程序”中删除“安装 macOS”安全吗？"
+    a: "安全，更新安装完成后即可删除。之后可以从 App Store 或“软件更新”重新下载。"
+  - q: "Mac 上绝对不能删除什么？"
+    a: "/System、/usr、/bin、/Library/Extensions、~/Library/Keychains、“邮件”和“信息”的数据库，以及仍在使用的 App 的 Preferences 或 Application Support 文件夹。"
+---
+
+在 Mac 上删错文件可能损坏 App 或丢失数据。删对文件则可以释放几十 GB。以下是清楚的列表。
+
+## ✅ 可以安全删除
+
+| 内容 | 位置 | 常见大小 |
+|---|---|---|
+| App 缓存 | ~/Library/Caches（里面的文件） | 2–20 GB |
+| 日志 | ~/Library/Logs | 不到 1 GB |
+| 旧安装包（.dmg、.pkg）和 zip | ~/Downloads | 1–30 GB |
+| “安装 macOS …”App | /Applications | 每个约 13 GB |
+| 旧设备的 iPhone/iPad 备份 | 访达 ▸ 设备 ▸ 管理备份 | 5–100 GB |
+| Xcode DerivedData、旧模拟器 | ~/Library/Developer | 10–100 GB |
+| 旧项目的 node_modules | 你的项目文件夹 | 1–20 GB |
+| 已删除 App 的残留 | ~/Library/Application Support、Containers | 1–10 GB |
+| 重复文件 | 任何位置 | 不固定 |
+| 已另存到其他位置的邮件下载 | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+指南：[资源库缓存](/blog/is-it-safe-to-delete-library-caches)、[Xcode 缓存](/blog/clear-xcode-cache)、[iPhone 备份](/blog/iphone-backups-location-mac)、[彻底卸载 App](/blog/uninstall-apps-completely-mac)。
+
+## ⚠️ 谨慎删除
+
+- **时间机器本地快照**：macOS 会自行移除；请看[本地快照](/blog/time-machine-local-snapshots)。
+- **照片和视频**：先确认它们已在 iCloud 中或已备份。
+- **“信息”的附件**：在“信息”中删除，让对话保持一致。
+- **Docker 镜像和虚拟机**：在 Docker 或虚拟机 App 中移除。
+
+## ❌ 绝不要删除
+
+- **/System**、**/usr**、**/bin**、**/sbin**：这就是 macOS 本身。
+- **/Library/Extensions** 和系统的启动守护进程。
+- **~/Library/Keychains**：你的密码。
+- 仍在使用的 App 的 **Preferences** 和 **Application Support** 文件夹。
+- “资源库”中任何你不认识的内容。
+
+## 安全的操作方法
+
+1. **移到废纸篓，不要直接抹掉。**这样可以放回。
+2. **先退出 App**，再清除缓存。
+3. 之后**重新启动**，让 App 重建所需的内容。
+
+[MacDiskCleaner](/downloads) 会替你做好这些：**Cleanup**（清理）只列出安全列表中的项目，每一项都说明为什么安全以及所在位置。系统文件夹、钥匙串和偏好设置等受保护的位置会被拦截，所有内容都先移到废纸篓，并可用 **Recently Deleted**（最近删除）撤销。
+
+![MacDiskCleaner 的 Cleanup 界面，列出缓存并说明每一项为什么安全](/real-app-cleanup-v2.png)
+
+## 简短总结
+
+缓存、日志、安装包、旧备份、开发数据和 App 残留是安全的。系统文件夹、钥匙串和任何你不认识的内容则不是。[免费下载 MacDiskCleaner](/downloads)，查看你 Mac 上的安全列表。

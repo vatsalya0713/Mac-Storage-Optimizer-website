@@ -1,0 +1,99 @@
+---
+title: "Mac 的系统数据为什么这么大？（100 GB 以上的原因与解决方法）"
+description: "系统数据超过 100 GB？常见原因包括时间机器快照、iPhone 备份、Xcode、缓存和 Docker，以及如何安全缩小每一项。"
+date: "2026-01-20"
+updated: "2026-10-09"
+keywords: ["mac 系统数据太大", "mac 系统数据 100gb", "mac 系统数据怎么删除", "mac 系统数据清理", "如何删除 mac 系统数据", "mac 系统数据占用空间", "苹果电脑系统数据太大", "macos 占用储存空间", "mac 储存空间 系统数据"]
+tldr: "当 Mac 的“系统数据”超过 100 GB 时，原因通常是以下五种之一：时间机器本地快照、旧的 iPhone/iPad 备份、Xcode 和模拟器数据、Docker 或虚拟机的磁盘映像，或过大的 App 缓存。用下面的命令逐一检查，移除不需要的内容，清倒废纸篓并重新启动。不要碰 /System 和受保护的文件。"
+related: ["apple-intelligence-storage-mac", "mac-running-out-of-storage-fix-guide", "clear-cache-mac"]
+faq:
+  - q: "系统数据有 100 GB 正常吗？"
+    a: "几十 GB 很常见。超过 100 GB 时，几乎总是某个特定原因造成的（快照、设备备份、Xcode 或虚拟机映像）。"
+  - q: "为什么系统数据突然变大？"
+    a: "常见的诱因有：大型下载或更新、新的 iPhone 备份、开始使用时间机器、安装 Xcode 或模拟器，或虚拟机、Docker 映像变大。"
+  - q: "可以删除 Mac 的系统数据吗？"
+    a: "不能作为一个整体删除，但可以删除其中的内容：旧快照、备份、缓存、日志、开发数据和已删除 App 的残留。"
+  - q: "重新安装 macOS 能减少系统数据吗？"
+    a: "很少值得这样做。重新安装 macOS 会保留你的用户数据，而大的项目几乎都在你的用户“资源库”中，所以数字通常又会回来。"
+---
+
+“系统数据”（在旧版 macOS 中叫“其他”）是 Mac 储存空间视图中的兜底类别。几十 GB 是正常的。达到 **100 GB 或更多**时，几乎总有某个具体的原因。这篇指南教你找到它。完整的分步移除方法，请看[如何清理系统数据](/clear-system-data-mac)。
+
+## 首先：得到准确的数字
+
+打开**系统设置 → 通用 → 储存空间**，等它计算完成，最先显示的数字往往偏高。然后重新启动 Mac 再看一次：重新启动会清除交换文件和临时文件，也让 macOS 有机会清除不再需要的快照。
+
+## 原因 1：时间机器本地快照
+
+如果打开了时间机器，macOS 会每小时在内置磁盘上保留**本地快照**，备份硬盘没有连接时尤其如此。它们会计入“系统数据”。
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+如果看到很多条目，请连接备份硬盘并完成一次备份，或按日期删除旧快照：
+
+```bash
+sudo tmutil deletelocalsnapshots 2026-09-15-101500
+```
+
+需要空间时，macOS 会自动移除快照，但“储存空间”中的数字不一定马上反映出来。
+
+## 原因 2：旧的 iPhone 和 iPad 备份
+
+每份本地设备备份可能有**几十 GB**，而旧备份绝不会自动移除。请查看：
+
+`~/Library/Application Support/MobileSync/Backup`
+
+或者连接设备，在访达边栏中选择它，点按**管理备份**，删除旧的备份。
+
+## 原因 3：Xcode、模拟器和开发工具
+
+如果安装过 Xcode，请检查 `~/Library/Developer`。DerivedData、iOS DeviceSupport 文件和旧的模拟器运行环境很容易达到 50 GB 或更多。
+
+```bash
+du -sh ~/Library/Developer/* 2>/dev/null
+xcrun simctl delete unavailable
+```
+
+我们的[开发者清理页面](/developers)说明了哪些文件夹可以安全移除。
+
+## 原因 4：Docker、虚拟机和模拟器
+
+Docker Desktop 把容器和镜像储存在一个磁盘映像文件中，它会变大，却很少变小；UTM、Parallels 和 VMware 则把整台虚拟机存为文件。请在各个 App 的设置中查看大小，并用以下命令回收 Docker 空间：
+
+```bash
+docker system prune
+```
+
+（确认之前，请先看清它会删除什么：它会移除已停止的容器和未使用的镜像。）
+
+## 原因 5：缓存和日志
+
+浏览器、流媒体 App、设计工具和聊天 App 都可能在 `~/Library/Caches` 中保留数 GB。日志和崩溃报告位于 `~/Library/Logs`。请看[如何安全清除缓存](/blog/clear-cache-mac)。
+
+<DownloadCTA />
+
+## 原因 6：已删除 App 的残留
+
+将 App 拖到废纸篓后，它的支持文件会留在 `~/Library/Application Support` 和 `~/Library/Containers`。游戏、视频编辑软件和虚拟乐器可能留下非常大的文件夹。
+
+## 自己找出最大的文件夹
+
+以下命令列出“资源库”中最大的文件夹，最大的在最后：
+
+```bash
+du -sh ~/Library/* 2>/dev/null | sort -h | tail -15
+```
+
+从最大的开始处理，但绝不要删除 `Keychains`、`Preferences` 或仍在使用的 App 的容器。
+
+## 不要这样做
+
+- **不要停用系统完整性保护**，也不要删除 `/System` 中的任何内容，这样并不能有效减少系统数据，还可能损坏 macOS。
+- **不要为了修正数字而抹掉磁盘**，除非你有完整的备份和真正的理由。
+- **不要相信声称一键删除系统数据的“清理工具”**，如果它不让你看到里面有什么。
+
+## 更快的方法
+
+MacDiskCleaner 的扫描会细分构成大部分系统数据的用户缓存、日志、开发数据和 App 残留，显示大小，并把你选择的内容移到废纸篓。扫描免费，你可以先看清空间去了哪里再做决定。

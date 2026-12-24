@@ -1,0 +1,65 @@
+---
+title: "Apa yang selamat dipadam pada Mac? Senarai yang jelas"
+description: "Senarai ringkas fail dan folder yang selamat dipadam pada Mac untuk mengosongkan ruang: cache, log, pemasang, sandaran. Dan apa yang tidak boleh disentuh."
+date: "2026-12-14"
+keywords: ["apa yang boleh dipadam di mac", "fail yang selamat dipadam mac", "folder yang boleh dipadam mac", "boleh padam library caches mac", "apa tidak boleh dipadam mac", "padam fail untuk kosongkan storan mac"]
+tldr: "Pada Mac anda selamat memadam: kandungan ~/Library/Caches dan ~/Library/Logs, pemasang .dmg/.pkg dan fail zip lama dalam Muat Turun, aplikasi “Install macOS” selepas naik taraf, sandaran iPhone bagi peranti yang tidak lagi digunakan, Xcode DerivedData dan simulator yang tidak diperlukan, serta sisa aplikasi yang telah dipadam. Jangan padam /System, /Library/Extensions, ~/Library/Keychains, keutamaan aplikasi yang anda gunakan atau apa-apa yang tidak dikenali. Pindahkan ke Sampah dahulu supaya anda boleh membatalkannya."
+related: ["delete-log-files-mac", "is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "Selamatkah memadam folder Library Caches?"
+    a: "Fail di dalam ~/Library/Caches selamat dipadam; aplikasi menciptanya semula. Jangan padam folder Caches itu sendiri, dan tutup aplikasi dahulu."
+  - q: "Bolehkah saya memadam sandaran lama iPhone?"
+    a: "Ya, bagi peranti yang tidak lagi digunakan atau yang mempunyai sandaran iCloud. Padam melalui Finder ▸ peranti anda ▸ pilihan mengurus sandaran."
+  - q: "Selamatkah memadam “Install macOS” dari Aplikasi?"
+    a: "Ya, selepas naik taraf dipasang. Anda boleh memuat turunnya semula dari App Store atau Kemas Kini Perisian."
+  - q: "Apa yang tidak boleh dipadam langsung pada Mac?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, pangkalan data Mail dan Mesej, serta folder Preferences dan Application Support bagi aplikasi yang masih anda gunakan."
+---
+
+Jika anda memadam fail yang salah pada Mac, anda boleh merosakkan aplikasi atau kehilangan data. Jika anda memadam yang betul, anda boleh mengosongkan berpuluh-puluh gigabait. Inilah senarai yang jelas.
+
+## ✅ Selamat dipadam
+
+| Apa | Di mana | Saiz biasa |
+|---|---|---|
+| Cache aplikasi | ~/Library/Caches (fail di dalamnya) | 2–20 GB |
+| Fail log | ~/Library/Logs | bawah 1 GB |
+| Pemasang lama (.dmg, .pkg) dan fail zip | ~/Downloads | 1–30 GB |
+| Aplikasi “Install macOS …” | /Applications | ~13 GB setiap satu |
+| Sandaran iPhone/iPad bagi peranti lama | Finder ▸ peranti ▸ mengurus sandaran | 5–100 GB |
+| Xcode DerivedData, simulator lama | ~/Library/Developer | 10–100 GB |
+| node_modules dalam projek lama | folder projek anda | 1–20 GB |
+| Sisa aplikasi yang telah dipadam | ~/Library/Application Support, Containers | 1–10 GB |
+| Fail pendua | di mana-mana | berbeza-beza |
+| Muat turun Mail yang sudah disimpan di tempat lain | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+Panduan: [cache dalam Pustaka](/blog/is-it-safe-to-delete-library-caches), [cache Xcode](/blog/clear-xcode-cache), [sandaran iPhone](/blog/iphone-backups-location-mac), [nyahpasang aplikasi sepenuhnya](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Padam dengan berhati-hati
+
+- **Snapshot setempat Time Machine**: macOS membuangnya sendiri; lihat [snapshot setempat](/blog/time-machine-local-snapshots).
+- **Foto dan video**: pastikan ia sudah berada dalam iCloud atau sandaran dahulu.
+- **Lampiran Mesej**: padam di dalam aplikasi Mesej supaya perbualan kekal teratur.
+- **Imej Docker dan mesin maya**: buang melalui Docker atau aplikasi mesin maya.
+
+## ❌ Jangan sekali-kali padam
+
+- **/System**, **/usr**, **/bin**, **/sbin**: macOS itu sendiri.
+- **/Library/Extensions** dan perkhidmatan permulaan sistem.
+- **~/Library/Keychains**: kata laluan anda.
+- Folder **Preferences** dan **Application Support** bagi aplikasi yang masih anda gunakan.
+- Apa-apa dalam Pustaka yang anda tidak kenali.
+
+## Cara melakukannya dengan selamat
+
+1. **Pindahkan ke Sampah, jangan padam selamanya.** Dengan itu anda boleh memulihkannya.
+2. **Tutup aplikasi** sebelum membersihkan cachenya.
+3. **Mulakan semula Mac** selepas itu supaya aplikasi mencipta semula apa yang diperlukan.
+
+[MacDiskCleaner](/downloads) melakukannya untuk anda: **Cleanup** (Pembersihan) hanya menunjukkan item daripada senarai selamat, setiap satu dengan sebab dan lokasi. Tempat yang dilindungi seperti folder sistem, rantai kunci dan keutamaan disekat, dan semuanya ke Sampah dahulu, dengan **Recently Deleted** (Terbaru Dipadam) untuk memulihkannya.
+
+![Skrin pembersihan MacDiskCleaner menunjukkan cache dan sebab setiap item selamat dibuang](/real-app-cleanup-v2.png)
+
+## Ringkasnya
+
+Cache, fail log, pemasang, sandaran lama, data pembangun dan sisa aplikasi boleh dibuang. Folder sistem, rantai kunci dan apa-apa yang tidak dikenali jangan. [Muat turun MacDiskCleaner secara percuma](/downloads) dan lihat senarai selamat untuk Mac anda sendiri.

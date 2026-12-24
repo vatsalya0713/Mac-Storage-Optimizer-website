@@ -1,0 +1,99 @@
+---
+title: "Zašto su Podaci sustava tako veliki na Macu? (100 GB i više)"
+description: "Podaci sustava veći od 100 GB? Česti uzroci (snimke stanja Time Machinea, kopije iPhonea, Xcode, predmemorije, Docker) i kako ih sigurno smanjiti."
+date: "2026-01-20"
+updated: "2026-10-09"
+keywords: ["podaci sustava mac", "podaci sustava mac preveliki", "kako izbrisati podatke sustava na macu", "brisanje podataka sustava mac", "podaci sustava macbook", "smanjiti podatke sustava mac", "što su podaci sustava na macu", "podaci sustava 100 gb", "macos zauzima puno prostora"]
+tldr: "Kad Podaci sustava na Macu prijeđu 100 GB, uzrok je obično jedan od pet: lokalne snimke stanja Time Machinea, stare sigurnosne kopije iPhonea i iPada, podaci Xcodea i simulatora, slika diska Dockera ili virtualnog računala ili golema predmemorija aplikacije. Provjerite svaki naredbama u nastavku, uklonite ono što ne trebate, ispraznite Smeće i ponovno pokrenite Mac. Ne dirajte /System ni zaštićene datoteke."
+related: ["apple-intelligence-storage-mac", "mac-running-out-of-storage-fix-guide", "clear-cache-mac"]
+faq:
+  - q: "Je li 100 GB Podataka sustava normalno?"
+    a: "Desetci gigabajta su uobičajeni. Više od 100 GB gotovo uvijek upućuje na jedan određeni uzrok (snimke stanja, kopije uređaja, Xcode ili sliku virtualnog računala)."
+  - q: "Zašto su Podaci sustava odjednom narasli?"
+    a: "Tipični uzroci: veliko preuzimanje ili ažuriranje, nova sigurnosna kopija iPhonea, uključivanje Time Machinea, instalacija Xcodea ili simulatora ili virtualno računalo odnosno Docker slika koja raste."
+  - q: "Mogu li izbrisati Podatke sustava na Macu?"
+    a: "Ne kao jednu stavku, ali možete izbrisati ono od čega se sastoje: stare snimke stanja, sigurnosne kopije, predmemorije, zapisnike, razvojne podatke i ostatke izbrisanih aplikacija."
+  - q: "Smanjuje li ponovna instalacija macOS-a Podatke sustava?"
+    a: "Rijetko se isplati. Ponovna instalacija čuva vaše korisničke podatke, a velike stavke gotovo su uvijek u vašoj Biblioteci, pa se brojka obično vrati."
+---
+
+„Podaci sustava” („Ostalo” u starijim inačicama macOS-a) zbirna je kategorija u prikazu Pohrana. Nekoliko desetaka gigabajta je normalno. Kad dosegnu **100 GB ili više**, gotovo uvijek je kriv neki određeni uzrok. Ovaj vodič pokazuje kako ga pronaći. Za cjelovit postupak korak po korak pogledajte [kako izbrisati Podatke sustava](/clear-system-data-mac).
+
+## Najprije do točne brojke
+
+Otvorite **Postavke sustava → Općenito → Pohrana** i pričekajte kraj izračuna; prva prikazana brojka često je previsoka. Zatim ponovno pokrenite Mac i opet provjerite: ponovno pokretanje uklanja swap i privremene datoteke i daje macOS-u priliku da ukloni nepotrebne snimke stanja.
+
+## Uzrok 1: lokalne snimke stanja Time Machinea
+
+Ako je Time Machine uključen, macOS svaki sat čuva **lokalne snimke stanja** na unutarnjem disku, osobito kad disk za sigurnosne kopije nije spojen. Ubrajaju se u Podatke sustava.
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+Ako vidite mnogo stavki, spojite disk za sigurnosne kopije i pustite da se kopija dovrši ili izbrišite stare prema datumu:
+
+```bash
+sudo tmutil deletelocalsnapshots 2026-09-15-101500
+```
+
+macOS snimke stanja automatski uklanja kad treba prostor, ali traka u Pohrani to ne pokazuje uvijek odmah.
+
+## Uzrok 2: stare sigurnosne kopije iPhonea i iPada
+
+Svaka lokalna kopija uređaja može imati **desetke gigabajta**, a stare se nikad ne uklanjaju same. Pogledajte ovdje:
+
+`~/Library/Application Support/MobileSync/Backup`
+
+Ili spojite uređaj, odaberite ga u rubnom stupcu Findera i kliknite **Upravljanje sigurnosnim kopijama** da izbrišete stare.
+
+## Uzrok 3: Xcode, simulatori i razvojni alati
+
+Ako ste ikad instalirali Xcode, provjerite `~/Library/Developer`. DerivedData, datoteke iOS DeviceSupport i stari simulatori lako dosegnu 50 GB i više.
+
+```bash
+du -sh ~/Library/Developer/* 2>/dev/null
+xcrun simctl delete unavailable
+```
+
+Naša [stranica o čišćenju za programere](/developers) objašnjava koje je mape sigurno ukloniti.
+
+## Uzrok 4: Docker, virtualna računala i emulatori
+
+Docker Desktop drži spremnike i slike u jednoj datoteci slike diska koja raste, ali se rijetko smanjuje; UTM, Parallels i VMware čuvaju cijela virtualna računala kao datoteke. Veličinu provjerite u postavkama svake aplikacije, a prostor Dockera oslobodite s:
+
+```bash
+docker system prune
+```
+
+(Prije potvrde pročitajte što će izbrisati: uklanja zaustavljene spremnike i nekorištene slike.)
+
+## Uzrok 5: predmemorije i zapisnici
+
+Preglednici, aplikacije za streaming, dizajn i razgovor mogu u `~/Library/Caches` čuvati po nekoliko gigabajta. Zapisnici i izvješća o rušenju su u `~/Library/Logs`. Pogledajte [kako sigurno očistiti predmemoriju](/blog/clear-cache-mac).
+
+<DownloadCTA />
+
+## Uzrok 6: ostaci izbrisanih aplikacija
+
+Kad aplikaciju povučete u Smeće, njezine datoteke podrške ostaju u `~/Library/Application Support` i `~/Library/Containers`. Igre, programi za montažu i virtualna računala mogu ostaviti vrlo velike mape.
+
+## Sami pronađite najveće mape
+
+Ova naredba ispisuje najveće mape u vašoj Biblioteci, s najvećom na kraju:
+
+```bash
+du -sh ~/Library/* 2>/dev/null | sort -h | tail -15
+```
+
+Velike rješavajte jednu po jednu, ali nikad ne brišite `Keychains`, `Preferences` ni spremnike aplikacija koje još koristite.
+
+## Što ne treba raditi
+
+- **Ne isključujte System Integrity Protection** i ne brišite ništa iz `/System`. Podatke sustava to neće osjetno smanjiti, a može pokvariti macOS.
+- **Ne brišite cijeli disk** da popravite brojku, osim ako imate potpunu sigurnosnu kopiju i dobar razlog.
+- **Ne vjerujte aplikacijama koje obećavaju brisanje Podataka sustava jednim klikom**, a ne pokazuju što je unutra.
+
+## Brži način
+
+Skeniranje MacDiskCleanera razlaže predmemorije, zapisnike, razvojne podatke i ostatke aplikacija na korisničkoj razini, koji čine većinu Podataka sustava, s veličinama, i premješta u Smeće ono što odaberete. Skeniranje je besplatno, pa prije odluke vidite kamo je prostor otišao.

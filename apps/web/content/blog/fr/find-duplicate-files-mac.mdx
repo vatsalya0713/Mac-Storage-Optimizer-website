@@ -1,0 +1,189 @@
+---
+title: "Trouver les fichiers en double sur MacBook, gratuitement"
+description: "Trouvez les fichiers en double sur votre MacBook ou Mac avec le Finder, Photos, Musique et le Terminal, vérifiez les copies et supprimez-les sans risque."
+date: "2026-12-24"
+keywords: ["trouver fichiers en double macbook", "fichiers en double mac", "rechercher doublons mac gratuit", "supprimer fichiers en double mac", "doublons mac terminal", "dossier intelligent doublons mac", "détecteur de doublons macbook"]
+tldr: "macOS n’a pas de bouton qui trouve tous les fichiers en double. Pour les images, utilisez Photos → Autres → Doublons ; pour les morceaux, Musique → Fichier → Bibliothèque → Afficher les doublons. Pour le reste, triez un dossier intelligent par taille, ou comparez le contenu avec une somme de contrôle dans le Terminal ou une app comme MacDiskCleaner. Ne supprimez une copie que si son contenu est identique, et gardez toujours un exemplaire."
+related: ["duplicate-photos-mac", "find-delete-large-files-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Le MacBook a-t-il un détecteur de doublons intégré ?"
+    a: "Seulement pour deux types de fichiers. Photos propose la collection Doublons depuis macOS Ventura, et Musique peut afficher les morceaux en double. Le Finder ne compare pas le contenu des fichiers ordinaires. Pour les documents, vidéos et téléchargements, il faut un dossier intelligent et une vérification à la main, une commande du Terminal ou une app."
+  - q: "Comment trouver gratuitement les fichiers en double sur Mac ?"
+    a: "Triez un dossier intelligent par taille et repérez les voisins de même taille, ou lancez une commande de somme de contrôle dans le Terminal. MacDiskCleaner trouve aussi les doublons gratuitement, et son offre gratuite permet de retirer jusqu’à 2 Go au total."
+  - q: "Peut-on supprimer les fichiers en double sans risque ?"
+    a: "Oui, si le contenu est identique, si vous gardez une copie et s’il s’agit de vos propres documents, téléchargements ou médias. Ne touchez pas aux doublons situés dans les apps, les dossiers système, ~/Library ou les bibliothèques de photos et de musique."
+  - q: "Pourquoi n’ai-je pas récupéré d’espace après la suppression ?"
+    a: "Soit la corbeille n’est pas encore vidée, soit les copies ont été faites dans le Finder sur le même disque. Avec APFS, ces copies partagent le même espace, et en supprimer une ne libère presque rien."
+  - q: "Deux fichiers aux noms différents peuvent-ils être des doublons ?"
+    a: "Oui. Le nom ne fait pas partie du contenu : facture.pdf et scan-0042.pdf peuvent être le même fichier. C’est pourquoi comparer le contenu est plus fiable que chercher par nom."
+  - q: "Comment trouver les doublons sur un disque externe ?"
+    a: "Dirigez l’outil vers le disque plutôt que vers votre dossier de départ. Dans le Terminal, remplacez ~/Downloads par le chemin du disque sous /Volumes. Dans MacDiskCleaner, choisissez « Choisir un dossier… » dans la fenêtre d’analyse et sélectionnez le disque."
+---
+
+Vous téléchargez deux fois le même PDF, vous copiez un dossier de projet « au cas où », vous enregistrez une vidéo déjà rangée ailleurs. Un an plus tard, votre MacBook contient beaucoup de fichiers en deux ou trois exemplaires. Ce guide explique comment les trouver avec les outils déjà présents sur le Mac, comment savoir si deux fichiers sont vraiment identiques, et quelles copies ne jamais toucher.
+
+## Qu’est-ce qu’un fichier en double ?
+
+Un doublon est un fichier dont le **contenu** est identique à celui d’un autre, octet par octet. Le nom, le dossier et la date peuvent être différents. On en tire trois règles simples :
+
+- **Le même nom** ne prouve rien. Chaque projet a son `notes.txt`.
+- **La même taille** est un indice. Deux gros fichiers qui ont exactement le même nombre d’octets sont souvent des copies, mais pas toujours.
+- **Le même contenu** est la preuve. On le vérifie avec une somme de contrôle, une courte empreinte calculée à partir de tout le fichier.
+
+<Figure src="/infographics/duplicate-check-fr.svg" width="640" height="688" alt="Trois vérifications pour un fichier en double : le même nom ne prouve rien, la même taille est un indice, la même somme de contrôle est la preuve" caption="Seule la troisième vérification confirme qu’un fichier est une copie." />
+
+Deux versions retouchées d’une photo, ou un document Word et son export PDF, sont *similaires*, pas des doublons. Aucun outil ne peut décider à votre place laquelle garder.
+
+## Quelle méthode choisir ?
+
+| Où sont les copies | Meilleur outil | Compare le contenu ? | Coût |
+|---|---|---|---|
+| Photothèque | Photos → Doublons | Oui, Photos s’en charge | Inclus dans macOS |
+| Bibliothèque musicale | Musique → Afficher les doublons | Non, d’après les infos du morceau | Inclus dans macOS |
+| Un dossier, comme Téléchargements | Finder trié par taille | Non, à vérifier vous-même | Inclus dans macOS |
+| Plusieurs dossiers | Somme de contrôle dans le Terminal | Oui | Inclus dans macOS |
+| Tout le dossier de départ ou un disque externe | App de recherche de doublons | Oui | Analyse gratuite avec MacDiskCleaner |
+
+## Méthode 1 : repérer les copies probables dans le Finder
+
+Le Finder ne compare pas les contenus, mais il peut placer les fichiers suspects côte à côte.
+
+### Chercher les noms typiques d’une copie
+
+macOS ajoute le mot « copie » quand vous dupliquez un fichier, et les navigateurs ajoutent un numéro quand vous téléchargez deux fois la même chose.
+
+1. Ouvrez le **Finder** et appuyez sur <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Cliquez sur **Ce Mac**, ou sur le nom du dossier actuel pour chercher seulement là.
+3. Dans le premier menu, remplacez **Type** par **Nom**, choisissez **contient** et tapez `copie`.
+4. Recommencez avec `copy`, `(1)` et `-1`.
+
+C’est rapide, mais toutes les copies renommées passent à travers.
+
+### Créer un dossier intelligent trié par taille
+
+Un dossier intelligent est une recherche enregistrée qui se met à jour toute seule. Il est utile ici, car deux fichiers identiques ont toujours la même taille.
+
+1. Dans le Finder, choisissez **Fichier → Nouveau dossier intelligent**.
+2. Cliquez sur le bouton **+** sous le champ de recherche.
+3. Réglez **Type** sur **Document**, **Vidéo**, **Image** ou ce que vous voulez contrôler.
+4. Choisissez **Présentation → Par liste** et appuyez sur <Kbd>⌘</Kbd> <Kbd>J</Kbd>. Vérifiez que **Taille** est coché.
+5. Cliquez sur la colonne **Taille**. Les fichiers de même taille se retrouvent les uns sous les autres.
+6. Cliquez sur **Enregistrer** pour garder le dossier dans la barre latérale.
+
+Si deux voisins ont la même taille, sélectionnez-les et appuyez sur la <Kbd>barre d’espace</Kbd> pour les voir avec Coup d’œil. Le Finder arrondit les tailles : appuyez sur <Kbd>⌘</Kbd> <Kbd>I</Kbd> sur chaque fichier pour comparer le nombre exact d’octets.
+
+## Méthode 2 : supprimer les photos en double dans Photos
+
+Photos est le seul endroit où macOS fait tout le travail pour vous. Il faut macOS Ventura ou une version plus récente.
+
+1. Ouvrez **Photos**.
+2. Dans la barre latérale, dépliez **Autres** et cliquez sur **Doublons**.
+3. Sélectionnez les copies d’une ou de plusieurs rangées.
+4. Cliquez sur **Fusionner** et confirmez.
+
+Un élément reste dans la photothèque. Les autres passent dans **Supprimées récemment**, où vous pouvez les récupérer pendant 30 jours. Si Doublons n’apparaît pas ou reste vide, patientez : Photos analyse la photothèque en arrière-plan, et c’est long quand elle est grande.
+
+Photos ne regarde que sa propre photothèque. Une image présente aussi dans Téléchargements ou sur le Bureau n’apparaîtra pas ici. Pour aller plus loin, lisez notre guide sur les [photos en double sur Mac](/blog/duplicate-photos-mac).
+
+## Méthode 3 : trouver les morceaux en double dans Musique
+
+1. Ouvrez **Musique** et cliquez sur **Morceaux** dans la barre latérale.
+2. Choisissez **Fichier → Bibliothèque → Afficher les doublons** pour voir les morceaux de même titre et de même artiste.
+3. Menu ouvert, maintenez la touche Option <Kbd>⌥</Kbd> et choisissez **Afficher les éléments en double**. L’album et la version doivent alors correspondre aussi.
+
+Utilisez la seconde option avant de supprimer quoi que ce soit. La première affiche aussi la version live et la version studio d’un même morceau, et vous voulez sans doute garder les deux.
+
+## Méthode 4 : comparer le contenu avec le Terminal
+
+C’est la méthode gratuite la plus précise pour les fichiers ordinaires. Cette commande lit tous les fichiers de plus de 1 Mo dans Téléchargements et Documents, calcule une somme SHA-256 pour chacun et n’affiche que les groupes identiques :
+
+```bash
+find ~/Downloads ~/Documents -type f -size +1M -exec shasum -a 256 {} + 2>/dev/null | awk '{a[$1]=a[$1] $0 "\n"; n[$1]++} END {for (h in n) if (n[h]>1) print a[h]}'
+```
+
+Chaque bloc de lignes est un ensemble de fichiers identiques. Le long code est la somme de contrôle, suivie du chemin. La commande **affiche seulement les fichiers et ne supprime rien**. Si le Terminal demande l’accès à vos dossiers, autorisez-le, sinon ils sont ignorés.
+
+Pour vérifier seulement deux fichiers, utilisez `cmp`. Si rien ne s’affiche, ils sont identiques :
+
+```bash
+cmp ~/Downloads/video.mov ~/Movies/video.mov
+```
+
+<Callout type="note">
+**Vous utilisez iCloud Drive avec « Optimiser le stockage du Mac » ?** Les fichiers marqués d’un nuage ne sont pas stockés sur votre Mac. Pour comparer leur contenu, macOS doit d’abord les télécharger. Commencez donc par les dossiers locaux.
+</Callout>
+
+## Méthode 5 : trouver les doublons avec MacDiskCleaner
+
+Le Terminal est précis, mais il faut lire de longs chemins et décider soi-même. Le [détecteur de doublons de MacDiskCleaner](/duplicate-file-finder-mac) fait le même type de comparaison dans une fenêtre et laisse toujours une copie en place. Il fonctionne sous macOS 12 Monterey et versions ultérieures, sur puce Apple et Intel.
+
+![Tableau de bord de MacDiskCleaner avec la carte Doublons, remplie après une analyse approfondie](/real-app-dashboard-v2.png)
+
+1. [Téléchargez MacDiskCleaner](/downloads) et ouvrez-le. Autorisez l’**accès complet au disque** pour inclure Bureau, Documents et Téléchargements.
+2. Lancez une analyse et choisissez **Analyse approfondie**. L’analyse rapide ignore les doublons, car comparer les contenus est l’étape la plus lente.
+3. Sous **Où**, choisissez votre dossier personnel, Téléchargements, Bureau et Documents, ou **Choisir un dossier…** pour un dossier précis ou un disque externe.
+4. Ouvrez **Doublons** dans la barre latérale. Les groupes qui libèrent le plus d’espace sont en haut.
+5. Vérifiez la copie marquée **Garder**. L’app la propose selon l’emplacement, la date et des noms comme « copy ». Pour en garder une autre, cliquez sur **Garder** sur sa ligne.
+6. Cliquez sur **Sélectionner les doublons** dans le groupe, puis sur **Placer dans la Corbeille**, et confirmez.
+7. Parcourez la corbeille, puis videz-la pour récupérer l’espace.
+
+La copie conservée ne peut pas être cochée : impossible de supprimer un groupe entier par erreur. **Nettoyage intelligent** rassemble les copies en trop de tous les groupes à la fois. Il suit la proposition de l’app : si vous avez choisi une autre copie dans un groupe, nettoyez-le avec son propre bouton.
+
+**Qu’est-ce qui est gratuit, qu’est-ce qui est Pro ?** La recherche de doublons est gratuite. L’offre gratuite permet de placer jusqu’à 2 Go au total dans la corbeille, toute l’app confondue. Pro coûte $12.99 en un seul paiement et supprime cette limite.
+
+**Ce que l’analyse laisse de côté.** Les fichiers de moins de 100 Ko, les fichiers masqués, les dossiers de cache et l’intérieur des apps et des photothèques sont ignorés volontairement. Les fichiers de plus de 500 Mo sont comparés par leur taille exacte et par des échantillons pris au début, au milieu et à la fin, car les lire en entier serait très long. Avant de supprimer une grosse vidéo irremplaçable, faites une dernière vérification avec `cmp`.
+
+<DownloadCTA />
+
+## Quels doublons peut-on supprimer sans risque ?
+
+<Figure src="/infographics/duplicate-where-fr.svg" width="640" height="792" alt="Où supprimer les doublons sans risque : Téléchargements, Bureau et Documents oui, dossiers synchronisés avec prudence, bibliothèques seulement dans leur app, dossiers système et apps jamais" caption="L’emplacement en dit plus sur le risque que le type de fichier." />
+
+**En général sans risque**, une fois le contenu vérifié :
+
+- Les installateurs et archives téléchargés deux fois (`.dmg`, `.pkg`, `.zip`)
+- La même pièce jointe enregistrée depuis plusieurs e-mails
+- Les vidéos et photos présentes dans Téléchargements et dans leur dossier définitif
+- Les copies « au cas où » de projets terminés
+
+**À vérifier d’abord :**
+
+- **Les dossiers synchronisés.** Un fichier supprimé dans iCloud Drive, Dropbox ou Google Drive disparaît aussi de vos autres appareils.
+- **Les dossiers de projet.** Un projet de design, de vidéo ou de code a souvent besoin d’un fichier à cet endroit précis. Sans « la copie », il ne fonctionne plus.
+- **Les sauvegardes.** Une seconde copie sur un disque externe n’est pas du gaspillage. C’est elle qui vous sauve quand le Mac tombe en panne.
+
+**À ne pas toucher :**
+
+- Tout ce qui se trouve dans `/System` et `/Library`, et presque tout `~/Library`
+- Les fichiers à l’intérieur d’une app. Beaucoup d’apps contiennent des fichiers identiques, et s’il en manque un, l’app peut ne plus s’ouvrir.
+- Les fichiers d’une bibliothèque Photos, Musique, iMovie ou Final Cut. Passez par l’app concernée.
+
+Notre liste de [ce qu’on peut supprimer sur un Mac](/blog/what-is-safe-to-delete-on-mac) passe en revue d’autres dossiers.
+
+## Pourquoi supprimer des doublons ne libère parfois rien
+
+Cela surprend beaucoup de monde. Les Mac actuels utilisent le système de fichiers APFS. Quand vous dupliquez un fichier dans le Finder sur le même disque, macOS n’écrit pas les données une seconde fois. Les deux fichiers pointent vers le même espace jusqu’à ce que vous en modifiiez un. Le Finder affiche pourtant la taille complète de chacun : une vidéo de 4 Go et sa copie semblent peser 8 Go, mais occupent environ 4 Go.
+
+Concrètement :
+
+- Ce que vous avez **téléchargé deux fois**, importé deux fois ou copié depuis un autre disque occupe vraiment de l’espace. Commencez par là.
+- Les copies faites avec **Dupliquer** dans le Finder ne rendent presque rien. Les supprimer met de l’ordre, sans libérer des gigaoctets.
+- Le total affiché par un détecteur de doublons est donc une estimation. Le vrai résultat est l’espace libre dans **Réglages Système → Général → Stockage** une fois la corbeille vidée.
+
+## Cinq erreurs fréquentes
+
+1. **Se fier au nom.** `contrat.pdf` et `contrat (1).pdf` peuvent être deux versions différentes. Comparez le contenu.
+2. **Supprimer les deux copies.** Cela arrive quand on nettoie deux dossiers à la suite. Décidez d’abord où chaque fichier doit « habiter ».
+3. **Commencer par le dossier Library.** Il contient beaucoup de doublons, et presque tous appartiennent à des apps.
+4. **Vider la corbeille tout de suite.** Travaillez normalement un jour ou deux. S’il manque quelque chose, choisissez **Remettre**.
+5. **Chasser les fichiers minuscules.** Mille icônes en double pèsent moins qu’une vidéo. Triez par taille et arrêtez-vous quand les chiffres deviennent petits.
+
+## Comment éviter de nouveaux doublons
+
+- **Videz Téléchargements une fois par mois.** C’est là que naissent la plupart des copies accidentelles. Avec notre [guide du dossier Téléchargements](/blog/clean-up-downloads-folder-mac), comptez une dizaine de minutes.
+- **Déplacez les fichiers au lieu de les copier.** Glisser vers un autre disque crée une copie. Maintenez <Kbd>⌘</Kbd> pendant le glissement pour déplacer le fichier.
+- **Importez vos photos une seule fois.** Laissez Photos ignorer celles qu’il a déjà, et videz la carte mémoire une fois la sauvegarde faite.
+- **Envoyez des liens plutôt que des pièces jointes** pour les fichiers modifiés à plusieurs.
+- **Confiez l’historique à Time Machine**, pas à des dossiers nommés « final », « final 2 » et « vraiment final ».
+
+Si le disque est toujours plein, les doublons n’étaient pas le problème principal. Cherchez ensuite les [plus gros fichiers de votre Mac](/blog/find-delete-large-files-mac) : une seule vidéo oubliée pèse souvent plus que des centaines de copies.

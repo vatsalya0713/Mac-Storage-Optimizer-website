@@ -1,0 +1,189 @@
+---
+title: "Cum găsești fișiere duplicate pe un MacBook (gratuit și sigur)"
+description: "Găsește fișierele duplicate de pe orice Mac cu Finder, Poze, Muzică și Terminal, verifică dacă chiar sunt identice și șterge copiile în plus în siguranță."
+date: "2026-12-24"
+keywords: ["cum gasesc fisiere duplicate pe macbook", "fisiere duplicate mac", "gasire fisiere duplicate mac gratuit", "stergere fisiere duplicate mac", "fisiere duplicate terminal mac", "dosar inteligent duplicate mac", "program fisiere duplicate macbook"]
+tldr: "macOS nu are un singur buton care găsește fișiere duplicate. Folosește Poze → Utilitare → Duplicate pentru imagini și Muzică → Fișier → Bibliotecă → afișarea articolelor duplicate pentru melodii. Pentru rest, sortează un Dosar inteligent din Finder după dimensiune ca să vezi copii probabile sau compară conținutul fișierelor cu o sumă de control în Terminal ori cu o aplicație precum MacDiskCleaner. Șterge o copie doar când conținutul coincide și păstrează mereu una."
+related: ["duplicate-photos-mac", "find-delete-large-files-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Are MacBook-ul un căutător integrat de fișiere duplicate?"
+    a: "Doar pentru două feluri de fișiere. Poze are o colecție Duplicate (macOS Ventura sau mai nou), iar Muzică poate arăta melodii duplicate. Finder nu poate compara conținutul fișierelor obișnuite, deci pentru documente, videoclipuri și descărcări ai nevoie de un Dosar inteligent și verificare manuală, de o comandă în Terminal sau de o aplicație pentru duplicate."
+  - q: "Cum găsesc gratuit fișiere duplicate pe Mac?"
+    a: "Sortează un Dosar inteligent din Finder după dimensiune și caută vecini cu aceeași dimensiune sau rulează o comandă de sumă de control în Terminal. Și MacDiskCleaner găsește duplicate gratuit, iar planul lui gratuit poate elimina până la 2 GB în total."
+  - q: "Este sigur să șterg fișiere duplicate pe Mac?"
+    a: "Da, dacă au conținut identic, păstrezi o copie și sunt documentele, descărcările sau fișierele tale media. Nu te atinge de duplicatele din aplicații, dosare de sistem, ~/Library și bibliotecile de poze sau muzică."
+  - q: "De ce nu am recuperat spațiu după ce am șters duplicate?"
+    a: "Fie nu ai golit încă coșul, fie copiile au fost făcute în Finder pe același disc. Pe un disc APFS, macOS lasă astfel de copii să împartă același spațiu, deci eliminarea uneia eliberează puțin sau nimic."
+  - q: "Pot fi duplicate două fișiere cu nume diferite?"
+    a: "Da. Numele nu face parte din conținutul fișierului, deci invoice.pdf și scan-0042.pdf pot fi același fișier. De aceea compararea conținutului merge mai bine decât căutarea după nume."
+  - q: "Cum găsesc fișiere duplicate pe o unitate externă?"
+    a: "Îndreaptă instrumentul spre unitate în loc de dosarul personal. În Terminal, înlocuiește ~/Downloads cu calea unității din /Volumes. În MacDiskCleaner, alege Choose folder… (Alege un dosar) în fereastra de scanare și selectează unitatea."
+---
+
+Descarci același PDF de două ori, copiezi un dosar de proiect „ca să fie” și salvezi un videoclip care e deja în alt dosar. După un an, MacBook-ul e plin de fișiere pe care le ai de două sau trei ori. Ghidul acesta îți arată cum le găsești cu instrumentele de pe Mac, cum te asiguri că două fișiere chiar sunt la fel și ce copii nu trebuie atinse niciodată.
+
+## Ce înseamnă fișier duplicat?
+
+Un duplicat este un fișier al cărui **conținut** e identic cu al altuia, octet cu octet. Numele, dosarul și data pot fi toate diferite. De aici, trei reguli simple:
+
+- **Același nume** nu dovedește nimic. Orice proiect are un `notes.txt`.
+- **Aceeași dimensiune** este un indiciu. Două fișiere mari cu exact același număr de octeți sunt adesea copii, dar nu mereu.
+- **Același conținut** este dovada. Se verifică printr-o sumă de control, o amprentă scurtă calculată din tot ce e în fișier.
+
+<Figure src="/infographics/duplicate-check-it.svg" width="640" height="688" alt="Trei verificări pentru un fișier duplicat: același nume nu dovedește nimic, aceeași dimensiune e un indiciu, aceeași sumă de control e dovada" caption="Doar a treia verificare îți spune că un fișier poate fi tratat drept copie." />
+
+Două versiuni editate ale unei poze sau un fișier Word și exportul lui PDF sunt *similare*, nu duplicate. Niciun instrument nu poate decide în locul tău pe care să le păstrezi.
+
+## Ce metodă să folosești?
+
+| Unde sunt copiile | Cel mai bun instrument | Compară conținutul? | Cost |
+|---|---|---|---|
+| Biblioteca Poze | Poze → Duplicate | Da, o face Poze | Integrat |
+| Biblioteca Muzică | Muzică → afișarea articolelor duplicate | Nu, după detaliile melodiei | Integrat |
+| Un dosar, de exemplu Descărcări | Finder sortat după dimensiune | Nu, verifici tu | Integrat |
+| Mai multe dosare | Sumă de control în Terminal | Da | Integrat |
+| Tot dosarul personal sau o unitate externă | Aplicație pentru duplicate | Da | Scanare gratuită cu MacDiskCleaner |
+
+## Metoda 1: găsește copii probabile cu Finder
+
+Finder nu poate compara conținutul, dar poate așeza fișierele suspecte unul lângă altul.
+
+### Caută nume de copii
+
+macOS adaugă un cuvânt precum „copie” (sau „copy”, pe un sistem în engleză) când duplici un fișier, iar browserele adaugă un număr când descarci ceva de două ori.
+
+1. Deschide **Finder** și apasă <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Dă clic pe **Acest Mac** sau pe numele dosarului curent, ca să cauți doar acolo.
+3. Schimbă primul meniu din **Tip** în **Nume**, alege **conține** și scrie `copie` sau `copy`.
+4. Repetă căutarea cu `(1)` și `-1`.
+
+E rapid, dar ratează orice copie redenumită.
+
+### Fă un Dosar inteligent sortat după dimensiune
+
+Un Dosar inteligent este o căutare salvată care se actualizează singură. Merge bine pentru duplicate, pentru că fișierele identice au mereu dimensiuni identice.
+
+1. În Finder alege **Fișier → Dosar inteligent nou**.
+2. Dă clic pe butonul **+** de sub câmpul de căutare.
+3. Setează **Tip** la **Document**, **Film**, **Imagine** sau orice vrei să verifici.
+4. Alege **Vizualizare → ca listă** și apasă <Kbd>⌘</Kbd> <Kbd>J</Kbd>. Asigură-te că **Dimensiune** e bifată.
+5. Dă clic pe antetul coloanei **Dimensiune**. Fișierele de aceeași dimensiune stau acum alături.
+6. Dă clic pe **Salvează** ca să păstrezi Dosarul inteligent în bara laterală.
+
+Când doi vecini au aceeași dimensiune, selectează-i pe amândoi și apasă <Kbd>Space</Kbd> ca să îi vezi cu Privire rapidă. Finder rotunjește dimensiunile, deci apasă <Kbd>⌘</Kbd> <Kbd>I</Kbd> pe fiecare fișier ca să compari numărul exact de octeți.
+
+## Metoda 2: elimină pozele duplicate în aplicația Poze
+
+Poze este singurul loc în care macOS face toată treaba pentru tine. Ai nevoie de macOS Ventura sau mai nou.
+
+1. Deschide **Poze**.
+2. În bara laterală, deschide **Utilitare** și dă clic pe **Duplicate**.
+3. Selectează copiile dintr-un rând sau din mai multe.
+4. Dă clic pe butonul **Comasați** și confirmă.
+
+Un element rămâne în bibliotecă, iar celelalte trec la **Șterse recent**, de unde le poți recupera timp de 30 de zile. Dacă Duplicate lipsește sau e gol, dă-i timp aplicației: analizează biblioteca în fundal, iar una mare durează.
+
+Poze caută doar în propria bibliotecă. O imagine care se află și în Descărcări sau pe Desktop nu apare aici. Mai multe despre bibliotecile foto, în ghidul nostru despre [poze duplicate pe Mac](/blog/duplicate-photos-mac).
+
+## Metoda 3: găsește melodii duplicate în Muzică
+
+1. Deschide **Muzică** și dă clic pe **Melodii** în bara laterală.
+2. Alege **Fișier → Bibliotecă** și afișarea articolelor duplicate (Show Duplicate Items) ca să vezi melodiile cu același titlu și artist.
+3. Ține apăsat <Kbd>⌥</Kbd> Option cu meniul deschis și alege articolele duplicate exacte (Show Exact Duplicate Items), ca să coincidă și albumul și versiunea.
+
+Folosește a doua opțiune înainte să ștergi ceva. Prima afișează și versiunea live, și cea de studio ale aceleiași melodii, pe care probabil vrei să le păstrezi.
+
+## Metoda 4: compară conținutul fișierelor în Terminal
+
+Este cea mai precisă metodă gratuită pentru fișiere obișnuite. Comanda de mai jos citește fiecare fișier de peste 1 MB din Descărcări și Documente, calculează o sumă de control SHA-256 pentru fiecare și afișează doar grupurile care coincid:
+
+```bash
+find ~/Downloads ~/Documents -type f -size +1M -exec shasum -a 256 {} + 2>/dev/null | awk '{a[$1]=a[$1] $0 "\n"; n[$1]++} END {for (h in n) if (n[h]>1) print a[h]}'
+```
+
+Fiecare bloc de linii este un set de fișiere identice. Codul lung de la început e suma de control, urmată de cale. Comanda **doar afișează fișiere și nu șterge nimic**. Dacă Terminalul cere acces la dosarele tale, permite-l, altfel acele dosare sunt sărite.
+
+Ca să verifici doar două fișiere, folosește `cmp`. Dacă nu afișează nimic, sunt identice:
+
+```bash
+cmp ~/Downloads/video.mov ~/Movies/video.mov
+```
+
+<Callout type="note">
+**Folosești iCloud Drive cu optimizarea stocării Mac?** Fișierele cu pictograma unui nor nu sunt stocate pe Mac. Ca să le compare conținutul, macOS trebuie întâi să le descarce, deci verifică dosarele locale înaintea celor sincronizate.
+</Callout>
+
+## Metoda 5: găsește fișiere duplicate cu MacDiskCleaner
+
+Terminalul e precis, dar tot trebuie să citești căi lungi și să decizi ce dispare. [Căutarea de duplicate din MacDiskCleaner](/duplicate-file-finder-mac) face același fel de comparație într-o fereastră și lasă mereu o copie la locul ei. Rulează pe macOS 12 Monterey sau mai nou, pe Apple silicon și Intel.
+
+![Panoul MacDiskCleaner cu cardul Duplicate, care se completează după o scanare amănunțită](/real-app-dashboard-v2.png)
+
+1. [Descarcă MacDiskCleaner](/downloads) și deschide-l. Permite **Acces complet la disc** dacă vrei să incluzi Desktop, Documente și Descărcări.
+2. Pornește o scanare și alege **Deep scan** (Scanare amănunțită). Quick scan (Scanare rapidă) sare peste duplicate, pentru că compararea conținutului e pasul cel mai lent.
+3. La **Where** (Unde), alege dosarul personal, Descărcări, Desktop și Documente sau **Choose folder…** (Alege un dosar) pentru un singur dosar ori o unitate externă.
+4. Deschide **Duplicates** (Duplicate) în bara laterală. Grupurile care eliberează cel mai mult spațiu sunt sus.
+5. Verifică copia marcată **Keep** (Păstrează). Aplicația sugerează una după locație, dată și nume precum „copie”. Dă clic pe **Keep This** (Păstreaz-o pe aceasta) pe alt rând dacă o preferi pe aceea.
+6. Dă clic pe **Select Duplicates** (Selectează duplicatele) în grup, apoi pe **Move to Trash** (Mută la Coș) și confirmă.
+7. Uită-te prin Coș, apoi golește-l ca să recuperezi spațiul.
+
+Copia marcată Keep nu poate fi bifată, deci nu poți elimina un grup întreg din greșeală. **Smart Clean All** (Curăță inteligent tot) adună dintr-odată copiile în plus din toate grupurile. Urmează sugestiile aplicației, deci dacă ai ales altă copie cu Keep This, curăță acel grup cu butonul lui.
+
+**Ce e gratuit și ce e Pro?** Găsirea duplicatelor este gratuită. Planul gratuit poate muta la Coș până la 2 GB în total, în toată aplicația. Pro este o plată unică de $12.99 și ridică această limită.
+
+**Ce lasă scanarea pe dinafară.** Fișierele sub 100 KB, fișierele ascunse, dosarele de cache și conținutul aplicațiilor și al bibliotecilor foto sunt sărite intenționat. Fișierele de peste 500 MB sunt potrivite după dimensiunea exactă și după mostre de la început, mijloc și sfârșit, pentru că citirea lor completă ar dura foarte mult. Înainte să ștergi un videoclip mare de neînlocuit, rulează comanda `cmp` de mai sus ca verificare finală.
+
+<DownloadCTA />
+
+## Ce duplicate poți șterge în siguranță?
+
+<Figure src="/infographics/duplicate-where-it.svg" width="640" height="846" alt="Unde se pot șterge duplicatele: Descărcări, Desktop și Documente da, dosare sincronizate cu grijă, biblioteci foto și muzicale doar din aplicația lor, dosare de sistem și de aplicații niciodată" caption="Locația spune mai multe despre risc decât tipul fișierului." />
+
+**De obicei sigure**, după ce conținutul coincide:
+
+- Programe de instalare și arhive descărcate de două ori (`.dmg`, `.pkg`, `.zip`)
+- Același atașament salvat din mai multe e-mailuri
+- Videoclipuri și poze aflate și în Descărcări, și în dosarul lor
+- Copii vechi „ca să fie” ale unui proiect deja terminat
+
+**Verifică întâi:**
+
+- **Dosare sincronizate.** Dacă ștergi un fișier din iCloud Drive, Dropbox sau Google Drive, dispare și de pe celelalte dispozitive.
+- **Dosare de proiect.** Proiectele de design, video și cod au adesea nevoie de un fișier exact în acel loc. Eliminarea „copiei” strică proiectul.
+- **Backupuri.** O a doua copie pe o unitate externă nu e risipă. Datorită ei mai ai fișierele când cedează Mac-ul.
+
+**Nu te atinge:**
+
+- Nimic din `/System` sau `/Library` și cea mai mare parte din `~/Library`
+- Fișiere din interiorul unei aplicații. Multe conțin fișiere identice, iar eliminarea unuia poate împiedica aplicația să se deschidă.
+- Fișiere dintr-o bibliotecă Poze, Muzică, iMovie sau Final Cut. Folosește aplicația căreia îi aparține biblioteca.
+
+Lista noastră cu [ce poți șterge în siguranță pe un Mac](/blog/what-is-safe-to-delete-on-mac) trece prin mai multe dosare.
+
+## De ce ștergerea duplicatelor nu eliberează uneori spațiu
+
+Asta surprinde pe multă lume. Mac-urile actuale folosesc sistemul de fișiere APFS. Când duplici un fișier în Finder pe același disc, macOS nu scrie datele a doua oară. Ambele fișiere trimit la același spațiu până modifici unul. Finder arată totuși dimensiunea completă pentru fiecare, deci un videoclip de 4 GB și copia lui par 8 GB, deși folosesc circa 4 GB.
+
+Ce înseamnă în practică:
+
+- Copiile **descărcate de două ori**, importate de două ori sau primite de pe alt disc ocupă spațiu real. Începe cu ele.
+- Copiile făcute cu **Duplică** în Finder pot da înapoi puțin sau nimic. Eliminarea lor face ordine, dar nu te aștepta la gigaocteți.
+- Din acest motiv, totalul arătat de orice căutător de duplicate este o estimare. Spațiul liber din **Configurări sistem → General → Stocare**, după golirea coșului, e rezultatul real.
+
+## Cinci greșeli frecvente
+
+1. **Te încrezi în numele fișierului.** `contract.pdf` și `contract (1).pdf` pot fi două versiuni diferite. Compară conținutul.
+2. **Ștergi ambele copii.** Se întâmplă ușor când cureți două dosare unul după altul. Decide întâi care dosar este „casa” fișierului.
+3. **Începi cu dosarul Bibliotecă.** Acolo sunt multe duplicate și aproape toate țin de aplicații.
+4. **Golești coșul imediat.** Lucrează normal o zi sau două înainte. Dacă lipsește ceva, alege **Pune înapoi**.
+5. **Vânezi fișiere minuscule.** O mie de pictograme duplicate ocupă mai puțin decât un videoclip. Sortează după dimensiune și oprește-te când cifrele devin mici.
+
+## Cum împiedici duplicatele să revină
+
+- **Golește Descărcările o dată pe lună.** De acolo pornesc cele mai multe copii accidentale. [Ghidul de curățare a Descărcărilor](/blog/clean-up-downloads-folder-mac) durează vreo zece minute.
+- **Mută fișierele în loc să le copiezi.** Când tragi un fișier pe alt disc, se face o copie. Ține apăsat <Kbd>⌘</Kbd> în timp ce tragi, ca să îl muți.
+- **Importă pozele o singură dată.** Lasă aplicația Poze să sară peste ce are deja și golește cardul camerei după ce ai un backup.
+- **Trimite linkuri în loc de atașamente** pentru fișierele pe care echipa le editează împreună.
+- **Folosește Time Machine pentru istoric,** nu dosare numite „final”, „final 2” și „final de tot”.
+
+Dacă discul e tot plin după asta, nu duplicatele erau problema principală. Caută acum [cele mai mari fișiere de pe Mac](/blog/find-delete-large-files-mac), pentru că un singur videoclip uitat cântărește adesea mai mult decât sute de copii.

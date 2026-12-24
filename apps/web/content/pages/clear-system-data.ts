@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { FaqItem } from '@/components/site/FaqSection'
+import * as ja from '@/content/pages/i18n/ja/clear-system-data'
+import * as it from '@/content/pages/i18n/it/clear-system-data'
+import * as ptBr from '@/content/pages/i18n/pt-br/clear-system-data'
+import * as ko from '@/content/pages/i18n/ko/clear-system-data'
+import * as zhHant from '@/content/pages/i18n/zh-hant/clear-system-data'
+import * as tr from '@/content/pages/i18n/tr/clear-system-data'
+import * as nl from '@/content/pages/i18n/nl/clear-system-data'
+import * as kaCopy from '@/content/pages/i18n/ka/clear-system-data'
+import * as caCopy from '@/content/pages/i18n/ca/clear-system-data'
+import * as msCopy from '@/content/pages/i18n/ms/clear-system-data'
+import * as srCopy from '@/content/pages/i18n/sr/clear-system-data'
+import * as hrCopy from '@/content/pages/i18n/hr/clear-system-data'
+import * as ruCopy from '@/content/pages/i18n/ru/clear-system-data'
+import * as roCopy from '@/content/pages/i18n/ro/clear-system-data'
+import * as heCopy from '@/content/pages/i18n/he/clear-system-data'
+import * as thCopy from '@/content/pages/i18n/th/clear-system-data'
+import * as idCopy from '@/content/pages/i18n/id/clear-system-data'
+import * as svCopy from '@/content/pages/i18n/sv/clear-system-data'
+import * as plCopy from '@/content/pages/i18n/pl/clear-system-data'
+import * as arCopy from '@/content/pages/i18n/ar/clear-system-data'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/clear-system-data'
 
 export type ClearSystemDataCopy = {
   metaTitle: string
@@ -249,4 +270,25 @@ export const clearSystemDataCopy: Localized<ClearSystemDataCopy> = {
     ],
     ctaTitle: 'Découvrez ce que contiennent vraiment vos Données système',
   },
+  ja: ja.clearSystemDataCopy,
+  it: it.clearSystemDataCopy,
+  'pt-br': ptBr.clearSystemDataCopy,
+  ko: ko.clearSystemDataCopy,
+  'zh-hant': zhHant.clearSystemDataCopy,
+  tr: tr.clearSystemDataCopy,
+  nl: nl.clearSystemDataCopy,
+  ka: kaCopy.clearSystemDataCopy,
+  ca: caCopy.clearSystemDataCopy,
+  ms: msCopy.clearSystemDataCopy,
+  sr: srCopy.clearSystemDataCopy,
+  hr: hrCopy.clearSystemDataCopy,
+  ru: ruCopy.clearSystemDataCopy,
+  ro: roCopy.clearSystemDataCopy,
+  he: heCopy.clearSystemDataCopy,
+  th: thCopy.clearSystemDataCopy,
+  id: idCopy.clearSystemDataCopy,
+  sv: svCopy.clearSystemDataCopy,
+  pl: plCopy.clearSystemDataCopy,
+  ar: arCopy.clearSystemDataCopy,
+  'zh-hans': zhHansCopy.clearSystemDataCopy,
 }

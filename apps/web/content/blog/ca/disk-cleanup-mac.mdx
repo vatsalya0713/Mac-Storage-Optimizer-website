@@ -1,0 +1,77 @@
+---
+title: "Neteja de disc al Mac: l'alternativa al Disk Cleanup del Windows"
+description: "El Mac no té l'app Neteja del disc del Windows. Aquí tens l'alternativa, pas a pas: Emmagatzematge, el Finder i una app per netejar el disc."
+date: "2026-10-09"
+keywords: ["neteja de disc mac", "netejar disc mac", "disk cleanup mac", "neteja de disc imac", "com netejar el disc del mac", "app per netejar el disc mac", "millor app per netejar el mac", "netejador mac", "netejador mac gratis"]
+tldr: "El Mac no té cap app “Neteja del disc”. L'alternativa integrada és Configuració del Sistema → General → Emmagatzematge, amb recomanacions (Desa a l'iCloud, Optimitza l'emmagatzematge, Buida la paperera automàticament) i una revisió d'arxius grans, descàrregues i apps. Per a la memòria cau, els duplicats i les restes que Emmagatzematge no mostra, fes servir el Finder i el Terminal o una app com MacDiskCleaner."
+related: ["how-to-clean-up-mac-hard-drive", "how-to-clean-junk-files-mac", "defragment-mac"]
+faq:
+  - q: "El Mac té una neteja del disc com la del Windows?"
+    a: "No. L'eina integrada més semblant és Configuració del Sistema → General → Emmagatzematge. Mostra què ocupa espai i ofereix recomanacions, però no neteja la memòria cau, els duplicats ni les restes d'apps."
+  - q: "Com faig una neteja de disc a l'iMac?"
+    a: "Igual que al MacBook: obre Configuració del Sistema → General → Emmagatzematge, segueix les recomanacions, revisa Documents i Aplicacions i buida la paperera. Per a una neteja més a fons, busca memòria cau, duplicats i arxius grans."
+  - q: "La Utilitat de Discos serveix per netejar?"
+    a: "No exactament. First Aid (primers auxilis) de la Utilitat de Discos comprova i repara errors del disc; no elimina brossa ni allibera espai."
+  - q: "Cada quant s'ha de netejar el disc del Mac?"
+    a: "Mira Emmagatzematge cada mes o cada dos mesos, o quan l'espai lliure baixi d'un 15–20% del disc. Així hi ha lloc per a les actualitzacions del macOS i els arxius temporals normals."
+---
+
+Si vens del Windows, potser busques la **Neteja del disc** (Disk Cleanup), l'eina que elimina arxius temporals amb unes quantes caselles. El macOS no té cap app amb aquest nom, però sí alternatives. Aquí tens com fer una neteja de disc completa a qualsevol Mac, inclosos el MacBook Air, el MacBook Pro i l'iMac.
+
+## La neteja del disc del Windows i què hi ha al Mac
+
+| Ítem de la neteja del disc del Windows | Alternativa al Mac |
+|---|---|
+| Arxius temporals | S'eliminen sols en reiniciar; memòria cau d'apps a `~/Library/Caches` |
+| Paperera de reciclatge | Paperera; buida-la amb <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> |
+| Arxius de programa descarregats | Instal·ladors `.dmg` i `.pkg` antics a Descàrregues |
+| Memòria cau de miniatures | Memòria cau de la vista ràpida (es torna a crear sola) |
+| Bolcats de memòria | `~/Library/Logs/DiagnosticReports` |
+| Neteja del Windows Update | Se n'ocupa el macOS; les instantànies locals del Time Machine s'eliminen quan cal espai |
+
+## Pas 1: la pantalla Emmagatzematge integrada
+
+Obre **Configuració del Sistema → General → Emmagatzematge** (macOS Ventura i posteriors; en versions antigues: menú Apple → Sobre aquest Mac → Emmagatzematge → Gestiona). Espera que la barra acabi de calcular i repassa les **recomanacions**:
+
+- **Desa a l'iCloud**: desa l'escriptori, els documents i les fotos a l'iCloud i només els descarrega quan calen.
+- **Optimitza l'emmagatzematge**: elimina de l'app Apple TV les pel·lícules i sèries que ja has vist.
+- **Buida la paperera automàticament**: elimina els ítems 30 dies després d'arribar a la paperera.
+
+Sota les recomanacions, fes clic a **ⓘ** al costat de cada categoria (Aplicacions, Documents, arxius de l'iOS, Mail…) per revisar i eliminar ítems. El guany més ràpid són els arxius grans de **Documents**.
+
+## Pas 2: elimina descàrregues i instal·ladors antics
+
+Obre **Descàrregues** al Finder, passa a la vista de llista (<Kbd>⌘</Kbd> <Kbd>2</Kbd>) i ordena per **Mida**. Els instal·ladors (`.dmg`, `.pkg`, `.zip`) es poden eliminar un cop instal·lada l'app.
+
+## Pas 3: elimina la memòria cau i els registres de les apps
+
+La memòria cau i els registres són els “arxius temporals” del Mac. Al Finder, tria **Ves → Ves a la carpeta…** i obre:
+
+- `~/Library/Caches`: trasllada a la paperera les carpetes de les apps que fas servir molt (tanca-les abans).
+- `~/Library/Logs`: registres i informes d'error antics.
+
+Les apps tornen a crear el que necessiten. La nostra [guia de la memòria cau](/blog/clear-cache-mac) explica què és segur.
+
+## Pas 4: desinstal·la les apps que no fas servir
+
+A la carpeta **Aplicacions**, arrossega a la paperera les apps que no fas servir. Moltes deixen configuració i memòria cau a `~/Library/Application Support` i `~/Library/Containers`. Elimina també aquestes carpetes o fes servir un desinstal·lador que les trobi.
+
+<DownloadCTA />
+
+## Pas 5: troba duplicats i arxius grans
+
+Emmagatzematge no busca duplicats, i molts arxius grans continuen amagats dins les carpetes. Fes servir la cerca del Finder (<Kbd>⌘</Kbd> <Kbd>F</Kbd> → **Mida de l'arxiu** → **és més gran que** 1 GB) o un escàner; mira [com trobar arxius grans](/blog/find-delete-large-files-mac).
+
+## Pas 6: buida la paperera i reinicia
+
+L'espai només s'allibera quan buides la paperera. En reiniciar, s'eliminen després els arxius temporals i d'intercanvi. Torna a mirar Emmagatzematge; pot trigar uns minuts a actualitzar-se.
+
+## Tot d'una sola passada
+
+MacDiskCleaner és una app de neteja de disc per al Mac que uneix aquests passos: una sola anàlisi mostra la brossa i la memòria cau, els duplicats, els arxius grans i antics, les descàrregues antigues i les dades de desenvolupament, amb les mides. Tu tries què se'n va, i tot va primer a la paperera. L'anàlisi és gratuïta, i també la neteja fins a 2 GB; [mira què inclou](/free-mac-cleaner).
+
+## Què no s'ha de “netejar”
+
+- Res de `/System` ni `/Library/Apple`, que el macOS protegeix.
+- Els clauers i les preferències de `~/Library`.
+- L'espai que Emmagatzematge indica com a **purgable**: el macOS l'allibera sol quan cal, així que no has de fer res.

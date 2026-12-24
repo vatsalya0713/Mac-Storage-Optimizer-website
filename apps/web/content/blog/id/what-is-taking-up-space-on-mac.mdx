@@ -1,0 +1,67 @@
+---
+title: "Apa yang memenuhi penyimpanan Mac saya? Cari tahu dalam 2 menit"
+description: "Lihat persis apa yang memenuhi penyimpanan Mac (aplikasi, dokumen, Data Sistem, cache, unduhan, cadangan) dan folder mana yang aman dibersihkan dulu."
+date: "2026-12-14"
+keywords: ["apa yang memenuhi penyimpanan mac", "penyimpanan mac penuh", "mengapa penyimpanan mac penuh", "cek penyimpanan mac", "analisis penyimpanan mac", "disk analyzer mac", "melihat isi penyimpanan mac", "peta penyimpanan mac"]
+tldr: "Untuk melihat apa yang memenuhi Mac, buka Pengaturan Sistem → Umum → Penyimpanan untuk rincian kasar per kategori. Untuk jawaban sebenarnya, pakai penganalisis penyimpanan: layar Storage (penyimpanan) di MacDiskCleaner menunjukkan ruang per kategori, dan Space Lens (peta ruang) menggambar tiap folder sebagai blok sebesar ruang yang dipakainya, jadi penyebab terbesar langsung terlihat. Yang biasa jadi penyebab: unduhan dan file pemasang lama, cadangan iPhone, data Xcode dan developer, cache aplikasi, lampiran Mail dan Pesan, serta snapshot lokal Time Machine."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Bagaimana cara melihat apa yang memakan ruang di Mac?"
+    a: "Buka Pengaturan Sistem → Umum → Penyimpanan untuk kategorinya. Untuk rincian per folder, pakai penganalisis disk seperti Space Lens di MacDiskCleaner, yang menggambar tiap folder sebesar ruang yang dipakainya."
+  - q: "Mengapa Data Sistem begitu besar di Mac saya?"
+    a: "Data Sistem mencakup cache, log, snapshot lokal Time Machine, cadangan iPhone, mesin virtual, dan file developer. Lihat panduan menghapus Data Sistem untuk mengetahui yang aman dihapus."
+  - q: "Apa penganalisis penyimpanan Mac gratis terbaik?"
+    a: "Cari yang menampilkan folder sebenarnya dan memungkinkan Anda bertindak dengan aman. Layar Storage dan Space Lens di MacDiskCleaner gratis. DaisyDisk adalah peta berbayar yang terkenal."
+  - q: "Apakah aman menghapus yang ditemukan penganalisis?"
+    a: "Hapus hanya yang Anda kenali. MacDiskCleaner memberi label pada yang aman (cache, file pemasang lama), memindahkan semuanya ke Tong Sampah dulu, dan bisa mengembalikannya dari Recently Deleted (Baru Dihapus)."
+---
+
+“Disk Anda hampir penuh.” Anda membuka Pengaturan Sistem, melihat bilah besar *Data Sistem* atau *Dokumen*, dan tetap tidak tahu apa yang harus dihapus. Begini cara mengetahui persis apa yang memenuhi Mac, dan apa yang aman dibersihkan.
+
+## Langkah 1: lihat sekilas di macOS
+
+Buka **Pengaturan Sistem → Umum → Penyimpanan**. Ada bilah berwarna per kategori (Aplikasi, Dokumen, Foto, Pesan, Data Sistem…) dan di bawahnya rekomendasi. Ini awal yang baik, tetapi kategori tidak memberi tahu *folder mana* yang bermasalah, dan “Data Sistem” seperti kotak hitam.
+
+## Langkah 2: lihat setiap folder dengan penganalisis
+
+![Layar Storage MacDiskCleaner menampilkan ruang per kategori](/real-app-storage.png)
+
+
+Penganalisis penyimpanan (atau disk) membaca disk dan menunjukkan ke mana ruang sebenarnya pergi.
+
+Di [MacDiskCleaner](/disk-space-analyzer-mac):
+
+- **Storage** menampilkan disk per kategori (Aplikasi, Dokumen, Unduhan, Developer, Mail, Foto, dan lainnya) dengan ukurannya, dan Anda bisa mengeklik kategori untuk melihat isinya.
+- **Space Lens** menggambar folder rumah atau seluruh disk sebagai blok berwarna sebesar ruang yang dipakai. Blok terbesar adalah masalah terbesar Anda. Klik blok untuk masuk, lihat kapan dibuat dan terakhir dibuka, dan buka di Finder.
+
+Keduanya gratis dan tidak mengubah apa pun sampai Anda memilih menghapus sesuatu.
+
+## Langkah 3: periksa penyebab yang umum
+
+Di kebanyakan Mac, ruang habis di beberapa tempat yang sama:
+
+| Apa | Di mana | Ukuran umum |
+|---|---|---|
+| Unduhan lama, file pemasang (.dmg, .zip) | ~/Downloads | 2–30 GB |
+| Cadangan iPhone dan iPad | ~/Library/Application Support/MobileSync | 5–100 GB |
+| Data developer (Xcode, node_modules, cache) | ~/Library/Developer, proyek | 10–100 GB |
+| Cache aplikasi | ~/Library/Caches | 2–20 GB |
+| Lampiran Mail dan Pesan | ~/Library/Mail, ~/Library/Messages | 1–50 GB |
+| Snapshot lokal Time Machine | Data Sistem | 5–100 GB |
+| Foto dan file duplikat | di mana-mana | bervariasi |
+
+Panduan untuk masing-masing: [cadangan iPhone](/blog/iphone-backups-location-mac), [cache Xcode](/blog/clear-xcode-cache), [lampiran Mail](/blog/mail-attachments-storage-mac), [snapshot lokal](/blog/time-machine-local-snapshots), [foto duplikat](/blog/duplicate-photos-mac).
+
+## Langkah 4: bersihkan yang aman dulu
+
+Mulai dari ruang yang tidak akan Anda rindukan: cache, log, file pemasang lama, dan sisa aplikasi terhapus. Layar **Cleanup** (pembersihan) di MacDiskCleaner menampilkannya dengan alasan masing-masing, dan semuanya masuk ke Tong Sampah dulu. Lalu lihat [file besar](/blog/find-delete-large-files-mac) dan duplikat, yang Anda putuskan satu per satu.
+
+## Langkah 5: cegah agar tidak penuh lagi
+
+- Nyalakan **Auto-Clean** (pembersihan otomatis) untuk membersihkan cache dan log setiap 7 hari atau setiap bulan, lihat [cara membersihkan Mac otomatis](/blog/auto-clean-mac-automatically).
+- Nyalakan peringatan **disk mulai hampir penuh** agar Anda tahu sebelum macOS mengeluh.
+- Jika ruang terus hilang, baca [mengapa penyimpanan Mac terus penuh](/blog/mac-storage-keeps-filling-up).
+
+## Ringkasnya
+
+macOS memberi tahu kategorinya, penganalisis memberi tahu foldernya. [Unduh MacDiskCleaner gratis](/downloads), buka **Space Lens**, dan mulai dari blok terbesar.

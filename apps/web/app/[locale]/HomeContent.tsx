@@ -35,8 +35,8 @@ const HOWIT_ICONS = [Download, Search, Zap];
 
 const SCREENSHOT_META = [
   { emoji: "🏠", color: "#007AFF", bg: "#EBF4FF", image: "/real-app-dashboard-v2.png", width: 1360, height: 800 },
-  { emoji: "📋", color: "#FF9500", bg: "#FFF5E6", image: "/real-app-duplicates-new.png", width: 1498, height: 1050 },
-  { emoji: "📦", color: "#AF52DE", bg: "#F5EEFF", image: "/real-app-largefiles-new.png", width: 1514, height: 1039 },
+  { emoji: "📋", color: "#FF9500", bg: "#FFF5E6", image: "/real-app-duplicates-v2.png", width: 1498, height: 1050 },
+  { emoji: "📦", color: "#AF52DE", bg: "#F5EEFF", image: "/real-app-largefiles-v2.png", width: 1514, height: 1039 },
   { emoji: "🕰️", color: "#8E8E93", bg: "#F2F2F7", image: "/real-app-oldfiles-new.png", width: 1583, height: 993 },
   { emoji: "⚡", color: "#FF3B30", bg: "#FFF1F0", image: "/real-app-cleanup-v2.png", width: 1414, height: 840 },
   { emoji: "🗑️", color: "#34C759", bg: "#EDFAF0", image: "/real-app-uninstaller-v2.png", width: 1910, height: 1232 },
@@ -56,6 +56,7 @@ const stagger = {
 
 function Hero() {
   const t = useTranslations("hero");
+  const ta = useTranslations("a11y");
   const locale = useLocale();
   const rows = t.raw("scanRows") as [string, string][];
   const trust = t.raw("trust") as string[];
@@ -81,7 +82,7 @@ function Hero() {
           initial="hidden" animate="visible" variants={stagger}
           className="text-center mb-8 max-w-[820px] mx-auto"
         >
-          <motion.h1 variants={fadeUp} className="text-[62px] md:text-[76px] font-extrabold tracking-[-0.04em] leading-[1.02] text-[#1D1D1F] mb-5">
+          <motion.h1 variants={fadeUp} className="home-title text-[62px] md:text-[76px] font-extrabold tracking-[-0.04em] leading-[1.02] text-[#1D1D1F] mb-5">
             {t("titleLine1")}<br />
             <span className="text-[#007AFF]">{t("titleAccent")}</span>
           </motion.h1>
@@ -123,7 +124,7 @@ function Hero() {
         >
           <Image
             src="/hero-macbook.jpg"
-            alt="MacDiskCleaner running on a MacBook Pro"
+            alt={ta("laptopAlt")}
             width={1376}
             height={768}
             loading="eager"
@@ -137,7 +138,7 @@ function Hero() {
                 <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
                 <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
                 <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
-                <span className="text-[10px] text-[#6E6E73] ml-2 font-medium">MacDiskCleaner</span>
+                <span className="text-[10px] text-[#6E6E73] ms-2 font-medium">MacDiskCleaner</span>
               </div>
               <div className="text-[11px] text-[#6E6E73] mb-2 font-medium">{t("scanLabel")}</div>
               <div className="text-[24px] font-bold text-[#007AFF] tracking-tight mb-1">{t("scanValue")}</div>
@@ -225,6 +226,7 @@ function Features() {
 
 function LifestyleSection() {
   const t = useTranslations("lifestyle");
+  const ta = useTranslations("a11y");
   const points = t.raw("points") as string[];
   return (
     // overflow-x-clip: the slide-in animation starts the columns off-axis,
@@ -268,7 +270,7 @@ function LifestyleSection() {
           className="lg:w-1/2"
         >
           <div className="rounded-[24px] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.1)]">
-            <Image src="/lifestyle-desk.jpg" alt="MacBook Pro on a desk" width={1200} height={896} sizes="(max-width: 1024px) 100vw, 600px" className="w-full h-auto object-cover" />
+            <Image src="/lifestyle-desk.jpg" alt={ta("deskAlt")} width={1200} height={896} sizes="(max-width: 1024px) 100vw, 600px" className="w-full h-auto object-cover" />
           </div>
         </motion.div>
       </div>
@@ -344,7 +346,7 @@ function Pricing({ familyEnabled }: { familyEnabled: boolean }) {
           </motion.div>
 
           <motion.div variants={fadeUp} className="relative rounded-[20px] p-8 bg-[#007AFF] text-white shadow-[0_24px_60px_rgba(0,122,255,0.35)]">
-            <div className="absolute top-6 right-6 bg-white/20 text-white text-[11px] font-bold px-3 py-1 rounded-full">{t("pro.badge")}</div>
+            <div className="absolute top-6 end-6 bg-white/20 text-white text-[11px] font-bold px-3 py-1 rounded-full">{t("pro.badge")}</div>
             <p className="text-[14px] font-semibold text-white/70 mb-2">{t("pro.name")}</p>
             <p className="text-[52px] font-black tracking-tight text-white mb-1">{t("pro.price")}</p>
             <p className="text-[14px] text-white/70 mb-6">{familyEnabled ? `${t("pro.macs")} · ${t("pro.sub")}` : t("pro.sub")}</p>
@@ -366,7 +368,7 @@ function Pricing({ familyEnabled }: { familyEnabled: boolean }) {
 
           {familyEnabled && (
             <motion.div variants={fadeUp} className="relative bento-card p-8 border-2 border-[#5856D6]">
-              <div className="absolute top-6 right-6 bg-[#F0EFFF] text-[#5856D6] text-[11px] font-bold px-3 py-1 rounded-full">{t("family.badge")}</div>
+              <div className="absolute top-6 end-6 bg-[#F0EFFF] text-[#5856D6] text-[11px] font-bold px-3 py-1 rounded-full">{t("family.badge")}</div>
               <p className="text-[14px] font-semibold text-[#5856D6] mb-2">{t("family.name")}</p>
               <p className="text-[52px] font-black tracking-tight text-[#1D1D1F] mb-1">{t("family.price")}</p>
               <p className="text-[14px] text-[#6E6E73] mb-6">{t("family.sub")}</p>
@@ -421,7 +423,7 @@ function FAQ() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mt-10 bento-card p-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left"
+          className="mt-10 bento-card p-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-start"
         >
           <div>
             <p className="text-[16px] font-bold text-[#1D1D1F] mb-1">{t("moreTitle")}</p>
@@ -521,7 +523,7 @@ function AppScreenshots() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(i)}
-                  className="flex items-start gap-3 p-4 rounded-2xl text-left cursor-pointer transition-all duration-300 select-none"
+                  className="flex items-start gap-3 p-4 rounded-2xl text-start cursor-pointer transition-all duration-300 select-none"
                   style={
                     isActive
                       ? { background: "white", boxShadow: "0 8px 24px rgba(0,0,0,0.08)" }

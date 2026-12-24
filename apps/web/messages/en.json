@@ -27,7 +27,7 @@
     "trust": [
       "No subscription",
       "One-time purchase",
-      "100% safe & secure",
+      "Files go to Trash first",
       "30-day refund"
     ],
     "scanLabel": "Scan complete",
@@ -100,7 +100,7 @@
       },
       {
         "title": "Smart Search",
-        "desc": "Describe what you want, like “pdfs from gmail” or “videos over 1 GB older than 6 months”, in English, Spanish, German or French. Matches names, text inside files and where they came from."
+        "desc": "Describe what you want, like “pdfs from gmail” or “videos over 1 GB older than 6 months”, in any of the app’s 25 languages. Matches names, text inside files and where they came from."
       },
       {
         "title": "Menu Bar & Smart Alerts",
@@ -203,7 +203,7 @@
         "id": "privacy",
         "label": "Privacy Cleaner",
         "title": "Privacy Cleaner",
-        "desc": "Clear browser history, cache, and cookies, plus Finder Recent Items and the Quick Look thumbnail cache, in one place."
+        "desc": "Clear browser history, cache, and cookies, plus the Quick Look thumbnail cache, in one place."
       },
       {
         "id": "startup",
@@ -240,7 +240,7 @@
         "Unlimited cleanup — no 2 GB cap",
         "Remove large files & developer junk (Xcode, node_modules)",
         "App Uninstaller — removes leftover support files",
-        "Privacy Cleaner — browser history, cache, cookies, Recent Items",
+        "Privacy Cleaner — browser history, cache, cookies, thumbnails",
         "Unlimited Auto-Clean — every 7 days or every month",
         "Startup Manager — remove login items and background helpers",
         "Full Monitor — 15-minute history, every app, quit heavy apps",
@@ -271,11 +271,11 @@
     "items": [
       {
         "q": "Is it safe to use?",
-        "a": "Absolutely. MacDiskCleaner only deletes files you explicitly approve. Everything is moved to Trash before permanent removal, so nothing is ever unrecoverable, and it never touches system files it hasn't verified are safe to remove."
+        "a": "Yes. MacDiskCleaner only deletes files you explicitly approve. Everything is moved to Trash before permanent removal, so you can put it back until you empty the Trash, and it never touches system files it hasn't verified are safe to remove."
       },
       {
         "q": "Will it work on my Mac?",
-        "a": "Yes. MacDiskCleaner supports macOS 12 Monterey and later, including the latest macOS release, on both Apple Silicon (M1, M2, M3, M4) and Intel Macs — no Rosetta required."
+        "a": "Yes. MacDiskCleaner supports macOS 12 Monterey and later, including the latest macOS release, on both Apple Silicon (M1 and later) and Intel Macs — no Rosetta required."
       },
       {
         "q": "Can I see CPU and RAM usage in the menu bar?",
@@ -318,8 +318,8 @@
         "a": "No. Scanning, duplicate detection and cleanup all happen on your Mac; file contents, names and folder paths are never sent anywhere. The app only goes online to activate your license, check for updates, keep the free 2 GB counter, and send an anonymous daily usage count (app version, macOS, language, Free or Pro) that you can turn off in Settings."
       },
       {
-        "q": "Is pricing the same for US customers?",
-        "a": "Yes — $12.99 USD is the price everywhere, charged once through our payment processor with standard US card, Apple Pay, and Google Pay support at checkout. No regional markup."
+        "q": "How much does Pro cost?",
+        "a": "Pro is $12.99, paid once. The final amount is shown at checkout before you pay."
       },
       {
         "q": "What if I need help?",
@@ -373,7 +373,8 @@
     "blogDescription": "Practical, accurate guides for freeing up space on a Mac: junk files, System Data, duplicates, large files, the Trash and more.",
     "blogH1": "Mac Cleanup Guides",
     "blogLead": "Practical, accurate guides for freeing up space and keeping your Mac fast.",
-    "blogBreadcrumb": "Blog"
+    "blogBreadcrumb": "Blog",
+    "moreInEnglish": "More guides in English"
   },
   "footerLinks": {
     "developers": "For developers",
@@ -464,7 +465,7 @@
     "contact": "Contact support"
   },
   "cookie": {
-    "text": "This site uses privacy-friendly analytics to see which pages are useful — no ads, no data sold. See our <link>Privacy Policy</link>.",
+    "text": "With your permission, this site uses Google Analytics to see which pages are useful — no ads, no data sold. See our <link>Privacy Policy</link>.",
     "decline": "Decline",
     "accept": "Accept",
     "label": "Cookie preferences"
@@ -565,5 +566,15 @@
       "compare": "Comparing apps?",
       "vs": "MacDiskCleaner vs"
     }
+  },
+  "a11y": {
+    "toggleMenu": "Toggle menu",
+    "changeLanguage": "Change language",
+    "breadcrumb": "Breadcrumb",
+    "yes": "Yes",
+    "no": "No",
+    "love": "love",
+    "laptopAlt": "MacDiskCleaner running on a MacBook Pro",
+    "deskAlt": "MacBook Pro on a desk"
   }
 }

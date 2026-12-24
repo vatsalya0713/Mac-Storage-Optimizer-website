@@ -1,0 +1,77 @@
+---
+title: "Pulizia disco su Mac: l’equivalente di Pulizia disco di Windows"
+description: "Sul Mac non esiste un’app Pulizia disco come su Windows. Ecco l’equivalente, passo dopo passo: impostazioni Spazio, Finder e un’app di pulizia."
+date: "2026-10-09"
+keywords: ["pulizia disco mac", "pulire disco mac", "pulizia disco imac", "pulizia mac gratis", "programma pulizia mac", "pulire macbook", "app pulizia mac"]
+tldr: "Sul Mac non c’è un’app “Pulizia disco”. L’equivalente integrato è Impostazioni di Sistema → Generali → Spazio, che offre suggerimenti (archivia su iCloud, ottimizza archiviazione, svuota automaticamente il Cestino) e ti permette di controllare file grandi, download e app. Per cache, duplicati e residui che Spazio non mostra, usa Finder e Terminale oppure un’app di pulizia come MacDiskCleaner."
+related: ["how-to-clean-up-mac-hard-drive", "how-to-clean-junk-files-mac", "defragment-mac"]
+faq:
+  - q: "Il Mac ha una Pulizia disco come Windows?"
+    a: "No. Lo strumento integrato più simile è Impostazioni di Sistema → Generali → Spazio. Mostra che cosa occupa spazio e dà suggerimenti, ma non elimina cache, duplicati o residui delle app."
+  - q: "Come si fa la pulizia del disco su un iMac?"
+    a: "Come su un MacBook: apri Impostazioni di Sistema → Generali → Spazio, segui i suggerimenti, controlla Documenti e Applicazioni e poi svuota il Cestino. Per una pulizia più profonda, cerca cache, duplicati e file grandi con una scansione."
+  - q: "Utility Disco serve a pulire il disco?"
+    a: "Non proprio. S.O.S. di Utility Disco controlla e ripara gli errori del disco; non elimina file inutili e non libera spazio."
+  - q: "Ogni quanto dovrei pulire il disco del Mac?"
+    a: "Controlla Spazio ogni mese o due, o quando lo spazio libero scende sotto il 15–20% circa del disco. Così resta margine per gli aggiornamenti di macOS e i normali file temporanei."
+---
+
+Se arrivi da Windows, forse stai cercando **Pulizia disco**, lo strumento che elimina i file temporanei con qualche casella da spuntare. macOS non ha un’app con quel nome, ma ha degli equivalenti. Ecco come fare una vera pulizia del disco su qualsiasi Mac, compresi MacBook Air, MacBook Pro e iMac.
+
+## Pulizia disco di Windows e che cosa offre il Mac
+
+| Voce di Pulizia disco di Windows | Equivalente sul Mac |
+|---|---|
+| File temporanei | Eliminati automaticamente al riavvio; cache delle app in `~/Library/Caches` |
+| Cestino | Cestino, da svuotare con <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> |
+| File di programma scaricati | Vecchi programmi di installazione `.dmg` e `.pkg` in Download |
+| Cache delle anteprime | Cache di Visualizzazione rapida (si ricrea da sola) |
+| File di dump della memoria | `~/Library/Logs/DiagnosticReports` |
+| Pulizia di Windows Update | Ci pensa macOS; le istantanee locali di Time Machine vengono rimosse quando serve spazio |
+
+## Passo 1: usa le impostazioni Spazio integrate
+
+Apri **Impostazioni di Sistema → Generali → Spazio** (da macOS Ventura in poi; nelle versioni precedenti: menu Apple → Informazioni su questo Mac → Spazio → Gestisci). Aspetta che la barra finisca il calcolo, poi segui i **Suggerimenti**:
+
+- **Archivia su iCloud**: conserva Scrivania, Documenti e Foto su iCloud e li scarica solo quando servono.
+- **Ottimizza archiviazione**: rimuove film e programmi di Apple TV già visti.
+- **Svuota automaticamente il Cestino**: elimina gli elementi dopo 30 giorni nel Cestino.
+
+Sotto i suggerimenti, fai clic su **ⓘ** accanto a ogni categoria (Applicazioni, Documenti, File iOS, Mail…) per controllare ed eliminare gli elementi. **Documenti → File grandi** è il punto in cui recuperi più in fretta.
+
+## Passo 2: elimina vecchi download e programmi di installazione
+
+Apri **Download** nel Finder, passa alla vista elenco (<Kbd>⌘</Kbd> <Kbd>2</Kbd>) e ordina per **Dimensioni**. I programmi di installazione (`.dmg`, `.pkg`, `.zip`) si possono eliminare una volta installata l’app.
+
+## Passo 3: rimuovi cache e log delle app
+
+Cache e log sono i “file temporanei” del Mac. Nel Finder scegli **Vai → Vai alla cartella…** e apri:
+
+- `~/Library/Caches`: sposta nel Cestino le cartelle delle app che usi molto (esci prima dalle app).
+- `~/Library/Logs`: vecchi log e rapporti sugli arresti anomali.
+
+Le app ricreano ciò che serve. La nostra [guida alla cache](/blog/clear-cache-mac) spiega che cosa è sicuro.
+
+## Passo 4: disinstalla le app che non usi
+
+In **Applicazioni**, trascina nel Cestino le app che non usi. Molte lasciano impostazioni e cache in `~/Library/Application Support` e `~/Library/Containers`: rimuovi anche quelle cartelle, oppure usa un programma di disinstallazione che le trova.
+
+<DownloadCTA />
+
+## Passo 5: trova duplicati e file grandi
+
+Le impostazioni Spazio non cercano i file duplicati e nascondono molti file grandi dentro le cartelle. Usa la ricerca del Finder (<Kbd>⌘</Kbd> <Kbd>F</Kbd> → **Dimensione file** → **è maggiore di** 1 GB) o un’app di scansione: vedi [come trovare i file grandi](/blog/find-delete-large-files-mac).
+
+## Passo 6: svuota il Cestino e riavvia
+
+Lo spazio si libera solo dopo aver svuotato il Cestino. Il riavvio elimina poi file temporanei e di swap. Controlla di nuovo Spazio: può volerci qualche minuto perché si aggiorni.
+
+## Fare tutto in una volta
+
+MacDiskCleaner è un’app di pulizia per Mac che riunisce questi passaggi: una sola scansione mostra file inutili e cache, duplicati, file grandi e vecchi, vecchi download e dati di sviluppo, con le dimensioni. Scegli tu che cosa eliminare, e tutto va prima nel Cestino. La scansione è gratuita, e lo è anche la pulizia fino a 2 GB: [vedi che cosa è incluso](/free-mac-cleaner).
+
+## Che cosa non “pulire”
+
+- Qualsiasi cosa in `/System` o `/Library/Apple`: è protetta da macOS.
+- Keychains e Preferences in `~/Library`.
+- Lo spazio **eliminabile** mostrato in Spazio: macOS lo libera da solo quando serve, quindi non devi farlo tu.

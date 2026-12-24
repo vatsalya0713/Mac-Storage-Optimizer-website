@@ -1,0 +1,65 @@
+---
+title: "Ce poți șterge în siguranță pe un Mac? Listă clară"
+description: "O listă simplă de fișiere și dosare pe care le poți șterge în siguranță pe Mac ca să eliberezi spațiu: cache, jurnale, programe de instalare, backupuri. Și ce nu ștergi."
+date: "2026-12-14"
+keywords: ["ce pot sterge pe mac", "ce fisiere pot sterge de pe mac", "ce este sigur de sters pe mac", "dosare mac de sters", "pot sterge library caches", "ce nu trebuie sters pe mac", "stergere fisiere eliberare spatiu mac"]
+tldr: "Poți șterge în siguranță pe un Mac: conținutul din ~/Library/Caches și ~/Library/Logs, programele de instalare .dmg/.pkg și arhivele zip vechi din Descărcări, aplicațiile „Install macOS” după actualizare, backupurile de iPhone ale dispozitivelor nefolosite, Xcode DerivedData și simulatoarele inutile și resturile aplicațiilor șterse. Nu șterge niciodată /System, /Library/Extensions, ~/Library/Keychains, preferințele aplicațiilor folosite sau ceva ce nu recunoști. Mută întâi la Coș, ca să poți anula."
+related: ["delete-log-files-mac", "is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "Este sigur să șterg dosarul Library Caches?"
+    a: "Poți șterge în siguranță fișierele din ~/Library/Caches; aplicațiile le refac. Nu șterge dosarul Caches însuși și închide întâi aplicațiile."
+  - q: "Pot șterge backupurile vechi de iPhone?"
+    a: "Da, pentru dispozitivele pe care nu le mai folosești sau care au backup în iCloud. Șterge-le din Finder ▸ dispozitivul tău ▸ Gestionați backupurile."
+  - q: "Este sigur să șterg „Install macOS” din Aplicații?"
+    a: "Da, după ce actualizarea e instalată. O poți descărca din nou din App Store sau din Actualizare software."
+  - q: "Ce nu ar trebui să șterg niciodată pe un Mac?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, bazele de date Mail și Mesaje și dosarele Preferences sau Application Support ale aplicațiilor pe care încă le folosești."
+---
+
+Dacă ștergi fișierul greșit pe un Mac, poți strica o aplicație sau pierde date. Dacă le ștergi pe cele potrivite, poți elibera zeci de gigaocteți. Iată lista clară.
+
+## ✅ Se poate șterge
+
+| Ce | Unde | Dimensiune tipică |
+|---|---|---|
+| Cache de aplicații | ~/Library/Caches (fișierele din el) | 2–20 GB |
+| Jurnale | ~/Library/Logs | sub 1 GB |
+| Programe de instalare vechi (.dmg, .pkg) și arhive zip | ~/Downloads | 1–30 GB |
+| Aplicații „Install macOS …” | /Applications | ~13 GB fiecare |
+| Backupuri iPhone/iPad ale dispozitivelor vechi | Finder ▸ dispozitiv ▸ Gestionați backupurile | 5–100 GB |
+| Xcode DerivedData, simulatoare vechi | ~/Library/Developer | 10–100 GB |
+| node_modules din proiecte vechi | dosarele proiectelor tale | 1–20 GB |
+| Resturi de aplicații șterse | ~/Library/Application Support, Containers | 1–10 GB |
+| Fișiere duplicate | oriunde | variază |
+| Descărcări Mail salvate deja în altă parte | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+Ghiduri: [cache-ul din Bibliotecă](/blog/is-it-safe-to-delete-library-caches), [cache Xcode](/blog/clear-xcode-cache), [backupuri de iPhone](/blog/iphone-backups-location-mac), [dezinstalarea completă a aplicațiilor](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Șterge cu grijă
+
+- **Instantaneele locale Time Machine**: macOS le elimină singur; vezi [instantanee locale](/blog/time-machine-local-snapshots).
+- **Poze și videoclipuri**: verifică întâi că sunt în iCloud sau au backup.
+- **Atașamente din Mesaje**: șterge-le din Mesaje, ca să rămână conversația consecventă.
+- **Imagini Docker și mașini virtuale**: elimină-le din Docker sau din aplicația mașinii virtuale.
+
+## ❌ Nu șterge niciodată
+
+- **/System**, **/usr**, **/bin**, **/sbin**: macOS însuși.
+- **/Library/Extensions** și procesele de lansare ale sistemului.
+- **~/Library/Keychains**: parolele tale.
+- Dosarele **Preferences** și **Application Support** ale aplicațiilor pe care încă le folosești.
+- Orice din Bibliotecă pe care nu îl recunoști.
+
+## Cum o faci în siguranță
+
+1. **Mută la Coș, nu șterge definitiv.** Poți pune lucrurile la loc.
+2. **Închide aplicațiile** înainte să le cureți cache-ul.
+3. **Repornește** după aceea, ca aplicațiile să refacă ce le trebuie.
+
+[MacDiskCleaner](/downloads) face asta pentru tine: **Cleanup** (Curățare) afișează doar elemente din lista sigură, fiecare cu motivul și locația lui. Locurile protejate, precum dosarele de sistem, portcheiul și preferințele, sunt blocate, iar totul ajunge întâi la Coș, cu **Recently Deleted** (Șterse recent) pentru anulare.
+
+![Ecranul de curățare MacDiskCleaner arată cache-ul și motivul pentru care fiecare element e sigur](/real-app-cleanup-v2.png)
+
+## Pe scurt
+
+Cache-ul, jurnalele, programele de instalare, backupurile vechi, datele de dezvoltare și resturile de aplicații se pot șterge. Dosarele de sistem, portcheiul și tot ce nu recunoști, nu. [Descarcă gratuit MacDiskCleaner](/downloads) ca să vezi lista sigură pentru Mac-ul tău.

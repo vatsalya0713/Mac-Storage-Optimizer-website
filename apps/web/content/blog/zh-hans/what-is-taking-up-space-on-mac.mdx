@@ -1,0 +1,67 @@
+---
+title: "什么占用了 Mac 的空间？2 分钟找出来"
+description: "准确看清什么填满了 Mac 的储存空间（App、文稿、系统数据、缓存、下载、备份），以及应该先安全清理哪些文件夹。"
+date: "2026-12-14"
+keywords: ["mac 什么占用空间", "mac 储存空间被什么占用", "mac 储存空间满了", "mac 储存空间分布", "mac 储存空间分析", "mac 磁盘分析", "mac 查看空间占用", "mac 空间占用地图"]
+tldr: "要查看什么占用了 Mac 的空间，请打开系统设置 ▸ 通用 ▸ 储存空间，了解大致的类别划分。想知道真正的答案，请使用磁盘分析工具：MacDiskCleaner 的 Storage（储存空间）界面按类别显示空间，Space Lens（空间透镜）则把每个文件夹绘制成方块，大小代表占用的空间，最大的元凶一目了然。常见的有：旧下载和安装包、iPhone 备份、Xcode 和开发数据、App 缓存、“邮件”和“信息”的附件，以及时间机器本地快照。"
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "如何查看 Mac 上什么占用了空间？"
+    a: "打开系统设置 ▸ 通用 ▸ 储存空间查看类别。想了解每个文件夹的详情，请使用磁盘分析工具，例如 MacDiskCleaner 的 Space Lens，它按占用空间的大小显示每个文件夹。"
+  - q: "为什么我 Mac 上的系统数据这么大？"
+    a: "系统数据包含缓存、日志、时间机器本地快照、iPhone 备份、虚拟机和开发文件。哪些可以安全移除，请看我们的系统数据清理指南。"
+  - q: "最好的免费 Mac 储存空间分析工具是哪一款？"
+    a: "选择能显示真实文件夹、并让你安全处理的工具。MacDiskCleaner 的 Storage 界面和 Space Lens 免费；DaisyDisk 是知名的付费地图工具。"
+  - q: "删除分析工具找到的内容安全吗？"
+    a: "只删除你认识的内容。MacDiskCleaner 会标出安全的项目（缓存、旧安装包），把所有内容先移到废纸篓，并可从 Recently Deleted（最近删除）放回。"
+---
+
+“磁盘几乎已满。”你打开系统设置，看到写着*系统数据*或*文稿*的一大段，却还是不知道该删除什么。以下教你准确找出什么占用了 Mac 的空间，以及哪些可以安全清理。
+
+## 第 1 步：在 macOS 中快速概览
+
+打开**系统设置 ▸ 通用 ▸ 储存空间**。你会看到按类别划分的彩色长条（应用程序、文稿、照片、信息、系统数据等），下方是建议。这是个开始，但类别不会告诉你问题出在*哪个文件夹*，而“系统数据”就像一个黑盒子。
+
+## 第 2 步：用储存空间分析工具查看每个文件夹
+
+![MacDiskCleaner 的 Storage 界面，按类别显示空间](/real-app-storage.png)
+
+
+储存空间（或磁盘）分析工具会读取磁盘，显示空间到底去了哪里。
+
+在 [MacDiskCleaner](/disk-space-analyzer-mac) 中：
+
+- **Storage**（储存空间）按类别显示磁盘（应用程序、文稿、下载、开发者、邮件、照片等）及各自的大小，点按类别即可查看里面有什么。
+- **Space Lens**（空间透镜）把个人文件夹或整个磁盘绘制成彩色方块，大小代表占用的空间。最大的方块就是最大的问题。点按方块进入内部，查看创建和上次打开的时间，并在访达中打开。
+
+两者都免费，而且在你选择移除内容之前都是只读的。
+
+## 第 3 步：检查常见的元凶
+
+在大多数 Mac 上，空间都用在同样的几个地方：
+
+| 内容 | 位置 | 常见大小 |
+|---|---|---|
+| 旧下载、安装包（.dmg、.zip） | ~/Downloads | 2–30 GB |
+| iPhone 和 iPad 备份 | ~/Library/Application Support/MobileSync | 5–100 GB |
+| 开发数据（Xcode、node_modules、缓存） | ~/Library/Developer、项目 | 10–100 GB |
+| App 缓存 | ~/Library/Caches | 2–20 GB |
+| “邮件”和“信息”的附件 | ~/Library/Mail、~/Library/Messages | 1–50 GB |
+| 时间机器本地快照 | 系统数据 | 5–100 GB |
+| 重复的照片和文件 | 到处都有 | 不固定 |
+
+对应的指南：[iPhone 备份](/blog/iphone-backups-location-mac)、[Xcode 缓存](/blog/clear-xcode-cache)、[邮件附件](/blog/mail-attachments-storage-mac)、[本地快照](/blog/time-machine-local-snapshots)、[重复照片](/blog/duplicate-photos-mac)。
+
+## 第 4 步：先清理安全的内容
+
+从你不会怀念的空间开始：缓存、日志、旧安装包和已删除 App 的残留。MacDiskCleaner 的 **Cleanup**（清理）界面会列出它们并逐一说明理由，所有内容都先移到废纸篓。然后查看[大文件](/blog/find-delete-large-files-mac)和重复文件，逐个决定。
+
+## 第 5 步：防止再次填满
+
+- 打开 **Auto-Clean**（自动清理），每 7 天或每月清除缓存和日志，请看[如何自动清理 Mac](/blog/auto-clean-mac-automatically)。
+- 打开**启动磁盘快满**的提醒，赶在 macOS 之前得知。
+- 如果空间不断消失，请阅读[为什么 Mac 的储存空间总是被填满](/blog/mac-storage-keeps-filling-up)。
+
+## 简短总结
+
+macOS 告诉你类别，储存空间分析工具告诉你文件夹。[免费下载 MacDiskCleaner](/downloads)，打开 **Space Lens**，从最大的方块开始。

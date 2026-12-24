@@ -1,0 +1,82 @@
+{
+  "duplicate-check": [
+    "Adakah ia benar-benar pendua?",
+    [
+      [
+        "Nama sama?",
+        "Tidak membuktikan apa-apa. Dua fail berbeza boleh mempunyai nama yang sama."
+      ],
+      [
+        "Bilangan bait sama?",
+        "Petunjuk yang baik. Sekarang bandingkan kandungannya."
+      ],
+      [
+        "Checksum sama?",
+        "Bukti. Kandungannya sama: simpan satu, buang yang lain."
+      ]
+    ]
+  ],
+  "duplicate-where": [
+    "Di mana selamat memadam pendua?",
+    [
+      [
+        "Muat Turun, Desktop, Dokumen",
+        "Ya, apabila kandungannya sepadan."
+      ],
+      [
+        "iCloud Drive, Dropbox, projek",
+        "Berhati-hati. Fail turut hilang dari peranti lain, dan projek boleh rosak."
+      ],
+      [
+        "Pustaka Foto dan Muzik",
+        "Hanya dalam aplikasi Foto atau Muzik."
+      ],
+      [
+        "System, Library, kandungan aplikasi",
+        "Jangan sekali-kali. macOS dan aplikasi memerlukannya."
+      ]
+    ]
+  ],
+  "large-files-where": [
+    "Di mana fail besar bersembunyi pada Mac",
+    [
+      [
+        "Muat Turun",
+        "Pemasang, fail zip, video lama"
+      ],
+      [
+        "Filem",
+        "Rakaman skrin, eksport, pustaka video"
+      ],
+      [
+        "Sandaran iPhone",
+        "Library → Application Support → MobileSync"
+      ],
+      [
+        "Mesin maya dan Docker",
+        "Satu imej cakera boleh mencecah berpuluh-puluh GB"
+      ],
+      [
+        "Fail pembangun",
+        "Library → Developer: simulator, binaan"
+      ]
+    ]
+  ],
+  "large-files-safe": [
+    "Selamatkah memadam fail besar ini?",
+    [
+      [
+        "Padam",
+        "Pemasang lama, zip yang sudah dibuka, video yang sudah ditonton, salinan lebihan"
+      ],
+      [
+        "Semak dahulu",
+        "Video anda, sandaran iPhone, mesin maya. Pindahkan yang perlu ke cakera luaran."
+      ],
+      [
+        "Simpan",
+        "Fail sistem, semua di dalam aplikasi, pustaka foto dan video"
+      ]
+    ]
+  ]
+}

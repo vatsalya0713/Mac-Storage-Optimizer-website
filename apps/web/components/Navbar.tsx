@@ -9,6 +9,7 @@ import { AppleLogo } from "@/components/AppleLogo"
 
 export function Navbar() {
   const t = useTranslations("nav");
+  const ta = useTranslations("a11y");
   const locale = useLocale();
   const [open, setOpen] = useState(false);
 
@@ -27,7 +28,7 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group min-w-0 flex-shrink-0">
           <img
             src="/logo.jpg"
-            alt="MacDiskCleaner Logo"
+            alt=""
             className="w-8 h-8 sm:w-9 sm:h-9 rounded-[9px] sm:rounded-[10px] shadow-sm group-hover:scale-105 transition-transform duration-200 object-cover flex-shrink-0"
           />
           <span className="font-bold text-[15px] sm:text-[17px] tracking-tight text-[#1D1D1F] whitespace-nowrap truncate">
@@ -52,8 +53,8 @@ export function Navbar() {
           </a>
           <button
             onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
-            className="lg:hidden p-2 -mr-2 text-[#1D1D1F] flex-shrink-0"
+            aria-label={ta("toggleMenu")}
+            className="lg:hidden p-2 -me-2 text-[#1D1D1F] flex-shrink-0"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>

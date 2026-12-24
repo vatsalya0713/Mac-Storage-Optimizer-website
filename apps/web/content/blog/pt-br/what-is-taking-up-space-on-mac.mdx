@@ -1,0 +1,67 @@
+---
+title: "O que está ocupando espaço no Mac? Descubra em 2 minutos"
+description: "Veja exatamente o que está enchendo o armazenamento do seu Mac (apps, documentos, Dados do Sistema, caches, downloads, backups) e quais pastas limpar primeiro, com segurança."
+date: "2026-12-14"
+keywords: ["o que está ocupando espaço no mac", "ver armazenamento mac", "mac armazenamento cheio", "analisar espaço em disco mac", "analisador de disco mac", "verificar espaço mac", "tamanho das pastas mac"]
+tldr: "Para ver o que está ocupando espaço no Mac, abra Ajustes do Sistema ▸ Geral ▸ Armazenamento e confira a divisão aproximada por categoria. Para a resposta de verdade, use um analisador de disco: a tela Storage (armazenamento) do MacDiskCleaner mostra o espaço por categoria, e o Space Lens desenha cada pasta como um bloco do tamanho do espaço que ela usa, então os maiores responsáveis ficam evidentes. Os suspeitos de sempre são downloads e instaladores antigos, backups do iPhone, Xcode e dados de desenvolvimento, caches de apps, anexos do Mail e do Mensagens e instantâneos locais do Time Machine."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Como vejo o que está ocupando espaço no Mac?"
+    a: "Abra Ajustes do Sistema ▸ Geral ▸ Armazenamento para ver as categorias. Para detalhes por pasta, use um analisador de disco como o Space Lens do MacDiskCleaner, que mostra cada pasta de acordo com o espaço que ela usa."
+  - q: "Por que os Dados do Sistema estão tão grandes no meu Mac?"
+    a: "Os Dados do Sistema incluem caches, registros, instantâneos locais do Time Machine, backups do iPhone, máquinas virtuais e arquivos de desenvolvimento. Veja no nosso guia de limpeza dos Dados do Sistema o que pode ser removido com segurança."
+  - q: "Qual é o melhor analisador de armazenamento grátis para Mac?"
+    a: "Procure um que mostre pastas reais e deixe você agir com segurança. A tela Storage e o Space Lens do MacDiskCleaner são grátis; o DaisyDisk é um mapa de disco pago bem conhecido."
+  - q: "É seguro apagar o que um analisador de armazenamento encontra?"
+    a: "Apague só o que você reconhece. O MacDiskCleaner marca os itens seguros (caches, instaladores antigos), move tudo primeiro para o Lixo e permite colocar de volta por Recently Deleted (apagados recentemente)."
+---
+
+“Seu disco está quase cheio.” Você abre os Ajustes do Sistema, vê uma barra grande chamada *Dados do Sistema* ou *Documentos* e continua sem saber o que apagar. Veja como descobrir exatamente o que ocupa espaço no Mac e o que é seguro limpar.
+
+## Passo 1: uma visão rápida no macOS
+
+Abra **Ajustes do Sistema ▸ Geral ▸ Armazenamento**. Você verá uma barra colorida por categoria (Aplicativos, Documentos, Fotos, Mensagens, Dados do Sistema…) e recomendações abaixo dela. É um começo, mas as categorias não dizem *qual pasta* é o problema, e “Dados do Sistema” é uma caixa-preta.
+
+## Passo 2: veja cada pasta com um analisador de armazenamento
+
+![Tela Storage do MacDiskCleaner mostrando o espaço por categoria](/real-app-storage.png)
+
+
+Um analisador de armazenamento (ou de disco) lê o disco e mostra para onde o espaço realmente vai.
+
+No [MacDiskCleaner](/disk-space-analyzer-mac):
+
+- **Storage** (armazenamento) mostra o disco por categoria (Aplicativos, Documentos, Downloads, Desenvolvimento, Mail, Fotos e mais), com o tamanho de cada uma. Clique em uma categoria para ver o que há nela.
+- **Space Lens** desenha sua Pasta Pessoal ou o disco inteiro como blocos coloridos, do tamanho do espaço que usam. O maior bloco é o maior problema. Clique em um bloco para entrar nele, ver quando foi criado e aberto pela última vez e abri-lo no Finder.
+
+Os dois são grátis e só leem o disco até você escolher remover algo.
+
+## Passo 3: verifique os suspeitos de sempre
+
+Na maioria dos Macs, o espaço vai para os mesmos poucos lugares:
+
+| O quê | Onde | Tamanho típico |
+|---|---|---|
+| Downloads antigos, instaladores (.dmg, .zip) | ~/Downloads | 2–30 GB |
+| Backups de iPhone e iPad | ~/Library/Application Support/MobileSync | 5–100 GB |
+| Dados de desenvolvimento (Xcode, node_modules, caches) | ~/Library/Developer, projetos | 10–100 GB |
+| Caches de apps | ~/Library/Caches | 2–20 GB |
+| Anexos do Mail e do Mensagens | ~/Library/Mail, ~/Library/Messages | 1–50 GB |
+| Instantâneos locais do Time Machine | Dados do Sistema | 5–100 GB |
+| Fotos e arquivos duplicados | qualquer lugar | varia |
+
+Guias para cada um: [backups do iPhone](/blog/iphone-backups-location-mac), [caches do Xcode](/blog/clear-xcode-cache), [anexos do Mail](/blog/mail-attachments-storage-mac), [instantâneos locais](/blog/time-machine-local-snapshots), [fotos duplicadas](/blog/duplicate-photos-mac).
+
+## Passo 4: limpe primeiro o que é seguro
+
+Comece pelo que não vai fazer falta: caches, registros, instaladores antigos e restos de apps apagados. A tela **Cleanup** (limpeza) do MacDiskCleaner lista esses itens com o motivo de cada um, e tudo vai primeiro para o Lixo. Depois veja os [arquivos grandes](/blog/find-delete-large-files-mac) e os duplicados, em que você decide arquivo por arquivo.
+
+## Passo 5: evite que encha de novo
+
+- Ative o **Auto-Clean** (limpeza automática) para limpar caches e registros a cada 7 dias ou todo mês. Veja [como limpar o Mac automaticamente](/blog/auto-clean-mac-automatically).
+- Ative o alerta de **disco de inicialização quase cheio** para saber antes que o macOS avise.
+- Se o espaço continua sumindo, leia [por que o armazenamento do Mac vive enchendo](/blog/mac-storage-keeps-filling-up).
+
+## Resumindo
+
+O macOS mostra a categoria; um analisador de armazenamento mostra a pasta. [Baixe o MacDiskCleaner grátis](/downloads), abra o **Space Lens** e comece pelo maior bloco.

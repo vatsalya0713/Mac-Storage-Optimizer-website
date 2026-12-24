@@ -1,0 +1,189 @@
+---
+title: "Come trovare file duplicati su un MacBook (metodi gratuiti e sicuri)"
+description: "Trova i file duplicati su qualsiasi MacBook o Mac con Finder, Foto, Musica e Terminale, verifica che siano davvero uguali ed elimina le copie in più in sicurezza."
+date: "2026-12-24"
+keywords: ["trovare file duplicati mac", "file duplicati macbook", "eliminare file duplicati mac", "file duplicati mac gratis", "file duplicati mac terminale", "cartella smart duplicati mac", "cercare file doppi mac"]
+tldr: "macOS non ha un pulsante unico per trovare i file duplicati. Usa Foto → Altro → Duplicati per le immagini e Musica → File → Libreria → Mostra elementi duplicati per i brani. Per tutto il resto, ordina per dimensione una cartella smart del Finder per individuare le probabili copie, oppure confronta il contenuto dei file con un checksum nel Terminale o con un’app come MacDiskCleaner. Elimina una copia solo quando il contenuto coincide e conservane sempre una."
+related: ["duplicate-photos-mac", "find-delete-large-files-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Un MacBook ha una ricerca dei duplicati integrata?"
+    a: "Solo per due tipi di file. Foto ha la raccolta Duplicati (da macOS Ventura in poi) e Musica può mostrare i brani duplicati. Il Finder non sa confrontare il contenuto dei file normali, quindi per documenti, video e download ti serve una cartella smart con un controllo manuale, un comando nel Terminale o un’app dedicata."
+  - q: "Come trovo gratis i file duplicati sul Mac?"
+    a: "Ordina una cartella smart del Finder per dimensione e cerca file vicini della stessa grandezza, oppure esegui un comando di checksum nel Terminale. Anche MacDiskCleaner trova i duplicati gratis, e il piano gratuito può rimuovere fino a 2 GB in totale."
+  - q: "È sicuro eliminare i file duplicati sul Mac?"
+    a: "Sì, se il contenuto è identico, ne conservi una copia e si tratta di documenti, download o file multimediali tuoi. Lascia stare i duplicati dentro le app, le cartelle di sistema, ~/Library e le librerie di foto o musica."
+  - q: "Perché non ho recuperato spazio dopo aver eliminato i duplicati?"
+    a: "O il Cestino non è ancora stato svuotato, o le copie erano state create nel Finder sullo stesso disco. Su un disco APFS macOS fa condividere a queste copie lo stesso spazio, quindi rimuoverne una libera poco o nulla."
+  - q: "Due file con nomi diversi possono essere duplicati?"
+    a: "Sì. Il nome non fa parte del contenuto di un file, quindi invoice.pdf e scan-0042.pdf possono essere lo stesso file. Per questo confrontare il contenuto funziona meglio che cercare i nomi."
+  - q: "Come trovo i file duplicati su un disco esterno?"
+    a: "Indica allo strumento il disco invece della cartella Inizio. Nel Terminale sostituisci ~/Downloads con il percorso del disco in /Volumes. In MacDiskCleaner scegli Choose folder… (scegli cartella) nella finestra di scansione e seleziona il disco."
+---
+
+Scarichi due volte lo stesso PDF, copi la cartella di un progetto “per sicurezza” e salvi un video che è già in un’altra cartella. Un anno dopo il tuo MacBook è pieno di file che hai due o tre volte. Questa guida ti mostra come trovarli con gli strumenti già presenti sul Mac, come assicurarti che due file siano davvero uguali e quali copie non toccare mai.
+
+## Che cos’è un file duplicato?
+
+Un duplicato è un file il cui **contenuto** è identico a quello di un altro, byte per byte. Nome, cartella e data possono essere diversi. Da qui derivano tre regole semplici:
+
+- **Lo stesso nome** non dimostra nulla. Ogni progetto ha un `notes.txt`.
+- **La stessa dimensione** è un indizio. Due file grandi con esattamente lo stesso numero di byte sono spesso copie, ma non sempre.
+- **Lo stesso contenuto** è una prova. Si verifica con un checksum, una breve impronta calcolata su tutto ciò che c’è nel file.
+
+<Figure src="/infographics/duplicate-check-it.svg" width="640" height="688" alt="Tre controlli per un file duplicato: lo stesso nome non dimostra nulla, la stessa dimensione è un indizio, lo stesso checksum è la prova" caption="Solo il terzo controllo ti dice che puoi trattare un file come una copia senza rischi." />
+
+Due versioni modificate di una foto, o un file Word e il suo PDF, sono *simili*, non duplicati. Nessuno strumento può decidere per te quale tenere.
+
+## Quale metodo usare?
+
+| Dove sono le copie | Strumento migliore | Confronta il contenuto? | Costo |
+|---|---|---|---|
+| Libreria di Foto | Foto → Duplicati | Sì, lo fa Foto | Integrato |
+| Libreria di Musica | Musica → Mostra elementi duplicati | No, in base ai dati del brano | Integrato |
+| Una sola cartella, come Download | Finder ordinato per dimensione | No, controlli a occhio | Integrato |
+| Più cartelle | Checksum nel Terminale | Sì | Integrato |
+| Tutta la cartella Inizio o un disco esterno | App per i duplicati | Sì | Scansione gratuita con MacDiskCleaner |
+
+## Metodo 1: usa il Finder per individuare le probabili copie
+
+Il Finder non sa confrontare il contenuto, ma può mettere vicini i file sospetti.
+
+### Cerca i nomi delle copie
+
+macOS aggiunge la parola “copia” quando duplichi un file, e i browser aggiungono un numero quando scarichi due volte la stessa cosa.
+
+1. Apri il **Finder** e premi <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Fai clic su **Questo Mac**, o sul nome della cartella attuale per cercare solo lì.
+3. Cambia il primo menu da **Tipo** a **Nome**, scegli **contiene** e scrivi `copia`.
+4. Ripeti la ricerca con `(1)` e `-1`.
+
+È rapido, ma perde tutte le copie che sono state rinominate.
+
+### Crea una cartella smart ordinata per dimensione
+
+Una cartella smart è una ricerca salvata che si aggiorna da sola. È utile per i duplicati perché i file identici hanno sempre la stessa dimensione.
+
+1. Nel Finder scegli **File → Nuova cartella smart**.
+2. Fai clic sul pulsante **+** sotto il campo di ricerca.
+3. Imposta **Tipo** su **Documento**, **Filmato**, **Immagine** o ciò che vuoi controllare.
+4. Scegli **Vista → Come elenco** e premi <Kbd>⌘</Kbd> <Kbd>J</Kbd>. Assicurati che **Dimensioni** sia selezionato.
+5. Fai clic sull’intestazione della colonna **Dimensioni**. I file della stessa grandezza ora sono affiancati.
+6. Fai clic su **Salva** per tenere la cartella smart nella barra laterale.
+
+Quando due file vicini hanno la stessa dimensione, selezionali entrambi e premi <Kbd>Space</Kbd> per guardarli con Visualizzazione rapida. Il Finder arrotonda le dimensioni, quindi premi <Kbd>⌘</Kbd> <Kbd>I</Kbd> su ogni file per confrontare il numero esatto di byte.
+
+## Metodo 2: rimuovi le foto duplicate nell’app Foto
+
+Foto è l’unico posto in cui macOS fa tutto al posto tuo. Serve macOS Ventura o una versione successiva.
+
+1. Apri **Foto**.
+2. Nella barra laterale apri **Altro** e fai clic su **Duplicati**.
+3. Seleziona le copie in una riga o in più righe.
+4. Fai clic su **Unisci elementi** e conferma.
+
+Un elemento resta nella libreria e gli altri vanno in **Eliminati di recente**, da cui puoi recuperarli per 30 giorni. Se Duplicati manca o è vuoto, dai tempo a Foto: analizza la libreria in background, e per una grande ci vuole un po’.
+
+Foto guarda solo nella propria libreria. Un’immagine che si trova anche in Download o sulla Scrivania non comparirà qui. Per saperne di più sulle librerie fotografiche, vedi la guida alle [foto duplicate sul Mac](/blog/duplicate-photos-mac).
+
+## Metodo 3: trova i brani duplicati in Musica
+
+1. Apri **Musica** e fai clic su **Brani** nella barra laterale.
+2. Scegli **File → Libreria → Mostra elementi duplicati** per elencare i brani con lo stesso titolo e artista.
+3. Tieni premuto <Kbd>⌥</Kbd> Opzione con il menu aperto e scegli **Mostra elementi duplicati effettivi** per far coincidere anche album e versione.
+
+Usa la seconda opzione prima di eliminare qualsiasi cosa. La prima elenca anche la versione dal vivo e quella in studio dello stesso brano, che probabilmente vuoi tenere entrambe.
+
+## Metodo 4: confronta il contenuto dei file nel Terminale
+
+È il metodo gratuito più preciso per i file normali. Il comando qui sotto legge ogni file oltre 1 MB in Download e Documenti, calcola per ognuno un checksum SHA-256 e mostra solo i gruppi che coincidono:
+
+```bash
+find ~/Downloads ~/Documents -type f -size +1M -exec shasum -a 256 {} + 2>/dev/null | awk '{a[$1]=a[$1] $0 "\n"; n[$1]++} END {for (h in n) if (n[h]>1) print a[h]}'
+```
+
+Ogni blocco di righe è un gruppo di file identici. Il codice lungo all’inizio è il checksum, seguito dal percorso. Il comando **elenca soltanto i file e non elimina nulla**. Se il Terminale chiede l’accesso alle tue cartelle, consentilo, altrimenti verranno saltate.
+
+Per controllare solo due file usa `cmp`. Se non mostra nulla, sono identici:
+
+```bash
+cmp ~/Downloads/video.mov ~/Movies/video.mov
+```
+
+<Callout type="note">
+**Usi iCloud Drive con “Ottimizza spazio di archiviazione del Mac”?** I file con l’icona della nuvola non sono salvati sul Mac. Per confrontarne il contenuto macOS deve prima scaricarli, quindi controlla le cartelle locali prima di quelle sincronizzate.
+</Callout>
+
+## Metodo 5: trova i file duplicati con MacDiskCleaner
+
+Il Terminale è preciso, ma devi leggere percorsi lunghi e decidere che cosa eliminare. La [ricerca dei duplicati di MacDiskCleaner](/duplicate-file-finder-mac) fa lo stesso tipo di confronto in una finestra e lascia sempre una copia al suo posto. Funziona su macOS 12 Monterey e versioni successive, con Apple Silicon e Intel.
+
+![Dashboard di MacDiskCleaner con la scheda Duplicates (duplicati), che si riempie dopo una Deep scan](/real-app-dashboard-v2.png)
+
+1. [Scarica MacDiskCleaner](/downloads) e aprilo. Consenti l’**Accesso completo al disco** se vuoi includere Scrivania, Documenti e Download.
+2. Avvia una scansione e scegli **Deep scan** (scansione approfondita). La Quick scan (scansione rapida) salta i duplicati perché confrontare il contenuto è il passaggio più lento.
+3. In **Where** (dove) scegli la cartella Inizio, Download, Scrivania e Documenti, oppure **Choose folder…** (scegli cartella) per una sola cartella o un disco esterno.
+4. Apri **Duplicates** (duplicati) nella barra laterale. I gruppi che restituiscono più spazio sono in alto.
+5. Controlla la copia contrassegnata con **Keep** (tieni). L’app ne suggerisce una guardando la posizione, la data e nomi come “copy”. Se ne preferisci un’altra, fai clic su **Keep This** (tieni questa) nella sua riga.
+6. Fai clic su **Select Duplicates** (seleziona duplicati) nel gruppo, poi su **Move to Trash** (sposta nel Cestino) e conferma.
+7. Dai un’occhiata al Cestino, poi svuotalo per recuperare lo spazio.
+
+La copia contrassegnata con Keep non si può selezionare, quindi non puoi rimuovere un intero gruppo per errore. **Smart Clean All** (pulisci tutto) raccoglie in una volta le copie in più di ogni gruppo. Segue i suggerimenti dell’app: se con Keep This hai scelto un’altra copia, pulisci quel gruppo con il suo pulsante.
+
+**Che cosa è gratis e che cosa è Pro?** Trovare i duplicati è gratis. Il piano gratuito può spostare nel Cestino fino a 2 GB in totale, in tutta l’app. Pro è un pagamento unico di $12.99 e toglie quel limite.
+
+**Che cosa esclude la scansione.** I file sotto i 100 KB, i file nascosti, le cartelle di cache e il contenuto delle app e delle librerie di foto vengono saltati di proposito. I file oltre i 500 MB vengono confrontati in base alla dimensione esatta e a campioni presi all’inizio, a metà e alla fine, perché leggerli per intero richiederebbe molto tempo. Prima di eliminare un grande video insostituibile, esegui il comando `cmp` qui sopra come controllo finale.
+
+<DownloadCTA />
+
+## Quali duplicati si possono eliminare senza rischi?
+
+<Figure src="/infographics/duplicate-where-it.svg" width="640" height="846" alt="Dove si possono eliminare i duplicati: Download, Scrivania e Documenti sì, cartelle sincronizzate con attenzione, librerie di foto e musica solo nella loro app, cartelle di sistema e delle app mai" caption="La posizione ti dice più del tipo di file quanto sia rischioso." />
+
+**Di solito sicuri**, se il contenuto coincide:
+
+- Programmi di installazione e archivi scaricati due volte (`.dmg`, `.pkg`, `.zip`)
+- Lo stesso allegato salvato da più email
+- Video e foto presenti sia in Download sia nella loro cartella
+- Vecchie copie “per sicurezza” di un progetto già concluso
+
+**Da controllare prima:**
+
+- **Cartelle sincronizzate.** Se elimini un file in iCloud Drive, Dropbox o Google Drive, sparisce anche dagli altri dispositivi.
+- **Cartelle di progetto.** I progetti di design, video e codice hanno spesso bisogno di un file proprio in quel punto. Se rimuovi “la copia”, il progetto si rompe.
+- **Backup.** Una seconda copia su un disco esterno non è uno spreco: è il motivo per cui hai ancora i tuoi file se il Mac si guasta.
+
+**Da lasciare stare:**
+
+- Tutto ciò che è in `/System` o `/Library` e quasi tutto `~/Library`
+- I file dentro un’app. Molte app contengono file identici, e rimuoverne uno può impedire all’app di aprirsi.
+- I file dentro una libreria di Foto, Musica, iMovie o Final Cut. Usa l’app che gestisce la libreria.
+
+Il nostro elenco di [che cosa si può eliminare sul Mac](/blog/what-is-safe-to-delete-on-mac) spiega altre cartelle.
+
+## Perché a volte eliminare i duplicati non libera spazio
+
+Molti ne restano sorpresi. I Mac attuali usano il file system APFS. Quando duplichi un file nel Finder sullo stesso disco, macOS non scrive i dati una seconda volta. Entrambi i file puntano allo stesso spazio finché non ne modifichi uno. Il Finder mostra comunque la dimensione intera per ognuno, quindi un video di 4 GB e la sua copia sembrano 8 GB pur occupandone circa 4.
+
+In pratica:
+
+- Le copie **scaricate due volte**, importate due volte o ricevute da un altro disco occupano spazio reale. Parti da quelle.
+- Le copie create con **Duplica** nel Finder possono restituire poco o nulla. Eliminandole fai ordine, ma non aspettarti dei gigabyte.
+- Per questo il totale mostrato da qualsiasi app per i duplicati è una stima. Il risultato reale è lo spazio libero in **Impostazioni di Sistema → Generali → Spazio** dopo aver svuotato il Cestino.
+
+## Cinque errori comuni
+
+1. **Fidarsi del nome del file.** `contract.pdf` e `contract (1).pdf` possono essere due versioni diverse. Confronta il contenuto.
+2. **Eliminare entrambe le copie.** Succede facilmente quando pulisci due cartelle una dopo l’altra. Decidi prima quale cartella è la “casa” di un file.
+3. **Iniziare dalla cartella Libreria.** Lì i duplicati sono molti, e quasi tutti appartengono alle app.
+4. **Svuotare subito il Cestino.** Prima lavora normalmente per un giorno o due. Se manca qualcosa, scegli **Ripristina**.
+5. **Dare la caccia ai file minuscoli.** Mille icone duplicate occupano meno spazio di un solo video. Ordina per dimensione e fermati quando i numeri diventano piccoli.
+
+## Come evitare che i duplicati ritornino
+
+- **Svuota Download una volta al mese.** È lì che nasce la maggior parte delle copie involontarie. La nostra [guida per riordinare Download](/blog/clean-up-downloads-folder-mac) richiede circa dieci minuti.
+- **Sposta i file invece di copiarli.** Trascinando su un altro disco crei una copia. Tieni premuto <Kbd>⌘</Kbd> mentre trascini per spostare il file.
+- **Importa le foto una sola volta.** Lascia che Foto salti gli elementi che ha già e svuota la scheda della fotocamera dopo aver fatto un backup.
+- **Invia link invece di allegati** per i file che il tuo gruppo modifica insieme.
+- **Usa Time Machine per la cronologia,** non cartelle chiamate “finale”, “finale 2” e “finale davvero”.
+
+Se dopo tutto questo il disco è ancora pieno, i duplicati non erano il problema principale. Cerca ora i [file più grandi sul Mac](/blog/find-delete-large-files-mac): spesso un solo video dimenticato pesa più di centinaia di copie.

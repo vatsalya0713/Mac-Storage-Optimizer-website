@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { FaqItem } from '@/components/site/FaqSection'
+import * as ja from '@/content/pages/i18n/ja/developers'
+import * as it from '@/content/pages/i18n/it/developers'
+import * as ptBr from '@/content/pages/i18n/pt-br/developers'
+import * as ko from '@/content/pages/i18n/ko/developers'
+import * as zhHant from '@/content/pages/i18n/zh-hant/developers'
+import * as tr from '@/content/pages/i18n/tr/developers'
+import * as nl from '@/content/pages/i18n/nl/developers'
+import * as kaCopy from '@/content/pages/i18n/ka/developers'
+import * as caCopy from '@/content/pages/i18n/ca/developers'
+import * as msCopy from '@/content/pages/i18n/ms/developers'
+import * as srCopy from '@/content/pages/i18n/sr/developers'
+import * as hrCopy from '@/content/pages/i18n/hr/developers'
+import * as ruCopy from '@/content/pages/i18n/ru/developers'
+import * as roCopy from '@/content/pages/i18n/ro/developers'
+import * as heCopy from '@/content/pages/i18n/he/developers'
+import * as thCopy from '@/content/pages/i18n/th/developers'
+import * as idCopy from '@/content/pages/i18n/id/developers'
+import * as svCopy from '@/content/pages/i18n/sv/developers'
+import * as plCopy from '@/content/pages/i18n/pl/developers'
+import * as arCopy from '@/content/pages/i18n/ar/developers'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/developers'
 
 export type DevelopersCopy = {
   metaTitle: string
@@ -46,7 +67,7 @@ export const developersCopy: Localized<DevelopersCopy> = {
       { tool: 'Java / Gradle / Android', items: 'Gradle build output and the Gradle cache', restore: 'The next Gradle build' },
       { tool: 'Homebrew & Go', items: 'Homebrew downloads and the Go build cache', restore: 'Fetched again on demand' },
     ],
-    safetyTitle: 'Built so you never lose work',
+    safetyTitle: 'Built to protect your work',
     safety: [
       { title: 'Project-aware, not path-guessing', text: 'A node_modules, target or build folder is only listed when its manifest (package.json, Cargo.toml, Podfile, build.gradle…) sits right next to it. Source code and .git folders are never candidates.' },
       { title: '"Safe to rebuild" vs "Review first"', text: 'Anything from a project you touched in the last two weeks, Xcode archives you may have shipped, and DerivedData while Xcode is open are labelled Review first and left unselected.' },
@@ -88,7 +109,7 @@ export const developersCopy: Localized<DevelopersCopy> = {
       { tool: 'Java / Gradle / Android', items: 'Salida de compilación y caché de Gradle', restore: 'La siguiente compilación de Gradle' },
       { tool: 'Homebrew y Go', items: 'Descargas de Homebrew y la caché de compilación de Go', restore: 'Se descargan de nuevo cuando hacen falta' },
     ],
-    safetyTitle: 'Pensado para que nunca pierdas trabajo',
+    safetyTitle: 'Pensado para proteger tu trabajo',
     safety: [
       { title: 'Entiende tus proyectos', text: 'Una carpeta node_modules, target o build solo aparece si su manifiesto (package.json, Cargo.toml, Podfile, build.gradle…) está justo al lado. El código fuente y las carpetas .git nunca son candidatos.' },
       { title: '«Se puede regenerar» o «Revisar antes»', text: 'Lo de proyectos que tocaste en las últimas dos semanas, los archivos de Xcode que quizá publicaste y DerivedData con Xcode abierto se marcan como «Revisar antes» y no se seleccionan.' },
@@ -98,14 +119,14 @@ export const developersCopy: Localized<DevelopersCopy> = {
     safetyLink: 'Cómo protege MacDiskCleaner tus archivos',
     guidesTitle: 'Guías de limpieza para programadores',
     pricingTitle: 'Analizar es gratis, el precio es justo',
-    pricingPoints: ['Analiza todo, siempre gratis', 'La limpieza para desarrolladores es Pro: 12,99 $ una vez, sin suscripción', 'Todo va primero a la Papelera', 'App universal: Apple Silicon e Intel'],
+    pricingPoints: ['Analiza todo, siempre gratis', 'La limpieza para desarrolladores es Pro: $12.99 una vez, sin suscripción', 'Todo va primero a la Papelera', 'App universal: Apple Silicon e Intel'],
     faq: [
       { q: '¿Es seguro borrar node_modules?', a: 'Sí. npm, Yarn o pnpm regeneran node_modules por completo a partir de tu lockfile. MacDiskCleaner solo lo muestra si hay un package.json al lado, marca los proyectos recientes como «Revisar antes» y lo mueve a la Papelera para que siga siendo recuperable.' },
       { q: '¿Puedo borrar DerivedData de Xcode?', a: 'Sí. DerivedData contiene productos de compilación e índices que Xcode vuelve a crear; la primera compilación posterior será más lenta. Cierra Xcode antes: MacDiskCleaner te avisa si está abierto.' },
       { q: '¿Debo borrar los Archives de Xcode?', a: 'Solo los que ya no necesites. Los Archives sirven para simbolizar los informes de fallos de versiones publicadas, por eso MacDiskCleaner los marca como «Revisar antes» y nunca los preselecciona.' },
       { q: '¿Limpia Docker?', a: 'Muestra cuánto espacio ocupan las imágenes, contenedores y la caché de compilación de Docker (solo lectura) y el comando para liberarlo. Nunca borra datos de Docker por su cuenta, porque eso debe hacerse a través de Docker.' },
       { q: '¿Tocará mi código o mi historial de git?', a: 'No. Solo apunta a carpetas de dependencias, salidas de compilación y cachés de herramientas, verificadas con su manifiesto. Las carpetas .git y los archivos de código nunca son candidatos.' },
-      { q: '¿La pestaña Developer es gratis?', a: 'Analizar siempre es gratis: ves cada caché y carpeta de compilación con su tamaño. Borrar archivos de desarrollo forma parte de Pro (12,99 $, pago único, sin suscripción).' },
+      { q: '¿La pestaña Developer es gratis?', a: 'Analizar siempre es gratis: ves cada caché y carpeta de compilación con su tamaño. Borrar archivos de desarrollo forma parte de Pro ($12.99, pago único, sin suscripción).' },
     ],
   },
   de: {
@@ -130,7 +151,7 @@ export const developersCopy: Localized<DevelopersCopy> = {
       { tool: 'Java / Gradle / Android', items: 'Gradle-Build-Ausgabe und Gradle-Cache', restore: 'Der nächste Gradle-Build' },
       { tool: 'Homebrew & Go', items: 'Homebrew-Downloads und der Go-Build-Cache', restore: 'Bei Bedarf neu geladen' },
     ],
-    safetyTitle: 'So gebaut, dass keine Arbeit verloren geht',
+    safetyTitle: 'Gebaut, um deine Arbeit zu schützen',
     safety: [
       { title: 'Projektbewusst statt Pfade raten', text: 'Ein node_modules-, target- oder build-Ordner wird nur angezeigt, wenn das zugehörige Manifest (package.json, Cargo.toml, Podfile, build.gradle …) direkt daneben liegt. Quellcode und .git-Ordner sind nie Kandidaten.' },
       { title: '„Sicher neu erstellbar“ vs. „Erst prüfen“', text: 'Alles aus Projekten, an denen du in den letzten zwei Wochen gearbeitet hast, Xcode-Archive, die du vielleicht veröffentlicht hast, und DerivedData bei geöffnetem Xcode werden als „Erst prüfen“ markiert und nicht vorausgewählt.' },
@@ -140,14 +161,14 @@ export const developersCopy: Localized<DevelopersCopy> = {
     safetyLink: 'So schützt MacDiskCleaner deine Dateien',
     guidesTitle: 'Bereinigungs-Anleitungen für Entwickler',
     pricingTitle: 'Gratis scannen, fair behalten',
-    pricingPoints: ['Alles scannen – immer kostenlos', 'Entwickler-Bereinigung ist Pro: einmalig 12,99 $, kein Abo', 'Alles landet zuerst im Papierkorb', 'Universelle App: Apple Silicon und Intel'],
+    pricingPoints: ['Alles scannen – immer kostenlos', 'Entwickler-Bereinigung ist Pro: einmalig $12.99, kein Abo', 'Alles landet zuerst im Papierkorb', 'Universelle App: Apple Silicon und Intel'],
     faq: [
       { q: 'Kann ich node_modules gefahrlos löschen?', a: 'Ja. npm, Yarn oder pnpm erzeugen node_modules aus deiner Lockfile vollständig neu. MacDiskCleaner zeigt den Ordner nur an, wenn daneben eine package.json liegt, markiert kürzlich genutzte Projekte als „Erst prüfen“ und verschiebt ihn in den Papierkorb.' },
       { q: 'Darf ich Xcode DerivedData löschen?', a: 'Ja. DerivedData enthält Build-Produkte und Indizes, die Xcode neu erstellt; der erste Build danach dauert länger. Beende Xcode vorher – MacDiskCleaner warnt dich, wenn es läuft.' },
       { q: 'Sollte ich Xcode-Archive löschen?', a: 'Nur die, die du nicht mehr brauchst. Archive benötigst du, um Absturzberichte veröffentlichter Builds zu symbolisieren – deshalb markiert MacDiskCleaner sie als „Erst prüfen“ und wählt sie nie vor.' },
       { q: 'Räumt es Docker auf?', a: 'Es zeigt (nur lesend), wie viel Platz Docker-Images, Container und der Build-Cache belegen, und den Befehl, um ihn freizugeben. Docker-Daten löscht es nie selbst, weil das über Docker laufen muss.' },
       { q: 'Werden Quellcode oder Git-Verlauf angefasst?', a: 'Nein. Ziel sind nur Abhängigkeitsordner, Build-Ausgaben und Tool-Caches, jeweils anhand eines Manifests daneben geprüft. .git-Ordner und Quelldateien sind nie Kandidaten.' },
-      { q: 'Ist der Developer-Tab kostenlos?', a: 'Scannen ist immer kostenlos: Du siehst jeden Cache und Build-Ordner mit seiner Größe. Entwicklerdateien zu löschen gehört zu Pro (einmalig 12,99 $, kein Abo).' },
+      { q: 'Ist der Developer-Tab kostenlos?', a: 'Scannen ist immer kostenlos: Du siehst jeden Cache und Build-Ordner mit seiner Größe. Entwicklerdateien zu löschen gehört zu Pro (einmalig $12.99, kein Abo).' },
     ],
   },
   fr: {
@@ -172,7 +193,7 @@ export const developersCopy: Localized<DevelopersCopy> = {
       { tool: 'Java / Gradle / Android', items: 'Sorties de build et cache Gradle', restore: 'La prochaine compilation Gradle' },
       { tool: 'Homebrew et Go', items: 'Téléchargements Homebrew et cache de build Go', restore: 'Retéléchargés à la demande' },
     ],
-    safetyTitle: 'Conçu pour ne jamais vous faire perdre de travail',
+    safetyTitle: 'Conçu pour protéger votre travail',
     safety: [
       { title: 'Il comprend vos projets', text: 'Un dossier node_modules, target ou build n’apparaît que si son manifeste (package.json, Cargo.toml, Podfile, build.gradle…) se trouve juste à côté. Le code source et les dossiers .git ne sont jamais proposés.' },
       { title: '« Reconstructible » ou « À vérifier »', text: 'Les éléments de projets modifiés ces deux dernières semaines, les archives Xcode que vous avez peut-être publiées et DerivedData pendant que Xcode est ouvert sont marqués « À vérifier » et non sélectionnés.' },
@@ -182,14 +203,35 @@ export const developersCopy: Localized<DevelopersCopy> = {
     safetyLink: 'Comment MacDiskCleaner protège vos fichiers',
     guidesTitle: 'Guides de nettoyage pour développeurs',
     pricingTitle: 'Analyse gratuite, prix honnête',
-    pricingPoints: ['Tout analyser — toujours gratuit', 'Le nettoyage développeur est Pro : 12,99 $ une fois, sans abonnement', 'Tout passe d’abord par la Corbeille', 'App universelle : Apple Silicon et Intel'],
+    pricingPoints: ['Tout analyser — toujours gratuit', 'Le nettoyage développeur est Pro : $12.99 une fois, sans abonnement', 'Tout passe d’abord par la Corbeille', 'App universelle : Apple Silicon et Intel'],
     faq: [
       { q: 'Peut-on supprimer node_modules sans risque ?', a: 'Oui. npm, Yarn ou pnpm recréent entièrement node_modules à partir du fichier de verrouillage. MacDiskCleaner ne l’affiche que si un package.json est à côté, marque les projets récents « À vérifier » et le place dans la Corbeille pour qu’il reste récupérable.' },
       { q: 'Puis-je supprimer DerivedData de Xcode ?', a: 'Oui. DerivedData contient des produits de compilation et des index que Xcode recrée ; la compilation suivante est plus lente. Quittez Xcode avant — MacDiskCleaner vous prévient s’il est ouvert.' },
       { q: 'Faut-il supprimer les archives Xcode ?', a: 'Seulement celles dont vous n’avez plus besoin. Elles servent à symboliser les rapports de plantage des versions publiées : MacDiskCleaner les marque « À vérifier » et ne les présélectionne jamais.' },
       { q: 'Nettoie-t-il Docker ?', a: 'Il affiche (en lecture seule) l’espace occupé par les images, conteneurs et le cache de build Docker, ainsi que la commande pour le libérer. Il ne supprime jamais lui-même les données Docker, car cela doit passer par Docker.' },
       { q: 'Touchera-t-il à mon code ou à mon historique git ?', a: 'Non. Il ne vise que les dossiers de dépendances, sorties de build et caches d’outils, chacun vérifié grâce au manifeste voisin. Les dossiers .git et les fichiers source ne sont jamais proposés.' },
-      { q: 'L’onglet Developer est-il gratuit ?', a: 'L’analyse est toujours gratuite : vous voyez chaque cache et dossier de build avec sa taille. Supprimer les fichiers de développement fait partie de Pro (12,99 $ une fois, sans abonnement).' },
+      { q: 'L’onglet Developer est-il gratuit ?', a: 'L’analyse est toujours gratuite : vous voyez chaque cache et dossier de build avec sa taille. Supprimer les fichiers de développement fait partie de Pro ($12.99 une fois, sans abonnement).' },
     ],
   },
+  ja: ja.developersCopy,
+  it: it.developersCopy,
+  'pt-br': ptBr.developersCopy,
+  ko: ko.developersCopy,
+  'zh-hant': zhHant.developersCopy,
+  tr: tr.developersCopy,
+  nl: nl.developersCopy,
+  ka: kaCopy.developersCopy,
+  ca: caCopy.developersCopy,
+  ms: msCopy.developersCopy,
+  sr: srCopy.developersCopy,
+  hr: hrCopy.developersCopy,
+  ru: ruCopy.developersCopy,
+  ro: roCopy.developersCopy,
+  he: heCopy.developersCopy,
+  th: thCopy.developersCopy,
+  id: idCopy.developersCopy,
+  sv: svCopy.developersCopy,
+  pl: plCopy.developersCopy,
+  ar: arCopy.developersCopy,
+  'zh-hans': zhHansCopy.developersCopy,
 }

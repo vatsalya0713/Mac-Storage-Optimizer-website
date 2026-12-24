@@ -1,0 +1,78 @@
+---
+title: "Jak wyczyścić pamięć podręczną na Macu (aplikacje, przeglądarki, system)"
+description: "Gdzie leży pamięć podręczna na Macu, co można bezpiecznie usunąć i jak wyczyścić cache aplikacji, Safari, Chrome, Firefoksa i DNS, niczego nie psując."
+date: "2026-10-09"
+keywords: ["czyszczenie pamięci podręcznej mac", "jak wyczyścić cache mac", "wyczyść cache mac", "usuwanie plików cache mac", "czyszczenie cache safari mac", "czyszczenie dns mac"]
+tldr: "Aby wyczyścić pamięć podręczną aplikacji na Macu, zamknij aplikację, otwórz Finder → Idź → Idź do folderu…, wpisz ~/Library/Caches i przenieś folder tej aplikacji do Kosza. Przeglądarki mają własne ustawienie: w Safari użyj Programowanie → Opróżnij pamięci podręczne (⌥⌘E), w Chrome „Usuń dane przeglądania” → „Obrazy i pliki zapisane w pamięci podręcznej”. Pamięć podręczna odtwarza się sama, więc czyszczenie zwalnia miejsce na jakiś czas i usuwa usterki, ale nie przyspiesza Maca na stałe."
+related: ["clear-browser-cache-mac", "how-to-clean-junk-files-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "Czy usuwanie plików pamięci podręcznej na Macu jest bezpieczne?"
+    a: "Czyszczenie pamięci podręcznej aplikacji użytkownika w ~/Library/Caches jest bezpieczne, bo aplikacje ją odtwarzają. Najpierw zamknij aplikację, przenieś foldery do Kosza, zamiast je wymazywać, i nie ruszaj pamięci systemowej w /System."
+  - q: "Czy czyszczenie pamięci podręcznej przyspieszy Maca?"
+    a: "Zwykle nie na długo. Pamięć podręczna służy przyspieszaniu, więc tuż po czyszczeniu aplikacje mogą działać wolniej. Pomaga, gdy jest uszkodzona (aplikacja źle się zachowuje) albo gdy szybko potrzebujesz miejsca."
+  - q: "Jak wyczyścić pamięć podręczną Safari na Macu?"
+    a: "Włącz Safari → Ustawienia → Zaawansowane → „Pokaż funkcje dla twórców witryn”, a potem wybierz Programowanie → Opróżnij pamięci podręczne albo naciśnij Option-Command-E."
+  - q: "Jak wyczyścić pamięć DNS na Macu?"
+    a: "W Terminalu uruchom: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder i wpisz hasło."
+  - q: "Ile miejsca zajmuje pamięć podręczna?"
+    a: "Bardzo różnie: kilkaset megabajtów na nowym Macu, wiele gigabajtów na takim, na którym intensywnie używa się przeglądarki, muzyki z sieci, programów graficznych lub deweloperskich."
+---
+
+Pamięć podręczna to pliki, które aplikacja zachowuje, by nie pobierać lub nie liczyć tego samego dwa razy. Jest przydatna, ale rośnie, może się uszkodzić i wlicza się do „Danych systemowych” i „Innych”. Oto jak ją bezpiecznie wyczyścić.
+
+## Gdzie leży pamięć podręczna na Macu
+
+| Pamięć podręczna | Położenie | Czy można usunąć? |
+|---|---|---|
+| Twoich aplikacji | `~/Library/Caches` | Tak, najpierw zamknij aplikację |
+| Przeglądarek | W każdej przeglądarce (patrz niżej) | Tak |
+| Aplikacji w całym systemie | `/Library/Caches` | Przeważnie; wymaga administratora, wybieraj ostrożnie |
+| Systemowa macOS | `/System/Library/Caches` | Nie, chroni ją i zarządza nią macOS |
+| Deweloperska (Xcode, npm, Gradle…) | `~/Library/Developer`, `~/.npm`, `~/.gradle` | Tak, narzędzia ją odtworzą |
+
+Znak `~` oznacza folder domowy. Folder `~/Library` jest domyślnie ukryty; otwórz go w Finderze przez **Idź → Idź do folderu…** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>).
+
+## Wyczyść pamięć podręczną aplikacji
+
+1. Zamknij aplikację, której pamięć chcesz wyczyścić.
+2. W Finderze naciśnij <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>, wpisz `~/Library/Caches` i naciśnij Return.
+3. Przełącz na listę i włącz **Widok → Pokaż opcje widoku → Oblicz wszystkie wielkości**, by zobaczyć największe foldery.
+4. Przenieś do Kosza foldery tej aplikacji (o nazwach takich jak `com.spotify.client`).
+5. Otwórz aplikację ponownie, a gdy wszystko działa, opróżnij Kosz.
+
+Wskazówka: przenoś **zawartość** folderu, a nie sam `~/Library/Caches`.
+
+## Wyczyść pamięć podręczną przeglądarki
+
+- **Safari:** Safari → **Ustawienia → Zaawansowane** → zaznacz **Pokaż funkcje dla twórców witryn**. Potem **Programowanie → Opróżnij pamięci podręczne** (<Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>E</Kbd>). Aby usunąć też historię i pliki cookie, użyj **Historia → Wymaż historię**.
+- **Chrome:** naciśnij <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>, by otworzyć **Usuń dane przeglądania**, wybierz zakres czasu i zaznacz **Obrazy i pliki zapisane w pamięci podręcznej**.
+- **Firefox:** **Ustawienia → Prywatność i bezpieczeństwo → Ciasteczka i dane stron → Wyczyść dane…** i zaznacz **Zachowane treści internetowe**.
+- **Edge:** **Ustawienia → Prywatność, wyszukiwanie i usługi → Wyczyść dane przeglądania → Wybierz elementy do wyczyszczenia**.
+
+Wyczyszczenie samej pamięci podręcznej nie wylogowuje; usunięcie plików cookie wylogowuje z witryn.
+
+<DownloadCTA />
+
+## Wyczyść pamięć DNS
+
+Jeśli po zmianie sieci strony się nie wczytują, często pomaga wyczyszczenie DNS:
+
+```bash
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
+
+Nie zwalnia to miejsca na dysku, tylko zeruje listę adresów witryn, które pamięta Mac.
+
+## Pamięć podręczna deweloperska
+
+DerivedData w Xcode, pliki symulatorów i pamięć podręczna menedżerów pakietów (npm, Yarn, CocoaPods, Gradle, Cargo) to często największe pozycje na Macu dewelopera. Można je bezpiecznie usunąć, bo narzędzia je odtworzą. Zobacz [MacDiskCleaner dla deweloperów](/developers), by sprawdzić, czym jest każda i jak wraca.
+
+## Czego czyszczenie nie naprawi
+
+- **Maca, który jest wolny z braku pamięci**: sprawdź raczej Monitor aktywności.
+- **Dysku pełnego dużych plików**: pamięć podręczna rzadko jest głównym winowajcą; zwykle to duplikaty, filmy, stare backupy i Dane systemowe.
+- **Szybkości na dłuższą metę**: pamięć podręczna odrasta, gdy tylko używasz aplikacji.
+
+## Bezpieczne czyszczenie w jednym kroku
+
+Skanowanie MacDiskCleaner znajduje pamięć podręczną aplikacji, logi i dane deweloperskie na całym Macu, pokazuje, ile zajmuje każda, i przenosi zaznaczone do Kosza. Jeśli potem aplikacja źle działa, możesz przywrócić jej pamięć podręczną. Chronionej pamięci systemowej nigdy nie rusza.

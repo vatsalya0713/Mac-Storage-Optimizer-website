@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -145,3 +144,53 @@ body {
 
 /* Divider */
 .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+/* Japanese, Korean and Chinese: the visitor's own system fonts, so no large
+   font file is downloaded. Latin letters and numbers still use Inter. */
+html:lang(ja) body { font-family: 'Inter', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif; }
+html:lang(ko) body { font-family: 'Inter', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; }
+html:lang(zh-Hans) body { font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+html:lang(zh-Hant) body { font-family: 'Inter', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif; }
+
+/* These scripts read badly with tightened letters and need more line height
+   in large headings. Korean breaks lines between words, not inside them. */
+:is(html:lang(ja), html:lang(ko), html:lang(zh-Hant), html:lang(zh-Hans)) :is(h1, h2, h3, h4, p, a, button, li, summary) { letter-spacing: normal !important; }
+:is(html:lang(ja), html:lang(ko), html:lang(zh-Hant), html:lang(zh-Hans)) :is(h1, h2) { line-height: 1.3; }
+html:lang(ja) body, html:lang(zh-Hant) body, html:lang(zh-Hans) body { line-break: strict; }
+html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
+/* Keep the coloured half of a heading together instead of splitting a word. */
+:is(html:lang(ja), html:lang(zh-Hant), html:lang(zh-Hans)) h1 span { display: inline-block; }
+@media (max-width: 480px) { html:lang(tr) .home-title { font-size: 42px; } html:lang(ja) .home-title { font-size: min(40px, 10.6vw); } }
+@media (max-width: 480px) { html:lang(ka) .home-title { font-size: min(38px, 10.2vw); } }
+html:lang(ko) body { word-break: keep-all; overflow-wrap: break-word; }
+
+/* Whole words in table cells (tables scroll sideways on phones), and prices
+   or "30 days" in the homepage numbers always on one line. */
+th, td { hyphens: none; }
+/* New languages: don't let the browser split short words or our name
+   ("MacDiskC-leaner"). Dutch and Swedish still split very long words. */
+:is(html:lang(it), html:lang(pt-BR), html:lang(tr), html:lang(pl), html:lang(id), html:lang(ro), html:lang(ru), html:lang(hr), html:lang(sr), html:lang(ms), html:lang(ca), html:lang(ka)) .hyphens-auto { hyphens: manual; }
+:is(html:lang(nl), html:lang(sv)) .hyphens-auto { hyphenate-limit-chars: 15 5 5; }
+.stat-number { white-space: nowrap; }
+@media (max-width: 480px) { .stat-number { font-size: 34px; } }
+
+/* Arabic, Hebrew, Thai and Georgian: system fonts too. Inter has Latin and
+   Cyrillic, so Russian and the other European languages need nothing here. */
+html:lang(ar) body { font-family: 'Inter', 'SF Arabic', 'Geeza Pro', 'Segoe UI', 'Noto Sans Arabic', Tahoma, sans-serif; }
+html:lang(he) body { font-family: 'Inter', 'SF Hebrew', 'Arial Hebrew', 'Segoe UI', 'Noto Sans Hebrew', Arial, sans-serif; }
+html:lang(th) body { font-family: 'Inter', 'Thonburi', 'Leelawadee UI', 'Noto Sans Thai', sans-serif; }
+html:lang(ka) body { font-family: 'Inter', 'SF Georgian', 'Helvetica Neue', 'Segoe UI', 'Noto Sans Georgian', Sylfaen, sans-serif; }
+/* Georgian capitals are missing from many fonts, and Georgian does not use them in labels. */
+html:lang(ka) :is(.section-label, .uppercase) { text-transform: none; }
+
+/* Arabic letters join and Thai has marks above and below: no tightened
+   letters, and more room between heading lines. */
+:is(html:lang(ar), html:lang(he), html:lang(th), html:lang(ka)) :is(h1, h2, h3, h4, p, a, button, li, summary) { letter-spacing: normal !important; }
+:is(html:lang(ar), html:lang(he), html:lang(th), html:lang(ka)) :is(h1, h2) { line-height: 1.35; }
+
+/* Right-to-left pages: code, commands and keys stay left to right, and arrows
+   point the way the text runs. An open question's arrow still points down. */
+[dir='rtl'] :is(pre, code, kbd) { direction: ltr; unicode-bidi: isolate; }
+[dir='rtl'] pre { text-align: left; }
+[dir='rtl'] :is(.lucide-chevron-right, .lucide-arrow-right) { scale: -1 1; }
+[dir='rtl'] details[open] > summary .lucide-chevron-right { scale: none; }

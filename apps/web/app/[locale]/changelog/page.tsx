@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
+import { unstable_cache } from 'next/cache'
 import { downloadHref } from "@/components/site/DownloadButton";
-import { getLocale } from 'next-intl/server'
+import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
@@ -21,7 +22,8 @@ function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
 }
 
-async function getChangelog() {
+// One Supabase request per 10 minutes, shared by every language.
+const getChangelog = unstable_cache(async () => {
   const { data } = await supabaseAdmin
     .from('app_releases')
     .select('version, released_at, notes')
@@ -31,10 +33,13 @@ async function getChangelog() {
   const knownVersions = new Set(fromDb.map((r) => r.version))
   const merged = [...fromDb, ...changelogFile.filter((r) => !knownVersions.has(r.version))]
   return merged.sort((a, b) => (a.date < b.date ? 1 : -1))
-}
+}, ['changelog'], { revalidate: 600 })
 
-export default async function ChangelogPage() {
-  const [changelog, locale] = await Promise.all([getChangelog(), getLocale()])
+export default async function ChangelogPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  // Without this the page is rendered (and Supabase asked) on every visit.
+  setRequestLocale(locale)
+  const changelog = await getChangelog()
   return (
     <>
       <Navbar />
@@ -65,7 +70,7 @@ export default async function ChangelogPage() {
                 <div className="flex items-baseline justify-between gap-4 mb-4 flex-wrap">
                   <h2 className="text-[22px] font-extrabold text-[#1D1D1F]">
                     Version {release.version}
-                    {index === 0 && <span className="ml-3 align-middle text-[11px] font-bold text-[#007AFF] bg-[#007AFF]/10 rounded-full px-2.5 py-1">LATEST</span>}
+                    {index === 0 && <span className="ms-3 align-middle text-[11px] font-bold text-[#007AFF] bg-[#007AFF]/10 rounded-full px-2.5 py-1">LATEST</span>}
                   </h2>
                   <time dateTime={release.date} className="text-[13px] text-[#6E6E73]">{formatDate(release.date)}</time>
                 </div>

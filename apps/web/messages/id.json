@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "homeTitle": "MacDiskCleaner — bersihkan Mac dan kosongkan ruang disk di macOS",
+    "homeDescription": "Aplikasi pembersih yang dibuat untuk macOS: hapus file sampah, temukan duplikat, copot aplikasi sampai tuntas, dan dapatkan kembali gigabyte. Unduh gratis.",
+    "siteName": "MacDiskCleaner"
+  },
+  "nav": {
+    "product": "Produk",
+    "features": "Fitur",
+    "howit": "Cara kerja",
+    "pricing": "Harga",
+    "freeMacCleaner": "Yang gratis",
+    "compare": "vs. CleanMyMac",
+    "resources": "Sumber info",
+    "support": "FAQ",
+    "blog": "Blog",
+    "contact": "Kontak",
+    "download": "Unduh gratis"
+  },
+  "hero": {
+    "badge": "macOS 12+ · Berjalan native di Apple Silicon dan Intel",
+    "titleLine1": "Pembersih Mac",
+    "titleAccent": "khusus untuk Mac.",
+    "subtitle": "Dapatkan kembali gigabyte penyimpanan, hapus sampah tersembunyi dan duplikat, temukan file apa pun dengan mendeskripsikannya, dan pantau CPU, memori, serta baterai langsung dari bar menu.",
+    "ctaPrimary": "Unduh gratis",
+    "ctaSecondary": "Lihat cara kerjanya",
+    "trust": [
+      "Tanpa langganan",
+      "Bayar sekali",
+      "Semua masuk Tong Sampah dulu",
+      "Refund 30 hari"
+    ],
+    "scanLabel": "Pemindaian selesai",
+    "scanValue": "23.4 GB",
+    "scanSub": "ruang yang bisa dikosongkan",
+    "scanRows": [
+      [
+        "File sampah",
+        "2.1 GB"
+      ],
+      [
+        "Duplikat",
+        "1.3 GB"
+      ],
+      [
+        "Log",
+        "0.8 GB"
+      ]
+    ],
+    "scanCta": "Bersihkan sekarang"
+  },
+  "stats": {
+    "items": [
+      {
+        "num": "$12.99",
+        "label": "Pro selamanya, tanpa langganan"
+      },
+      {
+        "num": "2 GB",
+        "label": "Pembersihan gratis, bukan uji coba"
+      },
+      {
+        "num": "100%",
+        "label": "Pemindaian di perangkat"
+      },
+      {
+        "num": "30 hari",
+        "label": "Garansi uang kembali"
+      }
+    ]
+  },
+  "features": {
+    "label": "Fitur",
+    "title": "Semua alat yang dibutuhkan Mac Anda.",
+    "subtitle": "Perangkat lengkap untuk macOS, dibuat dengan ketelitian yang sama seperti Apple merancang perangkat kerasnya.",
+    "items": [
+      {
+        "title": "Pembersih file sampah",
+        "desc": "Singkirkan file cache, log, dan sampah sistem secara otomatis. Dapatkan kembali gigabyte dalam hitungan detik tanpa repot."
+      },
+      {
+        "title": "Pencari duplikat",
+        "desc": "Menemukan salinan yang persis sama dengan membandingkan isi file, sehingga file yang hanya mirip tidak pernah ditandai. Simpan salinan terbaik dan kirim sisanya ke Tong Sampah."
+      },
+      {
+        "title": "Analisis penyimpanan dan peta ruang",
+        "desc": "Lihat disk sebagai peta berwarna, dengan ukuran tiap folder sesuai ruang yang dipakainya. Klik untuk masuk lebih dalam, klik kanan untuk menampilkan atau menghapus."
+      },
+      {
+        "title": "Pelindung privasi",
+        "desc": "Bersihkan riwayat browser, cookie, dan jejak aplikasi dengan aman. Privasi Anda sepenuhnya di tangan Anda."
+      },
+      {
+        "title": "Pembersihan developer dan AI",
+        "desc": "Bersihkan data build Xcode, node_modules, cache paket, dan model AI lokal (Ollama, Hugging Face, LM Studio), lengkap dengan catatan apa yang akan diunduh ulang."
+      },
+      {
+        "title": "Pemindai file besar",
+        "desc": "Temukan dan hapus unduhan lama, arsip, dan file terlupakan yang memenuhi ruang selama bertahun-tahun."
+      },
+      {
+        "title": "Pencarian pintar",
+        "desc": "Jelaskan yang Anda cari dengan kata-kata sendiri, misalnya “pdf dari gmail” atau “video di atas 1 GB yang lebih lama dari 6 bulan”, dalam bahasa Indonesia atau salah satu dari 25 bahasa aplikasi. Mencari di nama, isi teks, dan asal unduhan."
+      },
+      {
+        "title": "Bar menu dan peringatan pintar",
+        "desc": "Ruang kosong, CPU, memori, jaringan, atau baterai di samping jam. Dapatkan peringatan saat sebuah aplikasi membebani CPU, memori menipis, Mac panas, atau disk hampir penuh."
+      },
+      {
+        "title": "Monitor sistem langsung",
+        "desc": "CPU, tekanan memori, disk, jaringan, kesehatan baterai, dan suhu secara langsung, plus aplikasi yang paling banyak memakainya. Diperbarui setiap 2 detik."
+      },
+      {
+        "title": "Urungkan dan hapus aman",
+        "desc": "Semuanya masuk ke Tong Sampah dulu. Kembalikan dengan satu klik, atau hapus permanen saat Anda sudah yakin."
+      },
+      {
+        "title": "Penghapus aplikasi",
+        "desc": "Hapus aplikasi beserta file pendukung, cache, dan preferensi tersembunyinya, tanpa meninggalkan sisa."
+      },
+      {
+        "title": "Item Masuk",
+        "desc": "Lihat semua aplikasi dan proses pembantu yang jalan saat Anda masuk atau di latar belakang, lalu matikan yang membuat Mac lambat."
+      }
+    ]
+  },
+  "lifestyle": {
+    "label": "Pengalaman mulus",
+    "title": "Terasa seperti aplikasi Mac asli.",
+    "titleAccent": "Karena memang begitu.",
+    "body": "MacDiskCleaner dibuat dari nol khusus untuk macOS. Aplikasi ini memakai API sistem, mematuhi model keamanannya, dan berjalan native di Mac dengan Apple Silicon maupun Intel.",
+    "points": [
+      "Bahasa desain native macOS",
+      "Dioptimalkan untuk Apple Silicon dan Intel",
+      "Pemindaian di perangkat yang menjaga privasi",
+      "Pemindaian terjadwal berjalan senyap di latar belakang"
+    ]
+  },
+  "howit": {
+    "label": "Cara kerja",
+    "title": "Tiga langkah. Hasil nyata.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Unduh dan pasang",
+        "desc": "Unduhan kecil (di bawah 10 MB) yang berjalan native di Apple Silicon dan Intel, macOS 12 atau lebih baru. Seret ke Aplikasi dan selesai."
+      },
+      {
+        "num": "02",
+        "title": "Jalankan pemindaian pintar",
+        "desc": "Satu klik memulai pemindaian mendalam di seluruh Mac: file sampah, duplikat, file besar, dan lainnya."
+      },
+      {
+        "num": "03",
+        "title": "Bersihkan dengan tenang",
+        "desc": "Tinjau temuannya, pilih yang ingin dihapus, dan dapatkan kembali ruang dengan aman. Tanpa kejutan."
+      }
+    ]
+  },
+  "screenshots": {
+    "label": "Lihat aplikasinya",
+    "titleStart": "Lihat setiap layar.",
+    "titleAccent": "Sukai setiap detailnya.",
+    "subtitle": "Jelajahi antarmuka asli MacDiskCleaner, dirancang agar indah, sederhana, dan efektif.",
+    "tabs": [
+      {
+        "id": "dashboard",
+        "label": "Dasbor",
+        "title": "Dasbor pintar",
+        "desc": "Gambaran lengkap penyimpanan Mac: cincin pemakaian disk, penghitung ruang yang bisa dikosongkan, dan rekomendasi pribadi, semuanya di satu tempat."
+      },
+      {
+        "id": "duplicates",
+        "label": "Duplikat",
+        "title": "Pencari duplikat",
+        "desc": "Temukan dan hapus duplikat yang persis sama di seluruh Mac. Pengelompokan pintar membantu Anda menyimpan yang asli dan membuang salinannya."
+      },
+      {
+        "id": "largefiles",
+        "label": "File besar",
+        "title": "Pemindai file besar",
+        "desc": "Temukan seketika file raksasa yang diam-diam memenuhi penyimpanan. Urutkan menurut ukuran dan dapatkan kembali ruang dengan cepat."
+      },
+      {
+        "id": "oldfiles",
+        "label": "File lama",
+        "title": "Pembersih file lama",
+        "desc": "Temukan file yang tidak dibuka selama berbulan-bulan atau bertahun-tahun. Arsipkan atau hapus dengan aman dan dapatkan kembali gigabyte ruang yang terbuang."
+      },
+      {
+        "id": "cleanup",
+        "label": "Pembersihan pintar",
+        "title": "Bersihkan sekali klik",
+        "desc": "Hapus file sampah dengan sekali klik. Cache, cache developer, file sementara, log, unduhan, dan duplikat ditemukan lalu dibersihkan dengan aman sekaligus."
+      },
+      {
+        "id": "uninstaller",
+        "label": "Penghapus aplikasi",
+        "title": "Penghapus aplikasi",
+        "desc": "Lihat ukuran sebenarnya tiap aplikasi beserta datanya, temukan yang tidak dibuka selama 90 hari, dan hapus aplikasi bersama cache, preferensi, serta file pendukungnya."
+      },
+      {
+        "id": "privacy",
+        "label": "Pembersih privasi",
+        "title": "Pembersih privasi",
+        "desc": "Hapus riwayat browser, cache, dan cookie, plus gambar kecil Lihat Cepat, dari satu tempat."
+      },
+      {
+        "id": "startup",
+        "label": "Item Masuk",
+        "title": "Item Masuk",
+        "desc": "Lihat semua yang diatur jalan otomatis saat masuk dan matikan yang tidak perlu, agar Mac lebih cepat dan lebih tenang."
+      }
+    ]
+  },
+  "pricing": {
+    "label": "Harga",
+    "title": "Sederhana. Jujur. Satu harga.",
+    "subtitle": "Tanpa langganan. Tanpa biaya tersembunyi. Milik Anda selamanya.",
+    "free": {
+      "name": "Gratis",
+      "price": "$0",
+      "sub": "Gratis selamanya.",
+      "features": [
+        "Pindai seluruh Mac, tidak ada yang disembunyikan atau diburamkan",
+        "Duplikat, file besar dan lama, unduhan, dan sampah, semuanya terlihat",
+        "Pembersihan gratis hingga total 2 GB (jatah sekali)",
+        "Pemindaian tanpa batas",
+        "Auto-Clean (pembersihan otomatis), peringatan pintar, dan widget bar menu",
+        "Monitor sistem langsung"
+      ],
+      "cta": "Unduh gratis"
+    },
+    "pro": {
+      "badge": "PALING BERNILAI",
+      "name": "Pro",
+      "price": "$12.99",
+      "sub": "Bayar sekali. Tidak pernah ada langganan.",
+      "features": [
+        "Pembersihan tanpa batas, tidak ada batas 2 GB",
+        "Hapus file besar dan sampah developer (Xcode, node_modules)",
+        "Penghapus aplikasi: membuang file pendukung yang tertinggal",
+        "Pembersih privasi: riwayat browser, cache, cookie, gambar kecil",
+        "Auto-Clean tanpa batas: setiap 7 hari atau setiap bulan",
+        "Item Masuk: hapus item masuk dan proses pembantu",
+        "Monitor lengkap: riwayat 15 menit, semua aplikasi, tutup aplikasi berat",
+        "Pemindaian terjadwal: otomatis di latar belakang",
+        "Pembaruan selamanya"
+      ],
+      "cta": "Dapatkan Pro — $12.99",
+      "macs": "Untuk 1 Mac"
+    },
+    "family": {
+      "badge": "5 MAC",
+      "name": "Family",
+      "price": "$24.99",
+      "sub": "Bayar sekali. Hingga 5 Mac dengan satu kunci.",
+      "features": [
+        "Semua yang ada di Pro",
+        "Pakai di hingga 5 Mac",
+        "Satu kunci lisensi untuk seisi rumah",
+        "Ganti Mac kapan saja",
+        "Pembaruan selamanya"
+      ],
+      "cta": "Dapatkan Family — $24.99"
+    }
+  },
+  "faq": {
+    "label": "FAQ",
+    "title": "Pertanyaan umum.",
+    "items": [
+      {
+        "q": "Apakah aman digunakan?",
+        "a": "Ya. MacDiskCleaner hanya menghapus file yang Anda setujui secara jelas. Semuanya dipindahkan ke Tong Sampah sebelum dihapus permanen, jadi bisa dipulihkan, dan aplikasi tidak pernah menyentuh file sistem yang belum dipastikan aman dihapus."
+      },
+      {
+        "q": "Apakah berfungsi di Mac saya?",
+        "a": "Ya. MacDiskCleaner mendukung macOS 12 Monterey dan lebih baru, termasuk macOS terbaru, di Apple Silicon (M1 dan lebih baru) maupun Intel, tanpa Rosetta."
+      },
+      {
+        "q": "Bisakah saya melihat pemakaian CPU dan RAM di bar menu?",
+        "a": "Bisa, gratis. Di Settings → Alerts & Menu Bar (Pengaturan → Peringatan dan Bar Menu), pilih yang ditampilkan di samping ikon: ruang kosong, CPU, memori, jaringan, atau baterai. Satu klik membuka CPU, memori, disk, jaringan, baterai, dan tiga aplikasi yang paling banyak memakai sumber daya."
+      },
+      {
+        "q": "Bisakah aplikasi ini menemukan file PDF, ZIP, atau Word?",
+        "a": "Bisa. Search (pencarian) menemukan file menurut nama, isi teks, ukuran, tanggal, dan asal unduhannya. Coba “pdfs from gmail” (PDF dari Gmail), “zips bigger than 500 MB” (ZIP lebih dari 500 MB), atau “excel from last year” (file Excel dari tahun lalu). Pencarian gratis."
+      },
+      {
+        "q": "Apakah versi gratisnya benar-benar gratis?",
+        "a": "Ya. Tidak ada masa uji coba dan tidak ada yang kedaluwarsa: memindai dan melihat semua hasil gratis selamanya, dan Anda bisa membersihkan total 2 GB tanpa biaya. Setelah 2 GB, aplikasi meminta Pro atau kunci lisensi sebelum menghapus lebih banyak."
+      },
+      {
+        "q": "Apa yang dibuka oleh Pro?",
+        "a": "Pro menghilangkan batas pembersihan gratis 2 GB dan membuka pembersihan file besar serta data developer, penghapus aplikasi, pembersih privasi, item masuk, pemindaian terjadwal, Auto-Clean tanpa batas, dan monitor lengkap (semua aplikasi, riwayat 15 menit, tutup aplikasi berat), plus pembaruan selamanya dan dukungan prioritas. Satu kali bayar: $12.99 untuk 1 Mac atau $24.99 untuk hingga 5 Mac."
+      },
+      {
+        "q": "Apakah berfungsi di Mac lama?",
+        "a": "MacDiskCleaner membutuhkan macOS 12 Monterey atau lebih baru, di Intel maupun Apple Silicon, dan satu unduhan berjalan di semua Mac yang didukung. Di macOS 11 Big Sur atau lebih lama, aplikasi tidak akan terbuka. Panduan kami menunjukkan cara memeriksa apakah Mac bisa diperbarui dan cara mengosongkan ruang secara manual."
+      },
+      {
+        "q": "Apakah ini langganan?",
+        "a": "Bukan. Pro adalah satu kali bayar $12.99, tanpa tagihan berulang. Lisensinya milik Anda."
+      },
+      {
+        "q": "Di berapa Mac satu lisensi bisa dipakai?",
+        "a": "Pro aktif di 1 Mac. Family ($24.99, sekali bayar) aktif di hingga 5 Mac dengan kunci yang sama. Ganti Mac? Pilih Deactivate License (nonaktifkan lisensi) di Mac lama, lalu aktifkan kunci di Mac baru."
+      },
+      {
+        "q": "Bisakah saya mendapat refund?",
+        "a": "Bisa, refund penuh dalam 30 hari tanpa pertanyaan untuk setiap pembelian Pro. Kirim pesan lewat halaman kontak (macdiskcleaner.com/contact) beserta kunci lisensi Anda."
+      },
+      {
+        "q": "Apa bedanya dengan CleanMyMac atau OnyX?",
+        "a": "MacDiskCleaner dibeli sekali tanpa langganan, berbeda dari paket berulang CleanMyMac, dan punya pencari duplikat serta pemindai file besar yang mudah dipakai, yang tidak ada di OnyX. Lihat perbandingan lengkap fitur demi fitur."
+      },
+      {
+        "q": "Apakah data saya dikumpulkan atau diunggah?",
+        "a": "Tidak. Pemindaian, pencarian duplikat, dan pembersihan berlangsung di Mac Anda. Isi file, nama, dan jalur folder tidak pernah dikirim ke mana pun. Aplikasi hanya memakai internet untuk mengaktifkan lisensi, memeriksa pembaruan, menghitung jatah gratis 2 GB, dan mengirim satu hitungan pemakaian harian anonim (versi aplikasi, macOS, bahasa, Gratis atau Pro) yang bisa dimatikan di Settings (Pengaturan)."
+      },
+      {
+        "q": "Berapa harga Pro?",
+        "a": "Pro seharga $12.99, dibayar sekali. Total akhir ditampilkan di halaman pembayaran sebelum Anda membayar."
+      },
+      {
+        "q": "Bagaimana jika saya butuh bantuan?",
+        "a": "Gunakan halaman kontak (macdiskcleaner.com/contact) untuk langsung menghubungi tim dukungan. Kami membalas setiap pesan, dan pelanggan Pro didahulukan."
+      },
+      {
+        "q": "Apakah perlu internet untuk memakainya?",
+        "a": "Hanya sebentar: untuk mengaktifkan lisensi Pro pertama kali dan memeriksa pembaruan. Pemindaian dan pembersihan berjalan sepenuhnya offline."
+      }
+    ],
+    "moreTitle": "Masih ada pertanyaan?",
+    "moreText": "Kami membaca setiap pesan dan membalas dalam 1–2 hari kerja.",
+    "moreCta": "Hubungi kami"
+  },
+  "footer": {
+    "privacy": "Kebijakan privasi",
+    "terms": "Ketentuan",
+    "tagline": "Dibuat dengan <heart></heart> untuk pengguna Mac di seluruh dunia.",
+    "copyright": "© 2026 MacDiskCleaner. All rights reserved."
+  },
+  "success": {
+    "title": "Semuanya siap.",
+    "subtitle": "Kunci lisensi MacDiskCleaner Pro Anda sudah siap. Kami juga mengirimkannya lewat email.",
+    "keyLabel": "Kunci lisensi Anda",
+    "copy": "Salin",
+    "copied": "Tersalin",
+    "instructionsTitle": "Langkah berikutnya",
+    "step1": "Unduh dan buka MacDiskCleaner di Mac Anda.",
+    "step2": "Di aplikasi, pilih MacDiskCleaner › Enter License Key… (masukkan kunci lisensi) dan tempel kunci di atas.",
+    "step3": "Klik Activate (aktifkan), dan Pro langsung menyala.",
+    "downloadCta": "Unduh MacDiskCleaner",
+    "supportNote": "Tidak menerima email? Periksa folder spam atau tulis ke macdiskcleaner.com/contact.",
+    "appNote": "Membeli dari dalam aplikasi? Kembali saja ke MacDiskCleaner. Pro terbuka otomatis dalam beberapa detik. Tidak perlu menempel apa pun."
+  },
+  "common": {
+    "home": "MacDiskCleaner",
+    "download": "Unduh gratis",
+    "downloadForMac": "Unduh gratis untuk Mac",
+    "ctaTitle": "Siap membersihkan Mac Anda?",
+    "ctaSubtitle": "Gratis diunduh. Tidak perlu akun untuk mulai.",
+    "versionLine": "Versi {version} · {size} MB · macOS 12 atau lebih baru · Apple Silicon dan Intel",
+    "faqTitle": "Pertanyaan yang sering diajukan",
+    "relatedTitle": "Panduan terkait",
+    "updated": "Diperbarui {date}",
+    "readTime": "{minutes} menit baca",
+    "quickAnswer": "Jawaban singkat",
+    "inlineCtaTitle": "Lakukan dengan satu pemindaian di MacDiskCleaner",
+    "inlineCtaText": "Menemukan file sampah, duplikat, dan file besar di seluruh Mac, menampilkan semuanya gratis, dan memindahkan pilihan Anda ke Tong Sampah dulu, jadi tidak ada yang hilang karena salah klik.",
+    "allGuides": "Semua panduan",
+    "blogTitle": "Panduan membersihkan Mac dan tips penyimpanan",
+    "blogDescription": "Panduan praktis dan akurat untuk mengosongkan ruang di Mac: file sampah, Data Sistem, duplikat, file besar, Tong Sampah, dan lainnya.",
+    "blogH1": "Panduan membersihkan Mac",
+    "blogLead": "Panduan praktis dan akurat untuk mengosongkan ruang dan menjaga Mac tetap cepat.",
+    "blogBreadcrumb": "Blog",
+    "moreInEnglish": "Panduan lain dalam bahasa Inggris"
+  },
+  "footerLinks": {
+    "developers": "Untuk developer",
+    "changelog": "Catatan perubahan",
+    "safety": "Keamanan",
+    "vsCleanMyMac": "vs. CleanMyMac",
+    "contact": "Kontak",
+    "help": "Bantuan",
+    "download": "Unduh",
+    "guides": "Panduan",
+    "systemData": "Data Sistem",
+    "macCleaner": "Pembersih Mac",
+    "diskAnalyzer": "Analisis disk",
+    "macOptimizer": "Optimalkan Mac",
+    "macStorageCleaner": "Pembersih penyimpanan Mac",
+    "macMemoryCleaner": "Pembersih memori Mac",
+    "systemMonitor": "Monitor sistem Mac",
+    "fileSearch": "Pencarian file Mac",
+    "uninstaller": "Penghapus aplikasi",
+    "duplicates": "Pencari duplikat",
+    "largeFiles": "File besar",
+    "noSubscription": "Tanpa langganan"
+  },
+  "downloadStarter": {
+    "started": "Unduhan dimulai",
+    "notStarted": "Belum mulai? <link>Klik di sini untuk mengunduh</link>.",
+    "firstTime": "Pasang dalam waktu kurang dari semenit:",
+    "step1": "Buka file yang diunduh, <b>MacDiskCleaner.dmg</b>, lalu seret <b>MacDiskCleaner</b> ke folder <b>Aplikasi</b>.",
+    "step2": "Buka MacDiskCleaner dari Aplikasi. Pada kali pertama, macOS meminta Anda memastikan ingin membuka aplikasi yang diunduh dari internet. Klik <b>Buka</b>. Aplikasi ini ditandatangani dan dinotarisasi oleh Apple.",
+    "step3": "Selesai. Saat versi baru tersedia, aplikasi memberi tahu Anda dan memperbarui diri dengan sekali klik."
+  },
+  "contact": {
+    "metaTitle": "Hubungi dukungan MacDiskCleaner",
+    "metaDescription": "Hubungi dukungan MacDiskCleaner soal kunci lisensi, memindahkan Pro ke Mac baru, refund, laporan bug, atau ide. Kami membalas dalam 1–2 hari kerja.",
+    "title": "Hubungi kami",
+    "lead": "Pertanyaan, laporan bug, atau ide: kami membaca semuanya dan membalas dalam 1–2 hari kerja.",
+    "sentTitle": "Pesan terkirim",
+    "sentText": "Terima kasih, kami akan segera membalas.",
+    "sendAnother": "Kirim pesan lain",
+    "name": "Nama",
+    "email": "Email",
+    "topic": "Subjek",
+    "message": "Pesan",
+    "send": "Kirim pesan",
+    "catGeneral": "Pertanyaan umum",
+    "catSupport": "Dukungan / masalah teknis",
+    "catBug": "Laporkan bug",
+    "catSuggestion": "Usulan fitur",
+    "errorGeneric": "Terjadi kesalahan. Coba lagi atau kirim email langsung ke alamat di bawah.",
+    "errorNetwork": "Server tidak dapat dihubungi. Periksa koneksi dan coba lagi, atau kirim email langsung ke alamat di bawah.",
+    "emailNote": "Pelanggan Pro: sertakan kunci lisensi dalam pesan untuk bantuan prioritas. Kami membalas lewat email, biasanya dalam 1–2 hari kerja.",
+    "helpTitle": "Jawaban cepat",
+    "helpLead": "Banyak pertanyaan terjawab dalam semenit. Jika milik Anda tidak ada di sini, kirim pesan di atas.",
+    "faq": [
+      {
+        "q": "Saya membeli Pro tetapi tidak menemukan kunci lisensi",
+        "a": "Jika Anda membeli dari dalam aplikasi, Pro terbuka sendiri dalam beberapa detik. Kuncinya juga dikirim ke email yang Anda pakai saat membayar, dari license@macdiskcleaner.com, jadi periksa juga folder spam. Masih belum ada? Kirim pesan dari alamat email itu dan kami akan mengirimkannya lagi."
+      },
+      {
+        "q": "Bagaimana cara memindahkan lisensi ke Mac baru?",
+        "a": "Di Mac lama, buka Settings → License → Manage… (Pengaturan → Lisensi → Kelola) dan pilih Deactivate on This Mac (nonaktifkan di Mac ini). Lalu masukkan kunci yang sama di Mac baru. Jika Mac lama sudah tidak ada atau sudah dihapus isinya, kirimkan kuncinya dan kami akan membebaskannya."
+      },
+      {
+        "q": "Muncul pesan bahwa kunci saya sudah dipakai",
+        "a": "Setiap kunci Pro berlaku untuk satu Mac (Family untuk lima). Jika Anda mengganti atau mengatur ulang Mac, Mac lama mungkin masih memakai jatahnya. Kirim kunci dan nama Mac yang ingin dipakai, dan kami akan membebaskan jatah lama itu."
+      },
+      {
+        "q": "Bisakah saya mendapat refund?",
+        "a": "Bisa. Setiap pembelian Pro dan Family punya refund 30 hari. Pilih “Dukungan / masalah teknis” di atas dan sertakan email yang dipakai saat membeli."
+      },
+      {
+        "q": "Bagaimana cara melaporkan bug?",
+        "a": "Pilih “Laporkan bug” dan beri tahu kami model Mac, versi macOS, versi MacDiskCleaner (MacDiskCleaner → About, yaitu “Tentang”), dan langkah yang memicunya. Tangkapan layar sangat membantu."
+      }
+    ],
+    "linksTitle": "Bantuan lainnya",
+    "linkHelp": "Pusat bantuan: memulai, membersihkan, peringatan, dan lisensi",
+    "linkPricing": "Paket dan harga: Gratis, Pro, dan Family",
+    "linkSecurity": "Keamanan dan privasi: apa yang dibaca dan dikirim aplikasi",
+    "linkDownloads": "Unduh versi terbaru"
+  },
+  "notFound": {
+    "title": "Halaman itu tidak ada di sini.",
+    "text": "Tautannya mungkin lama atau salah ketik. Ini tempat yang paling sering dicari:",
+    "home": "Beranda",
+    "pricing": "Harga",
+    "guides": "Panduan",
+    "contact": "Hubungi dukungan"
+  },
+  "cookie": {
+    "text": "Dengan izin Anda, situs ini memakai Google Analytics untuk mengetahui halaman mana yang bermanfaat. Tanpa iklan, tanpa penjualan data. Lihat <link>kebijakan privasi</link> kami.",
+    "decline": "Tolak",
+    "accept": "Terima",
+    "label": "Pengaturan cookie"
+  },
+  "macCheck": {
+    "supported": "Mac Anda: {mac}. MacDiskCleaner berjalan di sini.",
+    "tooOldTitle": "Mac Anda menjalankan {mac}",
+    "tooOldText": "MacDiskCleaner membutuhkan macOS 12 Monterey atau lebih baru, jadi tidak akan terbuka di Mac ini. Anda tetap bisa mengosongkan ruang secara manual dengan panduan gratis ini:",
+    "guide1": "Bisakah Mac Anda diperbarui ke Monterey? Periksa modelnya",
+    "guide2": "Kosongkan ruang secara manual di Big Sur atau Catalina",
+    "downloadAnyway": "Tetap unduh",
+    "unknown": "Berjalan di macOS 12 Monterey atau lebih baru, di Apple Silicon dan Intel. Cara memeriksanya: menu Apple → Mengenai Mac Ini.",
+    "otherTitle": "MacDiskCleaner adalah aplikasi Mac",
+    "otherText": "Buka halaman ini di Mac Anda untuk mengunduhnya: macdiskcleaner.com/downloads"
+  },
+  "homeMore": {
+    "menubar": {
+      "label": "Monitor bar menu",
+      "title": "Kesehatan Mac Anda,",
+      "titleAccent": "satu klik saja.",
+      "body": "Lihat apa yang dilakukan Mac tanpa membuka satu jendela pun. MacDiskCleaner ada di samping jam dan memberi tahu Anda sebelum masalah kecil memperlambat semuanya.",
+      "points": [
+        "CPU, memori, ruang kosong, jaringan, atau baterai di samping ikon",
+        "3 aplikasi teratas untuk CPU, memori, atau disk dengan sekali klik",
+        "Peringatan aplikasi yang sibuk, memori menipis, panas, dan disk penuh",
+        "Terbuka saat masuk dan tetap memantau meski jendela ditutup"
+      ],
+      "cta": "Jelajahi monitor sistem Mac",
+      "alt": "Monitor MacDiskCleaner dengan CPU, memori, disk, jaringan, dan baterai"
+    },
+    "search": {
+      "label": "Pencarian pintar",
+      "title": "Temukan file apa pun.",
+      "titleAccent": "Cukup deskripsikan.",
+      "body": "Berhenti menggali folder. Ketik yang Anda ingat (jenis file, ukuran, tanggal, atau asalnya) dan MacDiskCleaner menemukannya seketika, bahkan kata di dalam PDF dan dokumen.",
+      "examples": [
+        "videos over 1 GB older than 6 months",
+        "zips bigger than 500 MB",
+        "dmgs older than a month",
+        "pdfs from gmail",
+        "screenshots from last year",
+        "screen recordings over 500 MB"
+      ],
+      "cta": "Lihat semua kemampuan Search",
+      "alt": "Pencarian MacDiskCleaner dengan contoh kueri dan pintasan"
+    },
+    "pros": {
+      "label": "Untuk setiap jenis pekerjaan",
+      "title": "Sesuai cara Anda bekerja.",
+      "subtitle": "Panduan praktis agar Mac tetap cepat dan lega, apa pun pekerjaan Anda.",
+      "items": [
+        {
+          "title": "Developer",
+          "desc": "Temukan proses build yang tak terkendali, pemantau file, dan Docker, lalu bersihkan cache Xcode dan npm.",
+          "href": "/blog/mac-performance-for-developers"
+        },
+        {
+          "title": "Editor video",
+          "desc": "Pantau panas dan ruang kosong saat ekspor, dan arsipkan rekaman lama.",
+          "href": "/blog/mac-performance-for-video-editors"
+        },
+        {
+          "title": "Produser musik",
+          "desc": "Temukan aplikasi latar belakang sebelum menimbulkan bunyi klik dan suara putus-putus.",
+          "href": "/blog/mac-performance-for-music-producers"
+        },
+        {
+          "title": "Desainer",
+          "desc": "Jaga memori dan disk kerja tetap lega untuk Photoshop dan Figma.",
+          "href": "/blog/mac-performance-for-designers"
+        },
+        {
+          "title": "Pekerja jarak jauh",
+          "desc": "Ketahui dalam hitungan detik apakah panggilan yang tersendat itu karena Mac atau jaringan.",
+          "href": "/blog/mac-performance-for-remote-workers"
+        },
+        {
+          "title": "Fotografer",
+          "desc": "Temukan foto duplikat dan file RAW raksasa yang menghabiskan disk.",
+          "href": "/blog/mac-storage-for-photographers"
+        },
+        {
+          "title": "Pelajar",
+          "desc": "Kosongkan ruang di SSD MacBook yang kecil tanpa kehilangan tugas.",
+          "href": "/blog/mac-storage-for-students"
+        },
+        {
+          "title": "Mac lama",
+          "desc": "Buat Mac lama terasa cepat lagi, langkah demi langkah.",
+          "href": "/blog/speed-up-old-mac"
+        }
+      ]
+    },
+    "guides": {
+      "label": "Panduan",
+      "title": "Panduan Mac populer.",
+      "all": "Lihat semua panduan",
+      "compare": "Sedang membandingkan aplikasi?",
+      "vs": "MacDiskCleaner vs"
+    }
+  },
+  "a11y": {
+    "toggleMenu": "Buka atau tutup menu",
+    "changeLanguage": "Ganti bahasa",
+    "breadcrumb": "Jalur navigasi",
+    "yes": "Ya",
+    "no": "Tidak",
+    "love": "cinta",
+    "laptopAlt": "MacDiskCleaner berjalan di MacBook Pro",
+    "deskAlt": "MacBook Pro di atas meja"
+  }
+}

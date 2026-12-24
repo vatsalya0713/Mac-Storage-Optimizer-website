@@ -1,0 +1,193 @@
+---
+title: "Cum găsești fișierele mari pe un MacBook sau Mac (după dimensiune)"
+description: "Caută fișiere mari pe MacBook cu Finder, Stocare, Spotlight și Terminal. Află ce fișiere mari poți șterge în siguranță și cum eliberezi spațiu."
+date: "2026-02-11"
+updated: "2026-12-24"
+keywords: ["cum gasesc fisiere mari pe macbook", "gasire fisiere mari mac", "cautare fisiere mari mac", "cautare dupa dimensiune fisier mac", "fisiere mari macbook", "cele mai mari fisiere mac terminal", "stergere fisiere mari mac"]
+tldr: "În Finder apasă Command-F, dă clic pe Acest Mac, schimbă Tip în Altele… → Dimensiune fișier și setează „este mai mare decât” 1 GB. Sau deschide Configurări sistem → General → Stocare, dă clic pe ⓘ lângă Documente și vezi acolo fișierele mari. Ambele sunt gratuite și integrate. Ca să incluzi dosarele peste care sare căutarea Finder, folosește Terminalul sau un scaner de disc. Mută întâi fișierele la Coș și golește-l abia când nu lipsește nimic."
+related: ["find-duplicate-files-mac", "how-to-clean-up-mac-hard-drive", "what-is-taking-up-space-on-mac"]
+faq:
+  - q: "Cum văd cele mai mari fișiere de pe MacBook?"
+    a: "Deschide Configurări sistem → General → Stocare, dă clic pe ⓘ lângă Documente și alege vederea fișierelor mari sau sortează navigatorul de fișiere după dimensiune. În Finder, caută pe Acest Mac cu Dimensiune fișier „este mai mare decât” 1 GB și sortează rezultatele după dimensiune."
+  - q: "Cum caut fișiere după dimensiune în Finder?"
+    a: "Apasă Command-F, dă clic pe Acest Mac, deschide primul meniu, alege Altele…, bifează Dimensiune fișier și dă clic pe OK. Apoi alege „este mai mare decât”, scrie un număr și alege MB sau GB."
+  - q: "Ce fișiere mari pot șterge în siguranță pe un Mac?"
+    a: "Programe de instalare vechi (.dmg, .pkg), arhive zip deja extrase, videoclipuri văzute, exporturi încheiate și copii duplicate. Nu șterge nimic din /System, din interiorul unei aplicații sau dintr-o bibliotecă foto ori video."
+  - q: "De ce nu găsește Finder unele fișiere mari?"
+    a: "Căutarea Finder folosește indexul Spotlight și lasă pe dinafară fișierele de sistem și mare parte din dosarul Bibliotecă. Adaugă criteriul care include fișierele de sistem sau folosește Terminalul ori un scaner de disc."
+  - q: "Cum găsesc fișiere mari ascunse pe Mac?"
+    a: "Rulează find ~ -type f -size +1G în Terminal. Include fișierele ascunse și dosarul Bibliotecă. În Finder, Shift-Command-Punct arată fișierele ascunse din dosarul deschis."
+  - q: "De ce e tot plin Mac-ul după ce am șters fișiere mari?"
+    a: "Spațiul se eliberează abia când golești coșul. Dacă lipsește și după aceea, instantaneele locale Time Machine pot ține datele până la o zi sau spațiul e în Date de sistem, nu în fișiere individuale."
+---
+
+Zece fișiere uitate pot ocupa pe un MacBook mai mult decât zece mii de documente. De aceea căutarea după dimensiune e cea mai rapidă cale de a recupera stocare, mai ales la un model de 256 GB. Iată cinci metode, de la două clicuri în Configurări la o comandă de Terminal care vede tot, urmate de sfaturi despre ce poți șterge.
+
+## Ce metodă să folosești?
+
+| Metodă | Potrivită pentru | Vede fișierele ascunse și Biblioteca? | Timp |
+|---|---|---|---|
+| Configurările Stocare | O primă privire rapidă | Nu | 1 minut |
+| Căutarea Finder | Dimensiune, tip sau dată exacte | Parțial | 2 minute |
+| Dimensiunile dosarelor în Finder | Găsirea dosarului greu | Doar în dosarele deschise | 5 minute |
+| Terminal | Tot, inclusiv fișierele ascunse | Da | 5 minute |
+| MacDiskCleaner | Listă sortată, hartă și eliminare sigură | Biblioteca da, fișierele ascunse în Space Lens | Câteva minute |
+
+## Metoda 1: verifică configurările Stocare
+
+Este cel mai simplu loc de început și funcționează pe macOS Ventura și pe orice versiune ulterioară.
+
+1. Deschide **meniul Apple → Configurări sistem → General → Stocare**.
+2. Așteaptă ca bara colorată să termine calculul.
+3. Dă clic pe **ⓘ** lângă **Documente**.
+4. Deschide vederea **fișierelor mari**. Există una și pentru **Descărcări**, iar **navigatorul de fișiere** arată dosare întregi cu dimensiunile lor.
+5. Dă clic pe **Dimensiune** în capul listei ca să o sortezi. Coloana cu **ultima accesare** arată ce nu ai mai folosit de mult.
+
+Dă clic pe **Afișează în Finder** înainte să elimini ceva, ca să știi ce este fișierul și de ce ține. Butonul **Șterge** de aici nu îți oferă oprirea obișnuită în Coș, deci consideră-l definitiv.
+
+**Pe macOS Monterey**, același instrument este în **meniul Apple → Despre acest Mac → Stocare → Gestionați**.
+
+Dacă vederea fișierelor mari e goală deși discul e plin, folosește navigatorul de fișiere sau treci la metoda 2. Și alți utilizatori de Mac au raportat aceeași listă goală.
+
+## Metoda 2: caută fișiere mari în Finder
+
+Căutarea Finder îți dă cel mai mult control, pentru că poți combina dimensiunea cu tipul fișierului și data.
+
+1. Deschide **Finder** și apasă <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Lângă **Căutare**, dă clic pe **Acest Mac**.
+3. Dă clic pe primul meniu, unde scrie **Tip**, și alege **Altele…**.
+4. Bifează **Dimensiune fișier** și dă clic pe **OK**.
+5. Setează meniurile următoare la **este mai mare decât**, `1` și **GB**.
+6. Alege **Vizualizare → ca listă** și dă clic pe coloana **Dimensiune**, ca să apară întâi cele mai mari fișiere.
+
+Dacă nu ai rezultate, încearcă 500 MB, apoi 100 MB.
+
+### Combină dimensiunea cu tipul și data
+
+Dă clic pe **+** ca să adaugi un rând. Combinații utile:
+
+- **Dimensiune fișier** peste 500 MB și **Tip** este **Film**: videoclipuri și înregistrări de ecran vechi
+- **Dimensiune fișier** peste 200 MB și **Nume** conține `.dmg`: programe de instalare rămase
+- **Dimensiune fișier** peste 1 GB și **Data ultimei deschideri** înaintea unei date de acum un an: fișiere uitate
+
+### Salvează căutarea ca Dosar inteligent
+
+Dă clic pe **Salvează** sub câmpul de căutare, numește-l „Fișiere mari” și lasă bifată **adăugarea în bara laterală**. De acum, un clic arată toate fișierele mari de pe Mac, mereu la zi.
+
+### Include fișierele de sistem
+
+Finder lasă fișierele de sistem în afara rezultatelor. Ca să le vezi, dă clic pe **+**, alege **Altele…**, bifează **fișierele de sistem** și setează-le ca **incluse**. Folosește asta ca să înțelegi unde s-a dus spațiul, nu ca listă de șters.
+
+## Metoda 3: lasă Finder să arate dimensiunea dosarelor
+
+Uneori nu există un singur fișier uriaș, ci un dosar cu mii de fișiere medii. Finder arată în mod normal doar liniuțe la dosare.
+
+1. Deschide dosarul personal cu <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>H</Kbd>.
+2. Alege **Vizualizare → ca listă**.
+3. Apasă <Kbd>⌘</Kbd> <Kbd>J</Kbd> și bifează **calculul tuturor dimensiunilor**.
+4. Sortează după **Dimensiune**, deschide cel mai mare dosar și repetă.
+
+Pot trece câteva minute până apar cifrele. Merge bine în **Filme**, **Documente** și **Descărcări**.
+
+## Metoda 4: găsește fișiere mari cu Terminalul
+
+Terminalul vede fișierele ascunse și dosarul Bibliotecă. Comenzile de mai jos **doar afișează fișiere și nu șterg nimic**.
+
+Cele mai mari 30 de fișiere de peste 1 GB din dosarul tău personal:
+
+```bash
+find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -hr | head -30
+```
+
+Cele mai mari dosare din dosarul personal și din Bibliotecă:
+
+```bash
+du -sh ~/* ~/Library/* 2>/dev/null | sort -hr | head -20
+```
+
+O căutare mult mai rapidă, care folosește indexul Spotlight, dar are aceleași goluri ca Finder:
+
+```bash
+mdfind -onlyin ~ 'kMDItemFSSize > 1000000000'
+```
+
+Schimbă `+1G` în `+500M` ca să incluzi fișiere mai mici. Dacă Terminalul cere acces la Desktop, Documente sau Descărcări, permite-l, altfel acele dosare rămân pe dinafară.
+
+<Callout type="note">
+**De ce Terminalul și Finder nu se potrivesc uneori.** Unele fișiere pretind că sunt mai mari decât sunt. Discul unei mașini virtuale sau Docker poate arăta 60 GB în Finder și să folosească doar 12 GB. Prima comandă folosește `du`, care raportează spațiul ocupat de fapt pe disc. La fel, un fișier iCloud cu pictograma unui nor are o dimensiune, dar nu ocupă spațiu pe Mac.
+</Callout>
+
+## Metoda 5: găsește și elimină fișiere mari cu MacDiskCleaner
+
+[Căutarea de fișiere mari din MacDiskCleaner](/large-file-finder-mac) pune toate acestea într-o singură fereastră. Îți dă trei moduri de a căuta fișiere mari.
+
+### Lista Large Files (Fișiere mari)
+
+1. [Descarcă MacDiskCleaner](/downloads), deschide-l și permite **Acces complet la disc**, ca să fie incluse Desktop, Documente și Descărcări.
+2. Pornește o scanare. **Quick scan** (Scanare rapidă) ajunge pentru fișierele mari.
+3. Deschide **Large Files** în bara laterală. Afișează fișiere de la 100 MB, cele mai mari primele.
+4. Schimbă filtrul la **> 500 MB**, **> 1 GB** sau **> 5 GB**.
+5. Dă clic pe **Last Opened** (Ultima deschidere) ca să găsești fișiere pe care nu le mai folosești. Dă dublu clic pe un fișier ca să îl deschizi sau clic dreapta și alege **Reveal in Finder** (Afișează în Finder).
+6. Selectează ce nu îți trebuie, dă clic pe **Move to Trash** (Mută la Coș) și confirmă.
+
+### Caută în cuvinte simple
+
+Deschide **Search** (Căutare) și scrie ce vrei să spui, de exemplu `clipuri video de peste 1 GB mai vechi de 6 luni`. Căutarea înțelege româna și toate cele 25 de limbi ale aplicației. Există scurtături gata făcute pentru videoclipuri mari, programe de instalare, arhive și fișiere neatinse de un an.
+
+![Căutarea MacDiskCleaner cu exemple după dimensiune și vechime și scurtături pentru videoclipuri, programe de instalare, arhive și fișiere uitate](/real-app-search.png)
+
+### Space Lens și Storage
+
+**Space Lens** (harta spațiului) desenează dosarele ca o hartă, deci cel mai greu iese în evidență, inclusiv locurile peste care sare căutarea Finder. **Storage** (Stocare) arată cum se împarte discul între documente, aplicații, date de aplicații, fișiere de dezvoltare și cache.
+
+![Ecranul Storage din MacDiskCleaner cu discul împărțit între documente, date de aplicații, fișiere de dezvoltare, cache și aplicații](/real-app-storage.png)
+
+**Ce e gratuit și ce e Pro?** Scanarea și vizualizarea fiecărui rezultat sunt gratuite. Eliminarea fișierelor direct din lista Large Files cere Pro, o plată unică de $12.99. În planul gratuit poți totuși elimina fișiere din Search, Space Lens și Old Files (Fișiere vechi), până la 2 GB în total, sau poți folosi **Reveal in Finder** și le ștergi manual.
+
+Nimic nu trece de Coș fără să fii întrebat. Dacă te răzgândești, deschide **Recently Deleted** (Șterse recent) în aplicație și dă clic pe **Put Back** (Pune înapoi), cât timp nu ai golit coșul. Lista Large Files omite conținutul aplicațiilor și al bibliotecilor foto, plus dosarele de dezvoltare și de cache, pentru că fișierele individuale de acolo nu ar trebui eliminate manual.
+
+<DownloadCTA />
+
+## Unde se ascund fișierele mari pe un MacBook
+
+<Figure src="/infographics/large-files-where-it.svg" width="640" height="994" alt="Locuri obișnuite pentru fișiere mari pe Mac: Descărcări, Filme, backupuri de iPhone în MobileSync, mașini virtuale și Docker, fișiere de dezvoltare" caption="Verifică întâi aceste locuri. Ele explică majoritatea MacBook-urilor pline." />
+
+- **Descărcări:** programe de instalare, arhive zip și videoclipuri de care ai avut nevoie o dată
+- **Filme:** înregistrări de ecran, exporturi și biblioteci iMovie sau Final Cut
+- **Backupuri de iPhone și iPad:** în `~/Library/Application Support/MobileSync/Backup`. Elimină-le din Finder: conectează dispozitivul, deschide **General → Gestionați backupurile** și șterge-le acolo pe cele vechi. Vezi [unde se păstrează backupurile de iPhone](/blog/iphone-backups-location-mac).
+- **Mașini virtuale și Docker:** o singură imagine de disc poate avea zeci de gigaocteți. Șterge-o din aplicația care a creat-o.
+- **Fișiere de dezvoltare:** simulatoare și date de build Xcode în `~/Library/Developer`
+- **Mail și Mesaje:** ani de atașamente, împrăștiate în multe fișiere
+
+Ca să deschizi un dosar din Bibliotecă, apasă <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> în Finder și lipește calea.
+
+## Ce fișiere mari poți șterge în siguranță?
+
+<Figure src="/infographics/large-files-safe-it.svg" width="640" height="722" alt="Semafor pentru fișiere mari: șterge programele de instalare vechi și arhivele extrase, mută sau verifică videoclipurile, backupurile și mașinile virtuale, nu șterge niciodată fișiere de sistem, conținutul aplicațiilor sau al bibliotecilor" caption="Verdele poate dispărea, galbenul cere o privire, roșul rămâne." />
+
+| Fișier | Ce faci | De ce |
+|---|---|---|
+| Programe de instalare `.dmg` și `.pkg` | Șterge | Aplicația e deja instalată și se poate descărca din nou |
+| Arhive `.zip` extrase | Șterge | Ai deja conținutul |
+| Filme și seriale văzute | Șterge | Achizițiile se pot descărca de obicei din nou |
+| Videoclipurile și exporturile tale | Mută pe o unitate externă | Nu pot fi înlocuite |
+| Backupuri de iPhone | Verifică data, apoi elimină din Finder | Unul vechi poate fi singura copie a unui telefon pierdut |
+| Discuri de mașini virtuale | Șterge din aplicația mașinii virtuale | Se pierde tot ce conțin |
+| `.photoslibrary`, `.fcpbundle` | Păstrează, curăță din aplicație | E toată biblioteca ta într-un fișier |
+| `/System`, imaginea de repaus, fișiere swap | Nu te atinge | macOS le gestionează singur |
+
+## Cum ștergi fișiere mari în siguranță
+
+1. **Află ce este.** Apasă <Kbd>Space</Kbd> pentru previzualizare sau caută pe web numele exact.
+2. **Verifică ultima deschidere** cu <Kbd>⌘</Kbd> <Kbd>I</Kbd>.
+3. **Mută ce nu poți înlocui** pe o unitate externă sau în cloud. Deschide copia o dată înainte să ștergi originalul. Ghidul nostru despre [mutarea fișierelor pe o unitate externă](/blog/move-files-external-drive-mac) arată cum.
+4. **Mută restul la Coș** cu <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>.
+5. **Folosește Mac-ul o zi**, apoi golește coșul. Abia acum se eliberează spațiul.
+
+## Greșeli frecvente
+
+- **Ștergi un fișier pentru că numele pare ciudat.** Numele lungi și aleatorii țin de obicei de o aplicație. Uită-te în ce dosar se află.
+- **Ștergi din iCloud Drive ca să economisești spațiu.** Fișierul dispare de pe toate dispozitivele. Dă clic dreapta pe el și alege în schimb **Elimină descărcarea**: rămâne în iCloud și pleacă de pe Mac.
+- **Deschizi o bibliotecă cu Afișează conținutul pachetului** și elimini cele mai mari fișiere. Asta strică biblioteca.
+- **Cauți doar fișiere mari.** Cache-ul, e-mailurile și duplicatele sunt făcute din fișiere mici. Dacă această căutare găsește puțin, caută [fișiere duplicate](/blog/find-duplicate-files-mac) și verifică [Date de sistem](/clear-system-data-mac).
+- **Nu mai repeți niciodată.** Uită-te o dată pe lună în Dosarul inteligent „Fișiere mari”, iar discul nu se va umple pe neobservate.

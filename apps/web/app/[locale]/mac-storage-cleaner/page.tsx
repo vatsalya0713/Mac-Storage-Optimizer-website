@@ -17,5 +17,5 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function MacStorageCleanerPage({ params }: { params: Promise<Params> }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <ToolLanding locale={locale} path={PATH} copy={pick(macStorageCleanerCopy, locale)} image={{ src: '/real-app-cleanup-new.png', width: 1531, height: 1027 }} />
+  return <ToolLanding locale={locale} path={PATH} copy={pick(macStorageCleanerCopy, locale)} image={{ src: '/real-app-cleanup-v3.png', width: 1531, height: 1027 }} />
 }

@@ -1,0 +1,193 @@
+---
+title: "Så hittar du stora filer på en MacBook eller Mac (sök efter storlek)"
+description: "Sök efter stora filer på din MacBook med Finder, Lagring, Spotlight och Terminal. Se vilka stora filer som är säkra att radera och hur du frigör utrymme."
+date: "2026-02-11"
+updated: "2026-12-24"
+keywords: ["hitta stora filer macbook", "hitta stora filer mac", "söka stora filer mac", "söka filer efter storlek mac", "stora filer macbook", "största filerna mac terminal", "radera stora filer mac"]
+tldr: "Tryck på Kommando-F i Finder, klicka på Denna Mac, ändra Typ till Annat… → Filstorlek och ange ”är större än” 1 GB. Eller öppna Systeminställningar → Allmänt → Lagring, klicka på ⓘ bredvid Dokument och se de stora filerna där. Båda är gratis och inbyggda. För mappar som Finders sökning hoppar över använder du Terminal eller en diskskanner. Flytta filer till papperskorgen först och töm den bara när inget saknas."
+related: ["find-duplicate-files-mac", "how-to-clean-up-mac-hard-drive", "what-is-taking-up-space-on-mac"]
+faq:
+  - q: "Hur ser jag de största filerna på min MacBook?"
+    a: "Öppna Systeminställningar → Allmänt → Lagring, klicka på ⓘ bredvid Dokument och välj vyn för stora filer, eller sortera filbläddraren efter storlek. I Finder söker du i Denna Mac med Filstorlek ”är större än” 1 GB och sorterar resultaten efter storlek."
+  - q: "Hur söker jag efter filer efter storlek i Finder?"
+    a: "Tryck på Kommando-F, klicka på Denna Mac, öppna den första menyn, välj Annat…, markera Filstorlek och klicka på OK. Välj sedan ”är större än”, ange ett tal och välj MB eller GB."
+  - q: "Vilka stora filer är säkra att radera på en Mac?"
+    a: "Gamla installationsfiler (.dmg, .pkg), zip-arkiv du redan packat upp, videor du har sett, färdiga exporter och extra kopior. Radera inget i /System, inuti en app eller i ett foto- eller videobibliotek."
+  - q: "Varför hittar Finder inte vissa stora filer?"
+    a: "Finders sökning använder Spotlight-indexet och utelämnar systemfiler och mycket av mappen Bibliotek. Lägg till villkoret ”Systemfiler ingår” eller använd Terminal eller en diskskanner."
+  - q: "Hur hittar jag stora dolda filer på en Mac?"
+    a: "Kör find ~ -type f -size +1G i Terminal. Det tar med dolda filer och mappen Bibliotek. I Finder visar Skift-Kommando-punkt dolda filer i den öppna mappen."
+  - q: "Varför är min Mac fortfarande full när jag raderat stora filer?"
+    a: "Utrymmet frigörs först när du tömmer papperskorgen. Saknas det ändå kan lokala ögonblicksbilder från Time Machine hålla kvar data i upp till ett dygn, eller så ligger utrymmet i Systemdata och inte i enskilda filer."
+---
+
+Tio bortglömda filer kan ta mer av en MacBook än tiotusen dokument. Därför är sökning efter storlek det snabbaste sättet att få tillbaka lagring, särskilt på en modell med 256 GB. Här är fem sätt, från två klick i inställningarna till ett kommando i Terminal som ser allt, följt av råd om vad du kan radera.
+
+## Vilken metod ska du använda?
+
+| Metod | Bäst för | Ser dolda filer och Bibliotek? | Tid |
+|---|---|---|---|
+| Lagring i inställningarna | En snabb första titt | Nej | 1 minut |
+| Finders sökning | Exakt storlek, typ eller datum | Delvis | 2 minuter |
+| Mappstorlekar i Finder | Hitta den tunga mappen | Bara i mappar du öppnar | 5 minuter |
+| Terminal | Allt, även dolda filer | Ja | 5 minuter |
+| MacDiskCleaner | Sorterad lista, karta och säker borttagning | Bibliotek ja, dolda filer i Space Lens | Några minuter |
+
+## Metod 1: kontrollera Lagring
+
+Det här är enklast att börja med och fungerar i macOS Ventura och alla senare versioner.
+
+1. Öppna **Apple-menyn → Systeminställningar → Allmänt → Lagring**.
+2. Vänta tills den färgade stapeln räknat klart.
+3. Klicka på **ⓘ** bredvid **Dokument**.
+4. Öppna vyn för **stora filer**. Det finns en för **Hämtningar** också, och **filbläddraren** visar hela mappar med storlek.
+5. Klicka på **Storlek** överst i listan för att sortera. **Senast använd** visar vad du inte använt på länge.
+
+Klicka på **Visa i Finder** innan du tar bort något, så att du vet vad filen är och vad den hör till. Knappen **Radera** här ger inte det vanliga stoppet i papperskorgen, så se den som slutgiltig.
+
+**I macOS Monterey** finns samma verktyg under **Apple-menyn → Om den här datorn → Lagringsutrymme → Hantera**.
+
+Är vyn för stora filer tom trots att disken är full använder du filbläddraren eller går till metod 2. Andra Mac-användare har rapporterat samma tomma lista.
+
+## Metod 2: sök efter stora filer i Finder
+
+Finders sökning ger mest kontroll, eftersom du kan kombinera storlek med filtyp och datum.
+
+1. Öppna **Finder** och tryck på <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Klicka på **Denna Mac** bredvid **Sök**.
+3. Klicka på den första menyn, där det står **Typ**, och välj **Annat…**.
+4. Markera **Filstorlek** och klicka på **OK**.
+5. Ställ in nästa menyer på **är större än**, `1` och **GB**.
+6. Välj **Innehåll → Som lista** och klicka på kolumnen **Storlek** för att få de största filerna först.
+
+Får du inga resultat provar du 500 MB och sedan 100 MB.
+
+### Kombinera storlek med typ och datum
+
+Klicka på **+** för att lägga till en rad. Användbara kombinationer:
+
+- **Filstorlek** över 500 MB och **Typ** är **Film**: gamla videor och skärminspelningar
+- **Filstorlek** över 200 MB och **Namn** innehåller `.dmg`: kvarlämnade installationsfiler
+- **Filstorlek** över 1 GB och **Senast öppnad** före ett datum för ett år sedan: bortglömda filer
+
+### Spara sökningen som en smart mapp
+
+Klicka på **Spara** under sökfältet, döp den till ”Stora filer” och låt **Lägg till i sidofältet** vara markerat. Sedan visar ett klick alla stora filer på datorn, alltid aktuellt.
+
+### Ta med systemfiler
+
+Finder utelämnar systemfiler ur resultaten. För att se dem klickar du på **+**, väljer **Annat…**, markerar **Systemfiler** och anger **ingår**. Använd det för att förstå vart utrymmet tog vägen, inte som en lista över saker att radera.
+
+## Metod 3: låt Finder visa mappstorlekar
+
+Ibland finns ingen enskild jättefil utan en mapp med tusentals medelstora. Finder visar normalt bara streck för mappar.
+
+1. Öppna hemmappen med <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>H</Kbd>.
+2. Välj **Innehåll → Som lista**.
+3. Tryck på <Kbd>⌘</Kbd> <Kbd>J</Kbd> och markera **Beräkna alla storlekar**.
+4. Sortera efter **Storlek**, öppna den största mappen och upprepa.
+
+Det kan ta några minuter innan siffrorna visas. Det fungerar bra i **Filmer**, **Dokument** och **Hämtningar**.
+
+## Metod 4: hitta stora filer med Terminal
+
+Terminal ser dolda filer och mappen Bibliotek. Kommandona nedan **listar bara filer och raderar inget**.
+
+De 30 största filerna över 1 GB i hemmappen:
+
+```bash
+find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -hr | head -30
+```
+
+De största mapparna i hemmappen och Bibliotek:
+
+```bash
+du -sh ~/* ~/Library/* 2>/dev/null | sort -hr | head -20
+```
+
+En mycket snabbare sökning som använder Spotlight-indexet men har samma luckor som Finder:
+
+```bash
+mdfind -onlyin ~ 'kMDItemFSSize > 1000000000'
+```
+
+Ändra `+1G` till `+500M` för att ta med mindre filer. Ber Terminal om åtkomst till Skrivbord, Dokument eller Hämtningar tillåter du det, annars utelämnas mapparna.
+
+<Callout type="note">
+**Varför Terminal och Finder ibland inte är överens.** Vissa filer säger sig vara större än de är. En disk för Docker eller en virtuell maskin kan visa 60 GB i Finder och bara använda 12 GB. Det första kommandot använder `du`, som rapporterar det utrymme som verkligen tas på disken. På samma sätt har en iCloud-fil med molnsymbol en storlek men tar ingen plats på datorn.
+</Callout>
+
+## Metod 5: hitta och ta bort stora filer med MacDiskCleaner
+
+[Sökningen efter stora filer i MacDiskCleaner](/large-file-finder-mac) samlar allt detta i ett fönster och ger tre sätt att leta.
+
+### Listan Large Files (stora filer)
+
+1. [Hämta MacDiskCleaner](/downloads), öppna den och tillåt **full skivtillgång** så att Skrivbord, Dokument och Hämtningar kommer med.
+2. Starta en skanning. **Quick scan** (snabb skanning) räcker för stora filer.
+3. Öppna **Large Files** i sidofältet. Den listar filer från 100 MB, störst först.
+4. Ändra filtret till **> 500 MB**, **> 1 GB** eller **> 5 GB**.
+5. Klicka på **Last Opened** (senast öppnad) för att hitta filer du inte använder. Dubbelklicka på en fil för att öppna den, eller högerklicka och välj **Reveal in Finder** (visa i Finder).
+6. Markera det du inte behöver, klicka på **Move to Trash** (flytta till papperskorgen) och bekräfta.
+
+### Sök med vanliga ord
+
+Öppna **Search** (sök) och skriv vad du menar, till exempel `videor över 1 GB äldre än 6 månader`. Sökningen förstår svenska och alla appens 25 språk. Det finns färdiga genvägar för stora videor, installationsfiler, arkiv och filer som ingen rört på ett år.
+
+![Search i MacDiskCleaner med exempel på sökningar efter storlek och ålder samt genvägar för videor, installationsfiler, arkiv och bortglömda filer](/real-app-search.png)
+
+### Space Lens (utrymmeskarta) och Storage (lagring)
+
+**Space Lens** ritar mapparna som en karta så att den tyngsta sticker ut, även på platser som Finders sökning hoppar över. **Storage** visar hur disken fördelas mellan dokument, appar, appdata, utvecklarfiler och cache.
+
+![Skärmen Storage i MacDiskCleaner med diskanvändningen uppdelad i dokument, appdata, utvecklarfiler, cache och appar](/real-app-storage.png)
+
+**Vad är gratis och vad är Pro?** Att skanna och se alla resultat är gratis. För att ta bort filer direkt från listan Large Files krävs Pro, en engångsbetalning på $12.99. I gratisplanen kan du ändå ta bort filer från Search, Space Lens och Old Files (gamla filer), upp till 2 GB totalt, eller använda **Reveal in Finder** och radera dem själv.
+
+Inget går förbi papperskorgen utan att du tillfrågas. Ångrar du dig öppnar du **Recently Deleted** (Senast raderade) i appen och klickar på **Put Back** (lägg tillbaka), så länge papperskorgen inte tömts. Listan Large Files utelämnar innehållet i appar och fotobibliotek samt utvecklar- och cachemappar, för enskilda filer där bör inte tas bort för hand.
+
+<DownloadCTA />
+
+## Där stora filer gömmer sig på en MacBook
+
+<Figure src="/infographics/large-files-where-it.svg" width="640" height="994" alt="Vanliga platser för stora filer på Mac: Hämtningar, Filmer, säkerhetskopior av iPhone i MobileSync, virtuella maskiner och Docker samt utvecklarfiler" caption="Kontrollera de här fem platserna först. De förklarar de flesta fulla MacBook-datorer." />
+
+- **Hämtningar:** installationsfiler, zip-arkiv och videor du behövde en gång
+- **Filmer:** skärminspelningar, exporter och bibliotek för iMovie eller Final Cut
+- **Säkerhetskopior av iPhone och iPad:** i `~/Library/Application Support/MobileSync/Backup`. Ta bort dem i Finder: anslut enheten, öppna **Allmänt → Hantera säkerhetskopior** och radera gamla där. Se [var säkerhetskopior av iPhone sparas](/blog/iphone-backups-location-mac).
+- **Virtuella maskiner och Docker:** en enda skivavbild kan vara tiotals gigabyte. Radera den inifrån appen som skapade den.
+- **Utvecklarfiler:** Xcodes simulatorer och byggdata i `~/Library/Developer`
+- **Mail och Meddelanden:** år av bilagor, utspridda på många filer
+
+För att öppna en mapp i Bibliotek trycker du på <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> i Finder och klistrar in sökvägen.
+
+## Vilka stora filer är säkra att radera?
+
+<Figure src="/infographics/large-files-safe-it.svg" width="640" height="722" alt="Trafikljus för stora filer: radera gamla installationsfiler och uppackade arkiv, flytta eller kontrollera videor, säkerhetskopior och virtuella maskiner, radera aldrig systemfiler, appinnehåll eller biblioteksinnehåll" caption="Grönt kan bort, gult behöver en titt, rött stannar." />
+
+| Fil | Vad du gör | Varför |
+|---|---|---|
+| Installationsfiler (`.dmg` och `.pkg`) | Radera | Appen är redan installerad och kan hämtas igen |
+| `.zip`-arkiv du packat upp | Radera | Du har innehållet |
+| Filmer och serier du sett | Radera | Köp kan normalt hämtas igen |
+| Egna videor och exporter | Flytta till en extern disk | De går inte att ersätta |
+| Säkerhetskopior av iPhone | Kontrollera datumet, ta sedan bort i Finder | En gammal kan vara enda kopian av en borttappad telefon |
+| Diskar för virtuella maskiner | Radera i appen för virtuella maskiner | Allt i dem går förlorat |
+| `.photoslibrary`, `.fcpbundle` | Behåll, städa i appen | Det är hela biblioteket i en fil |
+| `/System`, viloavbild, växlingsfiler | Låt vara | macOS sköter dem självt |
+
+## Så raderar du stora filer säkert
+
+1. **Ta reda på vad det är.** Tryck på <Kbd>Space</Kbd> för en förhandsvisning eller sök på det exakta namnet på webben.
+2. **Kontrollera när den senast öppnades** med <Kbd>⌘</Kbd> <Kbd>I</Kbd>.
+3. **Flytta det du inte kan ersätta** till en extern disk eller molnet. Öppna kopian en gång innan du raderar originalet. Vår guide om att [flytta filer till en extern disk](/blog/move-files-external-drive-mac) visar hur.
+4. **Flytta resten till papperskorgen** med <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>.
+5. **Använd datorn en dag** och töm sedan papperskorgen. Först nu är utrymmet ledigt.
+
+## Vanliga misstag
+
+- **Radera en fil för att namnet ser konstigt ut.** Långa slumpmässiga namn hör oftast till en app. Titta på mappen den ligger i.
+- **Radera från iCloud Drive för att spara plats.** Filen försvinner från alla enheter. Högerklicka i stället och välj **Ta bort hämtningen**: den finns kvar i iCloud men försvinner från datorn.
+- **Öppna ett bibliotek med Visa paketets innehåll** och ta bort de största filerna. Det skadar biblioteket.
+- **Bara leta efter stora filer.** Cache, mejl och dubbletter består av små filer. Hittar sökningen lite letar du efter [dubblettfiler](/blog/find-duplicate-files-mac) och kontrollerar [Systemdata](/clear-system-data-mac).
+- **Aldrig göra om det.** Titta i den smarta mappen ”Stora filer” en gång i månaden, så fylls inte disken obemärkt.

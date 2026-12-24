@@ -1,0 +1,189 @@
+---
+title: "Cara menemukan file duplikat di MacBook (gratis dan aman)"
+description: "Temukan file duplikat di MacBook atau Mac dengan Finder, Foto, Musik, dan Terminal, pastikan isinya memang sama, lalu hapus salinan berlebih dengan aman."
+date: "2026-12-24"
+keywords: ["cara mencari file duplikat di macbook", "mencari file ganda di mac", "aplikasi pencari duplikat mac gratis", "hapus file duplikat mac", "duplikat terminal mac", "folder cerdas duplikat mac", "hapus file ganda macbook"]
+tldr: "macOS tidak punya satu tombol untuk menemukan file duplikat. Pakai Foto → Utilitas → Duplikat untuk gambar dan Musik → File → Perpustakaan → Tampilkan Item Duplikat untuk lagu. Untuk yang lain, urutkan Folder Cerdas di Finder menurut ukuran untuk menemukan kemungkinan salinan, atau bandingkan isi file dengan checksum di Terminal atau aplikasi seperti MacDiskCleaner. Hapus salinan hanya jika isinya cocok, dan selalu simpan satu."
+related: ["duplicate-photos-mac", "find-delete-large-files-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Apakah MacBook punya pencari duplikat bawaan?"
+    a: "Hanya untuk dua jenis file. Foto punya koleksi Duplikat (macOS Ventura dan lebih baru), dan Musik bisa menampilkan lagu duplikat. Finder tidak bisa membandingkan isi file biasa, jadi untuk dokumen, video, dan unduhan Anda perlu Folder Cerdas dan sedikit kerja manual, perintah Terminal, atau aplikasi pencari duplikat."
+  - q: "Bagaimana mencari file duplikat di Mac gratis?"
+    a: "Urutkan Folder Cerdas di Finder menurut ukuran dan cari tetangga yang ukurannya sama, atau jalankan perintah checksum di Terminal. MacDiskCleaner juga menemukan duplikat gratis, dan paket gratisnya bisa menghapus hingga total 2 GB."
+  - q: "Apakah aman menghapus file duplikat di Mac?"
+    a: "Aman, jika isinya identik, Anda menyimpan satu salinan, dan filenya adalah dokumen, unduhan, atau media Anda sendiri. Biarkan duplikat di dalam aplikasi, folder sistem, ~/Library, serta perpustakaan foto dan musik."
+  - q: "Mengapa ruang tidak bertambah setelah menghapus duplikat?"
+    a: "Entah Tong Sampah belum dikosongkan, atau salinannya dibuat di Finder pada disk yang sama. Pada disk APFS, macOS membuat salinan seperti itu berbagi penyimpanan, jadi menghapus satu hanya mengosongkan sedikit atau tidak sama sekali."
+  - q: "Bisakah dua file dengan nama berbeda menjadi duplikat?"
+    a: "Bisa. Nama bukan bagian dari isi, jadi invoice.pdf dan scan-0042.pdf bisa saja file yang sama. Karena itu membandingkan isi lebih baik daripada mencari nama."
+  - q: "Bagaimana menemukan duplikat di drive eksternal?"
+    a: "Arahkan alatnya ke drive itu, bukan ke folder rumah. Di Terminal, ganti ~/Downloads dengan jalur drive di bawah /Volumes. Di MacDiskCleaner, pilih Choose folder… (pilih folder) di jendela pemindaian dan pilih drive-nya."
+---
+
+Anda mengunduh PDF yang sama dua kali, menyalin folder proyek “untuk jaga-jaga”, dan menyimpan video yang sudah ada di folder lain. Setahun kemudian MacBook penuh file yang Anda miliki dua atau tiga kali. Panduan ini menunjukkan cara menemukannya dengan alat yang sudah ada di Mac, cara memastikan dua file memang sama, dan salinan mana yang tidak boleh disentuh.
+
+## Apa yang disebut file duplikat?
+
+Duplikat adalah file yang **isinya** identik dengan file lain, byte demi byte. Nama, folder, dan tanggalnya boleh berbeda. Dari situ ada tiga aturan sederhana:
+
+- **Nama sama** tidak membuktikan apa pun. Setiap proyek punya `notes.txt`.
+- **Ukuran sama** adalah petunjuk. Dua file besar dengan jumlah byte persis sama sering kali salinan, tetapi tidak selalu.
+- **Isi sama** adalah bukti. Ini diperiksa dengan checksum, sidik jari pendek yang dihitung dari seluruh isi file.
+
+<Figure src="/infographics/duplicate-check-it.svg" width="640" height="688" alt="Tiga pemeriksaan file duplikat: nama sama tidak membuktikan apa pun, ukuran sama adalah petunjuk, checksum sama adalah bukti" caption="Hanya pemeriksaan ketiga yang memastikan sebuah file aman dianggap salinan." />
+
+Dua versi editan sebuah foto, atau file Word dan ekspor PDF-nya, itu *mirip*, bukan duplikat. Tidak ada alat yang bisa memutuskan untuk Anda mana yang disimpan.
+
+## Cara mana yang sebaiknya dipakai?
+
+| Tempat salinan | Alat terbaik | Membandingkan isi? | Biaya |
+|---|---|---|---|
+| Perpustakaan Foto | Foto → Duplikat | Ya, dilakukan oleh Foto | Bawaan |
+| Perpustakaan Musik | Musik → Tampilkan Item Duplikat | Tidak, menurut info lagu | Bawaan |
+| Satu folder, misalnya Unduhan | Finder diurutkan menurut ukuran | Tidak, Anda memeriksa sendiri | Bawaan |
+| Beberapa folder | Checksum di Terminal | Ya | Bawaan |
+| Seluruh folder rumah atau drive eksternal | Aplikasi pencari duplikat | Ya | Gratis memindai dengan MacDiskCleaner |
+
+## Cara 1: temukan kemungkinan salinan di Finder
+
+Finder tidak bisa membandingkan isi, tetapi bisa menjejerkan file yang dicurigai.
+
+### Cari nama salinan
+
+macOS menambahkan kata “salinan” (“copy” pada sistem berbahasa Inggris) saat Anda menduplikasi file, dan browser menambahkan angka saat Anda mengunduh sesuatu dua kali.
+
+1. Buka **Finder** dan tekan <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Klik **Mac Ini**, atau nama folder saat ini untuk mencari di situ saja.
+3. Ubah menu pertama dari **Jenis** ke **Nama**, pilih **berisi**, dan ketik `salinan`.
+4. Ulangi pencarian dengan `(1)` dan `-1`.
+
+Cara ini cepat, tetapi melewatkan setiap salinan yang sudah berganti nama.
+
+### Buat Folder Cerdas yang diurutkan menurut ukuran
+
+Folder Cerdas adalah pencarian tersimpan yang memperbarui diri. Cocok untuk duplikat karena file identik selalu berukuran identik.
+
+1. Di Finder, pilih **File → Folder Cerdas Baru**.
+2. Klik **+** di bawah kotak pencarian.
+3. Atur **Jenis** ke **Dokumen**, **Film**, **Gambar**, atau yang ingin diperiksa.
+4. Pilih **Lihat → sebagai Daftar**, lalu tekan <Kbd>⌘</Kbd> <Kbd>J</Kbd>. Pastikan **Ukuran** dicentang.
+5. Klik judul kolom **Ukuran**. File berukuran sama kini berdampingan.
+6. Klik **Simpan** untuk menyimpan Folder Cerdas di bar samping.
+
+Jika dua tetangga menampilkan ukuran sama, pilih keduanya dan tekan <Kbd>Space</Kbd> untuk melihatnya di Lihat Cepat. Finder membulatkan ukuran, jadi tekan <Kbd>⌘</Kbd> <Kbd>I</Kbd> untuk tiap file dan bandingkan jumlah byte persisnya.
+
+## Cara 2: hapus foto duplikat di aplikasi Foto
+
+Foto adalah satu-satunya tempat macOS mengerjakan semuanya untuk Anda. Memerlukan macOS Ventura atau lebih baru.
+
+1. Buka **Foto**.
+2. Di bar samping, buka **Utilitas** dan klik **Duplikat**.
+3. Pilih salinan di satu baris atau beberapa baris.
+4. Klik **Gabungkan Item** dan konfirmasi.
+
+Satu item tetap di perpustakaan, sisanya pindah ke **Baru Dihapus**, dan bisa dipulihkan selama 30 hari. Jika Duplikat tidak ada atau kosong, beri Foto waktu: perpustakaan dianalisis di latar belakang, dan yang besar perlu waktu lama.
+
+Foto hanya memeriksa perpustakaannya sendiri. Gambar yang juga ada di Unduhan atau Desktop tidak muncul di sini. Lebih lengkap soal perpustakaan foto ada di panduan [foto duplikat di Mac](/blog/duplicate-photos-mac).
+
+## Cara 3: temukan lagu duplikat di Musik
+
+1. Buka **Musik** dan klik **Lagu** di bar samping.
+2. Pilih **File → Perpustakaan → Tampilkan Item Duplikat** untuk menampilkan lagu dengan judul dan artis yang sama.
+3. Tahan <Kbd>⌥</Kbd> Option saat menu terbuka dan pilih **Tampilkan Item Duplikat Persis** agar album dan versinya ikut dicocokkan.
+
+Pakai pilihan kedua sebelum menghapus apa pun. Yang pertama juga menampilkan versi konser dan versi studio lagu yang sama, yang mungkin ingin Anda simpan.
+
+## Cara 4: bandingkan isi file di Terminal
+
+Ini cara gratis paling akurat untuk file biasa. Perintah di bawah membaca setiap file di atas 1 MB di Unduhan dan Dokumen, menghitung checksum SHA-256 masing-masing, dan hanya menampilkan grup yang cocok:
+
+```bash
+find ~/Downloads ~/Documents -type f -size +1M -exec shasum -a 256 {} + 2>/dev/null | awk '{a[$1]=a[$1] $0 "\n"; n[$1]++} END {for (h in n) if (n[h]>1) print a[h]}'
+```
+
+Tiap blok baris adalah satu set file identik. Kode panjang di depan adalah checksum, diikuti jalurnya. Perintah ini **hanya menampilkan file dan tidak menghapus apa pun**. Jika Terminal meminta akses ke folder Anda, izinkan, karena jika tidak folder itu dilewati.
+
+Untuk memeriksa dua file saja, pakai `cmp`. Jika tidak menampilkan apa pun, keduanya identik:
+
+```bash
+cmp ~/Downloads/video.mov ~/Movies/video.mov
+```
+
+<Callout type="note">
+**Memakai iCloud Drive dengan penyimpanan Mac yang dioptimalkan?** File bersimbol awan tidak ada di Mac. Untuk membandingkan isinya, macOS harus mengunduhnya dulu, jadi periksa folder lokal sebelum folder yang disinkronkan.
+</Callout>
+
+## Cara 5: temukan file duplikat dengan MacDiskCleaner
+
+Terminal akurat, tetapi Anda tetap harus membaca jalur panjang dan memutuskan mana yang dihapus. [Pencari duplikat di MacDiskCleaner](/duplicate-file-finder-mac) melakukan perbandingan yang sama dalam jendela dan selalu menyisakan satu salinan. Berjalan di macOS 12 Monterey dan lebih baru, di Apple silicon maupun Intel.
+
+![Dasbor MacDiskCleaner dengan kartu Duplicates, yang terisi setelah pemindaian mendalam](/real-app-dashboard-v2.png)
+
+1. [Unduh MacDiskCleaner](/downloads) dan buka. Izinkan **Akses Disk Penuh** jika ingin menyertakan Desktop, Dokumen, dan Unduhan.
+2. Mulai pemindaian dan pilih **Deep scan** (pemindaian mendalam). Quick scan (pemindaian cepat) melewati duplikat, karena membandingkan isi adalah langkah paling lambat.
+3. Di bagian **Where** (di mana), pilih folder rumah, Unduhan, Desktop, dan Dokumen, atau **Choose folder…** (pilih folder) untuk satu folder atau drive eksternal.
+4. Buka **Duplicates** (duplikat) di bar samping. Grup yang mengembalikan ruang terbanyak ada di atas.
+5. Periksa salinan bertanda **Keep** (simpan). Aplikasi menyarankan satu menurut lokasi, tanggal, dan nama seperti “copy”. Klik **Keep This** (simpan yang ini) di baris lain jika Anda lebih suka yang itu.
+6. Klik **Select Duplicates** (pilih duplikat) di grup itu, lalu **Move to Trash** (pindahkan ke Tong Sampah), dan konfirmasi.
+7. Lihat isi Tong Sampah, lalu kosongkan untuk mendapatkan ruangnya kembali.
+
+Salinan bertanda Keep tidak bisa dipilih, jadi Anda tidak mungkin menghapus satu grup utuh karena salah klik. **Smart Clean All** (bersihkan semua secara pintar) mengumpulkan salinan berlebih dari semua grup sekaligus. Fitur ini mengikuti saran aplikasi sendiri, jadi jika Anda memilih salinan lain dengan Keep This, bersihkan grup itu dengan tombolnya sendiri.
+
+**Mana yang gratis dan mana yang Pro?** Menemukan duplikat gratis. Paket gratis bisa memindahkan total hingga 2 GB ke Tong Sampah, di seluruh aplikasi. Pro adalah sekali bayar $12.99 dan menghilangkan batas itu.
+
+**Yang dilewati pemindaian.** File di bawah 100 KB, file tersembunyi, folder cache, serta isi aplikasi dan perpustakaan foto sengaja dilewati. File di atas 500 MB dicocokkan menurut ukuran persis dan sampel dari awal, tengah, dan akhir, karena membacanya penuh akan sangat lama. Sebelum menghapus video besar yang tidak tergantikan, jalankan perintah `cmp` di atas sebagai pemeriksaan terakhir.
+
+<DownloadCTA />
+
+## Duplikat mana yang aman dihapus?
+
+<Figure src="/infographics/duplicate-where-it.svg" width="640" height="846" alt="Di mana duplikat aman dihapus: Unduhan, Desktop, dan Dokumen ya, folder sinkron dengan hati-hati, perpustakaan Foto dan Musik hanya dari aplikasinya, folder sistem dan aplikasi jangan pernah" caption="Lokasi lebih menentukan risikonya daripada jenis filenya." />
+
+**Biasanya aman**, setelah isinya cocok:
+
+- File pemasang dan arsip yang diunduh dua kali (`.dmg`, `.pkg`, `.zip`)
+- Lampiran yang sama tersimpan dari beberapa email
+- Video dan foto yang ada di Unduhan sekaligus di folder semestinya
+- Salinan lama “untuk jaga-jaga” dari proyek yang sudah selesai
+
+**Periksa dulu:**
+
+- **Folder yang disinkronkan.** Menghapus file di iCloud Drive, Dropbox, atau Google Drive juga menghapusnya dari perangkat lain.
+- **Folder proyek.** Proyek desain, video, dan kode sering butuh file tepat di lokasi itu. Menghapus “salinannya” merusak proyek.
+- **Cadangan.** Salinan kedua di drive eksternal bukan pemborosan. Itulah yang menyelamatkan file Anda saat Mac rusak.
+
+**Biarkan:**
+
+- Apa pun di `/System`, `/Library`, dan sebagian besar `~/Library`
+- File di dalam aplikasi. Banyak aplikasi berisi file identik, dan menghapus satu bisa membuatnya tidak bisa dibuka.
+- File di dalam perpustakaan Foto, Musik, iMovie, atau Final Cut. Pakai aplikasi pemilik perpustakaannya.
+
+Daftar [yang aman dihapus di Mac](/blog/what-is-safe-to-delete-on-mac) kami membahas lebih banyak folder.
+
+## Mengapa menghapus duplikat kadang tidak mengosongkan ruang
+
+Ini mengejutkan banyak orang. Mac masa kini memakai sistem file APFS. Saat Anda menduplikasi file di Finder pada disk yang sama, macOS tidak menulis datanya dua kali. Kedua file menunjuk ke penyimpanan yang sama sampai salah satunya diubah. Finder tetap menampilkan ukuran penuh untuk keduanya, jadi video 4 GB dan salinannya terlihat seperti 8 GB tetapi hanya memakai sekitar 4 GB.
+
+Dalam praktiknya:
+
+- Salinan yang **diunduh dua kali**, diimpor dua kali, atau didapat dari disk lain memakan ruang sungguhan. Mulai dari situ.
+- Salinan yang dibuat dengan **Duplikat** di Finder mungkin mengembalikan sedikit atau nol. Menghapusnya merapikan, tetapi jangan berharap gigabyte.
+- Karena itu, total di aplikasi duplikat mana pun adalah perkiraan. Hasil sebenarnya adalah ruang kosong di **Pengaturan Sistem → Umum → Penyimpanan** setelah Tong Sampah dikosongkan.
+
+## Lima kesalahan umum
+
+1. **Percaya pada nama file.** `contract.pdf` dan `contract (1).pdf` bisa jadi dua versi berbeda. Bandingkan isinya.
+2. **Menghapus kedua salinan.** Mudah terjadi saat membersihkan dua folder berurutan. Tentukan dulu folder mana yang jadi “rumah” filenya.
+3. **Mulai dari folder Perpustakaan.** Banyak pengulangan di sana, dan hampir semuanya milik aplikasi.
+4. **Langsung mengosongkan Tong Sampah.** Pakai Mac seperti biasa satu dua hari dulu. Jika ada yang hilang, pilih **Letakkan Kembali**.
+5. **Mengejar file kecil.** Seribu ikon duplikat memakan ruang lebih sedikit daripada satu video. Urutkan menurut ukuran dan berhenti saat angkanya kecil.
+
+## Cara mencegah duplikat muncul lagi
+
+- **Kosongkan Unduhan sebulan sekali.** Kebanyakan salinan tak sengaja berawal di sana. [Panduan merapikan Unduhan](/blog/clean-up-downloads-folder-mac) kami butuh sekitar sepuluh menit.
+- **Pindahkan, jangan salin.** Menyeret ke disk lain membuat salinan. Tahan <Kbd>⌘</Kbd> saat menyeret untuk memindahkan filenya.
+- **Impor foto sekali.** Biarkan Foto melewati item yang sudah ada, dan kosongkan kartu kamera setelah Anda punya cadangan.
+- **Bagikan tautan, bukan lampiran,** untuk file yang disunting bersama.
+- **Pakai Time Machine untuk riwayat,** bukan folder bernama “final”, “final 2”, dan “final beneran”.
+
+Jika disk masih penuh setelah ini, duplikat bukan masalah utamanya. Selanjutnya cari [file terbesar di Mac](/blog/find-delete-large-files-mac), karena satu video terlupakan sering lebih berat daripada ratusan salinan.

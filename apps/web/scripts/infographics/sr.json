@@ -1,0 +1,82 @@
+{
+  "duplicate-check": [
+    "Da li je to stvarno duplikat?",
+    [
+      [
+        "Isti naziv?",
+        "Ne dokazuje ništa. Dva različita fajla mogu da imaju isti naziv."
+      ],
+      [
+        "Isti broj bajtova?",
+        "Dobra naznaka. Sada uporedite sadržaj."
+      ],
+      [
+        "Isti kontrolni zbir?",
+        "Dokaz. Sadržaj je isti: zadržite jedan, uklonite ostale."
+      ]
+    ]
+  ],
+  "duplicate-where": [
+    "Gde smete da brišete duplikate?",
+    [
+      [
+        "Downloads, Desktop, Documents",
+        "Da, kad se sadržaj poklapa."
+      ],
+      [
+        "iCloud Drive, Dropbox, projekti",
+        "Oprezno. Fajl nestaje i s drugih uređaja, a projekti mogu da se pokvare."
+      ],
+      [
+        "Biblioteke Photos i Music",
+        "Samo u aplikaciji Photos ili Music."
+      ],
+      [
+        "System, Library, sadržaj aplikacija",
+        "Nikad. Trebaju macOS-u i aplikacijama."
+      ]
+    ]
+  ],
+  "large-files-where": [
+    "Gde se na Macu kriju veliki fajlovi",
+    [
+      [
+        "Downloads (preuzimanja)",
+        "Instalacije, zip arhive, stari snimci"
+      ],
+      [
+        "Movies (filmovi)",
+        "Snimci ekrana, izvozi, video biblioteke"
+      ],
+      [
+        "Kopije iPhonea",
+        "Library → Application Support → MobileSync"
+      ],
+      [
+        "Virtuelne mašine i Docker",
+        "Jedna slika diska može da ima desetine GB"
+      ],
+      [
+        "Razvojni fajlovi",
+        "Library → Developer: simulatori, izgradnje"
+      ]
+    ]
+  ],
+  "large-files-safe": [
+    "Smete li da obrišete ovaj veliki fajl?",
+    [
+      [
+        "Obrisati",
+        "Stare instalacije, raspakovan zip, odgledani snimci, suvišne kopije"
+      ],
+      [
+        "Prvo proveriti",
+        "Vaši snimci, kopije iPhonea, virtuelne mašine. Potrebno premestite na eksterni disk."
+      ],
+      [
+        "Zadržati",
+        "Sistemski fajlovi, sve unutar aplikacija, foto i video biblioteke"
+      ]
+    ]
+  ]
+}

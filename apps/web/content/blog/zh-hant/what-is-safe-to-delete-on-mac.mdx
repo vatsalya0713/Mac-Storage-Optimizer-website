@@ -1,0 +1,65 @@
+---
+title: "Mac 上哪些檔案可以安全刪除？清楚的清單（以及不該刪的東西）"
+description: "清楚列出 Mac 上可以安全刪除來釋放空間的檔案和檔案夾，包括快取、記錄檔、安裝檔和舊備份，以及絕對不該刪除的項目。"
+date: "2026-12-14"
+keywords: ["mac 哪些檔案可以刪除", "mac 可以刪除的檔案", "mac 資源庫 可以刪嗎", "mac 快取 可以刪除嗎", "mac 不能刪除的檔案", "mac 清理 空間", "mac 檔案夾 可以刪除"]
+tldr: "Mac 上可以安全刪除的項目：~/Library/Caches 和 ~/Library/Logs 的內容、下載項目中舊的 .dmg/.pkg 安裝檔和 zip、更新完成後的「安裝 macOS」App、不再使用的裝置的 iPhone 備份、不需要的 Xcode DerivedData 和模擬器，以及已刪除 App 的殘留檔案。絕對不要刪除 /System、/Library/Extensions、~/Library/Keychains、使用中 App 的 Preferences，或任何你不認識的東西。先移到垃圾桶，才能復原。"
+related: ["delete-log-files-mac", "is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "刪除「資源庫」的 Caches 檔案夾安全嗎？"
+    a: "刪除 ~/Library/Caches 裡面的檔案是安全的，App 會重新建立。不要刪除 Caches 檔案夾本身，並先結束 App。"
+  - q: "可以刪除舊的 iPhone 備份嗎？"
+    a: "可以，只要是不再使用的裝置，或已備份到 iCloud 的裝置。請從 Finder ▸ 你的裝置 ▸ 管理備份中刪除。"
+  - q: "刪除「應用程式」裡的「安裝 macOS」安全嗎？"
+    a: "安全，只要更新已經安裝完成。之後可以從 App Store 或「軟體更新」重新下載。"
+  - q: "Mac 上絕對不該刪除什麼？"
+    a: "/System、/usr、/bin、/Library/Extensions、~/Library/Keychains、「郵件」和「訊息」的資料庫，以及仍在使用的 App 的 Preferences 或 Application Support 檔案夾。"
+---
+
+在 Mac 上刪錯檔案，可能會讓 App 故障或遺失資料。刪對檔案，則可以釋放幾十 GB。以下是清楚的清單。
+
+## ✅ 可以安全刪除
+
+| 項目 | 位置 | 常見大小 |
+|---|---|---|
+| App 快取 | ~/Library/Caches（裡面的檔案） | 2–20 GB |
+| 記錄檔 | ~/Library/Logs | 不到 1 GB |
+| 舊的安裝檔（.dmg、.pkg）和 zip | ~/Downloads | 1–30 GB |
+| 「安裝 macOS …」App | /Applications | 每個約 13 GB |
+| 舊裝置的 iPhone/iPad 備份 | Finder ▸ 裝置 ▸ 管理備份 | 5–100 GB |
+| Xcode DerivedData、舊的模擬器 | ~/Library/Developer | 10–100 GB |
+| 舊專案的 node_modules | 你的專案檔案夾 | 1–20 GB |
+| 已刪除 App 的殘留檔案 | ~/Library/Application Support、Containers | 1–10 GB |
+| 重複檔案 | 任何地方 | 不一定 |
+| 已另外儲存的郵件附件 | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+指南：[資源庫快取](/blog/is-it-safe-to-delete-library-caches)、[Xcode 快取](/blog/clear-xcode-cache)、[iPhone 備份](/blog/iphone-backups-location-mac)、[徹底解除安裝 App](/blog/uninstall-apps-completely-mac)。
+
+## ⚠️ 小心刪除
+
+- **時光機本機快照**：macOS 會自行移除，請看[本機快照](/blog/time-machine-local-snapshots)。
+- **照片和影片**：先確認它們已在 iCloud 或已備份。
+- **「訊息」附件**：請在「訊息」App 裡刪除，讓對話內容保持一致。
+- **Docker 映像檔和虛擬機**：請在 Docker 或虛擬機 App 裡移除。
+
+## ❌ 絕對不要刪除
+
+- **/System**、**/usr**、**/bin**、**/sbin**：這就是 macOS 本身。
+- **/Library/Extensions** 和系統的啟動常駐程式。
+- **~/Library/Keychains**：你的密碼。
+- 仍在使用的 App 的 **Preferences** 和 **Application Support** 檔案夾。
+- 「資源庫」裡任何你不認識的東西。
+
+## 安全的做法
+
+1. <strong>移到垃圾桶，不要直接清除。</strong>這樣才能放回去。
+2. 清除快取之前，先**結束 App**。
+3. 完成後**重新開機**，讓 App 重建需要的東西。
+
+[MacDiskCleaner](/downloads) 可以幫你完成這些：**Cleanup**（清理）只列出安全清單中的項目，並說明為什麼安全、放在哪裡。系統檔案夾、Keychains 和 Preferences 等受保護的位置會被擋下，所有項目都會先進垃圾桶，並可從 **Recently Deleted**（最近刪除）復原。
+
+![MacDiskCleaner 的 Cleanup 畫面，列出快取以及每一項安全的原因](/real-app-cleanup-v2.png)
+
+## 重點整理
+
+快取、記錄檔、安裝檔、舊備份、開發資料和 App 殘留檔案是安全的。系統檔案夾、Keychains 和任何你不認識的東西則不安全。[免費下載 MacDiskCleaner](/downloads)，看看你的 Mac 有哪些項目可以安全刪除。

@@ -1,0 +1,99 @@
+---
+title: "Mengapa Data Sistem pada Mac begitu besar? (100 GB ke atas)"
+description: "Data Sistem melebihi 100 GB? Punca biasa (snapshot Time Machine, sandaran iPhone, Xcode, cache, Docker) dan cara mengecilkannya dengan selamat."
+date: "2026-01-20"
+updated: "2026-10-09"
+keywords: ["data sistem mac", "data sistem mac besar", "cara padam data sistem mac", "system data mac penuh", "kosongkan data sistem mac", "kurangkan data sistem mac", "apa itu data sistem mac", "data sistem 100 gb", "macos guna banyak storan"]
+tldr: "Apabila Data Sistem pada Mac melebihi 100 GB, puncanya biasanya salah satu daripada lima: snapshot setempat Time Machine, sandaran lama iPhone dan iPad, data Xcode dan simulator, imej cakera Docker atau mesin maya, atau cache aplikasi yang sangat besar. Semak setiap satu dengan arahan di bawah, buang yang tidak diperlukan, kosongkan Sampah dan mulakan semula Mac. Jangan sentuh /System dan fail yang dilindungi."
+related: ["apple-intelligence-storage-mac", "mac-running-out-of-storage-fix-guide", "clear-cache-mac"]
+faq:
+  - q: "Adakah 100 GB untuk Data Sistem normal?"
+    a: "Berpuluh-puluh gigabait adalah biasa. Lebih daripada 100 GB hampir selalu menunjukkan satu punca tertentu (snapshot, sandaran peranti, Xcode atau imej mesin maya)."
+  - q: "Mengapa Data Sistem tiba-tiba membesar?"
+    a: "Punca biasa: muat turun atau kemas kini besar, sandaran iPhone baharu, Time Machine dihidupkan, pemasangan Xcode atau simulator, atau mesin maya mahupun imej Docker yang membesar."
+  - q: "Bolehkah saya memadam Data Sistem pada Mac?"
+    a: "Bukan sebagai satu item, tetapi anda boleh memadam kandungannya: snapshot lama, sandaran, cache, fail log, data pembangun dan sisa aplikasi yang telah dipadam."
+  - q: "Adakah memasang semula macOS mengecilkan Data Sistem?"
+    a: "Jarang berbaloi. Pemasangan semula mengekalkan data pengguna anda, dan item besar hampir selalu berada dalam folder Pustaka anda, jadi angkanya biasanya kembali."
+---
+
+Data Sistem (“Lain” dalam versi macOS lama) ialah kategori rampaian dalam paparan Storan. Beberapa puluh gigabait adalah normal. Apabila mencecah **100 GB ke atas**, hampir selalu ada satu punca tertentu. Panduan ini menunjukkan cara mencarinya. Untuk proses penuh langkah demi langkah, lihat [cara memadam Data Sistem](/clear-system-data-mac).
+
+## Dapatkan angka yang betul dahulu
+
+Buka **Seting Sistem → Umum → Storan** dan tunggu pengiraan selesai; angka pertama yang ditunjukkan selalunya terlalu tinggi. Kemudian mulakan semula Mac dan semak lagi: memulakan semula membuang swap dan fail sementara, serta memberi macOS peluang membuang snapshot yang tidak diperlukan.
+
+## Punca 1: snapshot setempat Time Machine
+
+Jika Time Machine dihidupkan, macOS menyimpan **snapshot setempat** setiap jam pada cakera dalaman, terutamanya apabila cakera sandaran tidak disambungkan. Ia dikira sebagai Data Sistem.
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+Jika anda melihat banyak entri, sambungkan cakera sandaran dan biarkan sandaran selesai, atau padam yang lama mengikut tarikh:
+
+```bash
+sudo tmutil deletelocalsnapshots 2026-09-15-101500
+```
+
+macOS membuang snapshot secara automatik apabila memerlukan ruang, tetapi bar dalam paparan Storan tidak selalu menunjukkannya dengan segera.
+
+## Punca 2: sandaran lama iPhone dan iPad
+
+Setiap sandaran setempat peranti boleh mencecah **berpuluh-puluh gigabait**, dan yang lama tidak pernah dibuang sendiri. Lihat di sini:
+
+`~/Library/Application Support/MobileSync/Backup`
+
+Atau sambungkan peranti, pilihnya dalam bar sisi Finder dan klik pilihan **mengurus sandaran** untuk memadam yang lama.
+
+## Punca 3: Xcode, simulator dan alat pembangun
+
+Jika anda pernah memasang Xcode, semak `~/Library/Developer`. DerivedData, fail iOS DeviceSupport dan simulator lama mudah mencecah 50 GB atau lebih.
+
+```bash
+du -sh ~/Library/Developer/* 2>/dev/null
+xcrun simctl delete unavailable
+```
+
+[Halaman pembersihan untuk pembangun](/developers) kami menerangkan folder mana yang selamat dibuang.
+
+## Punca 4: Docker, mesin maya dan emulator
+
+Docker Desktop menyimpan bekas dan imej dalam satu fail imej cakera yang membesar tetapi jarang mengecil; UTM, Parallels dan VMware menyimpan seluruh mesin maya sebagai fail. Semak saiznya dalam seting setiap aplikasi, dan kosongkan ruang Docker dengan:
+
+```bash
+docker system prune
+```
+
+(Baca apa yang akan dipadam sebelum mengesahkan: ia membuang bekas yang dihentikan dan imej yang tidak digunakan.)
+
+## Punca 5: cache dan fail log
+
+Pelayar, aplikasi penstriman, reka bentuk dan sembang masing-masing boleh menyimpan beberapa gigabait dalam `~/Library/Caches`. Fail log dan laporan ranap berada dalam `~/Library/Logs`. Lihat [cara membersihkan cache dengan selamat](/blog/clear-cache-mac).
+
+<DownloadCTA />
+
+## Punca 6: sisa aplikasi yang telah dipadam
+
+Apabila anda menyeret aplikasi ke Sampah, fail sokongannya kekal dalam `~/Library/Application Support` dan `~/Library/Containers`. Permainan, penyunting video dan mesin maya boleh meninggalkan folder yang sangat besar.
+
+## Cari folder terbesar sendiri
+
+Arahan ini menyenaraikan folder terbesar dalam folder Pustaka anda, dengan yang paling besar di akhir:
+
+```bash
+du -sh ~/Library/* 2>/dev/null | sort -h | tail -15
+```
+
+Uruskan yang besar satu demi satu, tetapi jangan sekali-kali memadam `Keychains`, `Preferences` atau bekas aplikasi yang masih anda gunakan.
+
+## Perkara yang tidak patut dilakukan
+
+- **Jangan matikan System Integrity Protection** dan jangan padam apa-apa dalam `/System`. Ia tidak mengecilkan Data Sistem dengan ketara dan boleh merosakkan macOS.
+- **Jangan padam seluruh cakera** untuk membetulkan angka itu, kecuali anda mempunyai sandaran penuh dan sebab yang kukuh.
+- **Jangan percaya aplikasi yang berjanji memadam Data Sistem dengan satu klik** tanpa menunjukkan isinya.
+
+## Cara lebih cepat
+
+Imbasan MacDiskCleaner memecahkan cache, fail log, data pembangun dan sisa aplikasi peringkat pengguna, yang membentuk sebahagian besar Data Sistem, berserta saiznya, dan memindahkan pilihan anda ke Sampah. Imbasan percuma, jadi anda melihat ke mana ruang pergi sebelum membuat keputusan.

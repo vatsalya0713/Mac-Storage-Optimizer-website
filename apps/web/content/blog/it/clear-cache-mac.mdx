@@ -1,0 +1,78 @@
+---
+title: "Come svuotare la cache sul Mac (app, browser e sistema) in sicurezza"
+description: "Dove si trovano le cache del Mac, quali si possono eliminare e come svuotare quelle di app, Safari, Chrome, Firefox e DNS senza fare danni."
+date: "2026-10-09"
+keywords: ["svuotare cache mac", "cancellare cache mac", "pulire cache mac", "eliminare file cache mac", "svuotare cache safari mac", "svuotare cache dns mac"]
+tldr: "Per svuotare la cache delle app sul Mac, esci dall’app, apri Finder → Vai → Vai alla cartella…, inserisci ~/Library/Caches e sposta la cartella di quell’app nel Cestino. I browser hanno una propria impostazione: in Safari usa Sviluppo → Svuota la cache (⌥⌘E), in Chrome usa Elimina dati di navigazione → Immagini e file memorizzati nella cache. Le cache si ricreano da sole, quindi svuotarle libera spazio per un po’ e risolve piccoli problemi, ma non rende il Mac più veloce per sempre."
+related: ["clear-browser-cache-mac", "how-to-clean-junk-files-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "È sicuro eliminare i file della cache sul Mac?"
+    a: "Svuotare le cache delle app in ~/Library/Caches è sicuro: le app le ricreano. Esci prima dall’app, sposta le cartelle nel Cestino invece di eliminarle subito e lascia stare le cache di sistema in /System."
+  - q: "Svuotare la cache rende il Mac più veloce?"
+    a: "Di solito non per molto. Le cache servono proprio a velocizzare, quindi subito dopo averle svuotate le app possono sembrare più lente. È utile quando una cache è danneggiata (un’app si comporta in modo strano) o quando ti serve spazio in fretta."
+  - q: "Come svuoto la cache di Safari sul Mac?"
+    a: "Attiva “Mostra funzionalità per sviluppatori web” in Safari → Impostazioni → Avanzate, poi scegli Sviluppo → Svuota la cache oppure premi Opzione-Comando-E."
+  - q: "Come svuoto la cache DNS sul Mac?"
+    a: "Nel Terminale esegui: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder, poi inserisci la password."
+  - q: "Quanto spazio occupano le cache?"
+    a: "Dipende: qualche centinaio di megabyte su un Mac nuovo, molti gigabyte su uno in cui si usano molto browser, streaming musicale, app di design o di sviluppo."
+---
+
+Una cache è un insieme di file che un’app conserva per non dover scaricare o calcolare due volte la stessa cosa. Le cache sono utili, ma crescono, possono danneggiarsi e contano nelle voci “Dati di sistema” e “Altro” dello spazio. Ecco come svuotarle in sicurezza.
+
+## Dove si trovano le cache del Mac
+
+| Cache | Posizione | Si può svuotare? |
+|---|---|---|
+| Cache delle tue app | `~/Library/Caches` | Sì, esci prima dall’app |
+| Cache dei browser | Dentro ogni browser (vedi sotto) | Sì |
+| Cache delle app a livello di sistema | `/Library/Caches` | Quasi sempre: serve un amministratore, scegli con cura |
+| Cache di sistema di macOS | `/System/Library/Caches` | No, protetta e gestita da macOS |
+| Cache di sviluppo (Xcode, npm, Gradle…) | `~/Library/Developer`, `~/.npm`, `~/.gradle` | Sì, gli strumenti le ricreano |
+
+Il simbolo `~` indica la tua cartella Inizio. `~/Library` è nascosta: per aprirla usa **Vai → Vai alla cartella…** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) nel Finder.
+
+## Svuota la cache delle app
+
+1. Esci dall’app di cui vuoi svuotare la cache.
+2. Nel Finder premi <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>, scrivi `~/Library/Caches` e premi Invio.
+3. Passa alla vista elenco e attiva **Vista → Mostra opzioni Vista → Calcola tutte le dimensioni** per vedere quali cartelle sono più grandi.
+4. Sposta nel Cestino le cartelle di quell’app (con nomi come `com.spotify.client`).
+5. Riapri l’app e svuota il Cestino quando tutto funziona.
+
+Suggerimento: sposta il **contenuto** della cartella, non `~/Library/Caches` stessa.
+
+## Svuota la cache del browser
+
+- **Safari:** Safari → **Impostazioni → Avanzate** → seleziona **Mostra funzionalità per sviluppatori web**. Poi **Sviluppo → Svuota la cache** (<Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>E</Kbd>). Per cancellare anche cronologia e cookie, usa **Cronologia → Cancella cronologia**.
+- **Chrome:** premi <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> per aprire **Elimina dati di navigazione**, scegli l’intervallo di tempo e seleziona **Immagini e file memorizzati nella cache**.
+- **Firefox:** **Impostazioni → Privacy e sicurezza → Cookie e dati dei siti web → Elimina dati…** e seleziona **Contenuti web in cache**.
+- **Edge:** **Impostazioni → Privacy, ricerca e servizi → Cancella dati delle esplorazioni → Scegli gli elementi da cancellare**.
+
+Se svuoti solo la cache resti connesso ai siti; se elimini i cookie, vieni disconnesso.
+
+<DownloadCTA />
+
+## Svuota la cache DNS
+
+Se i siti non si aprono dopo un cambio di rete, svuotare la cache DNS spesso risolve:
+
+```bash
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
+
+Non libera spazio su disco: azzera solo l’elenco degli indirizzi dei siti che il Mac ricorda.
+
+## Cache di sviluppo
+
+DerivedData di Xcode, i file dei simulatori e le cache dei gestori di pacchetti (npm, Yarn, CocoaPods, Gradle, Cargo) sono spesso le cache più grandi sul Mac di chi sviluppa. Si possono eliminare perché gli strumenti le ricreano. In [MacDiskCleaner per sviluppatori](/developers) trovi che cos’è ognuna e come si ripristina.
+
+## Che cosa non risolve svuotare la cache
+
+- **Un Mac lento perché la memoria è piena**: controlla invece Monitoraggio Attività.
+- **Un disco pieno di file grandi**: le cache sono raramente il responsabile principale; di solito lo sono duplicati, video, vecchi backup e Dati di sistema.
+- **La velocità a lungo termine**: le cache ricrescono appena usi le app.
+
+## Svuotare le cache in sicurezza in un solo passaggio
+
+La scansione di pulizia di MacDiskCleaner trova cache delle app, log e cache di sviluppo in tutto il Mac, mostra quanto occupa ognuna e sposta nel Cestino ciò che selezioni. Se poi un’app si comporta in modo strano, puoi ripristinare la sua cache. Non tocca mai le cache di sistema protette.

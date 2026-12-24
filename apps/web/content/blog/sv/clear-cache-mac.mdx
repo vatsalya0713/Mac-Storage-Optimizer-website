@@ -1,0 +1,78 @@
+---
+title: "Så rensar du cache på Mac säkert (appar, webbläsare och system)"
+description: "Var cache ligger på Mac, vilken som är säker att radera och hur du rensar cache för appar, Safari, Chrome, Firefox och DNS utan att något går sönder."
+date: "2026-10-09"
+keywords: ["rensa cache mac", "hur rensar man cache på mac", "tömma cache mac", "radera cachefiler mac", "rensa cache safari mac", "rensa dns mac"]
+tldr: "För att rensa appcache på en Mac avslutar du appen, öppnar Finder → Gå → Gå till mapp…, skriver ~/Library/Caches och flyttar appens mapp till papperskorgen. Webbläsare har en egen inställning: i Safari använder du Utvecklare → Töm cachar (⌥⌘E), i Chrome Ta bort webbinformation → Cachelagrade bilder och filer. Cache byggs upp automatiskt, så rensning frigör utrymme tillfälligt och löser fel men gör inte datorn snabbare för gott."
+related: ["clear-browser-cache-mac", "how-to-clean-junk-files-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "Är det säkert att radera cachefiler på en Mac?"
+    a: "Att rensa användarens appcache i ~/Library/Caches är säkert, för apparna bygger upp den igen. Avsluta appen först, flytta mapparna till papperskorgen i stället för att radera dem direkt och låt systemcachen i /System vara."
+  - q: "Blir min Mac snabbare om jag rensar cachen?"
+    a: "Oftast inte länge. Cache finns för att göra saker snabbare, så appar kan kännas långsammare direkt efteråt. Det hjälper när en cache är skadad (en app krånglar) eller när du snabbt behöver diskutrymme."
+  - q: "Hur rensar jag cachen i Safari på Mac?"
+    a: "Slå på Safari → Inställningar → Avancerat → ”Visa funktioner för webbutvecklare” och välj sedan Utvecklare → Töm cachar, eller tryck på Alternativ-Kommando-E."
+  - q: "Hur rensar jag DNS-cachen på Mac?"
+    a: "Kör i Terminal: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder och ange sedan ditt lösenord."
+  - q: "Hur mycket plats tar cache?"
+    a: "Det varierar kraftigt: några hundra megabyte på en ny Mac, många gigabyte på en där webbläsare, musikströmning, design- eller utvecklarappar används mycket."
+---
+
+Cache är filer som en app sparar för att slippa hämta eller räkna ut samma sak två gånger. Den är nyttig men växer, kan bli skadad och räknas in i ”Systemdata” och ”Annat” i lagringen. Så här rensar du den säkert.
+
+## Var cache lagras på Mac
+
+| Cache | Plats | Säker att rensa? |
+|---|---|---|
+| Dina appars cache | `~/Library/Caches` | Ja, avsluta appen först |
+| Webbläsarcache | I varje webbläsare (se nedan) | Ja |
+| Appcache för hela systemet | `/Library/Caches` | Mestadels; kräver administratör, välj med omsorg |
+| macOS systemcache | `/System/Library/Caches` | Nej, skyddas och sköts av macOS |
+| Utvecklarcache (Xcode, npm, Gradle…) | `~/Library/Developer`, `~/.npm`, `~/.gradle` | Ja, verktygen bygger upp den |
+
+Tecknet `~` betyder din hemmapp. `~/Library` är dold som standard. Öppna den i Finder med **Gå → Gå till mapp…** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>).
+
+## Rensa appcache
+
+1. Avsluta appen vars cache du vill rensa.
+2. Tryck på <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> i Finder, skriv `~/Library/Caches` och tryck på Retur.
+3. Byt till listvy och slå på **Innehåll → Visa visningsalternativ → Beräkna alla storlekar** för att se vilka mappar som är störst.
+4. Flytta appens mappar (med namn som `com.spotify.client`) till papperskorgen.
+5. Öppna appen igen och töm papperskorgen när allt fungerar.
+
+Tips: flytta mappens **innehåll**, inte själva `~/Library/Caches`.
+
+## Rensa webbläsarens cache
+
+- **Safari:** Safari → **Inställningar → Avancerat** → markera **Visa funktioner för webbutvecklare**. Sedan **Utvecklare → Töm cachar** (<Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>E</Kbd>). Vill du även rensa historik och kakor använder du **Historik → Rensa historik**.
+- **Chrome:** tryck på <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> för att öppna **Ta bort webbinformation**, välj tidsintervall och markera **Cachelagrade bilder och filer**.
+- **Firefox:** **Inställningar → Sekretess och säkerhet → Kakor och webbplatsdata → Rensa data…** och markera **Cachat webbinnehåll**.
+- **Edge:** **Inställningar → Sekretess, sökning och tjänster → Rensa webbdata → Välj vad du vill rensa**.
+
+Rensar du bara cachen förblir du inloggad. Rensar du kakor loggas du ut från webbplatser.
+
+<DownloadCTA />
+
+## Rensa DNS-cachen
+
+Om webbplatser inte laddas efter ett nätverksbyte hjälper det ofta att rensa DNS:
+
+```bash
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
+
+Det frigör inget diskutrymme utan nollställer bara listan över webbadresser som datorn minns.
+
+## Utvecklarcache
+
+Xcodes DerivedData, simulatorfiler och cache för pakethanterare (npm, Yarn, CocoaPods, Gradle, Cargo) är ofta störst på en utvecklares Mac. De är säkra att radera eftersom verktygen bygger upp dem igen. Se [MacDiskCleaner för utvecklare](/developers) för vad var och en är och hur den kommer tillbaka.
+
+## Det cacherensning inte löser
+
+- **En Mac som är långsam för att minnet är fullt**: kontrollera Aktivitetskontroll i stället.
+- **En disk full av stora filer**: cache är sällan den största boven. Oftast är det dubbletter, videor, gamla säkerhetskopior och Systemdata.
+- **Fart på lång sikt**: cachen växer tillbaka så fort du använder apparna.
+
+## Rensa cache säkert i ett steg
+
+Skanningen i MacDiskCleaner hittar appcache, loggar och utvecklarcache på hela datorn, visar hur mycket var och en tar och flyttar det du väljer till papperskorgen. Krånglar en app efteråt kan du lägga tillbaka dess cache. Skyddad systemcache rörs aldrig.

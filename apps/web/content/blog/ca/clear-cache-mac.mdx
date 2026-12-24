@@ -1,0 +1,78 @@
+---
+title: "Com buidar la memòria cau del Mac amb seguretat (apps i navegadors)"
+description: "On és la memòria cau del Mac, què es pot eliminar i com buidar la de les apps, Safari, Chrome, Firefox i el DNS sense espatllar res."
+date: "2026-10-09"
+keywords: ["buidar memòria cau mac", "netejar memòria cau mac", "esborrar memòria cau mac", "com buidar la memòria cau del macbook", "memòria cau safari mac", "buidar cache dns mac", "esborrar cache mac"]
+tldr: "Per buidar la memòria cau d'una app al Mac, tanca l'app, obre Finder → Ves → Ves a la carpeta…, escriu ~/Library/Caches i trasllada la carpeta de l'app a la paperera. Els navegadors tenen la seva pròpia opció: al Safari, Desenvolupament → Buida la memòria cau (⌥⌘E); al Chrome, esborrar les dades de navegació → imatges i arxius desats a la memòria cau. La memòria cau es torna a crear sola, així que buidar-la allibera espai temporalment i resol errors, però no accelera el Mac per sempre."
+related: ["clear-browser-cache-mac", "how-to-clean-junk-files-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "És segur eliminar els arxius de memòria cau del Mac?"
+    a: "Buidar la memòria cau de les teves apps a ~/Library/Caches és segur; les apps la tornen a crear. Tanca abans l'app, trasllada les carpetes a la paperera en lloc d'eliminar-les definitivament i no toquis la memòria cau del sistema a /System."
+  - q: "El Mac anirà més ràpid després de buidar la memòria cau?"
+    a: "Normalment no per gaire temps. La memòria cau serveix per accelerar les coses, així que just després de buidar-la les apps poden anar més lentes. Ajuda quan està malmesa (una app fa coses estranyes) o quan necessites espai de pressa."
+  - q: "Com buido la memòria cau del Safari al Mac?"
+    a: "A Safari → Configuració → Avançat, activa les funcions per a desenvolupadors web i després tria Desenvolupament → Buida la memòria cau, o prem Opció-Ordre-E."
+  - q: "Com buido la memòria cau DNS del Mac?"
+    a: "Al Terminal, executa: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder, i després escriu la contrasenya."
+  - q: "Quant espai ocupa la memòria cau?"
+    a: "Varia molt: uns centenars de megabytes en un Mac nou i molts gigabytes en un que es fa servir molt per navegar, escoltar música, dissenyar o programar."
+---
+
+La memòria cau són arxius que una app desa per no haver de descarregar o calcular el mateix dues vegades. És útil, però creix, es pot malmetre i compta dins de les dades del sistema o “Altres”. Aquí tens com buidar-la amb seguretat.
+
+## On és la memòria cau al Mac
+
+| Memòria cau | Ubicació | Es pot eliminar? |
+|---|---|---|
+| De les teves apps | `~/Library/Caches` | Sí, tanca abans l'app |
+| Dels navegadors | Dins de cada navegador (mira més avall) | Sí |
+| Compartida entre apps | `/Library/Caches` | Majoritàriament; cal administrador, tria amb cura |
+| Del sistema macOS | `/System/Library/Caches` | No, està protegida i la gestiona el macOS |
+| De desenvolupament (Xcode, npm, Gradle…) | `~/Library/Developer`, `~/.npm`, `~/.gradle` | Sí, les eines la tornen a crear |
+
+El signe `~` vol dir la teva carpeta d'inici. `~/Library` està oculta per defecte; obre-la al Finder amb **Ves → Ves a la carpeta…** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>).
+
+## Buida la memòria cau de les apps
+
+1. Tanca l'app de la qual vols buidar la memòria cau.
+2. Al Finder, prem <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>, escriu `~/Library/Caches` i prem Retorn.
+3. Passa a la vista de llista i, a **Vista → Mostra les opcions de visualització**, activa el càlcul de totes les mides per veure les carpetes més grans.
+4. Trasllada a la paperera les carpetes de l'app (noms com `com.spotify.client`).
+5. Torna a obrir l'app i buida la paperera quan tot funcioni.
+
+Consell: trasllada'n el **contingut**, no la carpeta `~/Library/Caches` mateixa.
+
+## Buida la memòria cau dels navegadors
+
+- **Safari:** Safari → **Configuració → Avançat** i activa les **funcions per a desenvolupadors web**. Després, **Desenvolupament → Buida la memòria cau** (<Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>E</Kbd>). Per esborrar l'historial i les galetes, tria **Historial → Esborra l'historial**.
+- **Chrome:** prem <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> per obrir l'opció d'**esborrar les dades de navegació**, tria el període i marca les **imatges i arxius de la memòria cau**.
+- **Firefox:** a la configuració, dins de **Privadesa i seguretat**, busca les **galetes i dades dels llocs**, tria esborrar les dades i marca el contingut web desat a la memòria cau.
+- **Edge:** a la configuració, dins de **Privadesa, cerca i serveis**, tria esborrar les dades de navegació i després què vols esborrar.
+
+Si només buides la memòria cau, no se't tancaran les sessions; si esborres les galetes, sí que sortiràs dels webs.
+
+<DownloadCTA />
+
+## Buida la memòria cau DNS
+
+Si els webs no es carreguen després de canviar de xarxa, buidar el DNS sovint ajuda:
+
+```bash
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
+
+Això no allibera espai al disc, només restableix la llista d'adreces web que recorda el Mac.
+
+## Memòria cau de desenvolupament
+
+Xcode DerivedData, els arxius dels simuladors i la memòria cau dels gestors de paquets (npm, Yarn, CocoaPods, Gradle, Cargo) solen ser els més grans al Mac d'un desenvolupador. Es poden buidar amb seguretat perquè les eines els tornen a crear; a [MacDiskCleaner per a desenvolupadors](/developers) trobaràs què és cada cosa i com torna.
+
+## Què no resol buidar la memòria cau
+
+- **El Mac va lent perquè la memòria és plena:** mira el Monitor d'Activitat.
+- **El disc és ple d'arxius grans:** la memòria cau poques vegades és la culpable principal; solen ser els duplicats, els vídeos, les còpies antigues i les dades del sistema.
+- **Velocitat a llarg termini:** la memòria cau torna a créixer així que fas servir les apps.
+
+## Buida la memòria cau amb seguretat en un sol pas
+
+L'anàlisi de MacDiskCleaner troba la memòria cau de les apps, els registres i la memòria cau de desenvolupament a tot el Mac, mostra quant ocupa cadascun i trasllada a la paperera el que triïs. Si després una app fa coses estranyes, pots recuperar-ne la memòria cau. No toca mai la del sistema, que està protegida.

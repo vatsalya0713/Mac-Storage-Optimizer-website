@@ -45,6 +45,17 @@ function Table(props: ComponentProps<'table'>) {
   )
 }
 
+// Infographics (SVG files made by scripts/infographics.mjs). The size is given
+// so the text below doesn't jump when the picture loads.
+function Figure({ src, alt, width, height, caption }: { src: string; alt: string; width: string; height: string; caption?: string }) {
+  return (
+    <figure className="not-prose my-8">
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" className="mx-auto h-auto w-full max-w-[520px]" />
+      {caption && <figcaption className="mt-3 text-center text-[14px] text-[#6E6E73]">{caption}</figcaption>}
+    </figure>
+  )
+}
+
 /** Components available inside every MDX article. */
 export function mdxComponents(inlineCta: { title: string; text: string }) {
   return {
@@ -52,6 +63,7 @@ export function mdxComponents(inlineCta: { title: string; text: string }) {
     table: Table,
     Kbd,
     Callout,
+    Figure,
     DownloadCTA: () => <DownloadCTA variant="highlight" title={inlineCta.title} text={inlineCta.text} className="my-10" />,
   }
 }

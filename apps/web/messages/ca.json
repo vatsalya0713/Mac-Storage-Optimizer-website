@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "homeTitle": "MacDiskCleaner — Netejador per al Mac",
+    "homeDescription": "Netejador d'emmagatzematge per al macOS: elimina arxius brossa, troba duplicats, desinstal·la apps i recupera gigabytes. Descàrrega gratuïta.",
+    "siteName": "MacDiskCleaner"
+  },
+  "nav": {
+    "product": "Producte",
+    "features": "Funcions",
+    "howit": "Com funciona",
+    "pricing": "Preus",
+    "freeMacCleaner": "Què és gratuït",
+    "compare": "vs. CleanMyMac",
+    "resources": "Recursos",
+    "support": "Preguntes",
+    "blog": "Blog",
+    "contact": "Contacte",
+    "download": "Descarrega gratis"
+  },
+  "hero": {
+    "badge": "macOS 12+ · Natiu per a Apple Silicon i Intel",
+    "titleLine1": "Mac net.",
+    "titleAccent": "Sense endevinar.",
+    "subtitle": "Allibera gigabytes d'espai, elimina brossa amagada i duplicats, troba qualsevol arxiu descrivint-lo i controla el processador, la memòria i la bateria des de la barra de menús.",
+    "ctaPrimary": "Descarrega gratis",
+    "ctaSecondary": "Mira com funciona",
+    "trust": [
+      "Sense subscripció",
+      "Compra única",
+      "Tot va primer a la paperera",
+      "Reemborsament en 30 dies"
+    ],
+    "scanLabel": "Anàlisi completada",
+    "scanValue": "23,4 GB",
+    "scanSub": "d'espai per alliberar",
+    "scanRows": [
+      [
+        "Brossa",
+        "2,1 GB"
+      ],
+      [
+        "Duplicats",
+        "1,3 GB"
+      ],
+      [
+        "Registres",
+        "0,8 GB"
+      ]
+    ],
+    "scanCta": "Neteja ara"
+  },
+  "stats": {
+    "items": [
+      {
+        "num": "$12.99",
+        "label": "Pro amb un sol pagament, sense subscripció"
+      },
+      {
+        "num": "2 GB",
+        "label": "Neteja gratuïta, no és cap prova"
+      },
+      {
+        "num": "100%",
+        "label": "Anàlisi al teu dispositiu"
+      },
+      {
+        "num": "30 dies",
+        "label": "Garantia de devolució"
+      }
+    ]
+  },
+  "features": {
+    "label": "Funcions",
+    "title": "Totes les eines que el teu Mac necessita.",
+    "subtitle": "Un conjunt complet d'eines per al macOS, fet amb la mateixa cura que Apple posa als seus dispositius.",
+    "items": [
+      {
+        "title": "Neteja d'arxius brossa",
+        "desc": "Elimina automàticament la memòria cau, els registres i la brossa del sistema. Recupera gigabytes en segons, sense esforç."
+      },
+      {
+        "title": "Cercador de duplicats",
+        "desc": "Troba còpies exactes comparant el contingut, de manera que els arxius que només s'assemblen no es marquen mai. Conserva la millor còpia i envia la resta a la paperera."
+      },
+      {
+        "title": "Analitzador d'emmagatzematge i mapa del disc",
+        "desc": "Mira el disc com un mapa de colors on cada carpeta és tan gran com l'espai que ocupa. Fes clic per entrar-hi i clic dret per mostrar-la o eliminar-la."
+      },
+      {
+        "title": "Protecció de la privacitat",
+        "desc": "Esborra l'historial de navegació, les galetes i els rastres de les apps amb seguretat. La teva privacitat, del tot sota control."
+      },
+      {
+        "title": "Neteja per a desenvolupadors i IA",
+        "desc": "Neteja les dades de compilació de l'Xcode, node_modules, la memòria cau dels paquets i els models d'IA locals (Ollama, Hugging Face, LM Studio), amb una nota sobre què es tornarà a descarregar."
+      },
+      {
+        "title": "Escàner d'arxius grans",
+        "desc": "Troba i elimina a l'instant descàrregues antigues, arxius comprimits i arxius oblidats que ocupen espai des de fa anys."
+      },
+      {
+        "title": "Cerca intel·ligent",
+        "desc": "Descriu què busques amb les teves paraules, per exemple “pdf de gmail” o “vídeos de més d’1 GB i de més de 6 mesos”, en català o en qualsevol dels 25 idiomes de l’app. Cerca en els noms, el text dels arxius i l’origen de les descàrregues."
+      },
+      {
+        "title": "Barra de menús i avisos intel·ligents",
+        "desc": "Espai lliure, processador, memòria, xarxa o bateria al costat del rellotge. Rep un avís quan una app carrega el processador, falta memòria, el Mac s'escalfa o el disc s'omple."
+      },
+      {
+        "title": "Monitor del sistema en directe",
+        "desc": "Processador, pressió de memòria, disc, xarxa, estat de la bateria i temperatura en directe, amb les apps que més consumeixen. S'actualitza cada 2 segons."
+      },
+      {
+        "title": "Desfer i eliminació segura",
+        "desc": "Tot va primer a la paperera. Recupera-ho amb un clic o elimina-ho definitivament quan n'estiguis segur."
+      },
+      {
+        "title": "Desinstal·lador d'apps",
+        "desc": "Elimina les apps amb els arxius de suport, la memòria cau i les preferències amagades, perquè no en quedi res."
+      },
+      {
+        "title": "Gestor d'inici",
+        "desc": "Mira totes les apps i els ajudants que s'inicien amb la sessió o funcionen en segon pla, i desactiva els que alenteixen el Mac."
+      }
+    ]
+  },
+  "lifestyle": {
+    "label": "Com a casa",
+    "title": "Sembla part del macOS.",
+    "titleAccent": "Perquè ho és.",
+    "body": "MacDiskCleaner s'ha creat des de zero exclusivament per al macOS. Fa servir API natives, respecta el model de seguretat del sistema i funciona de manera nativa als Mac amb Apple Silicon i Intel.",
+    "points": [
+      "Disseny d'estil macOS",
+      "Optimitzat per a Apple Silicon i Intel",
+      "Anàlisi local, primer la privacitat",
+      "Anàlisis programades que funcionen en silenci en segon pla"
+    ]
+  },
+  "howit": {
+    "label": "Com funciona",
+    "title": "Tres passos. Resultats reals.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Descarrega i instal·la",
+        "desc": "Una descàrrega petita (menys de 10 MB) que funciona de manera nativa en Apple Silicon i Intel, amb macOS 12 o posterior. Arrossega-la a Aplicacions i ja està."
+      },
+      {
+        "num": "02",
+        "title": "Fes una anàlisi intel·ligent",
+        "desc": "Un clic inicia una anàlisi a fons de tot el Mac: brossa, duplicats, arxius grans i més."
+      },
+      {
+        "num": "03",
+        "title": "Neteja amb confiança",
+        "desc": "Revisa el que s'ha trobat, tria què vols eliminar i allibera espai amb seguretat. Cap sorpresa."
+      }
+    ]
+  },
+  "screenshots": {
+    "label": "Vista prèvia de l'app",
+    "titleStart": "Mira totes les pantalles.",
+    "titleAccent": "Gaudeix de cada detall.",
+    "subtitle": "Descobreix la interfície real de MacDiskCleaner: bonica, clara i potent.",
+    "tabs": [
+      {
+        "id": "dashboard",
+        "label": "Tauler",
+        "title": "Tauler intel·ligent",
+        "desc": "Una visió completa de l'emmagatzematge del Mac: un anell d'ús del disc, l'espai que es pot alliberar i recomanacions de neteja fetes per a tu, tot en un sol lloc."
+      },
+      {
+        "id": "duplicates",
+        "label": "Duplicats",
+        "title": "Cercador de duplicats",
+        "desc": "Troba i elimina arxius idèntics a tot el Mac. L'agrupació intel·ligent t'ajuda a conservar l'original i eliminar les còpies."
+      },
+      {
+        "id": "largefiles",
+        "label": "Arxius grans",
+        "title": "Escàner d'arxius grans",
+        "desc": "Troba els arxius gegants que ocupen espai en silenci. Ordena'ls per mida i allibera espai de pressa."
+      },
+      {
+        "id": "oldfiles",
+        "label": "Arxius antics",
+        "title": "Neteja d'arxius antics",
+        "desc": "Troba arxius que no s'han obert en mesos o anys. Arxiva'ls o elimina'ls amb seguretat per recuperar l'espai perdut."
+      },
+      {
+        "id": "cleanup",
+        "label": "Neteja intel·ligent",
+        "title": "Neteja amb un clic",
+        "desc": "Elimina la brossa amb un sol clic. La memòria cau, la memòria cau de desenvolupament, els arxius temporals, els registres, les descàrregues i els duplicats es detecten i es netegen amb seguretat d'una sola passada."
+      },
+      {
+        "id": "uninstaller",
+        "label": "Desinstal·lador",
+        "title": "Desinstal·lador d'apps",
+        "desc": "Mira la mida real de cada app amb les seves dades, troba les que no has obert en 90 dies i elimina apps juntament amb la memòria cau, les preferències i els arxius de suport."
+      },
+      {
+        "id": "privacy",
+        "label": "Neteja de privacitat",
+        "title": "Neteja de privacitat",
+        "desc": "Esborra l'historial de navegació, la memòria cau i les galetes, i també les miniatures de la vista ràpida, tot des d'un sol lloc."
+      },
+      {
+        "id": "startup",
+        "label": "Gestor d'inici",
+        "title": "Gestor d'inici",
+        "desc": "Mira tot el que s'inicia automàticament amb la sessió i desactiva el que no necessites, per a un Mac més ràpid i silenciós."
+      }
+    ]
+  },
+  "pricing": {
+    "label": "Preus",
+    "title": "Senzill. Honest. Un preu.",
+    "subtitle": "Sense subscripció. Sense càrrecs amagats. Teu per sempre.",
+    "free": {
+      "name": "Gratuït",
+      "price": "$0",
+      "sub": "Gratuït per sempre.",
+      "features": [
+        "Anàlisi de tot el Mac, sense resultats amagats ni difuminats",
+        "Duplicats, arxius grans i antics, descàrregues i brossa, tot visible",
+        "Neteja gratuïta fins a 2 GB en total (límit per sempre)",
+        "Anàlisis il·limitades",
+        "Auto-Clean (neteja automàtica), avisos intel·ligents i widget a la barra de menús",
+        "Monitor del sistema en directe"
+      ],
+      "cta": "Descarrega gratis"
+    },
+    "pro": {
+      "badge": "MILLOR OPCIÓ",
+      "name": "Pro",
+      "price": "$12.99",
+      "sub": "Un sol pagament. Mai una subscripció.",
+      "features": [
+        "Neteja il·limitada, sense el límit de 2 GB",
+        "Eliminació d'arxius grans i de brossa de desenvolupament (Xcode, node_modules)",
+        "Desinstal·lador d'apps, inclosos els arxius de suport que queden",
+        "Neteja de privacitat: historial de navegació, memòria cau, galetes, miniatures",
+        "Auto-Clean il·limitat: cada 7 dies o cada mes",
+        "Gestor d'inici: elimina ítems d'inici de sessió i ajudants en segon pla",
+        "Monitor complet: historial de 15 minuts, totes les apps, tancar les pesades",
+        "Anàlisis programades: anàlisi automàtica en segon pla",
+        "Actualitzacions per sempre"
+      ],
+      "cta": "Compra Pro — $12.99",
+      "macs": "Per a 1 Mac"
+    },
+    "family": {
+      "badge": "5 MACS",
+      "name": "Family",
+      "price": "$24.99",
+      "sub": "Un pagament. Fins a 5 Mac amb una sola clau.",
+      "features": [
+        "Tot el que inclou Pro",
+        "Funciona en fins a 5 Mac",
+        "Una clau de llicència per a tota la família",
+        "Canvia de Mac quan vulguis",
+        "Actualitzacions per sempre"
+      ],
+      "cta": "Compra Family — $24.99"
+    }
+  },
+  "faq": {
+    "label": "Preguntes",
+    "title": "Preguntes freqüents.",
+    "items": [
+      {
+        "q": "És segur?",
+        "a": "Sí. MacDiskCleaner només elimina els arxius que aproves expressament. Tot es trasllada a la paperera abans de l'eliminació definitiva, així que ho pots recuperar, i mai no toca arxius del sistema que no s'hagin verificat com a segurs."
+      },
+      {
+        "q": "Funciona al meu Mac?",
+        "a": "Sí. MacDiskCleaner és compatible amb macOS 12 Monterey i posteriors, inclosa l'última versió del macOS, en Mac amb Apple Silicon (M1 i posteriors) i Intel, sense Rosetta."
+      },
+      {
+        "q": "Puc veure l'ús del processador i de la RAM a la barra de menús?",
+        "a": "Sí, gratis. A Settings → Alerts & Menu Bar (Configuració → Avisos i barra de menús) tria què es mostra al costat de la icona: espai lliure, processador, memòria, xarxa o bateria. Fes-hi clic per veure el processador, la memòria, el disc, la xarxa, la bateria i les tres apps que més consumeixen."
+      },
+      {
+        "q": "Pot trobar arxius PDF, ZIP o Word?",
+        "a": "Sí. Search (cerca) troba arxius pel nom, pel text que contenen, per la mida, per la data i per l'origen de la descàrrega. Prova “pdfs from gmail” (PDF del Gmail), “zips bigger than 500 MB” (zips de més de 500 MB) o “excel from last year” (Excel de l'any passat). Cercar és gratuït."
+      },
+      {
+        "q": "La versió gratuïta és realment gratuïta?",
+        "a": "Sí. No és cap prova i no caduca: analitzar i veure tots els resultats és gratuït per sempre, i pots netejar fins a 2 GB en total sense pagar. Després dels 2 GB, l'app demana Pro o una clau de llicència abans d'eliminar més."
+      },
+      {
+        "q": "Què desbloqueja exactament Pro?",
+        "a": "Pro elimina el límit de neteja gratuïta de 2 GB i desbloqueja la neteja d'arxius grans i de desenvolupament, el desinstal·lador d'apps, la neteja de privacitat, el gestor d'inici, les anàlisis programades, l'Auto-Clean il·limitat i el monitor complet (totes les apps, historial de 15 minuts, tancar les pesades), a més d'actualitzacions per sempre i assistència prioritària. Un sol pagament: $12.99 per a 1 Mac o $24.99 per a fins a 5 Mac."
+      },
+      {
+        "q": "Funciona en un Mac antic?",
+        "a": "MacDiskCleaner necessita macOS 12 Monterey o posterior, en Intel o Apple Silicon, i la mateixa descàrrega universal funciona en tots els Mac compatibles. No s'obre en macOS 11 Big Sur ni anteriors; les nostres guies t'expliquen com comprovar si el teu Mac es pot actualitzar i com alliberar espai manualment."
+      },
+      {
+        "q": "És una subscripció?",
+        "a": "No. Pro és un sol pagament de $12.99, sense càrrecs recurrents. La llicència és teva per sempre."
+      },
+      {
+        "q": "En quants Mac es pot fer servir una llicència?",
+        "a": "Pro s'activa en 1 Mac. El pla Family ($24.99, un sol pagament) s'activa en fins a 5 Mac amb la mateixa clau. Tens un Mac nou? Tria Deactivate License (desactiva la llicència) a l'antic i activa la clau al nou."
+      },
+      {
+        "q": "Puc demanar un reemborsament?",
+        "a": "Sí, el reemborsament complet durant 30 dies, sense preguntes, per a qualsevol compra de Pro. Envia'ns un missatge des de la pàgina de contacte (macdiskcleaner.com/contact) i inclou-hi la clau de llicència."
+      },
+      {
+        "q": "Quina diferència hi ha amb CleanMyMac o OnyX?",
+        "a": "MacDiskCleaner es compra una vegada, sense subscripció, a diferència dels plans renovables de CleanMyMac, i té un cercador de duplicats guiat i un escàner d'arxius grans que OnyX no té. Consulta la comparativa completa per veure'n els detalls."
+      },
+      {
+        "q": "Recull o puja les meves dades?",
+        "a": "No. L'anàlisi, la detecció de duplicats i la neteja es fan al teu Mac; el contingut i els noms dels arxius i les rutes de les carpetes no es pugen mai. L'app només es connecta a internet per activar la llicència, buscar actualitzacions, comptar els teus 2 GB gratuïts i enviar una estadística diària sense nom (versió de l'app, macOS, idioma, gratuïta o Pro), que pots desactivar a Settings (Configuració)."
+      },
+      {
+        "q": "Quant costa Pro?",
+        "a": "Pro costa $12.99, un sol pagament. Veus el total final durant la compra, abans de pagar."
+      },
+      {
+        "q": "I si necessito ajuda?",
+        "a": "Fes servir la pàgina de contacte (macdiskcleaner.com/contact) per escriure directament al nostre equip. Responem tots els missatges, i els usuaris de Pro tenen prioritat."
+      },
+      {
+        "q": "Cal internet per fer-lo servir?",
+        "a": "Només un moment, per a la primera activació de la llicència Pro i per buscar actualitzacions. L'anàlisi i la neteja funcionen del tot sense connexió."
+      }
+    ],
+    "moreTitle": "Encara tens preguntes?",
+    "moreText": "Llegim tots els missatges i responem en 1–2 dies laborables.",
+    "moreCta": "Contacta amb nosaltres"
+  },
+  "footer": {
+    "privacy": "Política de privacitat",
+    "terms": "Condicions",
+    "tagline": "Fet amb <heart></heart> per a usuaris de Mac d'arreu del món.",
+    "copyright": "© 2026 MacDiskCleaner. All rights reserved."
+  },
+  "success": {
+    "title": "Ja ho tens tot.",
+    "subtitle": "La teva clau de llicència de MacDiskCleaner Pro ja està a punt. També te l'hem enviat per correu.",
+    "keyLabel": "La teva clau de llicència",
+    "copy": "Copia",
+    "copied": "Copiada",
+    "instructionsTitle": "Passos següents",
+    "step1": "Descarrega i obre MacDiskCleaner al Mac.",
+    "step2": "A l'app, tria MacDiskCleaner › Enter License Key… (introdueix la clau de llicència) i enganxa la clau de dalt.",
+    "step3": "Fes clic a Activate (activa) i Pro funcionarà a l'instant.",
+    "downloadCta": "Descarrega MacDiskCleaner",
+    "supportNote": "No has rebut el correu? Mira el correu brossa o escriu-nos a macdiskcleaner.com/contact.",
+    "appNote": "Has comprat des de l'app? Torna a MacDiskCleaner i Pro es desbloquejarà automàticament en uns segons. No cal enganxar res."
+  },
+  "common": {
+    "home": "MacDiskCleaner",
+    "download": "Descarrega gratis",
+    "downloadForMac": "Descarrega gratis per al Mac",
+    "ctaTitle": "A punt per netejar el Mac?",
+    "ctaSubtitle": "Descàrrega gratuïta. No cal cap compte per començar.",
+    "versionLine": "Versió {version} · {size} MB · macOS 12 o posterior · Apple Silicon i Intel",
+    "faqTitle": "Preguntes freqüents",
+    "relatedTitle": "Guies relacionades",
+    "updated": "Actualitzat: {date}",
+    "readTime": "{minutes} min de lectura",
+    "quickAnswer": "Resposta ràpida",
+    "inlineCtaTitle": "Resol-ho tot en una sola anàlisi amb MacDiskCleaner",
+    "inlineCtaText": "Troba brossa, duplicats i arxius grans a tot el Mac, t'ho mostra tot gratis i trasllada primer a la paperera el que triïs, perquè no perdis res per accident.",
+    "allGuides": "Totes les guies",
+    "blogTitle": "Guies de neteja del Mac i consells d'emmagatzematge",
+    "blogDescription": "Guies pràctiques i precises per alliberar espai al Mac: brossa, dades del sistema, duplicats, arxius grans, la paperera i més.",
+    "blogH1": "Guies de neteja del Mac",
+    "blogLead": "Guies pràctiques i precises per alliberar espai i mantenir el Mac ràpid.",
+    "blogBreadcrumb": "Blog",
+    "moreInEnglish": "Més guies en anglès"
+  },
+  "footerLinks": {
+    "developers": "Per a desenvolupadors",
+    "changelog": "Registre de canvis",
+    "safety": "Seguretat",
+    "vsCleanMyMac": "vs. CleanMyMac",
+    "contact": "Contacte",
+    "help": "Ajuda",
+    "download": "Descàrregues",
+    "guides": "Guies",
+    "systemData": "Dades del sistema",
+    "macCleaner": "Netejador per al Mac",
+    "diskAnalyzer": "Analitzador de disc",
+    "macOptimizer": "Optimitzador per al Mac",
+    "macStorageCleaner": "Neteja d'emmagatzematge del Mac",
+    "macMemoryCleaner": "Neteja de memòria del Mac",
+    "systemMonitor": "Monitor del sistema per al Mac",
+    "fileSearch": "Cerca d'arxius al Mac",
+    "uninstaller": "Desinstal·lador",
+    "duplicates": "Cercador de duplicats",
+    "largeFiles": "Arxius grans",
+    "noSubscription": "Sense subscripció"
+  },
+  "downloadStarter": {
+    "started": "La descàrrega ha començat",
+    "notStarted": "No ha començat? <link>Fes clic aquí per descarregar</link>.",
+    "firstTime": "Instal·la'l en menys d'un minut:",
+    "step1": "Obre el <b>MacDiskCleaner.dmg</b> descarregat i arrossega <b>MacDiskCleaner</b> a la carpeta <b>Aplicacions</b>.",
+    "step2": "Obre MacDiskCleaner des d'Aplicacions. La primera vegada, el macOS et demana que confirmis que vols obrir una app descarregada d'internet. Fes clic a <b>Obre</b>. L'app està signada i certificada (verificada) per Apple.",
+    "step3": "Això és tot. Quan surti una versió nova, l'app t'avisarà i s'actualitzarà amb un clic."
+  },
+  "contact": {
+    "metaTitle": "Contacta amb l'assistència de MacDiskCleaner",
+    "metaDescription": "Contacta amb MacDiskCleaner sobre claus de llicència, traslladar Pro a un Mac nou, reemborsaments, errors o idees. Resposta en 1–2 dies laborables.",
+    "title": "Contacta amb nosaltres",
+    "lead": "Preguntes, errors o idees de funcions: ho llegim tot i responem en 1–2 dies laborables.",
+    "sentTitle": "Missatge enviat",
+    "sentText": "Gràcies, et respondrem aviat.",
+    "sendAnother": "Envia'n un altre",
+    "name": "Nom",
+    "email": "Correu electrònic",
+    "topic": "Assumpte",
+    "message": "Missatge",
+    "send": "Envia el missatge",
+    "catGeneral": "Pregunta general",
+    "catSupport": "Assistència / problema tècnic",
+    "catBug": "Informe d'error",
+    "catSuggestion": "Proposta de funció",
+    "errorGeneric": "Alguna cosa ha fallat. Torna-ho a provar o escriu-nos directament a l'adreça de sota.",
+    "errorNetwork": "No s'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar, o escriu-nos directament a l'adreça de sota.",
+    "emailNote": "Usuaris de Pro: afegiu la clau de llicència al missatge per rebre assistència prioritària. Responem per correu, normalment en 1–2 dies laborables.",
+    "helpTitle": "Respostes ràpides",
+    "helpLead": "Moltes preguntes es resolen en un minut. Si la teva no hi és, envia'ns un missatge més amunt.",
+    "faq": [
+      {
+        "q": "He comprat Pro, però no trobo la clau de llicència",
+        "a": "Si has comprat des de l'app, Pro es desbloqueja sol en uns segons. La clau també s'envia a l'adreça que vas fer servir en el pagament, des de license@macdiskcleaner.com, així que mira també el correu brossa. Encara no hi és? Envia'ns un missatge amb aquella adreça i te la tornarem a enviar."
+      },
+      {
+        "q": "Com trasllado la llicència a un Mac nou?",
+        "a": "Al Mac antic, obre Settings → License → Manage… (Configuració → Llicència → Gestiona) i tria Deactivate on This Mac (desactiva en aquest Mac); després introdueix la mateixa clau al nou. Si ja no tens l'antic o l'has esborrat, envia'ns la clau i l'alliberarem."
+      },
+      {
+        "q": "Diu que la meva clau ja s'està fent servir",
+        "a": "Cada clau de Pro funciona en un Mac (Family en cinc). Si has canviat o restablert el Mac, potser l'antic encara ocupa el lloc. Envia'ns la clau i el nom del Mac que vols fer servir i alliberarem el lloc antic."
+      },
+      {
+        "q": "Puc demanar un reemborsament?",
+        "a": "Sí. Totes les compres de Pro i Family tenen 30 dies de reemborsament. Tria “Assistència / problema tècnic” més amunt i inclou el correu que vas fer servir en comprar."
+      },
+      {
+        "q": "Com informo d'un error?",
+        "a": "Tria “Informe d'error” i indica el model del Mac, la versió del macOS, la versió de MacDiskCleaner (MacDiskCleaner → About, és a dir, Quant a) i els passos que provoquen el problema. Una captura de pantalla ajuda molt."
+      }
+    ],
+    "linksTitle": "Més ajuda",
+    "linkHelp": "Centre d'ajuda: primers passos, neteja, avisos i llicències",
+    "linkPricing": "Plans i preus: gratuït, Pro i Family",
+    "linkSecurity": "Seguretat i privacitat: què llegeix i què envia l'app",
+    "linkDownloads": "Descarrega l'última versió"
+  },
+  "notFound": {
+    "title": "Aquesta pàgina no hi és.",
+    "text": "Potser l'enllaç és antic o està mal escrit. Això és el que busca la majoria de gent:",
+    "home": "Pàgina d'inici",
+    "pricing": "Preus",
+    "guides": "Guies",
+    "contact": "Contacta amb l'assistència"
+  },
+  "cookie": {
+    "text": "Amb el teu permís, aquest lloc fa servir Google Analytics per saber quines pàgines són útils. Sense publicitat ni venda de dades. Consulta la <link>Política de privacitat</link>.",
+    "decline": "Rebutja",
+    "accept": "Accepta",
+    "label": "Configuració de galetes"
+  },
+  "macCheck": {
+    "supported": "El teu Mac: {mac}. MacDiskCleaner hi funciona.",
+    "tooOldTitle": "El teu Mac té {mac}",
+    "tooOldText": "MacDiskCleaner necessita macOS 12 Monterey o posterior, així que no s'obrirà en aquest Mac. Tot i això, pots alliberar espai manualment amb aquestes guies gratuïtes:",
+    "guide1": "El teu Mac pot fer servir Monterey? Comprova el model",
+    "guide2": "Allibera espai manualment en Big Sur o Catalina",
+    "downloadAnyway": "Descarrega igualment",
+    "unknown": "Funciona amb macOS 12 Monterey i posteriors, Apple Silicon i Intel. Comprova-ho: menú Apple → Sobre aquest Mac.",
+    "otherTitle": "MacDiskCleaner és una app per al Mac",
+    "otherText": "Obre aquesta pàgina al Mac per descarregar-la: macdiskcleaner.com/downloads"
+  },
+  "homeMore": {
+    "menubar": {
+      "label": "Monitor de la barra de menús",
+      "title": "La salut del teu Mac,",
+      "titleAccent": "a un clic.",
+      "body": "Mira què fa el Mac sense obrir cap finestra. MacDiskCleaner és al costat del rellotge i t'avisa abans que un petit problema alenteixi el Mac.",
+      "points": [
+        "Processador, memòria, espai lliure, xarxa o bateria al costat de la icona",
+        "Les 3 apps que més processador, memòria o disc fan servir, amb un clic",
+        "Avisos d'apps pesades, poca memòria, calor i disc ple",
+        "S'inicia amb la sessió i continua vigilant, fins i tot amb la finestra tancada"
+      ],
+      "cta": "Més sobre el monitor del sistema",
+      "alt": "Monitor de MacDiskCleaner amb processador, memòria, disc, xarxa i bateria"
+    },
+    "search": {
+      "label": "Cerca intel·ligent",
+      "title": "Troba qualsevol arxiu.",
+      "titleAccent": "Només cal descriure'l.",
+      "body": "Prou de remenar carpetes. Escriu el que recordes (tipus d'arxiu, mida, data o d'on venia) i MacDiskCleaner el troba a l'instant, fins i tot per les paraules dins dels PDF i documents.",
+      "examples": [
+        "videos over 1 GB older than 6 months",
+        "zips bigger than 500 MB",
+        "dmgs older than a month",
+        "pdfs from gmail",
+        "screenshots from last year",
+        "screen recordings over 500 MB"
+      ],
+      "cta": "Mira tot el que pot fer Search",
+      "alt": "La cerca de MacDiskCleaner amb preguntes d'exemple i accés ràpid"
+    },
+    "pros": {
+      "label": "Per a cada tipus de feina",
+      "title": "Per a la teva manera de treballar.",
+      "subtitle": "Guies pràctiques perquè el Mac continuï ràpid i amb espai, facis la feina que facis.",
+      "items": [
+        {
+          "title": "Desenvolupadors",
+          "desc": "Detecta compilacions desbocades, processos watcher i Docker, i neteja la memòria cau de l'Xcode i de l'npm.",
+          "href": "/blog/mac-performance-for-developers"
+        },
+        {
+          "title": "Editors de vídeo",
+          "desc": "Vigila la calor i l'espai lliure durant les exportacions i arxiva el material antic.",
+          "href": "/blog/mac-performance-for-video-editors"
+        },
+        {
+          "title": "Productors musicals",
+          "desc": "Detecta les apps en segon pla abans que provoquin espetecs i talls.",
+          "href": "/blog/mac-performance-for-music-producers"
+        },
+        {
+          "title": "Dissenyadors",
+          "desc": "Mantén prou memòria i espai de treball per al Photoshop i el Figma.",
+          "href": "/blog/mac-performance-for-designers"
+        },
+        {
+          "title": "Teletreball",
+          "desc": "Descobreix en segons si és el Mac o la xarxa el que espatlla la trucada.",
+          "href": "/blog/mac-performance-for-remote-workers"
+        },
+        {
+          "title": "Fotògrafs",
+          "desc": "Troba fotos duplicades i RAW gegants que omplen el disc.",
+          "href": "/blog/mac-storage-for-photographers"
+        },
+        {
+          "title": "Estudiants",
+          "desc": "Allibera un SSD petit del MacBook sense perdre els apunts.",
+          "href": "/blog/mac-storage-for-students"
+        },
+        {
+          "title": "Mac antics",
+          "desc": "Fes que un Mac antic torni a anar ràpid, pas a pas.",
+          "href": "/blog/speed-up-old-mac"
+        }
+      ]
+    },
+    "guides": {
+      "label": "Guies",
+      "title": "Guies populars per al Mac.",
+      "all": "Totes les guies",
+      "compare": "Estàs comparant apps?",
+      "vs": "MacDiskCleaner vs"
+    }
+  },
+  "a11y": {
+    "toggleMenu": "Obre o tanca el menú",
+    "changeLanguage": "Canvia l’idioma",
+    "breadcrumb": "Ruta de navegació",
+    "yes": "Sí",
+    "no": "No",
+    "love": "amor",
+    "laptopAlt": "El MacDiskCleaner en un MacBook Pro",
+    "deskAlt": "MacBook Pro sobre un escriptori"
+  }
+}

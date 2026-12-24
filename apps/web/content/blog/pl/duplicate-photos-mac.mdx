@@ -1,0 +1,63 @@
+---
+title: "Jak znaleźć i usunąć zduplikowane zdjęcia na Macu"
+description: "Usuń zduplikowane zdjęcia na Macu za pomocą albumu Duplikaty: jak działa scalanie, co zrobić, gdy album się nie pojawia, i co ze zdjęciami poza aplikacją Zdjęcia."
+date: "2026-02-14"
+updated: "2026-12-24"
+keywords: ["duplikaty zdjęć mac", "usuwanie duplikatów zdjęć mac", "album duplikaty zdjęcia mac", "złącz duplikaty zdjęć mac", "jak usunąć powtarzające się zdjęcia mac"]
+tldr: "Dla zdjęć w bibliotece otwórz aplikację Zdjęcia, zaznacz Duplikaty w sekcji Narzędzia na pasku bocznym i kliknij „Złącz”: macOS zachowa kopię o najlepszej jakości i połączy ich szczegóły. Dla duplikatów poza Zdjęciami (Pobrane, Dokumenty, dyski zewnętrzne) użyj programu opartego na sumach kontrolnych, np. MacDiskCleaner, który porównuje zawartość plików, a nie tylko nazwy, i przenosi nadmiarowe kopie do Kosza."
+related: ["find-duplicate-files-mac", "find-delete-large-files-mac", "how-to-clean-up-mac-hard-drive", "best-free-mac-cleaner-apps-2026"]
+faq:
+  - q: "Czy Zdjęcia na Macu znajdują duplikaty?"
+    a: "Tak. Od macOS Ventura aplikacja Zdjęcia wykrywa zduplikowane zdjęcia i filmy i pokazuje je w albumie Duplikaty w sekcji Narzędzia na pasku bocznym. Po uaktualnieniu lub imporcie może to chwilę potrwać."
+  - q: "Co się dzieje po złączeniu duplikatów w Zdjęciach?"
+    a: "Zdjęcia zachowują wersję najwyższej jakości, łączą istotne dane, takie jak albumy, podpisy i słowa kluczowe, a pozostałe kopie przenoszą na 30 dni do albumu Ostatnio usunięte."
+  - q: "Jak znaleźć duplikaty plików poza Zdjęciami?"
+    a: "Użyj programu porównującego zawartość plików (sumy kontrolne). Finder nie znajdzie duplikatów po zawartości, a szukanie po nazwie pomija kopie o zmienionych nazwach i wskazuje różne pliki o tej samej nazwie."
+  - q: "Czy usuwanie duplikatów na Macu jest bezpieczne?"
+    a: "Tak, jeśli pliki są identyczne bajt po bajcie i zachowasz jedną kopię. Uważaj na duplikaty w pakietach aplikacji, bibliotekach (Zdjęcia, Muzyka) i folderach systemowych: usuwaj je w aplikacji, do której należą."
+---
+
+Duplikaty to jeden z najłatwiejszych sposobów na bezpieczne odzyskanie miejsca: z definicji nadal masz kopię. Właściwe narzędzie zależy od tego, gdzie leżą.
+
+## Skąd biorą się duplikaty
+
+- Kilkukrotny import tych samych zdjęć z telefonu, aparatu lub karty.
+- Wielokrotne pobranie tego samego załącznika (`file (1).pdf`, `file (2).pdf`).
+- Kopiowanie folderów przy porządkach bez usuwania oryginałów.
+- Synchronizacja z kilku urządzeń lub chmur na tego samego Maca.
+
+## Część 1: zduplikowane zdjęcia w aplikacji Zdjęcia
+
+Zdjęcia mają wbudowane wykrywanie duplikatów (macOS Ventura i nowsze).
+
+1. Otwórz **Zdjęcia**.
+2. Na pasku bocznym w sekcji **Narzędzia** zaznacz **Duplikaty**.
+3. Przejrzyj każdą grupę i kliknij **Złącz** albo zaznacz kilka i wybierz **Złącz rzeczy**.
+
+Zdjęcia zachowują wersję najlepszej jakości, łączą albumy, słowa kluczowe i podpisy, a nadmiarowe kopie przenoszą do **Ostatnio usunięte**, gdzie zostają przez 30 dni.
+
+**Jeśli album Duplikaty się nie pojawia:** Zdjęcia wykrywają duplikaty w tle, co po uaktualnieniu lub dużym imporcie może trwać godziny albo dni. Zostaw aplikację otwartą, a Maca podłączonego do prądu.
+
+**Uwaga:** Zdjęcia szukają tylko we własnej bibliotece, a nie w kopiach tych samych zdjęć w Pobranych, na Biurku czy dysku zewnętrznym.
+
+## Część 2: duplikaty plików wszędzie indziej
+
+Finder nie ma wyszukiwania duplikatów, a szukanie po nazwie jest zawodne: pomija kopie o zmienionych nazwach i wskazuje różne pliki o tej samej nazwie. Rzetelne programy porównują **zawartość plików** za pomocą sumy kontrolnej (odcisku danych).
+
+Tak działa MacDiskCleaner: grupuje pliki o identycznej zawartości, pokazuje położenie, rozmiar i datę każdej kopii i z góry zaznacza nadmiarowe, zachowując jedną. Wszystko, co usuwasz, trafia do Kosza, więc możesz to przywrócić. Skanowanie duplikatów jest w darmowej wersji.
+
+Wszystkie darmowe metody, w tym Finder i Terminal, opisuje tekst [jak znaleźć duplikaty plików na MacBooku](/blog/find-duplicate-files-mac).
+
+<DownloadCTA />
+
+## Lista kontrolna bezpiecznego usuwania
+
+1. **Zachowaj kopię tam, gdzie naprawdę jej używasz** (np. w Dokumentach, a nie w Pobranych).
+2. **Nie usuwaj wewnątrz bibliotek**: biblioteki Zdjęć, Muzyki, iMovie i Final Cut same zarządzają plikami. Użyj aplikacji.
+3. **Pomiń pakiety aplikacji i foldery systemowe.** Identyczne pliki w aplikacjach są normalne.
+4. **Uważaj na foldery w chmurze** (iCloud Drive, Dropbox, Google Drive): usunięcie tam usuwa plik na każdym urządzeniu.
+5. **Opróżnij Kosz** dopiero, gdy masz pewność: wtedy naprawdę zwalnia się miejsce.
+
+## Zdjęcia podobne a zduplikowane
+
+Duplikat to plik identyczny (albo prawie identyczny w przypadku Zdjęć). *Podobne* zdjęcia, np. serie lub kilka ujęć tej samej sceny, nie są duplikatami, a wybór należy do Ciebie. Przejrzyj je ręcznie w bibliotece Zdjęć.

@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "homeTitle": "MacDiskCleaner — macOS 專用的 Mac 清理與磁碟整理 App",
+    "homeDescription": "專為 macOS 打造的儲存空間清理工具：移除垃圾檔案、找出重複檔案、完整解除安裝 App，幾分鐘就能釋出數 GB 空間。免費下載。",
+    "siteName": "MacDiskCleaner"
+  },
+  "nav": {
+    "product": "產品",
+    "features": "功能",
+    "howit": "使用方式",
+    "pricing": "價格",
+    "freeMacCleaner": "免費版內容",
+    "compare": "vs. CleanMyMac",
+    "resources": "資源",
+    "support": "常見問題",
+    "blog": "部落格",
+    "contact": "聯絡我們",
+    "download": "免費下載"
+  },
+  "hero": {
+    "badge": "macOS 12 以上 · 原生支援 Apple Silicon 與 Intel",
+    "titleLine1": "專為 Mac 打造的",
+    "titleAccent": "Mac 清理工具。",
+    "subtitle": "釋出數 GB 儲存空間，移除隱藏的垃圾檔案與重複檔案，用描述就能找到任何檔案，還能在選單列直接查看 CPU、記憶體和電池狀態。",
+    "ctaPrimary": "免費下載",
+    "ctaSecondary": "看看如何運作",
+    "trust": [
+      "無需訂閱",
+      "一次買斷",
+      "先移到垃圾桶",
+      "30 天退款"
+    ],
+    "scanLabel": "掃描完成",
+    "scanValue": "23.4 GB",
+    "scanSub": "可釋出的空間",
+    "scanRows": [
+      [
+        "垃圾檔案",
+        "2.1 GB"
+      ],
+      [
+        "重複檔案",
+        "1.3 GB"
+      ],
+      [
+        "記錄檔",
+        "0.8 GB"
+      ]
+    ],
+    "scanCta": "立即清理"
+  },
+  "stats": {
+    "items": [
+      {
+        "num": "$12.99",
+        "label": "Pro 一次買斷，無需訂閱"
+      },
+      {
+        "num": "2 GB",
+        "label": "免費清理，不是試用"
+      },
+      {
+        "num": "100%",
+        "label": "全程在 Mac 上掃描"
+      },
+      {
+        "num": "30 天",
+        "label": "退款保證"
+      }
+    ]
+  },
+  "features": {
+    "label": "功能",
+    "title": "Mac 需要的工具，一次到位。",
+    "subtitle": "專為 macOS 打造的完整工具組，設計用心程度媲美 Apple 對待硬體的態度。",
+    "items": [
+      {
+        "title": "垃圾檔案清理",
+        "desc": "自動找出並清除快取、記錄檔和系統垃圾。不費力氣，幾秒就能找回數 GB 空間。"
+      },
+      {
+        "title": "重複檔案搜尋",
+        "desc": "比對檔案內容，只找出完全相同的副本，看起來相似的檔案不會被誤判。留下最好的一份，其餘丟到垃圾桶。"
+      },
+      {
+        "title": "儲存空間分析與空間地圖",
+        "desc": "用彩色地圖查看磁碟，每個檔案夾的大小代表它佔用的空間。按一下深入查看，按右鍵可在 Finder 中顯示或移除。"
+      },
+      {
+        "title": "隱私保護",
+        "desc": "清除瀏覽器歷史記錄、Cookie 和 App 使用痕跡。你的隱私由你掌控。"
+      },
+      {
+        "title": "開發與 AI 資料清理",
+        "desc": "清除 Xcode 建置資料、node_modules、套件快取和本機 AI 模型（Ollama、Hugging Face、LM Studio），並標示哪些需要重新下載。"
+      },
+      {
+        "title": "大型檔案掃描",
+        "desc": "立即找出並移除多年來佔用空間的舊下載項目、壓縮檔和被遺忘的檔案。"
+      },
+      {
+        "title": "智慧搜尋",
+        "desc": "用自己的話描述你要找的檔案，例如「來自 gmail 的 pdf」或「超過 1 GB 且早於 6 個月的影片」，中文或 App 支援的 25 種語言都可以。可比對檔名、檔案內的文字和下載來源。"
+      },
+      {
+        "title": "選單列與智慧通知",
+        "desc": "在時鐘旁顯示可用空間、CPU、記憶體、網路或電池。當 App 佔用大量 CPU、記憶體不足、Mac 過熱或磁碟快滿時，會提前通知你。"
+      },
+      {
+        "title": "即時系統監視器",
+        "desc": "即時顯示 CPU、記憶體壓力、磁碟、網路、電池健康度與溫度，以及用量最高的 App。每 2 秒更新一次。"
+      },
+      {
+        "title": "可還原的安全刪除",
+        "desc": "所有項目都會先移到垃圾桶。按一下就能還原，確定不要時再永久刪除。"
+      },
+      {
+        "title": "App 解除安裝",
+        "desc": "移除 App 時一併清掉隱藏的支援檔案、快取和偏好設定，不留任何殘餘。"
+      },
+      {
+        "title": "啟動項目管理",
+        "desc": "查看所有登入時開啟或在背景執行的 App 與輔助程式，並關閉拖慢 Mac 的項目。"
+      }
+    ]
+  },
+  "lifestyle": {
+    "label": "流暢體驗",
+    "title": "用起來就像原生 App。",
+    "titleAccent": "因為它就是。",
+    "body": "MacDiskCleaner 從零開始為 macOS 打造。它使用原生 API、遵守系統的安全機制，在 Apple Silicon 與 Intel Mac 上都能原生執行。",
+    "points": [
+      "原生 macOS 設計語言",
+      "針對 Apple Silicon 與 Intel 最佳化",
+      "只在本機掃描，隱私優先",
+      "排程掃描在背景安靜執行"
+    ]
+  },
+  "howit": {
+    "label": "使用方式",
+    "title": "三個步驟，看得見的成效。",
+    "steps": [
+      {
+        "num": "01",
+        "title": "下載並安裝",
+        "desc": "只需下載一個小檔案（不到 10 MB），在 Apple Silicon 與 Intel 上原生執行，需要 macOS 12 以上。拖到「應用程式」檔案夾就完成了。"
+      },
+      {
+        "num": "02",
+        "title": "執行智慧掃描",
+        "desc": "按一下就能深入掃描整部 Mac：垃圾檔案、重複檔案、大型檔案等等。"
+      },
+      {
+        "num": "03",
+        "title": "安心清理",
+        "desc": "檢視找到的項目，選取要移除的內容，安全地找回空間。不會有意外。"
+      }
+    ]
+  },
+  "screenshots": {
+    "label": "App 預覽",
+    "titleStart": "看看每個畫面。",
+    "titleAccent": "細節都用心。",
+    "subtitle": "瀏覽真實的 MacDiskCleaner 介面，美觀、直覺又實用。",
+    "tabs": [
+      {
+        "id": "dashboard",
+        "label": "儀表板",
+        "title": "智慧儀表板",
+        "desc": "完整掌握 Mac 的儲存狀況：磁碟用量圖、可釋出空間和個人化的清理建議，全在同一個畫面。"
+      },
+      {
+        "id": "duplicates",
+        "label": "重複檔案",
+        "title": "重複檔案搜尋",
+        "desc": "找出並移除整部 Mac 上完全相同的重複檔案。以群組顯示，讓你保留原始檔案、刪除副本。"
+      },
+      {
+        "id": "largefiles",
+        "label": "大型檔案",
+        "title": "大型檔案掃描",
+        "desc": "立即找出悄悄佔用空間的巨大檔案。依大小排序，快速找回空間。"
+      },
+      {
+        "id": "oldfiles",
+        "label": "舊檔案",
+        "title": "舊檔案清理",
+        "desc": "找出幾個月甚至幾年沒開過的檔案。安全地封存或刪除，釋出被浪費的數 GB 空間。"
+      },
+      {
+        "id": "cleanup",
+        "label": "智慧清理",
+        "title": "一鍵清理",
+        "desc": "按一下就能移除垃圾。快取、開發快取、暫存檔、記錄檔、下載項目和重複檔案，一次找出並安全清理。"
+      },
+      {
+        "id": "uninstaller",
+        "label": "解除安裝工具",
+        "title": "App 解除安裝",
+        "desc": "查看每個 App 連同資料的實際大小，找出 90 天沒開過的 App，並連同快取、偏好設定和支援檔案一起移除。"
+      },
+      {
+        "id": "privacy",
+        "label": "隱私清理",
+        "title": "隱私清理",
+        "desc": "在同一處清除瀏覽器歷史記錄、快取和 Cookie，以及「快速查看」縮圖快取。"
+      },
+      {
+        "id": "startup",
+        "label": "啟動項目管理",
+        "title": "啟動項目管理",
+        "desc": "查看所有登入時自動開啟的項目，停用不需要的，讓 Mac 更快、更安靜。"
+      }
+    ]
+  },
+  "pricing": {
+    "label": "價格",
+    "title": "簡單、誠實、單一價格。",
+    "subtitle": "沒有訂閱，沒有隱藏費用。永久擁有。",
+    "free": {
+      "name": "免費版",
+      "price": "$0",
+      "sub": "永久免費。",
+      "features": [
+        "掃描整部 Mac，結果不隱藏、不模糊",
+        "重複、大型、舊檔案、下載項目和垃圾，全部看得到",
+        "累計最多可免費清理 2 GB（終身額度）",
+        "無限次掃描",
+        "Auto-Clean（自動清理）、智慧通知與選單列小工具",
+        "即時系統監視器"
+      ],
+      "cta": "免費下載"
+    },
+    "pro": {
+      "badge": "最超值",
+      "name": "Pro",
+      "price": "$12.99",
+      "sub": "一次買斷，永不訂閱。",
+      "features": [
+        "無限清理，沒有 2 GB 上限",
+        "移除大型檔案與開發垃圾（Xcode、node_modules）",
+        "App 解除安裝：連同殘留的支援檔案一起移除",
+        "隱私清理：瀏覽器歷史記錄、快取、Cookie、縮圖",
+        "無限 Auto-Clean：每 7 天或每月一次",
+        "啟動項目管理：移除登入項目與背景輔助程式",
+        "完整監視器：15 分鐘歷史記錄、所有 App、結束耗資源的 App",
+        "排程掃描：在背景自動掃描",
+        "終身更新"
+      ],
+      "cta": "購買 Pro — $12.99",
+      "macs": "適用 1 部 Mac"
+    },
+    "family": {
+      "badge": "5 部 MAC",
+      "name": "家庭版",
+      "price": "$24.99",
+      "sub": "一次買斷。一組金鑰最多可用於 5 部 Mac。",
+      "features": [
+        "包含 Pro 的所有功能",
+        "最多可用於 5 部 Mac",
+        "全家共用一組授權金鑰",
+        "隨時更換 Mac",
+        "終身更新"
+      ],
+      "cta": "購買家庭版 — $24.99"
+    }
+  },
+  "faq": {
+    "label": "常見問題",
+    "title": "常見問題。",
+    "items": [
+      {
+        "q": "使用起來安全嗎？",
+        "a": "安全。MacDiskCleaner 只會刪除你明確同意的檔案。所有項目在永久移除前都會先移到垃圾桶，因此可以還原；未確認可安全移除的系統檔案，它絕不會碰。"
+      },
+      {
+        "q": "我的 Mac 能用嗎？",
+        "a": "可以。MacDiskCleaner 支援 macOS 12 Monterey 以上版本（包括最新的 macOS），適用於 Apple Silicon（M1 以上）與 Intel Mac，不需要 Rosetta。"
+      },
+      {
+        "q": "可以在選單列看到 CPU 和記憶體用量嗎？",
+        "a": "可以，而且免費。在 App 的 Settings → Alerts & Menu Bar（設定 → 通知與選單列）中，選擇在圖像旁顯示可用空間、CPU、記憶體、網路或電池。按一下就能看到 CPU、記憶體、磁碟、網路、電池，以及用量最高的三個 App。"
+      },
+      {
+        "q": "能找到 PDF、ZIP 或 Word 檔案嗎？",
+        "a": "可以。搜尋可依檔名、檔案內的文字、大小、日期和下載來源尋找檔案。試試用英文輸入「pdfs from gmail」、「zips bigger than 500 MB」或「excel from last year」。搜尋功能免費。"
+      },
+      {
+        "q": "免費版真的免費嗎？",
+        "a": "是的。沒有試用期，也不會到期：掃描和瀏覽所有結果永久免費，並可免費清理累計 2 GB。超過 2 GB 後，App 會要求 Pro 或授權金鑰才能繼續刪除。"
+      },
+      {
+        "q": "Pro 究竟解鎖了什麼？",
+        "a": "Pro 取消免費版 2 GB 的清理上限，並解鎖大型檔案與開發資料清理、App 解除安裝、隱私清理、啟動項目管理、排程掃描、無限 Auto-Clean 和完整監視器（所有 App、15 分鐘歷史記錄、結束耗資源的 App），另含終身更新與優先支援。只需付款一次：1 部 Mac $12.99，最多 5 部 Mac $24.99。"
+      },
+      {
+        "q": "舊款 Mac 能用嗎？",
+        "a": "MacDiskCleaner 需要 macOS 12 Monterey 以上，Intel 或 Apple Silicon 皆可，同一個下載檔適用所有支援的 Mac。在 macOS 11 Big Sur 或更早版本上無法打開；我們的指南會說明如何確認 Mac 能否更新，以及如何手動釋出空間。"
+      },
+      {
+        "q": "這是訂閱制嗎？",
+        "a": "不是。Pro 是一次付款 $12.99，永遠沒有定期扣款。授權歸你所有。"
+      },
+      {
+        "q": "一組授權可以用在幾部 Mac？",
+        "a": "Pro 可在 1 部 Mac 上啟用。家庭版（$24.99，一次買斷）可用同一組金鑰在最多 5 部 Mac 上啟用。換新 Mac 了嗎？在舊 Mac 上選擇「Deactivate License」（停用授權），再到新 Mac 啟用金鑰。"
+      },
+      {
+        "q": "可以退款嗎？",
+        "a": "可以。所有 Pro 購買都享有 30 天、不問理由的全額退款。請到聯絡頁面（macdiskcleaner.com/contact）附上授權金鑰傳訊息給我們。"
+      },
+      {
+        "q": "和 CleanMyMac 或 OnyX 有什麼不同？",
+        "a": "MacDiskCleaner 是一次買斷，不像 CleanMyMac 採定期付費方案；它還提供 OnyX 沒有的引導式重複檔案搜尋和大型檔案掃描。詳情請見完整的逐項功能比較。"
+      },
+      {
+        "q": "會收集或上傳我的資料嗎？",
+        "a": "不會。掃描、重複檔案偵測和清理全都在你的 Mac 上進行；檔案內容、名稱和檔案夾路徑絕不會傳送到任何地方。App 只在啟用授權、檢查更新、計算免費的 2 GB 用量，以及傳送每日一次的匿名使用統計（App 版本、macOS、語言、免費版或 Pro）時連線；統計可在設定中關閉。"
+      },
+      {
+        "q": "Pro 多少錢？",
+        "a": "Pro 是 $12.99，一次付清。付款前，結帳頁面會顯示最終金額。"
+      },
+      {
+        "q": "需要協助怎麼辦？",
+        "a": "請透過聯絡頁面（macdiskcleaner.com/contact）直接聯絡客服。我們會回覆每一則訊息，Pro 客戶優先處理。"
+      },
+      {
+        "q": "使用時需要連上網路嗎？",
+        "a": "只在第一次啟用 Pro 授權和檢查更新時短暫需要。掃描和清理都可以離線使用。"
+      }
+    ],
+    "moreTitle": "還有其他問題嗎？",
+    "moreText": "我們會閱讀每一則訊息，並在 1–2 個工作天內回覆。",
+    "moreCta": "聯絡我們"
+  },
+  "footer": {
+    "privacy": "隱私權政策",
+    "terms": "服務條款",
+    "tagline": "為全世界的 Mac 使用者用 <heart></heart> 打造。",
+    "copyright": "© 2026 MacDiskCleaner. All rights reserved."
+  },
+  "success": {
+    "title": "一切就緒。",
+    "subtitle": "你的 MacDiskCleaner Pro 授權金鑰已準備好，我們也寄了一份到你的電子郵件。",
+    "keyLabel": "你的授權金鑰",
+    "copy": "拷貝",
+    "copied": "已拷貝",
+    "instructionsTitle": "接下來",
+    "step1": "在 Mac 上下載並打開 MacDiskCleaner。",
+    "step2": "在 App 中選擇 MacDiskCleaner › Enter License Key…（輸入授權金鑰），貼上上方的金鑰。",
+    "step3": "按一下「Activate」（啟用），立即升級為 Pro。",
+    "downloadCta": "下載 MacDiskCleaner",
+    "supportNote": "沒收到電子郵件？請檢查垃圾郵件匣，或到 macdiskcleaner.com/contact 聯絡我們。",
+    "appNote": "是在 App 內購買的嗎？切換回 MacDiskCleaner，Pro 會在幾秒內自動解鎖，不需要貼上任何內容。"
+  },
+  "common": {
+    "home": "MacDiskCleaner",
+    "download": "免費下載",
+    "downloadForMac": "免費下載 Mac 版",
+    "ctaTitle": "準備好清理你的 Mac 了嗎？",
+    "ctaSubtitle": "免費下載，不需要帳號就能開始。",
+    "versionLine": "版本 {version} · {size} MB · macOS 12 以上 · Apple Silicon 與 Intel",
+    "faqTitle": "常見問題",
+    "relatedTitle": "相關指南",
+    "updated": "更新於 {date}",
+    "readTime": "閱讀時間 {minutes} 分鐘",
+    "quickAnswer": "快速解答",
+    "inlineCtaTitle": "用 MacDiskCleaner 掃描一次就搞定",
+    "inlineCtaText": "找出整部 Mac 上的垃圾檔案、重複檔案和大型檔案，免費顯示所有結果，並將你選取的項目先移到垃圾桶，不會因失誤而遺失任何東西。",
+    "allGuides": "所有指南",
+    "blogTitle": "Mac 清理指南與儲存空間技巧",
+    "blogDescription": "實用又正確的 Mac 空間釋出指南：垃圾檔案、系統資料、重複檔案、大型檔案、垃圾桶等。",
+    "blogH1": "Mac 清理指南",
+    "blogLead": "實用又正確的指南，幫你釋出空間並讓 Mac 保持快速。",
+    "blogBreadcrumb": "部落格",
+    "moreInEnglish": "更多英文指南"
+  },
+  "footerLinks": {
+    "developers": "開發者專用",
+    "changelog": "更新記錄",
+    "safety": "安全性",
+    "vsCleanMyMac": "vs. CleanMyMac",
+    "contact": "聯絡我們",
+    "help": "說明",
+    "download": "下載",
+    "guides": "指南",
+    "systemData": "系統資料",
+    "macCleaner": "Mac 清理工具",
+    "diskAnalyzer": "磁碟分析",
+    "macOptimizer": "Mac 最佳化",
+    "macStorageCleaner": "Mac 儲存空間清理",
+    "macMemoryCleaner": "Mac 記憶體清理",
+    "systemMonitor": "Mac 系統監視器",
+    "fileSearch": "Mac 檔案搜尋",
+    "uninstaller": "解除安裝工具",
+    "duplicates": "重複檔案搜尋",
+    "largeFiles": "大型檔案",
+    "noSubscription": "無需訂閱"
+  },
+  "downloadStarter": {
+    "started": "下載已開始",
+    "notStarted": "沒有開始嗎？<link>按這裡下載</link>。",
+    "firstTime": "不到一分鐘就能裝好：",
+    "step1": "打開下載的 <b>MacDiskCleaner.dmg</b>，將 <b>MacDiskCleaner</b> 拖到<b>「應用程式」</b>檔案夾。",
+    "step2": "從「應用程式」打開 MacDiskCleaner。第一次打開時，macOS 會請你確認是否打開從網際網路下載的 App，請按一下<b>「打開」</b>。它已由 Apple 簽署並公證。",
+    "step3": "這樣就完成了。有新版本時，App 會通知你，按一下即可更新。"
+  },
+  "contact": {
+    "metaTitle": "聯絡 MacDiskCleaner 客服",
+    "metaDescription": "授權金鑰、將 Pro 移到新 Mac、退款、錯誤回報或功能建議，都可以聯絡 MacDiskCleaner 客服。我們會在 1–2 個工作天內回覆。",
+    "title": "與我們聯絡",
+    "lead": "問題、錯誤回報或功能建議，我們都會閱讀，並在 1–2 個工作天內回覆。",
+    "sentTitle": "訊息已送出",
+    "sentText": "謝謝，我們會盡快回覆你。",
+    "sendAnother": "再傳一則訊息",
+    "name": "姓名",
+    "email": "電子郵件",
+    "topic": "主題",
+    "message": "訊息",
+    "send": "送出訊息",
+    "catGeneral": "一般問題",
+    "catSupport": "支援／技術問題",
+    "catBug": "回報錯誤",
+    "catSuggestion": "功能建議",
+    "errorGeneric": "發生錯誤，請再試一次，或直接寄電子郵件到下方的地址。",
+    "errorNetwork": "無法連上伺服器。請檢查網路連線後再試一次，或直接寄電子郵件到下方的地址。",
+    "emailNote": "Pro 客戶：請在訊息中附上授權金鑰以獲得優先協助。我們通常在 1–2 個工作天內以電子郵件回覆。",
+    "helpTitle": "快速解答",
+    "helpLead": "許多問題一分鐘就能解決。如果這裡找不到答案，請用上方的表單傳訊息給我們。",
+    "faq": [
+      {
+        "q": "我買了 Pro，但找不到授權金鑰",
+        "a": "如果是在 App 內購買，Pro 會在幾秒內自動解鎖。金鑰也會從 license@macdiskcleaner.com 寄到你結帳時使用的電子郵件，請一併檢查垃圾郵件匣。還是找不到？附上該電子郵件地址傳訊息給我們，我們會重新寄送。"
+      },
+      {
+        "q": "如何將授權移到新的 Mac？",
+        "a": "在舊 Mac 上打開 Settings → License → Manage…（設定 → 授權 → 管理），選擇「Deactivate on This Mac」（在這部 Mac 上停用），再到新 Mac 輸入同一組金鑰。如果舊 Mac 已不在手邊或已清除，請把金鑰寄給我們，我們會為你釋出。"
+      },
+      {
+        "q": "顯示我的金鑰已被使用",
+        "a": "每組 Pro 金鑰適用一部 Mac（家庭版為五部）。如果你更換或重置過 Mac，舊的那部可能仍佔用名額。請將金鑰和要使用的 Mac 名稱寄給我們，我們會釋出舊名額。"
+      },
+      {
+        "q": "可以退款嗎？",
+        "a": "可以。所有 Pro 和家庭版購買都享有 30 天退款。請在上方選擇「支援／技術問題」，並附上購買時使用的電子郵件地址。"
+      },
+      {
+        "q": "如何回報錯誤？",
+        "a": "選擇「回報錯誤」，並告訴我們 Mac 機型、macOS 版本、MacDiskCleaner 版本（MacDiskCleaner → About）以及造成問題的步驟。附上截圖會很有幫助。"
+      }
+    ],
+    "linksTitle": "更多說明",
+    "linkHelp": "說明中心：開始使用、清理、通知與授權",
+    "linkPricing": "方案與價格：免費版、Pro 與家庭版",
+    "linkSecurity": "安全與隱私：App 讀取和傳送哪些資料",
+    "linkDownloads": "下載最新版本"
+  },
+  "notFound": {
+    "title": "找不到這個頁面。",
+    "text": "連結可能已過期或輸入錯誤。大多數人要找的是這些頁面：",
+    "home": "首頁",
+    "pricing": "價格",
+    "guides": "指南",
+    "contact": "聯絡客服"
+  },
+  "cookie": {
+    "text": "經你允許後，本網站會使用 Google Analytics 了解哪些頁面有幫助。沒有廣告，也不販售資料。請參閱我們的<link>隱私權政策</link>。",
+    "decline": "拒絕",
+    "accept": "接受",
+    "label": "Cookie 偏好設定"
+  },
+  "macCheck": {
+    "supported": "你的 Mac：{mac}。可以使用 MacDiskCleaner。",
+    "tooOldTitle": "你的 Mac 執行的是 {mac}",
+    "tooOldText": "MacDiskCleaner 需要 macOS 12 Monterey 以上，因此無法在這部 Mac 上打開。你仍可參考這些免費指南手動釋出空間：",
+    "guide1": "你的 Mac 能更新到 Monterey 嗎？查詢機型",
+    "guide2": "在 Big Sur 或 Catalina 手動釋出空間",
+    "downloadAnyway": "仍要下載",
+    "unknown": "適用於 macOS 12 Monterey 以上的 Apple Silicon 與 Intel Mac。查看方式：蘋果選單 →「關於這台Mac」。",
+    "otherTitle": "MacDiskCleaner 是 Mac App",
+    "otherText": "請在 Mac 上打開此頁面下載：macdiskcleaner.com/downloads"
+  },
+  "homeMore": {
+    "menubar": {
+      "label": "選單列監視器",
+      "title": "Mac 的狀態，",
+      "titleAccent": "按一下就知道。",
+      "body": "不用打開任何視窗，就能知道 Mac 正在做什麼。MacDiskCleaner 常駐在時鐘旁，在小問題變成卡頓之前提醒你。",
+      "points": [
+        "在圖像旁顯示 CPU、記憶體、可用空間、網路或電池",
+        "按一下就能看到 CPU、記憶體或磁碟用量最高的 3 個 App",
+        "App 過度忙碌、記憶體不足、過熱和磁碟已滿的通知",
+        "登入時開啟，關閉視窗後也持續監看"
+      ],
+      "cta": "了解系統監視器",
+      "alt": "顯示 CPU、記憶體、磁碟、網路和電池的 MacDiskCleaner 監視器"
+    },
+    "search": {
+      "label": "智慧搜尋",
+      "title": "找到任何檔案。",
+      "titleAccent": "描述一下就好。",
+      "body": "不用再翻找檔案夾。輸入你記得的內容，像是檔案種類、大小、日期或來源，MacDiskCleaner 馬上就能找到，連 PDF 和文件裡的文字也找得到。",
+      "examples": [
+        "videos over 1 GB older than 6 months",
+        "zips bigger than 500 MB",
+        "dmgs older than a month",
+        "pdfs from gmail",
+        "screenshots from last year",
+        "screen recordings over 500 MB"
+      ],
+      "cta": "看看搜尋能做什麼",
+      "alt": "顯示查詢範例與快速取用的 MacDiskCleaner 搜尋畫面"
+    },
+    "pros": {
+      "label": "適合各種工作",
+      "title": "配合你的工作方式。",
+      "subtitle": "不論你用 Mac 做什麼，這些實用指南都能幫你維持速度與空間。",
+      "items": [
+        {
+          "title": "開發者",
+          "desc": "找出失控的建置、監看程序和 Docker，並清除 Xcode 與 npm 快取。",
+          "href": "/blog/mac-performance-for-developers"
+        },
+        {
+          "title": "影片剪輯師",
+          "desc": "輸出時留意溫度與可用空間，並封存舊素材。",
+          "href": "/blog/mac-performance-for-video-editors"
+        },
+        {
+          "title": "音樂製作人",
+          "desc": "在背景 App 造成爆音和斷訊之前先找出來。",
+          "href": "/blog/mac-performance-for-music-producers"
+        },
+        {
+          "title": "設計師",
+          "desc": "為 Photoshop 和 Figma 保留足夠的記憶體與暫存磁碟空間。",
+          "href": "/blog/mac-performance-for-designers"
+        },
+        {
+          "title": "遠端工作者",
+          "desc": "幾秒內分辨通話斷續是 Mac 還是網路的問題。",
+          "href": "/blog/mac-performance-for-remote-workers"
+        },
+        {
+          "title": "攝影師",
+          "desc": "找出吃掉磁碟的重複照片和巨大 RAW 檔。",
+          "href": "/blog/mac-storage-for-photographers"
+        },
+        {
+          "title": "學生",
+          "desc": "為空間不大的 MacBook SSD 騰出空間，又不會弄丟作業。",
+          "href": "/blog/mac-storage-for-students"
+        },
+        {
+          "title": "舊款 Mac",
+          "desc": "一步一步讓舊款 Mac 再次變快。",
+          "href": "/blog/speed-up-old-mac"
+        }
+      ]
+    },
+    "guides": {
+      "label": "指南",
+      "title": "熱門 Mac 指南。",
+      "all": "瀏覽所有指南",
+      "compare": "正在比較 App 嗎？",
+      "vs": "MacDiskCleaner vs"
+    }
+  },
+  "a11y": {
+    "toggleMenu": "打開或關閉選單",
+    "changeLanguage": "更改語言",
+    "breadcrumb": "頁面路徑",
+    "yes": "是",
+    "no": "否",
+    "love": "愛",
+    "laptopAlt": "在 MacBook Pro 上執行的 MacDiskCleaner",
+    "deskAlt": "桌上的 MacBook Pro"
+  }
+}

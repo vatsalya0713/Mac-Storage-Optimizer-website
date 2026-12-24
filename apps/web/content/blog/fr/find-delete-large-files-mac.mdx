@@ -1,79 +1,193 @@
 ---
-title: "Trouver les gros fichiers sur Mac : Finder, Stockage, Terminal et apps"
-description: "Trouvez les plus gros fichiers de votre Mac via Stockage, la recherche du Finder, le Terminal ou des apps gratuites, puis supprimez-les sans risque."
+title: "Trouver les gros fichiers sur MacBook : recherche par taille"
+description: "Recherchez les fichiers volumineux sur votre MacBook avec le Finder, Stockage et le Terminal, et sachez lesquels supprimer sans risque pour gagner de la place."
 date: "2026-02-11"
-updated: "2026-10-09"
-keywords: ["trouver gros fichiers mac", "rechercher fichiers volumineux mac", "fichiers qui prennent de la place mac", "rechercher fichier par taille mac", "libérer de l’espace mac"]
-tldr: "Le moyen intégré le plus rapide pour trouver les gros fichiers sur Mac est Réglages Système → Général → Stockage → Documents (ⓘ) → Fichiers volumineux. Dans le Finder, appuyez sur ⌘F, choisissez « Ce Mac », ajoutez l’attribut Taille du fichier et sélectionnez « est supérieure à 1 Go ». Dans le Terminal, find ~ -type f -size +1G liste tous les fichiers de plus de 1 Go de votre dossier de départ."
-related: ["how-to-clean-up-mac-hard-drive", "duplicate-photos-mac", "mac-running-out-of-storage-fix-guide"]
+updated: "2026-12-24"
+keywords: ["trouver gros fichiers mac", "fichiers volumineux macbook", "rechercher fichier par taille mac", "rechercher gros fichiers mac", "qu’est-ce qui prend de la place sur mon mac", "plus gros fichiers mac terminal", "supprimer gros fichiers mac"]
+tldr: "Dans le Finder, appuyez sur Commande-F, cliquez sur Ce Mac, remplacez Type par Autre… → Taille du fichier et réglez « est supérieure à » 1 Go. Ou ouvrez Réglages Système → Général → Stockage, cliquez sur le ⓘ à côté de Documents et affichez les fichiers volumineux. Les deux sont gratuits et inclus dans macOS. Pour les dossiers que le Finder ignore, utilisez le Terminal ou un analyseur de disque. Passez par la corbeille et ne la videz que si rien ne manque."
+related: ["find-duplicate-files-mac", "how-to-clean-up-mac-hard-drive", "what-is-taking-up-space-on-mac"]
 faq:
-  - q: "Comment voir les plus gros fichiers de mon Mac ?"
-    a: "Ouvrez Réglages Système → Général → Stockage, cliquez sur le ⓘ à côté de Documents et choisissez Fichiers volumineux. Les fichiers de plus de quelques centaines de Mo sont listés, du plus gros au plus petit."
+  - q: "Comment voir les plus gros fichiers de mon MacBook ?"
+    a: "Ouvrez Réglages Système → Général → Stockage, cliquez sur le ⓘ à côté de Documents et choisissez la vue des fichiers volumineux, ou triez le navigateur de fichiers par taille. Dans le Finder, cherchez sur Ce Mac avec « Taille du fichier est supérieure à 1 Go » et triez les résultats par taille."
   - q: "Comment rechercher des fichiers par taille dans le Finder ?"
-    a: "Appuyez sur Commande-F, choisissez Ce Mac, cliquez sur le premier menu d’attributs, choisissez Autre… et cochez Taille du fichier. Réglez ensuite « est supérieure à » et une taille comme 500 Mo."
-  - q: "Quels gros fichiers peut-on supprimer sur Mac ?"
-    a: "Vieux installateurs (.dmg, .pkg), vidéos téléchargées, projets exportés, archives zip déjà décompressées, anciennes sauvegardes d’appareils et copies en double. Pas de fichiers dans /System ni les conteneurs d’apps encore utilisées."
-  - q: "Pourquoi le Finder ne trouve-t-il pas des fichiers que le Stockage signale ?"
-    a: "La recherche du Finder ignore les emplacements système et masqués comme ~/Library. Les gros éléments cachés — caches, sauvegardes, données de développement — se trouvent plus facilement avec le Terminal ou un outil d’analyse."
+    a: "Appuyez sur Commande-F, cliquez sur Ce Mac, ouvrez le premier menu, choisissez Autre…, cochez Taille du fichier et cliquez sur OK. Choisissez ensuite « est supérieure à », saisissez un nombre et sélectionnez Mo ou Go."
+  - q: "Quels gros fichiers peut-on supprimer sur un Mac ?"
+    a: "Les anciens installateurs (.dmg, .pkg), les archives zip déjà décompressées, les vidéos déjà vues, les exports terminés et les copies en double. Ne supprimez rien dans /System, à l’intérieur d’une app ou dans une bibliothèque de photos ou de vidéos."
+  - q: "Pourquoi le Finder ne trouve-t-il pas certains gros fichiers ?"
+    a: "La recherche du Finder utilise l’index Spotlight et laisse de côté les fichiers système et une bonne partie du dossier Library. Ajoutez le critère « Fichiers système sont inclus », ou utilisez le Terminal ou un analyseur de disque."
+  - q: "Comment trouver les gros fichiers masqués sur Mac ?"
+    a: "Lancez find ~ -type f -size +1G dans le Terminal. La commande inclut les fichiers masqués et le dossier Library. Dans le Finder, Majuscule-Commande-Point affiche les fichiers masqués du dossier ouvert."
+  - q: "Pourquoi mon Mac est-il toujours plein après la suppression ?"
+    a: "L’espace n’est libéré qu’une fois la corbeille vidée. S’il manque encore, des instantanés Time Machine locaux peuvent retenir les données jusqu’à une journée, ou l’espace se trouve dans les Données système plutôt que dans des fichiers isolés."
 ---
 
-Quelques gros fichiers occupent souvent plus de place que des milliers de petits. Ces quatre méthodes les trouvent, de la plus simple à la plus complète.
+Dix fichiers oubliés peuvent occuper plus de place sur un MacBook que dix mille documents. Chercher par taille est donc le moyen le plus rapide de récupérer de l’espace, surtout sur un modèle de 256 Go. Voici cinq méthodes, de deux clics dans les réglages à une commande du Terminal qui voit tout, puis ce que vous pouvez supprimer.
 
-## Méthode 1 : les réglages Stockage (la plus simple)
+## Quelle méthode choisir ?
 
-1. Ouvrez **Réglages Système → Général → Stockage**.
-2. Cliquez sur le **ⓘ** à côté de **Documents**.
-3. Choisissez **Fichiers volumineux** pour voir tout ce qui dépasse quelques centaines de Mo, du plus gros au plus petit. **Téléchargements** y figure aussi.
+| Méthode | Idéale pour | Voit les fichiers masqués et Library ? | Durée |
+|---|---|---|---|
+| Réglages Stockage | Un premier aperçu | Non | 1 minute |
+| Recherche du Finder | Une taille, un type ou une date précis | En partie | 2 minutes |
+| Taille des dossiers dans le Finder | Trouver le dossier le plus lourd | Seulement dans les dossiers ouverts | 5 minutes |
+| Terminal | Tout, y compris les fichiers masqués | Oui | 5 minutes |
+| MacDiskCleaner | Une liste triée, une carte, un retrait sûr | Library oui, fichiers masqués dans Space Lens | Quelques minutes |
 
-Sélectionnez des fichiers et cliquez sur **Supprimer…** — attention, cela supprime immédiatement au lieu de passer par la Corbeille.
+## Méthode 1 : consulter les réglages Stockage
 
-## Méthode 2 : recherche par taille dans le Finder
+C’est le point de départ le plus simple. Il existe dans macOS Ventura et toutes les versions suivantes.
 
-1. Dans le Finder, appuyez sur <Kbd>⌘</Kbd> <Kbd>F</Kbd> et choisissez **Ce Mac**.
-2. Cliquez sur le premier menu (« Type ») et choisissez **Autre…**.
-3. Cochez **Taille du fichier** et cliquez sur **OK**.
-4. Réglez **est supérieure à** et saisissez une taille, par exemple **1 Go**.
-5. Faites un clic droit sur les en-têtes de colonnes, ajoutez **Taille** et triez.
+1. Ouvrez **menu Pomme → Réglages Système → Général → Stockage**.
+2. Attendez la fin du calcul de la barre colorée.
+3. Cliquez sur le **ⓘ** à côté de **Documents**.
+4. Ouvrez la vue des **fichiers volumineux**. Il en existe une aussi pour **Téléchargements**, et le navigateur de fichiers affiche des dossiers entiers avec leur taille.
+5. Cliquez sur **Taille** en haut de la liste pour la trier. La colonne du dernier accès montre ce que vous n’utilisez plus.
 
-Cliquez sur **Enregistrer** pour garder la recherche dans la barre latérale du Finder.
+Avant de supprimer, cliquez sur **Afficher dans le Finder** pour savoir ce qu’est le fichier et à quoi il appartient. Le bouton de suppression de cette fenêtre ne fait pas l’étape habituelle par la corbeille : considérez-le comme définitif.
 
-## Méthode 3 : le Terminal (la plus complète)
+**Sous macOS Monterey**, le même outil se trouve dans **menu Pomme → À propos de ce Mac → Stockage → Gérer**.
 
-Le Terminal voit des endroits que la recherche du Finder ignore. Tous les fichiers de plus de 1 Go de votre dossier de départ :
+Si la liste des fichiers volumineux est vide alors que le disque est plein, utilisez le navigateur de fichiers ou passez à la méthode 2. D’autres utilisateurs de Mac ont signalé ce problème.
+
+## Méthode 2 : chercher les gros fichiers dans le Finder
+
+La recherche du Finder offre le plus de contrôle, car vous pouvez combiner taille, type et date.
+
+1. Ouvrez le **Finder** et appuyez sur <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. À côté de **Rechercher**, cliquez sur **Ce Mac**.
+3. Cliquez sur le premier menu, qui indique **Type**, et choisissez **Autre…**.
+4. Cochez **Taille du fichier** et cliquez sur **OK**.
+5. Réglez les champs suivants sur **est supérieure à**, `1` et **Go**.
+6. Choisissez **Présentation → Par liste** et cliquez sur la colonne **Taille** pour voir les plus gros en premier.
+
+Aucun résultat ? Essayez 500 Mo, puis 100 Mo.
+
+### Combiner taille, type et date
+
+Cliquez sur **+** pour ajouter une ligne. Quelques combinaisons utiles :
+
+- **Taille du fichier** de plus de 500 Mo et **Type** est **Vidéo** : anciennes vidéos et enregistrements d’écran
+- **Taille du fichier** de plus de 200 Mo et **Nom** contient `.dmg` : installateurs oubliés
+- **Taille du fichier** de plus de 1 Go et **Date de dernière ouverture** antérieure à un an : fichiers abandonnés
+
+### Enregistrer la recherche comme dossier intelligent
+
+Cliquez sur **Enregistrer** sous le champ de recherche, nommez le dossier « Gros fichiers » et laissez cochée l’option qui l’ajoute à la barre latérale. Un clic suffit ensuite pour voir tous les gros fichiers, toujours à jour.
+
+### Inclure les fichiers système
+
+Le Finder n’affiche pas les fichiers système. Pour les voir, cliquez sur **+**, choisissez **Autre…**, cochez **Fichiers système** et sélectionnez **sont inclus**. Cela sert à comprendre où part l’espace, pas à dresser une liste de choses à supprimer.
+
+## Méthode 3 : afficher la taille des dossiers dans le Finder
+
+Parfois, il n’y a pas un fichier géant, mais un dossier qui contient des milliers de fichiers moyens. Le Finder n’affiche normalement que des tirets pour les dossiers.
+
+1. Ouvrez votre dossier de départ avec <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>H</Kbd>.
+2. Choisissez **Présentation → Par liste**.
+3. Appuyez sur <Kbd>⌘</Kbd> <Kbd>J</Kbd> et cochez **Calculer toutes les tailles**.
+4. Triez par **Taille**, ouvrez le plus gros dossier et recommencez.
+
+Les chiffres peuvent mettre quelques minutes à apparaître. La méthode marche bien dans **Vidéos**, **Documents** et **Téléchargements**.
+
+## Méthode 4 : trouver les gros fichiers avec le Terminal
+
+Le Terminal voit les fichiers masqués et le dossier Library. Les commandes ci-dessous **affichent seulement les fichiers et ne suppriment rien**.
+
+Les 30 plus gros fichiers de plus de 1 Go dans votre dossier de départ :
 
 ```bash
-find ~ -type f -size +1G -exec ls -lh {} + 2>/dev/null | awk '{print $5, $9}'
+find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -hr | head -30
 ```
 
-Les plus gros dossiers de votre dossier de départ, le plus gros en dernier :
+Les plus gros dossiers de votre dossier de départ et de Library :
 
 ```bash
-du -sh ~/* ~/Library/* 2>/dev/null | sort -h | tail -20
+du -sh ~/* ~/Library/* 2>/dev/null | sort -hr | head -20
 ```
 
-Ces commandes ne font que **lister** : elles ne suppriment rien.
+Une recherche bien plus rapide grâce à l’index Spotlight, mais avec les mêmes lacunes que le Finder :
 
-## Méthode 4 : les apps d’analyse du disque
+```bash
+mdfind -onlyin ~ 'kMDItemFSSize > 1000000000'
+```
 
-- **DaisyDisk** (9,99 $) — une carte interactive en rayons ; l’essai analyse mais ne supprime pas.
-- **MacDiskCleaner** (analyse gratuite) — une liste des gros fichiers, plus les anciens fichiers, téléchargements et doublons, avec la taille et l’emplacement de chacun. Space Lens permet de parcourir les dossiers par taille.
+Remplacez `+1G` par `+500M` pour inclure des fichiers plus petits. Si le Terminal demande l’accès au Bureau, à Documents ou à Téléchargements, autorisez-le, sinon ces dossiers seront absents.
+
+<Callout type="note">
+**Pourquoi le Terminal et le Finder ne sont pas toujours d’accord.** Certains fichiers se disent plus gros qu’ils ne sont. Le disque de Docker ou d’une machine virtuelle peut afficher 60 Go dans le Finder et n’en occuper que 12. La première commande utilise `du`, qui indique l’espace réellement occupé. Même chose pour un fichier iCloud marqué d’un nuage : il a une taille, mais n’occupe pas de place sur votre Mac.
+</Callout>
+
+## Méthode 5 : trouver et retirer les gros fichiers avec MacDiskCleaner
+
+La [recherche de gros fichiers de MacDiskCleaner](/large-file-finder-mac) réunit tout cela dans une seule fenêtre. Vous avez trois façons de repérer ce qui pèse lourd.
+
+### La liste Gros fichiers
+
+1. [Téléchargez MacDiskCleaner](/downloads), ouvrez-le et autorisez l’**accès complet au disque** pour inclure Bureau, Documents et Téléchargements.
+2. Lancez une analyse. L’**Analyse rapide** suffit pour les gros fichiers.
+3. Ouvrez **Gros fichiers** dans la barre latérale. La liste commence à 100 Mo, du plus gros au plus petit.
+4. Réglez le filtre sur **> 500 MB**, **> 1 GB** ou **> 5 GB**.
+5. Cliquez sur **Dernière ouverture** pour repérer ce que vous n’utilisez plus. Un double-clic ouvre le fichier ; un clic droit propose **Afficher dans le Finder**.
+6. Sélectionnez ce dont vous n’avez pas besoin, cliquez sur **Placer dans la Corbeille** et confirmez.
+
+### Rechercher avec des mots simples
+
+Ouvrez **Rechercher** et écrivez ce que vous voulez, par exemple `vidéos de plus de 1 Go plus anciennes que 6 mois`. Des raccourcis existent pour les grosses vidéos, les installateurs, les archives et les fichiers que personne n’a touchés depuis un an.
+
+![Écran Rechercher de MacDiskCleaner avec des exemples par taille et par âge, et des raccourcis pour vidéos, installateurs, archives et fichiers oubliés](/real-app-search.png)
+
+### Space Lens et Stockage
+
+**Space Lens** dessine vos dossiers sous forme de carte. Le plus lourd saute aux yeux, même aux endroits que le Finder ignore. **Stockage** montre comment le disque se répartit entre documents, apps, données d’apps, fichiers de développement et caches.
+
+![Écran Stockage de MacDiskCleaner avec le disque réparti entre documents, données d’apps, développement, caches et applications](/real-app-storage.png)
+
+**Qu’est-ce qui est gratuit, qu’est-ce qui est Pro ?** L’analyse et l’affichage de tous les résultats sont gratuits. Pour retirer des fichiers directement depuis la liste Gros fichiers, il faut Pro, à $12.99 en un seul paiement. Avec l’offre gratuite, vous pouvez retirer des fichiers depuis Rechercher, Space Lens et Anciens fichiers, jusqu’à 2 Go au total, ou cliquer sur **Afficher dans le Finder** et les supprimer vous-même.
+
+Rien ne contourne la corbeille sans votre accord. Si vous changez d’avis, ouvrez **Supprimés récemment** dans l’app et cliquez sur **Remettre**, tant que la corbeille n’est pas vidée. La liste Gros fichiers exclut l’intérieur des apps et des photothèques, ainsi que les dossiers de développement et de cache, car on ne doit pas y supprimer des fichiers un par un.
 
 <DownloadCTA />
 
-## Où se cachent souvent les gros fichiers
+## Où se cachent les gros fichiers sur un MacBook
 
-- **Téléchargements** — installateurs, vidéos et zips oubliés.
-- **Vidéos** — enregistrements d’écran, exports et bibliothèques iMovie ou Final Cut.
-- **`~/Library/Application Support/MobileSync/Backup`** — sauvegardes d’iPhone et d’iPad.
-- **`~/Library/Developer`** — données Xcode et simulateurs.
-- **Machines virtuelles et images Docker.**
-- **Pièces jointes de Mail et de Messages** dans votre Library.
+<Figure src="/infographics/large-files-where-fr.svg" width="640" height="994" alt="Emplacements courants des gros fichiers sur Mac : Téléchargements, Vidéos, sauvegardes d’iPhone dans MobileSync, machines virtuelles et Docker, fichiers de développement" caption="Regardez d’abord à ces cinq endroits. Ils expliquent la plupart des MacBook pleins." />
 
-## Avant de supprimer
+- **Téléchargements :** installateurs, archives zip et vidéos utilisés une seule fois
+- **Vidéos :** enregistrements d’écran, exports et bibliothèques iMovie ou Final Cut
+- **Sauvegardes d’iPhone et d’iPad :** dans `~/Library/Application Support/MobileSync/Backup`. Supprimez-les depuis le Finder : connectez l’appareil, ouvrez **Général → Gérer les sauvegardes** et retirez les anciennes. Voir [où sont stockées les sauvegardes d’iPhone](/blog/iphone-backups-location-mac).
+- **Machines virtuelles et Docker :** une seule image peut peser des dizaines de gigaoctets. Supprimez-la depuis l’app qui l’a créée.
+- **Fichiers de développement :** simulateurs Xcode et données de compilation dans `~/Library/Developer`
+- **Mail et Messages :** des années de pièces jointes réparties dans de nombreux fichiers
 
-1. **Vérifiez la date de dernière ouverture** (Lire les informations, <Kbd>⌘</Kbd> <Kbd>I</Kbd>). Pas ouvert depuis un an : on peut généralement archiver.
-2. **Archivez plutôt que supprimer** ce dont vous pourriez avoir besoin — un disque externe coûte peu.
-3. **Passez par la Corbeille**, pas la suppression immédiate, pour pouvoir annuler une erreur.
-4. **Videz la Corbeille** pour libérer réellement l’espace.
+Pour ouvrir un dossier de Library, appuyez sur <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> dans le Finder et collez le chemin.
 
-Si l’espace ne vient pas des gros fichiers, regardez ensuite les [doublons](/blog/duplicate-photos-mac) et les [Données système](/clear-system-data-mac).
+## Quels gros fichiers peut-on supprimer sans risque ?
+
+<Figure src="/infographics/large-files-safe-fr.svg" width="640" height="800" alt="Feu tricolore des gros fichiers : supprimer les anciens installateurs et archives décompressées, vérifier vidéos, sauvegardes et machines virtuelles, ne jamais supprimer fichiers système, contenu des apps et bibliothèques" caption="Le vert peut partir, l’orange se vérifie, le rouge reste." />
+
+| Fichier | Que faire | Pourquoi |
+|---|---|---|
+| Installateurs `.dmg` et `.pkg` | Supprimer | L’app est déjà installée et se retélécharge |
+| Archives `.zip` décompressées | Supprimer | Vous avez déjà le contenu |
+| Films et séries déjà vus | Supprimer | Les achats peuvent normalement être retéléchargés |
+| Vos vidéos et exports | Déplacer sur un disque externe | Ils sont irremplaçables |
+| Sauvegardes d’iPhone | Vérifier la date, puis supprimer dans le Finder | Une ancienne peut être la seule copie d’un téléphone perdu |
+| Disques de machines virtuelles | Supprimer depuis leur app | Tout leur contenu disparaît |
+| `.photoslibrary`, `.fcpbundle` | Garder, nettoyer dans l’app | C’est toute votre bibliothèque en un seul fichier |
+| `/System`, image de veille, fichiers d’échange | Ne pas toucher | macOS les gère lui-même |
+
+## Supprimer les gros fichiers en toute sécurité
+
+1. **Identifiez le fichier.** Appuyez sur la <Kbd>barre d’espace</Kbd> pour un aperçu, ou cherchez son nom exact sur le web.
+2. **Vérifiez sa dernière ouverture** avec <Kbd>⌘</Kbd> <Kbd>I</Kbd>.
+3. **Mettez à l’abri ce qui est irremplaçable**, sur un disque externe ou dans le cloud. Ouvrez la copie une fois avant de supprimer l’original. La marche à suivre : [déplacer des fichiers vers un disque externe](/blog/move-files-external-drive-mac).
+4. **Placez le reste dans la corbeille** avec <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>.
+5. **Utilisez votre Mac une journée**, puis videz la corbeille. L’espace n’est libre qu’à ce moment-là.
+
+## Erreurs fréquentes
+
+- **Supprimer un fichier parce que son nom est bizarre.** Les longs noms aléatoires appartiennent souvent à une app. Regardez dans quel dossier il se trouve.
+- **Supprimer dans iCloud Drive pour gagner de la place.** Le fichier disparaît de tous vos appareils. Faites plutôt un clic droit et choisissez **Retirer le téléchargement** : il reste dans iCloud et quitte seulement le Mac.
+- **Ouvrir une bibliothèque avec « Afficher le contenu du paquet »** et supprimer les plus gros fichiers. Cela endommage la bibliothèque.
+- **Ne chercher que les gros fichiers.** Les caches, les e-mails et les doublons sont de petits fichiers. Si la recherche donne peu, cherchez les [fichiers en double](/blog/find-duplicate-files-mac) et regardez les [Données système](/clear-system-data-mac).
+- **Ne le faire qu’une fois.** Ouvrez votre dossier « Gros fichiers » une fois par mois, et le disque ne se remplira plus à votre insu.

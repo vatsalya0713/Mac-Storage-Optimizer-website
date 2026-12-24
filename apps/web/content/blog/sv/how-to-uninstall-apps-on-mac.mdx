@@ -1,0 +1,136 @@
+---
+title: "Så avinstallerar du program på Mac och MacBook (5 sätt som fungerar)"
+description: "Avinstallera eller radera appar på Mac: Finder, Launchpad, Lagring, appens eget avinstallationsprogram, Homebrew och vad du gör när en app inte går att radera."
+date: "2026-12-19"
+keywords: ["avinstallera program mac", "hur avinstallerar man appar på mac", "ta bort program mac", "radera appar mac", "avinstallera app macbook", "hur tar man bort en app på mac"]
+tldr: "Avsluta appen, öppna Finder → Appar och dra den till papperskorgen (eller tryck på Kommando-Delete) och töm sedan papperskorgen. Appar från App Store kan också tas bort i Launchpad, och i macOS Ventura eller senare i Systeminställningar → Allmänt → Lagring → Appar. Har appen ett eget avinstallationsprogram använder du det. När du drar en app till papperskorgen blir inställningar och cache kvar, så ta bort dem också om du inte ska använda appen igen."
+related: ["uninstall-apps-completely-mac", "how-to-delete-files-mac-wont-delete", "mac-startup-items"]
+faq:
+  - q: "Hur avinstallerar jag en app på en Mac?"
+    a: "Avsluta appen, öppna Finder, klicka på Appar i sidofältet, dra appen till papperskorgen (eller markera den och tryck på Kommando-Delete) och töm papperskorgen. Det fungerar likadant på alla Mac-datorer, även MacBook Air och MacBook Pro."
+  - q: "Är det samma sak att radera och avinstallera en app på Mac?"
+    a: "Ja. De flesta appar har inget separat avinstallationssteg: flytta appen till papperskorgen och töm den, så är den avinstallerad. Skillnaden är resterna. Inställningar, cache och stödfiler ligger kvar i mappen Bibliotek tills du tar bort dem."
+  - q: "Hur raderar jag en app som inte går att lägga i papperskorgen?"
+    a: "Avsluta den först, även symbolen i menyraden. Säger macOS att den är öppen använder du Tvångsavsluta (Alternativ-Kommando-Esc) eller Aktivitetskontroll och försöker igen. Säger den att appen krävs av macOS är det en inbyggd Apple-app som inte kan tas bort."
+  - q: "Varför finns det inget kryss på en app i Launchpad?"
+    a: "Launchpad visar bara krysset för appar från App Store. Appar du hämtat från en webbplats måste tas bort i mappen Appar i Finder."
+  - q: "Avslutas prenumerationen när jag raderar en app?"
+    a: "Nej. Prenumerationen fortsätter. Avsluta den i App Store (klicka på ditt namn, sedan Kontoinställningar → Prenumerationer) eller hos företaget du betalar."
+  - q: "Hur tar jag bort en app från Dock?"
+    a: "Dra symbolen ut från Dock tills Ta bort visas, eller högerklicka och välj Alternativ → Ta bort från Dock. Det tar bara bort genvägen, inte appen."
+  - q: "Kan jag installera om en app efter att jag raderat den?"
+    a: "Ja. Appar från App Store finns under Köpt på ditt konto, och andra kan hämtas igen från utvecklarens webbplats. Inställningarna kommer bara tillbaka om du behöll appens filer i Bibliotek."
+---
+
+Att avinstallera en app på Mac är mest dra och släpp. Det finns ingen kontrollpanel och för de flesta appar ingen guide: du flyttar appen till papperskorgen, tömmer den och den är borta. Det som ställer till det är allt runt omkring, som appar som vägrar raderas, appar med eget avinstallationsprogram och filerna som blir kvar i mappen Bibliotek.
+
+Den här guiden går igenom alla sätt att avinstallera eller radera en app på en Mac eller MacBook, vilket du ska använda och vad du gör när en app inte vill försvinna.
+
+## Innan du avinstallerar: avsluta appen
+
+macOS flyttar inte en app till papperskorgen medan den körs. Avsluta den först:
+
+- Välj **appens namn → Avsluta** i menyraden, eller tryck på <Kbd>⌘</Kbd> <Kbd>Q</Kbd>.
+- Titta till höger i menyraden. Många appar fortsätter köras där när fönstret stängts.
+- Avslutas den inte trycker du på <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>Esc</Kbd>, väljer appen och klickar på **Tvångsavsluta**.
+
+## Metod 1: dra appen till papperskorgen i Finder (fungerar för alla appar)
+
+Det är standardsättet att radera en app på Mac, och det fungerar för appar både från App Store och från webben.
+
+1. Öppna **Finder** och klicka på **Appar** i sidofältet (eller tryck på <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>A</Kbd>).
+2. Hitta appen. Vissa ligger i en mapp med samma namn. Öppna den, och finns det ett avinstallationsprogram där använder du metod 4 i stället.
+3. Dra appen till papperskorgen i Dock, eller markera den och tryck på <Kbd>⌘</Kbd> <Kbd>Delete</Kbd>.
+4. Ange Macens lösenord om du blir tillfrågad. Appar installerade för alla användare kräver en administratör.
+5. Högerklicka på papperskorgen och välj **Töm papperskorgen** när du är säker.
+
+Tills du tömt papperskorgen kan du ångra: öppna den, högerklicka på appen och välj **Lägg tillbaka**.
+
+## Metod 2: radera appar från App Store i Launchpad
+
+I macOS Sequoia och tidigare är Launchpad det snabbaste sättet att radera en app från App Store:
+
+1. Öppna **Launchpad** från Dock eller genom att nypa ihop tummen och tre fingrar på styrplattan.
+2. Håll ned tangenten <Kbd>⌥</Kbd> Alternativ, eller klicka och håll på en symbol tills symbolerna skakar.
+3. Klicka på **✕** på appen och bekräfta med **Radera**.
+
+Appen tas bort direkt, utan att gå via papperskorgen. Ser du inget ✕ kom appen inte från App Store, så använd Finder. I macOS Tahoe ersattes Launchpad av vyn Appar, så använd Finder eller Lagring.
+
+## Metod 3: ta bort appar i Systeminställningar → Lagring
+
+Här ser du hur mycket plats varje app tar, vilket hjälper när du raderar för att frigöra utrymme. Kräver macOS Ventura eller senare.
+
+1. Öppna **Apple-menyn → Systeminställningar → Allmänt → Lagring**.
+2. Klicka på **ⓘ** bredvid **Appar**.
+3. Sortera efter **Storlek** eller **Senast använd** för att se de största och minst använda.
+4. Markera en app och klicka på **Radera**.
+
+I macOS Monterey och tidigare finns samma lista under **Apple-menyn → Om den här datorn → Lagringsutrymme → Hantera → Appar**.
+
+## Metod 4: använd appens eget avinstallationsprogram
+
+Vissa appar installerar mer än sig själva: drivrutiner, systemtillägg, bakgrundstjänster eller ett hjälpprogram i menyraden. De har oftast ett eget avinstallationsprogram, och det ska du använda, för annars fortsätter delarna att köras. Leta efter:
+
+- En app som heter **Uninstall [App]** i appens mapp i Appar.
+- Ett avinstallationsval i appens egen meny eller inställningar.
+- Den ursprungliga installationsfilen (.dmg eller .pkg): vissa har ett avinstallationsskript.
+- Utvecklarens supportsida, som oftast beskriver stegen.
+
+Det är vanligt för säkerhetsprogram, VPN, drivrutiner för ljud och video, skrivarprogram och stora kreativa paket.
+
+## Metod 5: avinstallera appar från Homebrew
+
+Installerade du en app med Homebrew tar du bort den med Homebrew också, så att den slutar spåras:
+
+```bash
+brew uninstall --cask app-name
+```
+
+Lägg till `--zap` för att även ta bort inställningar och cache som Homebrew känner till. För kommandoradsverktyg utelämnar du `--cask`. Du kan lista det Homebrew hanterar med `brew list --cask`.
+
+## Vilken metod ska du använda?
+
+| Situation | Bästa metod |
+|---|---|
+| Vilken app som helst, vilken Mac som helst | Finder → Appar → papperskorgen |
+| App från App Store, macOS Sequoia eller tidigare | Launchpad, håll tills symbolerna skakar, ✕ |
+| Frigöra plats, vill se appstorlekar | Systeminställningar → Allmänt → Lagring → Appar |
+| App med drivrutiner, tillägg eller VPN | Appens eget avinstallationsprogram |
+| Installerad med Homebrew | `brew uninstall --cask` |
+| Resterna ska också bort | Avinstallera, rensa sedan Bibliotek (nedan) |
+
+<DownloadCTA />
+
+## När en app inte går att radera
+
+**”Objektet kan inte flyttas till papperskorgen eftersom det är öppet.”** Appen, eller ett hjälpprogram, körs fortfarande. Avsluta den i menyraden, titta sedan i **Aktivitetskontroll** (Appar → Verktyg) efter processer med appens namn, markera dem och klicka på ✕ för att avsluta. Stäng också av appen i **Systeminställningar → Allmänt → Startobjekt och tillägg** och starta om om den kommer tillbaka.
+
+**”Appen kan inte ändras eller raderas eftersom den krävs av macOS.”** Det är en Apple-app som ingår i systemet, till exempel Safari, Mail eller Bilder. De är skyddade och kan inte tas bort, vilket är normalt. Apple-appar du själv installerat från App Store, som Pages eller iMovie, kan raderas.
+
+**Du ombeds ange ett lösenord du inte har.** Appen installerades för alla användare. Bara ett administratörskonto kan ta bort den. På en jobb- eller skoldator kan organisationens appar vara låsta, så fråga it-avdelningen.
+
+**Appen kommer tillbaka.** Något installerar den igen, oftast ett hjälpprogram bland startobjekten eller en hanteringsprofil på en jobbdator. Ta bort startobjektet, avinstallera hjälpprogrammet med appens eget avinstallationsprogram och radera appen igen. Vår guide om [startobjekt på Mac](/blog/mac-startup-items) visar var de gömmer sig.
+
+**Appen ligger i papperskorgen men den går inte att tömma.** Se [vad du gör när filer inte går att radera på Mac](/blog/how-to-delete-files-mac-wont-delete).
+
+## Det som blir kvar när du drar en app till papperskorgen
+
+När du raderar appen försvinner appaketet, delen i Appar. Filerna som skapades medan du använde den ligger kvar i ditt Bibliotek:
+
+- **Application Support**: appens data och inställningar
+- **Caches**: tillfälliga filer, ibland flera gigabyte
+- **Preferences**: små inställningsfiler (`.plist`)
+- **Containers** och **Group Containers**: data för appar i sandlåda och från App Store
+- **Logs**, **Saved Application State** och **LaunchAgents** (hjälpprogram som startar vid inloggning)
+
+För en app du aldrig ska använda igen är de säkra att radera, och för stora appar kan de ta mer plats än själva appen. Kanske installerar du om den och vill ha inställningarna tillbaka? Behåll dem då. Guiden steg för steg om att [ta bort apprester på Mac](/blog/uninstall-apps-completely-mac) visar varje mapp och vad som är säkert att ta bort.
+
+## Avinstallera på en MacBook
+
+Allt ovan fungerar likadant på MacBook Air, MacBook Pro, iMac och Mac mini, med Apple silicon och Intel. På en MacBook raderar man oftare appar för att få plats, eftersom den inbyggda disken ofta är mindre. Börja då med metod 3 för att se vilka appar som är störst, och läs [hur du frigör lagring på en MacBook](/blog/macbook-storage-cleaner) för vad annat som tar plats.
+
+## Radera en app och resterna på en gång
+
+[Avinstallationen i MacDiskCleaner](/mac-uninstaller) listar varje app med dess fulla storlek inklusive rester, hittar stödfiler, cache, inställningar och containrar och låter dig avmarkera det du vill behålla. Allt hamnar i papperskorgen först, så du kan lägga tillbaka det. Apples inbyggda appar är skyddade och kan inte tas bort. Avinstallationen ingår i Pro ($12.99 som engångspris). Gratisversionen visar vilka appar som tar mest plats.
+
+<DownloadCTA />

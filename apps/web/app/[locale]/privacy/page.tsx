@@ -54,7 +54,7 @@ export default function PrivacyPage() {
         <h2>This website</h2>
         <p>
           macdiskcleaner.com uses Google Analytics to understand which pages are useful, but only if you click
-          &quot;Allow&quot; on the analytics notice; until then it stays off. We do not use advertising cookies and never
+          &quot;Accept&quot; on the analytics notice; until then it stays off. We do not use advertising cookies and never
           sell data. You can change your mind by clearing this site&apos;s data in your browser.
         </p>
         <p>

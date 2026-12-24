@@ -1,0 +1,78 @@
+---
+title: "Como limpar o cache no Mac (apps, navegador e sistema) com segurança"
+description: "Onde ficam os caches do Mac, quais podem ser apagados e como limpar os caches de apps, Safari, Chrome, Firefox e DNS sem estragar nada."
+date: "2026-10-09"
+keywords: ["limpar cache mac", "como limpar cache mac", "apagar cache macbook", "limpar arquivos de cache mac", "limpar cache safari mac", "limpar cache dns mac"]
+tldr: "Para limpar caches de apps no Mac, encerre o app, abra Finder → Ir → Ir para Pasta…, digite ~/Library/Caches e mova a pasta desse app para o Lixo. Os navegadores têm o próprio ajuste: no Safari use Desenvolvedor → Esvaziar Caches (⌥⌘E), no Chrome use Excluir dados de navegação → Imagens e arquivos armazenados em cache. Os caches são recriados sozinhos, então limpá-los libera espaço por um tempo e resolve pequenas falhas, mas não deixa o Mac mais rápido para sempre."
+related: ["clear-browser-cache-mac", "how-to-clean-junk-files-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "É seguro apagar arquivos de cache no Mac?"
+    a: "Limpar os caches de apps do usuário em ~/Library/Caches é seguro: os apps os recriam. Encerre o app antes, mova as pastas para o Lixo em vez de apagar direto e não mexa nos caches do sistema em /System."
+  - q: "Limpar o cache deixa o Mac mais rápido?"
+    a: "Em geral, não por muito tempo. Os caches existem para deixar as coisas mais rápidas, então logo depois da limpeza os apps podem parecer mais lentos. Limpar ajuda quando um cache está corrompido (um app se comporta mal) ou quando você precisa de espaço com urgência."
+  - q: "Como limpo o cache do Safari no Mac?"
+    a: "Ative “Mostrar recursos para desenvolvedores da web” em Safari → Ajustes → Avançado e escolha Desenvolvedor → Esvaziar Caches ou pressione Option-Command-E."
+  - q: "Como limpo o cache DNS no Mac?"
+    a: "No Terminal, execute: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder e digite sua senha."
+  - q: "Quanto espaço os caches ocupam?"
+    a: "Varia: de algumas centenas de megabytes em um Mac novo a muitos gigabytes em um Mac com uso intenso de navegador, streaming de música, design ou desenvolvimento."
+---
+
+Cache é um conjunto de arquivos que um app guarda para não precisar baixar ou calcular a mesma coisa duas vezes. Caches são úteis, mas crescem, podem se corromper e contam como “Dados do Sistema” e “Outros” no seu armazenamento. Veja como limpá-los com segurança.
+
+## Onde o Mac guarda os caches
+
+| Cache | Local | Seguro limpar? |
+|---|---|---|
+| Caches dos seus apps | `~/Library/Caches` | Sim, encerre o app antes |
+| Caches de navegadores | Dentro de cada navegador (veja abaixo) | Sim |
+| Caches de apps para todo o sistema | `/Library/Caches` | Em geral sim, exige administrador; escolha com cuidado |
+| Caches de sistema do macOS | `/System/Library/Caches` | Não, protegidos e gerenciados pelo macOS |
+| Caches de desenvolvimento (Xcode, npm, Gradle…) | `~/Library/Developer`, `~/.npm`, `~/.gradle` | Sim, as ferramentas os recriam |
+
+O `~` representa a sua Pasta Pessoal. `~/Library` fica oculta por padrão; abra com **Ir → Ir para Pasta…** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) no Finder.
+
+## Limpar caches de apps
+
+1. Encerre os apps cujo cache você quer limpar.
+2. No Finder, pressione <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>, digite `~/Library/Caches` e pressione Return.
+3. Mude para a visualização em lista e ative **Visualizar → Mostrar Opções de Visualização → Calcular todos os tamanhos** para ver quais pastas são as maiores.
+4. Mova para o Lixo as pastas desse app (com nomes como `com.spotify.client`).
+5. Abra o app de novo e, quando tudo estiver funcionando, esvazie o Lixo.
+
+Dica: mova o **conteúdo** da pasta, não a própria `~/Library/Caches`.
+
+## Limpar o cache do navegador
+
+- **Safari:** Safari → **Ajustes → Avançado** → marque **Mostrar recursos para desenvolvedores da web**. Depois, **Desenvolvedor → Esvaziar Caches** (<Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>E</Kbd>). Para limpar também o histórico e os cookies, use **Histórico → Limpar Histórico**.
+- **Chrome:** pressione <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> para abrir **Excluir dados de navegação**, escolha o período e marque **Imagens e arquivos armazenados em cache**.
+- **Firefox:** **Configurações → Privacidade e Segurança → Cookies e dados de sites → Limpar dados…** e marque **Conteúdo web em cache**.
+- **Edge:** **Configurações → Privacidade, pesquisa e serviços → Limpar dados de navegação → Escolher o que limpar**.
+
+Limpar só o cache mantém você conectado; limpar os cookies desconecta você dos sites.
+
+<DownloadCTA />
+
+## Limpar o cache DNS
+
+Se os sites não abrem depois de uma mudança de rede, limpar o cache DNS costuma resolver:
+
+```bash
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
+
+Isso não libera espaço em disco; só zera a lista de endereços de sites que o Mac guarda.
+
+## Caches de desenvolvimento
+
+O DerivedData do Xcode, os arquivos de simuladores e os caches de gerenciadores de pacotes (npm, Yarn, CocoaPods, Gradle, Cargo) costumam ser os maiores caches no Mac de quem desenvolve. São seguros para apagar porque as ferramentas os recriam. Veja em [MacDiskCleaner para desenvolvedores](/developers) o que é cada um e como voltar atrás.
+
+## O que limpar o cache não resolve
+
+- **Um Mac lento porque a memória está cheia**: confira o Monitor de Atividade.
+- **Um disco cheio de arquivos grandes**: caches raramente são o maior responsável; em geral são duplicados, vídeos, backups antigos e Dados do Sistema.
+- **Velocidade a longo prazo**: os caches voltam assim que você usa os apps.
+
+## Limpe caches com segurança em um só passo
+
+A análise de limpeza do MacDiskCleaner encontra caches de apps, registros e caches de desenvolvimento no Mac inteiro, mostra quanto cada um usa e move os selecionados para o Lixo. Se um app se comportar mal depois, você pode colocar o cache dele de volta. Ele nunca mexe nos caches protegidos do sistema.

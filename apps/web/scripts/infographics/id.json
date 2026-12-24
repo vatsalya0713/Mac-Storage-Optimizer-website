@@ -1,0 +1,25 @@
+{
+  "duplicate-check": ["Apakah ini benar duplikat?", [
+    ["Nama sama?", "Tidak membuktikan apa pun. Dua file berbeda bisa bernama sama."],
+    ["Jumlah byte sama?", "Petunjuk bagus. Bandingkan isinya setelah ini."],
+    ["Checksum sama?", "Bukti. Isinya identik: simpan satu, hapus yang lain."]
+  ]],
+  "duplicate-where": ["Di mana duplikat boleh dihapus?", [
+    ["Unduhan, Desktop, Dokumen", "Ya, setelah isinya cocok."],
+    ["iCloud Drive, Dropbox, proyek", "Hati-hati. File juga hilang dari perangkat lain dan proyek bisa rusak."],
+    ["Perpustakaan Foto dan Musik", "Hanya dari aplikasi Foto atau Musik."],
+    ["System, Library, isi aplikasi", "Jangan pernah. macOS dan aplikasi membutuhkannya."]
+  ]],
+  "large-files-where": ["Tempat file besar bersembunyi di Mac", [
+    ["Unduhan", "File pemasang, arsip zip, video lama"],
+    ["Film", "Perekaman layar, ekspor, perpustakaan video"],
+    ["Cadangan iPhone", "Library → Application Support → MobileSync"],
+    ["Mesin virtual dan Docker", "Satu image disk bisa puluhan GB"],
+    ["File developer", "Library → Developer: simulator, build"]
+  ]],
+  "large-files-safe": ["Bolehkah file besar ini dihapus?", [
+    ["Hapus", "File pemasang lama, zip yang sudah diekstrak, video yang sudah ditonton, salinan berlebih"],
+    ["Periksa dulu", "Video Anda, cadangan iPhone, mesin virtual. Pindahkan yang perlu ke drive eksternal."],
+    ["Simpan", "File sistem, semua isi aplikasi, perpustakaan foto dan video"]
+  ]]
+}

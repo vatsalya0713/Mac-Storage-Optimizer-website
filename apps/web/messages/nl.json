@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "homeTitle": "MacDiskCleaner — Mac opschonen en schijfruimte vrijmaken",
+    "homeDescription": "Opschoonapp voor macOS: verwijder rommel, vind dubbele bestanden, verwijder apps volledig en maak in enkele minuten gigabytes vrij. Gratis downloaden.",
+    "siteName": "MacDiskCleaner"
+  },
+  "nav": {
+    "product": "Product",
+    "features": "Functies",
+    "howit": "Zo werkt het",
+    "pricing": "Prijzen",
+    "freeMacCleaner": "Wat zit er in de gratis versie?",
+    "compare": "vs. CleanMyMac",
+    "resources": "Meer informatie",
+    "support": "Veelgestelde vragen",
+    "blog": "Blog",
+    "contact": "Contact",
+    "download": "Gratis downloaden"
+  },
+  "hero": {
+    "badge": "macOS 12 of nieuwer · Native voor Apple Silicon en Intel",
+    "titleLine1": "De Mac-cleaner",
+    "titleAccent": "gemaakt voor de Mac.",
+    "subtitle": "Maak gigabytes vrij, verwijder verborgen rommel en dubbele bestanden, vind elk bestand door het te beschrijven en zie CPU, geheugen en batterij direct in je menubalk.",
+    "ctaPrimary": "Gratis downloaden",
+    "ctaSecondary": "Bekijk hoe het werkt",
+    "trust": [
+      "Geen abonnement",
+      "Eenmalige aankoop",
+      "Alles gaat eerst naar de prullenmand",
+      "30 dagen geld terug"
+    ],
+    "scanLabel": "Scan voltooid",
+    "scanValue": "23.4 GB",
+    "scanSub": "aan vrij te maken ruimte gevonden",
+    "scanRows": [
+      [
+        "Overbodige bestanden",
+        "2.1 GB"
+      ],
+      [
+        "Dubbele bestanden",
+        "1.3 GB"
+      ],
+      [
+        "Logbestanden",
+        "0.8 GB"
+      ]
+    ],
+    "scanCta": "Nu opschonen"
+  },
+  "stats": {
+    "items": [
+      {
+        "num": "$12.99",
+        "label": "Eenmalig voor Pro, geen abonnement"
+      },
+      {
+        "num": "2 GB",
+        "label": "gratis opschonen, geen proefversie"
+      },
+      {
+        "num": "100%",
+        "label": "Scannen gebeurt alleen op je Mac"
+      },
+      {
+        "num": "30 dagen",
+        "label": "Niet-goed-geld-teruggarantie"
+      }
+    ]
+  },
+  "features": {
+    "label": "Functies",
+    "title": "Alles wat je Mac nodig heeft.",
+    "subtitle": "Een complete set tools voor macOS, ontworpen met de zorg die Apple aan zijn hardware besteedt.",
+    "items": [
+      {
+        "title": "Rommel opruimen",
+        "desc": "Ruim caches, logbestanden en systeemrommel automatisch op. Win in enkele seconden gigabytes terug, zonder moeite."
+      },
+      {
+        "title": "Dubbele bestanden vinden",
+        "desc": "Vindt exacte kopieën door de inhoud van bestanden te vergelijken, dus bestanden die alleen op elkaar lijken worden nooit gemarkeerd. Houd de beste kopie en stuur de rest naar de prullenmand."
+      },
+      {
+        "title": "Opslaganalyse en schijfkaart",
+        "desc": "Zie je schijf als een gekleurde kaart waarop elke map zo groot is als de ruimte die hij inneemt. Klik om verder in te zoomen, klik met de rechtermuisknop om iets te tonen of te verwijderen."
+      },
+      {
+        "title": "Privacybescherming",
+        "desc": "Wis browsergeschiedenis, cookies en sporen van apps. Jij houdt de controle over je privacy."
+      },
+      {
+        "title": "Opschonen voor developers en AI",
+        "desc": "Verwijder builddata van Xcode, node_modules, pakketcaches en lokale AI-modellen (Ollama, Hugging Face, LM Studio), met een notitie over wat opnieuw wordt gedownload."
+      },
+      {
+        "title": "Grote bestanden vinden",
+        "desc": "Vind en verwijder direct oude downloads, archieven en vergeten bestanden die al jaren ruimte innemen."
+      },
+      {
+        "title": "Slim zoeken",
+        "desc": "Beschrijf in je eigen woorden wat je zoekt, zoals “pdf’s van gmail” of “video’s groter dan 1 GB, ouder dan 6 maanden”, in het Nederlands of een van de 25 talen van de app. Doorzoekt namen, tekst in bestanden en waar ze vandaan komen."
+      },
+      {
+        "title": "Menubalk en slimme meldingen",
+        "desc": "Vrije ruimte, CPU, geheugen, netwerk of batterij naast de klok. Krijg een seintje als een app de processor bezet houdt, het geheugen opraakt, je Mac warm wordt of de schijf volloopt."
+      },
+      {
+        "title": "Live systeemmonitor",
+        "desc": "CPU, geheugendruk, schijf, netwerk, conditie en temperatuur van de batterij in realtime, plus de apps die het meest verbruiken. Elke 2 seconden bijgewerkt."
+      },
+      {
+        "title": "Veilig en omkeerbaar verwijderen",
+        "desc": "Alles gaat eerst naar de prullenmand. Zet het met één klik terug of verwijder het definitief zodra je het zeker weet."
+      },
+      {
+        "title": "Apps verwijderen",
+        "desc": "Verwijder een app samen met de verborgen ondersteuningsbestanden, caches en voorkeuren, zodat er niets achterblijft."
+      },
+      {
+        "title": "Opstartbeheer",
+        "desc": "Zie elke app en elk hulpprogramma dat bij het inloggen start of op de achtergrond draait en schakel uit wat je Mac vertraagt."
+      }
+    ]
+  },
+  "lifestyle": {
+    "label": "Naadloze ervaring",
+    "title": "Voelt native.",
+    "titleAccent": "Omdat het dat is.",
+    "body": "MacDiskCleaner is vanaf de grond af gebouwd voor macOS. De app gebruikt native API’s, respecteert het beveiligingsmodel van je systeem en draait native op Macs met Apple Silicon en Intel.",
+    "points": [
+      "Native macOS-ontwerp",
+      "Geoptimaliseerd voor Apple Silicon en Intel",
+      "Scant alleen lokaal, privacy eerst",
+      "Geplande scans draaien stil op de achtergrond"
+    ]
+  },
+  "howit": {
+    "label": "Zo werkt het",
+    "title": "Drie stappen. Echt resultaat.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Downloaden en installeren",
+        "desc": "Eén kleine download (minder dan 10 MB), native voor Apple Silicon en Intel, voor macOS 12 of nieuwer. Sleep de app naar Apps en je bent klaar."
+      },
+      {
+        "num": "02",
+        "title": "Start een slimme scan",
+        "desc": "Eén klik start een grondige scan van je hele Mac: rommel, dubbele bestanden, grote bestanden en meer."
+      },
+      {
+        "num": "03",
+        "title": "Met een gerust hart opschonen",
+        "desc": "Bekijk wat er is gevonden, kies wat weg mag en win veilig ruimte terug. Geen verrassingen."
+      }
+    ]
+  },
+  "screenshots": {
+    "label": "Voorbeeld van de app",
+    "titleStart": "Bekijk elk scherm.",
+    "titleAccent": "Geniet van elk detail.",
+    "subtitle": "Ontdek de echte interface van MacDiskCleaner: mooi, duidelijk en krachtig.",
+    "tabs": [
+      {
+        "id": "dashboard",
+        "label": "Dashboard",
+        "title": "Slim dashboard",
+        "desc": "Een compleet overzicht van de opslag op je Mac: een grafiek van het schijfgebruik, vrij te maken ruimte en opschoonadvies op maat, allemaal op één plek."
+      },
+      {
+        "id": "duplicates",
+        "label": "Dubbele bestanden",
+        "title": "Dubbele bestanden vinden",
+        "desc": "Vind en verwijder identieke bestanden op je hele Mac. Dankzij de groepen houd je de originelen en verwijder je de kopieën."
+      },
+      {
+        "id": "largefiles",
+        "label": "Grote bestanden",
+        "title": "Grote bestanden vinden",
+        "desc": "Zie direct welke enorme bestanden ongemerkt ruimte innemen. Sorteer op grootte en win snel ruimte terug."
+      },
+      {
+        "id": "oldfiles",
+        "label": "Oude bestanden",
+        "title": "Oude bestanden opruimen",
+        "desc": "Vind bestanden die je al maanden of jaren niet hebt geopend. Archiveer of verwijder ze veilig en win verspilde gigabytes terug."
+      },
+      {
+        "id": "cleanup",
+        "label": "Slim opschonen",
+        "title": "Opschonen met één klik",
+        "desc": "Verwijder rommel met één klik. Cache, developercache, tijdelijke bestanden, logs, downloads en dubbele bestanden worden in één keer gevonden en veilig opgeruimd."
+      },
+      {
+        "id": "uninstaller",
+        "label": "Verwijderprogramma",
+        "title": "Apps verwijderen",
+        "desc": "Zie hoe groot elke app echt is, inclusief data, vind apps die je 90 dagen niet hebt geopend en verwijder een app samen met de caches, voorkeuren en ondersteuningsbestanden."
+      },
+      {
+        "id": "privacy",
+        "label": "Privacy opschonen",
+        "title": "Privacy opschonen",
+        "desc": "Wis browsergeschiedenis, cache en cookies, plus de miniatuurcache van Snelle weergave, allemaal op één plek."
+      },
+      {
+        "id": "startup",
+        "label": "Opstartbeheer",
+        "title": "Opstartbeheer",
+        "desc": "Zie alles wat automatisch start wanneer je inlogt en schakel uit wat je niet nodig hebt, voor een snellere, stillere Mac."
+      }
+    ]
+  },
+  "pricing": {
+    "label": "Prijzen",
+    "title": "Simpel. Eerlijk. Eén prijs.",
+    "subtitle": "Geen abonnementen. Geen verborgen kosten. Voor altijd van jou.",
+    "free": {
+      "name": "Gratis",
+      "price": "$0",
+      "sub": "Voor altijd gratis. Echt waar.",
+      "features": [
+        "Scan je hele Mac, zonder dat iets verborgen of wazig wordt gemaakt",
+        "Dubbele, grote en oude bestanden, downloads en rommel: alles zichtbaar",
+        "Gratis opschonen tot 2 GB in totaal (eenmalig tegoed)",
+        "Onbeperkt scannen",
+        "Auto-Clean (automatisch opschonen), slimme meldingen en menubalkwidget",
+        "Live systeemmonitor"
+      ],
+      "cta": "Gratis downloaden"
+    },
+    "pro": {
+      "badge": "BESTE KEUZE",
+      "name": "Pro",
+      "price": "$12.99",
+      "sub": "Eenmalig betalen. Nooit een abonnement.",
+      "features": [
+        "Onbeperkt opschonen, zonder de limiet van 2 GB",
+        "Verwijder grote bestanden en developerrommel (Xcode, node_modules)",
+        "Apps verwijderen: ook de achtergebleven ondersteuningsbestanden",
+        "Privacy opschonen: browsergeschiedenis, cache, cookies, miniaturen",
+        "Onbeperkt Auto-Clean: elke 7 dagen of elke maand",
+        "Opstartbeheer: verwijder inlogonderdelen en achtergrondprogramma’s",
+        "Volledige monitor: 15 minuten geschiedenis, alle apps, zware apps stoppen",
+        "Geplande scans: automatisch op de achtergrond",
+        "Levenslang updates"
+      ],
+      "cta": "Koop Pro — $12.99",
+      "macs": "Voor 1 Mac"
+    },
+    "family": {
+      "badge": "5 MACS",
+      "name": "Gezin",
+      "price": "$24.99",
+      "sub": "Eenmalig betalen. Tot 5 Macs met één sleutel.",
+      "features": [
+        "Alles van Pro",
+        "Te gebruiken op maximaal 5 Macs",
+        "Eén licentiesleutel voor het hele huishouden",
+        "Wissel van Mac wanneer je wilt",
+        "Levenslang updates"
+      ],
+      "cta": "Koop Gezin — $24.99"
+    }
+  },
+  "faq": {
+    "label": "Veelgestelde vragen",
+    "title": "Veelgestelde vragen.",
+    "items": [
+      {
+        "q": "Is het veilig om te gebruiken?",
+        "a": "Ja. MacDiskCleaner verwijdert alleen bestanden die jij uitdrukkelijk goedkeurt. Alles gaat eerst naar de prullenmand voordat het definitief wordt verwijderd, dus je kunt het terughalen, en de app raakt nooit systeembestanden aan waarvan niet vaststaat dat ze veilig weg kunnen."
+      },
+      {
+        "q": "Werkt het op mijn Mac?",
+        "a": "Ja. MacDiskCleaner ondersteunt macOS 12 Monterey en nieuwer, ook de nieuwste versie, op Macs met Apple Silicon (M1 en nieuwer) en Intel. Rosetta is niet nodig."
+      },
+      {
+        "q": "Kan ik CPU- en geheugengebruik in de menubalk zien?",
+        "a": "Ja, gratis. Kies in de app bij Settings → Alerts & Menu Bar (Instellingen → Meldingen en menubalk) wat je naast het symbool wilt zien: vrije ruimte, CPU, geheugen, netwerk of batterij. Met één klik zie je CPU, geheugen, schijf, netwerk, batterij en de drie apps die het meest verbruiken."
+      },
+      {
+        "q": "Kan het pdf-, zip- of Word-bestanden vinden?",
+        "a": "Ja. Zoeken vindt bestanden op naam, op de tekst erin, op grootte, datum en waar je ze hebt gedownload. Typ bijvoorbeeld in het Engels “pdfs from gmail”, “zips bigger than 500 MB” of “excel from last year”. Zoeken is gratis."
+      },
+      {
+        "q": "Is de gratis versie echt gratis?",
+        "a": "Ja. Er is geen proefperiode en niets verloopt: scannen en alle resultaten bekijken blijft gratis en je kunt in totaal 2 GB opschonen zonder te betalen. Na 2 GB vraagt de app om Pro of een licentiesleutel om verder te verwijderen."
+      },
+      {
+        "q": "Wat krijg ik precies met Pro?",
+        "a": "Pro haalt de gratis limiet van 2 GB weg en ontgrendelt het opschonen van grote bestanden en developerbestanden, het verwijderen van apps, privacy opschonen, opstartbeheer, geplande scans, onbeperkt Auto-Clean en de volledige monitor (alle apps, 15 minuten geschiedenis, zware apps stoppen), plus levenslang updates en voorrang bij support. Je betaalt één keer: $12.99 voor 1 Mac of $24.99 voor maximaal 5 Macs."
+      },
+      {
+        "q": "Werkt het op oudere Macs?",
+        "a": "MacDiskCleaner heeft macOS 12 Monterey of nieuwer nodig, op Intel of Apple Silicon, en één download werkt op alle ondersteunde Macs. Op macOS 11 Big Sur of ouder start de app niet; onze gidsen laten zien of je Mac kan updaten en hoe je handmatig ruimte vrijmaakt."
+      },
+      {
+        "q": "Is het een abonnement?",
+        "a": "Nee. Pro is een eenmalige betaling van $12.99, zonder terugkerende kosten. De licentie is van jou."
+      },
+      {
+        "q": "Op hoeveel Macs kan ik een licentie gebruiken?",
+        "a": "Pro activeer je op 1 Mac. Gezin ($24.99, eenmalig) activeer je met dezelfde sleutel op maximaal 5 Macs. Nieuwe Mac? Kies “Deactivate License” (licentie deactiveren) op de oude en activeer de sleutel op de nieuwe."
+      },
+      {
+        "q": "Kan ik mijn geld terugkrijgen?",
+        "a": "Ja: binnen 30 dagen volledig je geld terug, zonder vragen, bij elke Pro-aankoop. Stuur een bericht via de contactpagina (macdiskcleaner.com/contact) met je licentiesleutel."
+      },
+      {
+        "q": "Wat is het verschil met CleanMyMac of OnyX?",
+        "a": "MacDiskCleaner is een eenmalige aankoop zonder abonnement, anders dan de terugkerende abonnementen van CleanMyMac, en helpt je stap voor stap met dubbele en grote bestanden, wat OnyX niet heeft. Bekijk onze volledige vergelijking per functie voor de details."
+      },
+      {
+        "q": "Verzamelt of uploadt het mijn gegevens?",
+        "a": "Nee. Scannen, dubbele bestanden zoeken en opschonen gebeurt op je Mac; inhoud, bestandsnamen en mappaden worden nooit ergens naartoe gestuurd. De app gaat alleen online om je licentie te activeren, updates te zoeken, je gratis 2 GB bij te houden en één keer per dag een anonieme gebruikstelling te sturen (appversie, macOS, taal, Gratis of Pro), die je in de instellingen kunt uitzetten."
+      },
+      {
+        "q": "Hoeveel kost Pro?",
+        "a": "Pro kost eenmalig $12.99. Het eindbedrag zie je bij het afrekenen, voordat je betaalt."
+      },
+      {
+        "q": "En als ik hulp nodig heb?",
+        "a": "Via de contactpagina (macdiskcleaner.com/contact) bereik je de support direct. We beantwoorden elk bericht en Pro-klanten krijgen voorrang."
+      },
+      {
+        "q": "Heb ik een internetverbinding nodig?",
+        "a": "Alleen even om je Pro-licentie de eerste keer te activeren en om updates te zoeken. Scannen en opschonen werkt offline."
+      }
+    ],
+    "moreTitle": "Nog een vraag?",
+    "moreText": "We lezen elk bericht en antwoorden binnen 1–2 werkdagen.",
+    "moreCta": "Neem contact op"
+  },
+  "footer": {
+    "privacy": "Privacybeleid",
+    "terms": "Voorwaarden",
+    "tagline": "Met <heart></heart> gemaakt voor Mac-gebruikers overal ter wereld.",
+    "copyright": "© 2026 MacDiskCleaner. All rights reserved."
+  },
+  "success": {
+    "title": "Je bent klaar.",
+    "subtitle": "Je licentiesleutel voor MacDiskCleaner Pro staat klaar. We hebben hem ook naar je gemaild.",
+    "keyLabel": "Je licentiesleutel",
+    "copy": "Kopieer",
+    "copied": "Gekopieerd",
+    "instructionsTitle": "Volgende stappen",
+    "step1": "Download en open MacDiskCleaner op je Mac.",
+    "step2": "Kies in de app MacDiskCleaner › Enter License Key… (licentiesleutel invoeren) en plak de sleutel hierboven.",
+    "step3": "Klik op “Activate” (activeren) en je hebt meteen Pro.",
+    "downloadCta": "Download MacDiskCleaner",
+    "supportNote": "Geen e-mail ontvangen? Kijk in je spammap of stuur ons een bericht via macdiskcleaner.com/contact.",
+    "appNote": "In de app gekocht? Ga terug naar MacDiskCleaner: Pro wordt binnen enkele seconden automatisch ontgrendeld. Je hoeft niets te plakken."
+  },
+  "common": {
+    "home": "MacDiskCleaner",
+    "download": "Gratis downloaden",
+    "downloadForMac": "Gratis downloaden voor Mac",
+    "ctaTitle": "Klaar om je Mac op te schonen?",
+    "ctaSubtitle": "Gratis te downloaden. Je hebt geen account nodig om te beginnen.",
+    "versionLine": "Versie {version} · {size} MB · macOS 12 of nieuwer · Apple Silicon en Intel",
+    "faqTitle": "Veelgestelde vragen",
+    "relatedTitle": "Gerelateerde gidsen",
+    "updated": "Bijgewerkt op {date}",
+    "readTime": "{minutes} min. leestijd",
+    "quickAnswer": "Kort antwoord",
+    "inlineCtaTitle": "Doe het in één scan met MacDiskCleaner",
+    "inlineCtaText": "Vindt rommel, dubbele en grote bestanden op je hele Mac, laat alles gratis zien en verplaatst wat je kiest eerst naar de prullenmand, zodat er nooit per ongeluk iets verloren gaat.",
+    "allGuides": "Alle gidsen",
+    "blogTitle": "Mac-opschoongidsen en opslagtips",
+    "blogDescription": "Praktische, nauwkeurige gidsen om ruimte vrij te maken op je Mac: rommel, Systeemgegevens, dubbele bestanden, grote bestanden, de prullenmand en meer.",
+    "blogH1": "Mac-opschoongidsen",
+    "blogLead": "Praktische, nauwkeurige gidsen om schijfruimte vrij te maken en je Mac snel te houden.",
+    "blogBreadcrumb": "Blog",
+    "moreInEnglish": "Meer gidsen in het Engels"
+  },
+  "footerLinks": {
+    "developers": "Voor developers",
+    "changelog": "Versiegeschiedenis",
+    "safety": "Beveiliging",
+    "vsCleanMyMac": "vs. CleanMyMac",
+    "contact": "Contact",
+    "help": "Help",
+    "download": "Downloaden",
+    "guides": "Gidsen",
+    "systemData": "Systeemgegevens",
+    "macCleaner": "Mac-cleaner",
+    "diskAnalyzer": "Schijfanalyse",
+    "macOptimizer": "Mac optimaliseren",
+    "macStorageCleaner": "Mac-opslag opschonen",
+    "macMemoryCleaner": "Mac-geheugen opschonen",
+    "systemMonitor": "Mac-systeemmonitor",
+    "fileSearch": "Bestanden zoeken op Mac",
+    "uninstaller": "Verwijderprogramma",
+    "duplicates": "Dubbele bestanden vinden",
+    "largeFiles": "Grote bestanden",
+    "noSubscription": "Geen abonnement"
+  },
+  "downloadStarter": {
+    "started": "Je download is gestart",
+    "notStarted": "Niet gestart? <link>Klik hier om te downloaden</link>.",
+    "firstTime": "In minder dan een minuut geïnstalleerd:",
+    "step1": "Open het gedownloade bestand <b>MacDiskCleaner.dmg</b> en sleep <b>MacDiskCleaner</b> naar de map <b>Apps</b>.",
+    "step2": "Open MacDiskCleaner vanuit Apps. De eerste keer vraagt macOS je te bevestigen dat je een app van internet wilt openen: klik op <b>Open</b>. De app is ondertekend en door Apple genotariseerd.",
+    "step3": "Dat is alles. Verschijnt er een nieuwe versie, dan laat de app het weten en werkt hij zich met één klik bij."
+  },
+  "contact": {
+    "metaTitle": "Contact met MacDiskCleaner-support",
+    "metaDescription": "Neem contact op met MacDiskCleaner-support over licentiesleutels, Pro naar een nieuwe Mac verhuizen, terugbetalingen, bugs of ideeën. We antwoorden binnen 1–2 werkdagen.",
+    "title": "Neem contact op",
+    "lead": "Vragen, bugs of ideeën voor functies: we lezen alles en antwoorden binnen 1–2 werkdagen.",
+    "sentTitle": "Bericht verzonden",
+    "sentText": "Bedankt, je hoort snel van ons.",
+    "sendAnother": "Nog een bericht sturen",
+    "name": "Naam",
+    "email": "E-mail",
+    "topic": "Onderwerp",
+    "message": "Bericht",
+    "send": "Verstuur bericht",
+    "catGeneral": "Algemene vraag",
+    "catSupport": "Support / technisch probleem",
+    "catBug": "Een bug melden",
+    "catSuggestion": "Een functie voorstellen",
+    "errorGeneric": "Er ging iets mis. Probeer het opnieuw of mail ons direct via het adres hieronder.",
+    "errorNetwork": "De server is niet bereikbaar. Controleer je verbinding en probeer het opnieuw, of mail ons direct via het adres hieronder.",
+    "emailNote": "Pro-klanten: zet je licentiesleutel in je bericht voor voorrang. We antwoorden per e-mail, meestal binnen 1–2 werkdagen.",
+    "helpTitle": "Snelle antwoorden",
+    "helpLead": "Veel vragen zijn binnen een minuut opgelost. Staat die van jou er niet bij, stuur ons dan hierboven een bericht.",
+    "faq": [
+      {
+        "q": "Ik heb Pro gekocht maar kan mijn licentiesleutel niet vinden",
+        "a": "Heb je in de app gekocht, dan wordt Pro binnen enkele seconden vanzelf ontgrendeld. De sleutel wordt ook gemaild naar het adres dat je bij het afrekenen gebruikte, vanaf license@macdiskcleaner.com, dus kijk ook in je spammap. Nog steeds niets? Stuur ons een bericht met dat e-mailadres en we sturen hem opnieuw."
+      },
+      {
+        "q": "Hoe verhuis ik mijn licentie naar een nieuwe Mac?",
+        "a": "Open op de oude Mac Settings → License → Manage… (Instellingen → Licentie → Beheer) en kies “Deactivate on This Mac” (op deze Mac deactiveren). Voer daarna dezelfde sleutel in op de nieuwe Mac. Is de oude Mac weg of gewist, stuur ons dan je sleutel en wij maken hem vrij."
+      },
+      {
+        "q": "Er staat dat mijn sleutel al in gebruik is",
+        "a": "Elke Pro-sleutel is voor één Mac (Gezin voor vijf). Heb je een Mac vervangen of gewist, dan kan de oude nog een plek bezet houden. Stuur ons de sleutel en de naam van de Mac die je wilt gebruiken, dan maken wij de oude plek vrij."
+      },
+      {
+        "q": "Kan ik mijn geld terugkrijgen?",
+        "a": "Ja. Elke aankoop van Pro en Gezin krijg je binnen 30 dagen terugbetaald. Kies hierboven “Support / technisch probleem” en vermeld het e-mailadres waarmee je hebt gekocht."
+      },
+      {
+        "q": "Hoe meld ik een bug?",
+        "a": "Kies “Een bug melden” en vermeld je Mac-model, je macOS-versie, de versie van MacDiskCleaner (MacDiskCleaner → About) en de stappen die het probleem veroorzaken. Een schermafbeelding helpt veel."
+      }
+    ],
+    "linksTitle": "Meer hulp",
+    "linkHelp": "Helpcentrum: aan de slag, opschonen, meldingen en licenties",
+    "linkPricing": "Versies en prijzen: Gratis, Pro en Gezin",
+    "linkSecurity": "Beveiliging en privacy: wat de app leest en verstuurt",
+    "linkDownloads": "Download de nieuwste versie"
+  },
+  "notFound": {
+    "title": "Deze pagina is er niet.",
+    "text": "De link is misschien oud of verkeerd getypt. Dit zijn de pagina’s die de meeste mensen zoeken:",
+    "home": "Startpagina",
+    "pricing": "Prijzen",
+    "guides": "Gidsen",
+    "contact": "Contact met support"
+  },
+  "cookie": {
+    "text": "Met jouw toestemming gebruikt deze site Google Analytics om te zien welke pagina’s nuttig zijn: geen advertenties en geen verkoop van gegevens. Lees ons <link>Privacybeleid</link>.",
+    "decline": "Weigeren",
+    "accept": "Accepteren",
+    "label": "Cookievoorkeuren"
+  },
+  "macCheck": {
+    "supported": "Je Mac: {mac}. MacDiskCleaner werkt erop.",
+    "tooOldTitle": "Je Mac draait op {mac}",
+    "tooOldText": "MacDiskCleaner heeft macOS 12 Monterey of nieuwer nodig en start dus niet op deze Mac. Met deze gratis gidsen kun je wel handmatig ruimte vrijmaken:",
+    "guide1": "Kan je Mac updaten naar Monterey? Controleer je model",
+    "guide2": "Handmatig ruimte vrijmaken op Big Sur of Catalina",
+    "downloadAnyway": "Toch downloaden",
+    "unknown": "Werkt op macOS 12 Monterey en nieuwer, op Apple Silicon en Intel. Controleren kan via het Apple-menu → Over deze Mac.",
+    "otherTitle": "MacDiskCleaner is een Mac-app",
+    "otherText": "Open deze pagina op je Mac om de app te downloaden: macdiskcleaner.com/downloads"
+  },
+  "homeMore": {
+    "menubar": {
+      "label": "Monitor in de menubalk",
+      "title": "Hoe het met je Mac gaat,",
+      "titleAccent": "met één klik.",
+      "body": "Zie wat je Mac doet zonder een venster te openen. MacDiskCleaner staat naast de klok en waarschuwt je voordat kleine problemen je Mac traag maken.",
+      "points": [
+        "CPU, geheugen, vrije ruimte, netwerk of batterij naast het symbool",
+        "De top 3 apps voor CPU, geheugen of schijf met één klik",
+        "Meldingen voor drukke apps, weinig geheugen, warmte en een volle schijf",
+        "Start bij het inloggen en blijft opletten, ook als het venster dicht is"
+      ],
+      "cta": "Ontdek de systeemmonitor",
+      "alt": "Monitor van MacDiskCleaner met CPU, geheugen, schijf, netwerk en batterij"
+    },
+    "search": {
+      "label": "Slim zoeken",
+      "title": "Vind elk bestand.",
+      "titleAccent": "Gewoon door het te beschrijven.",
+      "body": "Zoek niet langer map voor map. Typ wat je nog weet – het soort bestand, de grootte, de datum of waar het vandaan kwam – en MacDiskCleaner vindt het direct, ook op woorden in pdf’s en documenten.",
+      "examples": [
+        "videos over 1 GB older than 6 months",
+        "zips bigger than 500 MB",
+        "dmgs older than a month",
+        "pdfs from gmail",
+        "screenshots from last year",
+        "screen recordings over 500 MB"
+      ],
+      "cta": "Bekijk alles wat Zoeken kan",
+      "alt": "Zoeken in MacDiskCleaner met voorbeelden en snelle toegang"
+    },
+    "pros": {
+      "label": "Voor elk soort werk",
+      "title": "Past bij hoe jij werkt.",
+      "subtitle": "Praktische gidsen om je Mac snel en ruim te houden, wat je er ook mee doet.",
+      "items": [
+        {
+          "title": "Developers",
+          "desc": "Vind op hol geslagen builds, watchers en Docker, en wis de caches van Xcode en npm.",
+          "href": "/blog/mac-performance-for-developers"
+        },
+        {
+          "title": "Videobewerkers",
+          "desc": "Let tijdens exports op warmte en vrije ruimte en archiveer oude opnamen.",
+          "href": "/blog/mac-performance-for-video-editors"
+        },
+        {
+          "title": "Muziekproducenten",
+          "desc": "Betrap achtergrondapps voordat ze klikken en haperingen veroorzaken.",
+          "href": "/blog/mac-performance-for-music-producers"
+        },
+        {
+          "title": "Ontwerpers",
+          "desc": "Houd geheugen en werkschijf vrij voor Photoshop en Figma.",
+          "href": "/blog/mac-performance-for-designers"
+        },
+        {
+          "title": "Thuiswerkers",
+          "desc": "Weet in enkele seconden of haperende gesprekken aan je Mac of aan het netwerk liggen.",
+          "href": "/blog/mac-performance-for-remote-workers"
+        },
+        {
+          "title": "Fotografen",
+          "desc": "Vind dubbele foto’s en enorme RAW-bestanden die je schijf vullen.",
+          "href": "/blog/mac-storage-for-photographers"
+        },
+        {
+          "title": "Studenten",
+          "desc": "Maak ruimte op een kleine MacBook-ssd zonder je opdrachten kwijt te raken.",
+          "href": "/blog/mac-storage-for-students"
+        },
+        {
+          "title": "Oudere Macs",
+          "desc": "Maak een oude Mac stap voor stap weer snel.",
+          "href": "/blog/speed-up-old-mac"
+        }
+      ]
+    },
+    "guides": {
+      "label": "Gidsen",
+      "title": "Populaire Mac-gidsen.",
+      "all": "Bekijk alle gidsen",
+      "compare": "Apps aan het vergelijken?",
+      "vs": "MacDiskCleaner vs"
+    }
+  },
+  "a11y": {
+    "toggleMenu": "Menu openen of sluiten",
+    "changeLanguage": "Taal wijzigen",
+    "breadcrumb": "Kruimelpad",
+    "yes": "Ja",
+    "no": "Nee",
+    "love": "liefde",
+    "laptopAlt": "MacDiskCleaner op een MacBook Pro",
+    "deskAlt": "MacBook Pro op een bureau"
+  }
+}

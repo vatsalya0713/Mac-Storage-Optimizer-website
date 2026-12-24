@@ -1,0 +1,77 @@
+---
+title: "Limpeza de disco no Mac: o equivalente à Limpeza de Disco do Windows"
+description: "O Mac não tem um app Limpeza de Disco como o Windows. Este é o equivalente no Mac, passo a passo: ajustes de Armazenamento, Finder e um limpador de disco."
+date: "2026-10-09"
+keywords: ["limpeza de disco mac", "limpar disco mac", "limpeza de disco imac", "limpar macbook", "programa para limpar mac", "limpador de mac grátis", "app de limpeza mac"]
+tldr: "Não existe um app “Limpeza de Disco” no Mac. O equivalente integrado é Ajustes do Sistema → Geral → Armazenamento, que oferece recomendações (armazenar no iCloud, otimizar o armazenamento, esvaziar o Lixo automaticamente) e permite revisar arquivos grandes, downloads e apps. Para caches, duplicados e restos que o Armazenamento não mostra, use o Finder e o Terminal ou um limpador de disco como o MacDiskCleaner."
+related: ["how-to-clean-up-mac-hard-drive", "how-to-clean-junk-files-mac", "defragment-mac"]
+faq:
+  - q: "O Mac tem uma Limpeza de Disco como o Windows?"
+    a: "Não. A ferramenta integrada mais próxima é Ajustes do Sistema → Geral → Armazenamento. Ela mostra o que ocupa espaço e dá recomendações, mas não limpa caches, duplicados nem restos de apps."
+  - q: "Como faço uma limpeza de disco no iMac?"
+    a: "Do mesmo jeito que no MacBook: abra Ajustes do Sistema → Geral → Armazenamento, siga as recomendações, revise Documentos e Aplicativos e esvazie o Lixo. Para uma limpeza mais profunda, procure caches, duplicados e arquivos grandes com uma análise."
+  - q: "O Utilitário de Disco é uma ferramenta de limpeza de disco?"
+    a: "Na verdade, não. A função Reparar do Utilitário de Disco verifica e corrige erros no disco; ela não apaga arquivos inúteis nem libera espaço."
+  - q: "Com que frequência devo limpar o disco do Mac?"
+    a: "Confira o Armazenamento a cada um ou dois meses, ou quando o espaço livre ficar abaixo de cerca de 15–20% do disco. Assim sobra espaço para atualizações do macOS e arquivos temporários normais."
+---
+
+Se você veio do Windows, talvez procure a **Limpeza de Disco**, a ferramenta que remove arquivos temporários com algumas caixas de seleção. O macOS não tem um app com esse nome, mas tem equivalentes. Veja como fazer uma boa limpeza de disco em qualquer Mac, incluindo MacBook Air, MacBook Pro e iMac.
+
+## Limpeza de Disco do Windows e o que o Mac tem
+
+| Item da Limpeza de Disco do Windows | Equivalente no Mac |
+|---|---|
+| Arquivos temporários | Limpos automaticamente ao reiniciar; caches de apps em `~/Library/Caches` |
+| Lixeira | Lixo, esvazie com <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> |
+| Arquivos de programas baixados | Instaladores `.dmg` e `.pkg` antigos em Downloads |
+| Cache de miniaturas | Cache da Visualização Rápida (recriado automaticamente) |
+| Arquivos de despejo de memória | `~/Library/Logs/DiagnosticReports` |
+| Limpeza do Windows Update | O macOS cuida disso; instantâneos locais do Time Machine são removidos quando falta espaço |
+
+## Passo 1: use os ajustes de Armazenamento integrados
+
+Abra **Ajustes do Sistema → Geral → Armazenamento** (macOS Ventura e posterior; em versões anteriores: menu Apple → Sobre Este Mac → Armazenamento → Gerenciar). Espere a barra terminar o cálculo e siga as **Recomendações**:
+
+- **Armazenar no iCloud**: guarda Mesa, Documentos e Fotos no iCloud e só baixa quando necessário.
+- **Otimizar Armazenamento**: remove filmes e séries do Apple TV já assistidos.
+- **Esvaziar o Lixo Automaticamente**: apaga os itens depois de 30 dias no Lixo.
+
+Abaixo das recomendações, clique em **ⓘ** ao lado de cada categoria (Aplicativos, Documentos, Arquivos do iOS, Mail…) para revisar e apagar itens. **Documentos → Arquivos Grandes** é onde o resultado aparece mais rápido.
+
+## Passo 2: limpe downloads e instaladores antigos
+
+Abra **Downloads** no Finder, mude para a visualização em lista (<Kbd>⌘</Kbd> <Kbd>2</Kbd>) e ordene por **Tamanho**. Instaladores (`.dmg`, `.pkg`, `.zip`) podem ser apagados depois que o app estiver instalado.
+
+## Passo 3: remova caches e registros de apps
+
+Caches e registros são os “arquivos temporários” do Mac. No Finder, escolha **Ir → Ir para Pasta…** e abra:
+
+- `~/Library/Caches`: mova para o Lixo as pastas dos apps que você usa muito (encerre os apps antes).
+- `~/Library/Logs`: registros e relatórios de falhas antigos.
+
+Os apps recriam o que precisam. Veja no nosso [guia de cache](/blog/clear-cache-mac) o que é seguro.
+
+## Passo 4: desinstale apps que você não usa
+
+Em **Aplicativos**, arraste os apps sem uso para o Lixo. Muitos deixam ajustes e caches em `~/Library/Application Support` e `~/Library/Containers`. Remova essas pastas também ou use um desinstalador que as encontre.
+
+<DownloadCTA />
+
+## Passo 5: encontre duplicados e arquivos grandes
+
+Os ajustes de Armazenamento não procuram arquivos duplicados e escondem muitos arquivos grandes dentro de pastas. Use a busca do Finder (<Kbd>⌘</Kbd> <Kbd>F</Kbd> → **Tamanho do Arquivo** → **é maior que** 1 GB) ou um app de análise. Veja [como encontrar arquivos grandes](/blog/find-delete-large-files-mac).
+
+## Passo 6: esvazie o Lixo e reinicie
+
+O espaço só é liberado depois de esvaziar o Lixo. Reiniciar então limpa arquivos temporários e de swap. Confira o Armazenamento de novo; pode levar alguns minutos para atualizar.
+
+## Tudo de uma vez
+
+O MacDiskCleaner é um limpador de disco para Mac que reúne esses passos: uma análise mostra arquivos inúteis e caches, duplicados, arquivos grandes e antigos, downloads antigos e dados de desenvolvimento, com os tamanhos. Você escolhe o que sai, e tudo vai primeiro para o Lixo. A análise é grátis, e limpar até 2 GB também: [veja o que está incluído](/free-mac-cleaner).
+
+## O que não “limpar”
+
+- Qualquer coisa em `/System` ou `/Library/Apple`: é protegida pelo macOS.
+- Keychains e Preferences em `~/Library`.
+- O espaço **eliminável** mostrado no Armazenamento: o macOS o libera sozinho quando precisa, então você não tem que fazer isso.

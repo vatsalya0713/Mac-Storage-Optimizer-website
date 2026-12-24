@@ -1,0 +1,63 @@
+---
+title: "Cum găsești și ștergi pozele duplicate pe Mac"
+description: "Elimină pozele duplicate de pe Mac cu albumul Duplicate din Poze: cum funcționează comasarea, ce faci când albumul lipsește și pozele din afara aplicației."
+date: "2026-02-14"
+updated: "2026-12-24"
+keywords: ["poze duplicate mac", "stergere poze duplicate mac", "album duplicate poze mac", "comasare poze duplicate mac", "eliminare fotografii duplicate mac"]
+tldr: "Pentru pozele din biblioteca Poze, deschide Poze, alege Duplicate la Utilitare în bara laterală și dă clic pe Comasați. macOS păstrează copia cu cea mai bună calitate și combină detaliile. Pentru fișierele duplicate din afara aplicației Poze (Descărcări, Documente, unități externe), folosește un căutător bazat pe hash precum MacDiskCleaner, care compară conținutul fișierelor, nu doar numele, și mută la Coș copiile în plus."
+related: ["find-duplicate-files-mac", "find-delete-large-files-mac", "how-to-clean-up-mac-hard-drive", "best-free-mac-cleaner-apps-2026"]
+faq:
+  - q: "Găsește Poze pe Mac duplicatele?"
+    a: "Da. Începând cu macOS Ventura, Poze detectează pozele și videoclipurile duplicate și le arată în albumul Duplicate, la Utilitare, în bara laterală. După o actualizare sau un import poate dura până apare."
+  - q: "Ce se întâmplă când comasez duplicate în Poze?"
+    a: "Poze păstrează versiunea cu cea mai bună calitate, combină date precum albumele, descrierile și cuvintele-cheie și mută celelalte copii în albumul Șterse recent, pentru 30 de zile."
+  - q: "Cum găsesc fișiere duplicate în afara aplicației Poze?"
+    a: "Folosește un căutător care compară conținutul fișierelor (hash). Finder nu poate găsi duplicate după conținut; căutarea după nume ratează copiile redenumite și marchează fișiere diferite cu același nume."
+  - q: "Este sigur să șterg fișiere duplicate pe Mac?"
+    a: "Da, dacă fișierele sunt identice octet cu octet și păstrezi o copie. Ai grijă la duplicatele din pachetele aplicațiilor, din biblioteci (Poze, Muzică) și din dosarele de sistem; pe acelea șterge-le din aplicația de care țin."
+---
+
+Duplicatele sunt una dintre cele mai simple căi de a recupera spațiu în siguranță: prin definiție, mai ai o copie. Instrumentul potrivit depinde de locul în care se află.
+
+## De ce apar duplicatele
+
+- Imporți aceleași poze de pe telefon, cameră sau card de mai multe ori.
+- Descarci același atașament de mai multe ori (`file (1).pdf`, `file (2).pdf`).
+- Copiezi dosare ca să le reorganizezi și nu mai ștergi originalele.
+- Sincronizezi mai multe dispozitive sau servicii cloud pe același Mac.
+
+## Partea 1: poze duplicate în aplicația Poze
+
+Poze are un detector de duplicate integrat (macOS Ventura sau mai nou).
+
+1. Deschide **Poze**.
+2. În bara laterală, la **Utilitare**, alege **Duplicate**.
+3. Verifică fiecare grup, apoi dă clic pe **Comasați** pentru un grup sau selectează mai multe și **comasează-le** împreună.
+
+Poze păstrează versiunea cu cea mai bună calitate, combină albumele, cuvintele-cheie și descrierile și mută copiile în plus la **Șterse recent**, unde rămân 30 de zile.
+
+**Dacă albumul Duplicate nu apare:** Poze detectează duplicatele în fundal, ceea ce poate dura ore sau zile după o actualizare ori un import mare. Lasă Poze deschis, cu Mac-ul la priză.
+
+**Notă:** Poze caută doar în biblioteca ta de poze, nu și la copiile acelorași imagini din Descărcări, de pe Desktop sau de pe o unitate externă.
+
+## Partea 2: fișiere duplicate în rest
+
+Finder nu are căutare de duplicate, iar căutarea după nume nu e de încredere: copiile redenumite scapă, iar fișiere diferite cu același nume sunt marcate. Căutătoarele de încredere compară **conținutul fișierelor** cu un hash (o amprentă a datelor).
+
+Așa lucrează MacDiskCleaner: grupează fișierele cu conținut identic, arată locația, dimensiunea și data fiecărei copii și preselectează copiile în plus, păstrând una. Tot ce elimini ajunge la Coș, deci poți pune la loc. Scanarea duplicatelor este inclusă în versiunea gratuită.
+
+Pentru toate metodele gratuite, inclusiv Finder și Terminal, vezi [cum găsești fișiere duplicate pe un MacBook](/blog/find-duplicate-files-mac).
+
+<DownloadCTA />
+
+## Listă de verificare pentru o eliminare sigură
+
+1. **Păstrează copia din locul pe care chiar îl folosești** (de exemplu Documente, nu Descărcări).
+2. **Nu șterge în interiorul bibliotecilor.** Poze, Muzică, iMovie și Final Cut își gestionează singure fișierele. Folosește aplicația.
+3. **Sari peste pachetele aplicațiilor și dosarele de sistem.** Fișierele identice din aplicații sunt normale.
+4. **Verifică dosarele cloud** (iCloud Drive, Dropbox, Google Drive): ce ștergi acolo se șterge de pe toate dispozitivele.
+5. **Golește coșul** doar când ești sigur de alegere; abia atunci se eliberează spațiul.
+
+## Poze similare vs duplicate
+
+Duplicat înseamnă identic (sau aproape identic, în cazul aplicației Poze). Pozele *similare*, precum rafalele sau mai multe cadre ale aceleiași scene, nu sunt duplicate, iar alegerea celor păstrate e personală. Verifică-le manual în biblioteca Poze.

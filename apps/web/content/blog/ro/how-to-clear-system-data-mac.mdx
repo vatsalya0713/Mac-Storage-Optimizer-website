@@ -1,0 +1,99 @@
+---
+title: "De ce sunt Date de sistem atât de mari pe Mac? (peste 100 GB)"
+description: "Date de sistem peste 100 GB? Cauzele obișnuite (instantanee Time Machine, backupuri de iPhone, Xcode, cache, Docker) și cum le reduci în siguranță."
+date: "2026-01-20"
+updated: "2026-10-09"
+keywords: ["date de sistem mac", "date de sistem mac prea mari", "cum sterg date de sistem mac", "stergere date de sistem mac", "date sistem macbook ocupa spatiu", "curatare date de sistem mac", "reducere date de sistem mac", "macos ocupa mult spatiu", "ce sunt datele de sistem pe mac"]
+tldr: "Când Date de sistem trec de 100 GB pe un Mac, cauza este de obicei una din cinci: instantanee locale Time Machine, backupuri vechi de iPhone/iPad, date Xcode și de simulator, o imagine de disc Docker sau a unei mașini virtuale ori un cache de aplicații uriaș. Verifică fiecare cu comenzile de mai jos, elimină ce nu îți trebuie, golește coșul și repornește. Nu te atinge de /System și de fișierele protejate."
+related: ["apple-intelligence-storage-mac", "mac-running-out-of-storage-fix-guide", "clear-cache-mac"]
+faq:
+  - q: "Este normal ca Date de sistem să aibă 100 GB?"
+    a: "Zeci de gigaocteți sunt ceva obișnuit. Peste 100 GB, aproape mereu e de vină un singur lucru (instantanee, backupuri de dispozitive, Xcode sau imaginea unei mașini virtuale)."
+  - q: "De ce au crescut brusc Date de sistem?"
+    a: "Cauze tipice: o descărcare sau o actualizare mare, un backup nou de iPhone, pornirea Time Machine, instalarea Xcode sau a unui simulator ori o mașină virtuală sau o imagine Docker care tot crește."
+  - q: "Pot șterge Date de sistem pe Mac?"
+    a: "Nu ca pe un singur element, dar poți șterge ce le compune: instantanee vechi, backupuri, cache, jurnale, date de dezvoltare și resturi de aplicații șterse."
+  - q: "Reinstalarea macOS reduce Date de sistem?"
+    a: "Rareori merită. Reinstalarea păstrează datele tale de utilizator, iar elementele mari sunt aproape mereu în Biblioteca ta, deci cifra revine de obicei."
+---
+
+„Date de sistem” („Altele” în versiunile macOS mai vechi) este categoria generală din vederea Stocare a Mac-ului. Câteva zeci de gigaocteți sunt normale. Când ajunge la **100 GB sau mai mult**, aproape întotdeauna e ceva anume de vină. Ghidul acesta îți arată cum găsești cauza. Pentru ghidul complet de eliminare, pas cu pas, vezi [cum ștergi Date de sistem](/clear-system-data-mac).
+
+## Întâi: obține o cifră exactă
+
+Deschide **Configurări sistem → General → Stocare** și lasă calculul să se termine; prima cifră afișată e adesea prea mare. Apoi repornește Mac-ul și verifică din nou: repornirea curăță fișierele swap și temporare și îi dă lui macOS ocazia să elimine instantaneele inutile.
+
+## Cauza 1: instantaneele locale Time Machine
+
+Dacă Time Machine este activ, macOS păstrează din oră în oră **instantanee locale** pe discul intern, mai ales când unitatea de backup nu e conectată. Ele sunt numărate la Date de sistem.
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+Dacă vezi multe intrări, conectează unitatea de backup și lasă un backup să se termine sau șterge-le pe cele vechi după dată:
+
+```bash
+sudo tmutil deletelocalsnapshots 2026-09-15-101500
+```
+
+macOS elimină automat instantaneele când are nevoie de spațiu, dar bara Stocare nu arată mereu asta imediat.
+
+## Cauza 2: backupuri vechi de iPhone și iPad
+
+Fiecare backup local al unui dispozitiv poate avea **zeci de gigaocteți**, iar cele vechi nu sunt eliminate niciodată automat. Caută aici:
+
+`~/Library/Application Support/MobileSync/Backup`
+
+Sau conectează dispozitivul, selectează-l în bara laterală Finder și dă clic pe **Gestionați backupurile** ca să le ștergi pe cele vechi.
+
+## Cauza 3: Xcode, simulatoare și instrumente de dezvoltare
+
+Dacă ai instalat vreodată Xcode, verifică `~/Library/Developer`. DerivedData, fișierele iOS DeviceSupport și simulatoarele vechi ajung ușor la 50 GB sau mai mult.
+
+```bash
+du -sh ~/Library/Developer/* 2>/dev/null
+xcrun simctl delete unavailable
+```
+
+[Pagina noastră de curățare pentru dezvoltatori](/developers) explică ce dosare pot fi eliminate în siguranță.
+
+## Cauza 4: Docker, mașini virtuale și emulatoare
+
+Docker Desktop ține containerele și imaginile într-un singur fișier imagine de disc, care crește, dar rareori se micșorează; UTM, Parallels și VMware păstrează mașini virtuale întregi ca fișiere. Verifică dimensiunea lor în configurările fiecărei aplicații și recuperează spațiul Docker cu:
+
+```bash
+docker system prune
+```
+
+(Citește ce va șterge înainte să confirmi: comanda elimină containerele oprite și imaginile nefolosite.)
+
+## Cauza 5: cache și jurnale
+
+Browserele, aplicațiile de streaming, cele de design și de chat pot păstra fiecare câțiva gigaocteți în `~/Library/Caches`. Jurnalele și rapoartele de blocare sunt în `~/Library/Logs`. Vezi [cum ștergi cache-ul în siguranță](/blog/clear-cache-mac).
+
+<DownloadCTA />
+
+## Cauza 6: resturile aplicațiilor șterse
+
+Când tragi o aplicație la Coș, fișierele ei de suport rămân în `~/Library/Application Support` și `~/Library/Containers`. Jocurile, editoarele video și instrumentele virtuale pot lăsa dosare foarte mari.
+
+## Găsește singur cele mai mari dosare
+
+Comanda aceasta afișează cele mai mari dosare din Biblioteca ta, cu cel mai mare la final:
+
+```bash
+du -sh ~/Library/* 2>/dev/null | sort -h | tail -15
+```
+
+Ia-le pe rând pe cele mari, dar nu șterge niciodată `Keychains`, `Preferences` sau containerele aplicațiilor pe care încă le folosești.
+
+## Ce să nu faci
+
+- **Nu dezactiva System Integrity Protection** și nu șterge nimic din `/System`. Nu reduce util Date de sistem și poate strica macOS.
+- **Nu îți șterge discul** ca să repari cifra, decât dacă ai un backup complet și un motiv real.
+- **Nu te încrede în aplicații care promit să șteargă Date de sistem cu un clic** fără să îți arate ce conțin.
+
+## Calea mai rapidă
+
+O scanare MacDiskCleaner detaliază cache-ul, jurnalele, datele de dezvoltare și resturile de aplicații de la nivelul utilizatorului, care formează cea mai mare parte din Date de sistem, cu dimensiuni, și mută la Coș ce selectezi. Scanarea este gratuită, deci vezi unde s-a dus spațiul înainte să decizi ceva.

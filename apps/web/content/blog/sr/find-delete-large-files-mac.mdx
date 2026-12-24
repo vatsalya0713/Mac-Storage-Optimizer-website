@@ -1,0 +1,193 @@
+---
+title: "Kako pronaći velike fajlove na MacBooku ili Macu (po veličini)"
+description: "Pronađite velike fajlove na MacBooku uz Finder, Storage, Spotlight i Terminal. Saznajte koje možete bezbedno da obrišete i kako da oslobodite prostor."
+date: "2026-02-11"
+updated: "2026-12-24"
+keywords: ["kako pronaći velike fajlove na macu", "veliki fajlovi macbook", "pretraga velikih fajlova mac", "pretraga po veličini fajla mac", "pronaći velike fajlove na macbooku", "najveći fajlovi mac terminal", "brisanje velikih fajlova mac"]
+tldr: "U Finderu pritisnite Command-F, kliknite na This Mac, promenite Kind u Other… → File Size (veličina fajla) i podesite „is greater than” (veće od) 1 GB. Ili otvorite System Settings → General → Storage, kliknite na ⓘ pored stavke Documents i tamo pogledajte velike fajlove. Oba su besplatna i ugrađena. Za foldere koje pretraga Findera preskače koristite Terminal ili skener diska. Fajlove prvo premestite u korpu i ispraznite je tek kad ništa ne nedostaje."
+related: ["find-duplicate-files-mac", "how-to-clean-up-mac-hard-drive", "what-is-taking-up-space-on-mac"]
+faq:
+  - q: "Kako da vidim najveće fajlove na MacBooku?"
+    a: "Otvorite System Settings → General → Storage, kliknite na ⓘ pored stavke Documents i izaberite prikaz velikih fajlova (Large Files) ili pregled fajlova poređajte po veličini. U Finderu tražite na „This Mac” uz File Size „is greater than” 1 GB i rezultate poređajte po veličini."
+  - q: "Kako u Finderu da tražim fajlove po veličini?"
+    a: "Pritisnite Command-F, kliknite na This Mac, otvorite prvi meni, izaberite Other…, označite File Size i kliknite na OK. Zatim izaberite „is greater than”, ukucajte broj i izaberite MB ili GB."
+  - q: "Koje velike fajlove mogu bezbedno da obrišem na Macu?"
+    a: "Stare instalacije (.dmg, .pkg), već raspakovane zip arhive, odgledane snimke, završene izvoze i duplikate. Ništa ne brišite u /System, unutar aplikacije ni unutar biblioteke fotografija ili videa."
+  - q: "Zašto Finder ne pronalazi neke velike fajlove?"
+    a: "Pretraga Findera koristi Spotlight indeks i izostavlja sistemske fajlove i velik deo foldera Library. Dodajte uslov koji obuhvata sistemske fajlove ili koristite Terminal odnosno skener diska."
+  - q: "Kako da pronađem skrivene velike fajlove na Macu?"
+    a: "U Terminalu pokrenite find ~ -type f -size +1G. Obuhvata skrivene fajlove i folder Library. U Finderu Shift-Command-tačka prikazuje skrivene fajlove u otvorenom folderu."
+  - q: "Zašto je Mac i dalje pun posle brisanja velikih fajlova?"
+    a: "Prostor se oslobađa tek kad ispraznite korpu. Ako ga i tada nema, lokalni snimci stanja Time Machinea mogu podatke da drže do jednog dana ili je prostor u System Data, a ne u pojedinačnim fajlovima."
+---
+
+Deset zaboravljenih fajlova na MacBooku može da zauzima više od deset hiljada dokumenata. Zato je pretraga po veličini najbrži način da vratite prostor, naročito na modelu od 256 GB. Evo pet načina, od dva klika u podešavanjima do komande u Terminalu koja vidi sve, uz savet šta smete da obrišete.
+
+## Koji način izabrati?
+
+| Način | Najbolji za | Vidi skrivene fajlove i Library? | Vreme |
+|---|---|---|---|
+| Prikaz Storage | Brz prvi pogled | Ne | 1 minut |
+| Pretraga Findera | Tačna veličina, vrsta ili datum | Delimično | 2 minuta |
+| Veličine foldera u Finderu | Pronalaženje teškog foldera | Samo u folderima koje otvorite | 5 minuta |
+| Terminal | Sve, uključujući skrivene fajlove | Da | 5 minuta |
+| MacDiskCleaner | Poređan spisak, mapa i bezbedno uklanjanje | Library da, skrivene fajlove u Space Lensu | Nekoliko minuta |
+
+## 1. način: proverite prikaz Storage
+
+Najlakše je početi ovde; radi na macOS Venturi i svim novijim.
+
+1. Otvorite **Apple meni → System Settings → General → Storage**.
+2. Sačekajte da šarena traka završi izračunavanje.
+3. Kliknite na **ⓘ** pored stavke **Documents** (dokumenti).
+4. Otvorite prikaz **Large Files** (veliki fajlovi). Postoji i prikaz za **Downloads**, a **File Browser** (pregled fajlova) pokazuje cele foldere s veličinama.
+5. Na vrhu spiska kliknite na **Size** (veličina) da ga poređate. Kolona **Last Accessed** (poslednje otvaranje) pokazuje šta dugo niste koristili.
+
+Pre uklanjanja kliknite na **Show in Finder** (prikaži u Finderu) da znate šta je fajl i čemu pripada. Dugme **Delete** (obriši) ovde nema uobičajenu pauzu u korpi, pa ga smatrajte konačnim.
+
+**Na macOS Montereyju** isti je alat u **Apple meni → About This Mac → Storage → Manage**.
+
+Ako je prikaz velikih fajlova prazan iako je disk pun, koristite pregled fajlova ili pređite na 2. način. I drugi korisnici Mac računara prijavili su isti prazan spisak.
+
+## 2. način: tražite velike fajlove u Finderu
+
+Pretraga Findera daje najviše kontrole jer veličinu možete da spojite s vrstom fajla i datumom.
+
+1. Otvorite **Finder** i pritisnite <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Pored **Search** (traži) kliknite na **This Mac** (ovaj Mac).
+3. Kliknite na prvi meni, na kom piše **Kind** (vrsta), i izaberite **Other…** (ostalo).
+4. Označite **File Size** (veličina fajla) i kliknite na **OK**.
+5. Sledeće menije podesite na **is greater than** (veće od), `1` i **GB**.
+6. Izaberite **View → as List** i kliknite na kolonu **Size** da najveći fajlovi budu prvi.
+
+Ako nema rezultata, pokušajte s 500 MB, zatim sa 100 MB.
+
+### Spojite veličinu s vrstom i datumom
+
+Kliknite na **+** da dodate red. Korisne kombinacije:
+
+- **File Size** iznad 500 MB i **Kind** je **Movie**: stari snimci i snimci ekrana
+- **File Size** iznad 200 MB i **Name** sadrži `.dmg`: preostale instalacije
+- **File Size** iznad 1 GB i **Last opened date** pre datuma od pre godinu dana: zaboravljeni fajlovi
+
+### Sačuvajte pretragu kao Smart Folder
+
+Ispod polja za pretragu kliknite na **Save** (sačuvaj), nazovite je „Veliki fajlovi” i ostavite označeno **dodavanje u bočnu traku**. Odsad jedan klik prikazuje sve velike fajlove na Macu, uvek ažurno.
+
+### Obuhvatite sistemske fajlove
+
+Finder sistemske fajlove izostavlja iz rezultata. Da ih vidite, kliknite na **+**, izaberite **Other…**, označite **sistemske fajlove** (System files) i podesite da su **uključeni** (are included). Koristite to da shvatite kuda je prostor otišao, a ne kao spisak za brisanje.
+
+## 3. način: neka Finder pokaže veličine foldera
+
+Ponekad nema jednog ogromnog fajla, nego folder s hiljadama srednjih. Finder uz foldere obično prikazuje samo crtice.
+
+1. Otvorite lični folder sa <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>H</Kbd>.
+2. Izaberite **View → as List**.
+3. Pritisnite <Kbd>⌘</Kbd> <Kbd>J</Kbd> i označite **izračunavanje svih veličina** (Calculate all sizes).
+4. Poređajte po **veličini**, otvorite najveći folder i ponovite.
+
+Brojke ponekad počnu da se pojavljuju tek posle nekoliko minuta. Dobro radi u folderima **Movies**, **Documents** i **Downloads**.
+
+## 4. način: pronađite velike fajlove u Terminalu
+
+Terminal vidi skrivene fajlove i folder Library. Komande u nastavku **samo ispisuju fajlove i ništa ne brišu**.
+
+30 najvećih fajlova od 1 GB naviše u vašem ličnom folderu:
+
+```bash
+find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -hr | head -30
+```
+
+Najveći folderi u ličnom folderu i folderu Library:
+
+```bash
+du -sh ~/* ~/Library/* 2>/dev/null | sort -hr | head -20
+```
+
+Mnogo brža pretraga preko Spotlight indeksa, ali s istim prazninama kao Finder:
+
+```bash
+mdfind -onlyin ~ 'kMDItemFSSize > 1000000000'
+```
+
+Promenite `+1G` u `+500M` da obuhvatite manje fajlove. Ako Terminal traži pristup folderima Desktop, Documents ili Downloads, dozvolite ga, inače ti folderi izostaju.
+
+<Callout type="note">
+**Zašto se Terminal i Finder ponekad ne slažu.** Neki fajlovi izgledaju veći nego što jesu. Disk virtuelne mašine ili Dockera u Finderu može da prikazuje 60 GB, a da koristi samo 12 GB. Prva komanda koristi `du`, koji prijavljuje stvarno zauzet prostor na disku. Tako i iCloud fajl s ikonom oblaka ima veličinu, ali na Macu ne zauzima prostor.
+</Callout>
+
+## 5. način: pronađite i uklonite velike fajlove MacDiskCleanerom
+
+[Pronalaženje velikih fajlova u MacDiskCleaneru](/large-file-finder-mac) sve to stavlja u jedan prozor. Velike fajlove možete da tražite na tri načina.
+
+### Spisak Large Files (veliki fajlovi)
+
+1. [Preuzmite MacDiskCleaner](/downloads), otvorite ga i dozvolite **Full Disk Access** (pun pristup disku) da budu obuhvaćeni Desktop, Documents i Downloads.
+2. Pokrenite skeniranje. Za velike fajlove dovoljan je **Quick scan** (brzo skeniranje).
+3. U bočnoj traci otvorite **Large Files**. Navodi fajlove od 100 MB naviše, najveći prvi.
+4. Filter prebacite na **> 500 MB**, **> 1 GB** ili **> 5 GB**.
+5. Kliknite na **Last Opened** (poslednje otvaranje) da pronađete fajlove koje više ne koristite. Dvoklikom otvorite fajl ili desnim klikom izaberite **Reveal in Finder** (prikaži u Finderu).
+6. Izaberite nepotrebno, kliknite na **Move to Trash** (premesti u korpu) i potvrdite.
+
+### Pretražujte običnim rečima
+
+Otvorite **Search** (pretraga) i ukucajte šta mislite, na primer `video snimci veći od 1 GB, stariji od 6 meseci`. Pretraga razume srpski i svih 25 jezika aplikacije. Postoje gotove prečice za velike snimke, instalacije, arhive i fajlove koje godinu dana niste dirali.
+
+![Pretraga u MacDiskCleaneru s primerima po veličini i starosti i prečicama za snimke, instalacije, arhive i zaboravljene fajlove](/real-app-search.png)
+
+### Space Lens i Storage
+
+**Space Lens** (mapa diska) crta foldere kao mapu, pa se najteži ističe, uključujući mesta koja pretraga Findera preskače. **Storage** (prostor) pokazuje kako se disk deli na dokumente, aplikacije, podatke aplikacija, razvojne fajlove i keš.
+
+![Ekran Storage u MacDiskCleaneru s diskom podeljenim na dokumente, podatke aplikacija, razvojne fajlove, keš i aplikacije](/real-app-storage.png)
+
+**Šta je besplatno, a šta Pro?** Skeniranje i pregled svakog rezultata su besplatni. Za uklanjanje fajlova direktno sa spiska Large Files treba Pro, jednokratno plaćanje od $12.99. U besplatnom planu fajlove i dalje možete da uklonite iz ekrana Search, Space Lens i Old Files (stari fajlovi), do ukupno 2 GB, ili pomoću **Reveal in Finder** sami da obrišete.
+
+Ništa ne zaobilazi korpu bez pitanja. Ako se predomislite, u aplikaciji otvorite **Recently Deleted** (nedavno obrisano) i kliknite na **Put Back** (vrati), dok niste ispraznili korpu. Spisak Large Files izostavlja sadržaj aplikacija i biblioteka fotografija, kao i razvojne i keš foldere, jer pojedinačni fajlovi tamo ne bi trebalo ručno da se uklanjaju.
+
+<DownloadCTA />
+
+## Gde se na MacBooku kriju veliki fajlovi
+
+<Figure src="/infographics/large-files-where-it.svg" width="640" height="994" alt="Uobičajena mesta velikih fajlova na Macu: Downloads, Movies, kopije iPhonea u MobileSyncu, virtuelne mašine i Docker, razvojni fajlovi" caption="Prvo proverite ova mesta. Objašnjavaju većinu punih MacBook računara." />
+
+- **Downloads** (preuzimanja): instalacije, zip arhive i snimci koji su vam trebali jednom
+- **Movies** (filmovi): snimci ekrana, izvozi i biblioteke aplikacija iMovie ili Final Cut
+- **Rezervne kopije iPhonea i iPada:** u `~/Library/Application Support/MobileSync/Backup`. Uklonite ih kroz Finder: povežite uređaj, otvorite **General → Manage Backups** i tamo obrišite stare. Pogledajte [gde se čuvaju kopije iPhonea](/blog/iphone-backups-location-mac).
+- **Virtuelne mašine i Docker:** jedna slika diska može da ima desetine gigabajta. Obrišite je u aplikaciji koja ju je napravila.
+- **Razvojni fajlovi:** simulatori i podaci izgradnje Xcodea u `~/Library/Developer`
+- **Mail i Messages:** godine priloga, rasuti u mnogo fajlova
+
+Za otvaranje foldera u Library pritisnite <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> u Finderu i nalepite putanju.
+
+## Koje velike fajlove smete da obrišete?
+
+<Figure src="/infographics/large-files-safe-it.svg" width="640" height="722" alt="Semafor za velike fajlove: obrišite stare instalacije i raspakovane arhive, premestite ili proverite snimke, kopije i virtuelne mašine, nikad ne brišite sistemske fajlove ni sadržaj aplikacija i biblioteka" caption="Zeleno može da ode, žuto treba pogledati, crveno ostaje." />
+
+| Fajl | Šta da uradite | Zašto |
+|---|---|---|
+| Instalacije `.dmg` i `.pkg` | Obrisati | Aplikacija je već instalirana i može ponovo da se preuzme |
+| Raspakovane `.zip` arhive | Obrisati | Sadržaj već imate |
+| Odgledani filmovi i serije | Obrisati | Kupljeno obično može ponovo da se preuzme |
+| Sopstveni snimci i izvozi | Premestiti na eksterni disk | Ne mogu da se zamene |
+| Rezervne kopije iPhonea | Proveriti datum pa ukloniti kroz Finder | Stara može da bude jedina kopija izgubljenog telefona |
+| Diskovi virtuelnih mašina | Obrisati u aplikaciji za virtuelne mašine | Nestaje sve što je unutra |
+| `.photoslibrary`, `.fcpbundle` | Zadržati, čistiti u aplikaciji | To je cela vaša biblioteka u jednom fajlu |
+| `/System`, slika mirovanja, swap fajlovi | Ne dirati | Njima upravlja sam macOS |
+
+## Kako bezbedno obrisati velike fajlove
+
+1. **Saznajte šta je.** Pritisnite <Kbd>Space</Kbd> za pregled ili tačan naziv potražite na internetu.
+2. **Proverite kad je poslednji put otvoren** pomoću <Kbd>⌘</Kbd> <Kbd>I</Kbd>.
+3. **Nezamenljivo premestite** na eksterni disk ili u oblak. Kopiju jednom otvorite pre brisanja originala. Kako to da uradite, pokazuje vodič o [premeštanju fajlova na eksterni disk](/blog/move-files-external-drive-mac).
+4. **Ostalo premestite u korpu** pomoću <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>.
+5. **Koristite Mac jedan dan**, a zatim ispraznite korpu. Tek se tada prostor oslobađa.
+
+## Česte greške
+
+- **Obrisati fajl jer mu je naziv čudan.** Dugi nasumični nazivi obično pripadaju aplikaciji. Pogledajte u kom je folderu.
+- **Brisati iz iCloud Drivea radi prostora.** Fajl nestaje sa svih uređaja. Radije kliknite na njega desnim tasterom i izaberite **Remove Download** (ukloni preuzimanje): ostaje na iCloudu, a nestaje s Maca.
+- **Otvoriti biblioteku sa „Show Package Contents”** (prikaži sadržaj paketa) i ukloniti najveće fajlove. To kvari biblioteku.
+- **Tražiti samo velike fajlove.** Keš, pošta i duplikati sastoje se od malih. Ako ovde nađete malo, potražite [duplikate fajlova](/blog/find-duplicate-files-mac) i proverite [System Data](/clear-system-data-mac).
+- **Nikad ne ponoviti.** Jednom mesečno pogledajte Smart Folder „Veliki fajlovi” i disk se neće neprimetno napuniti.

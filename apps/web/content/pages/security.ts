@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { FaqItem } from '@/components/site/FaqSection'
+import * as ja from '@/content/pages/i18n/ja/security'
+import * as it from '@/content/pages/i18n/it/security'
+import * as ptBr from '@/content/pages/i18n/pt-br/security'
+import * as ko from '@/content/pages/i18n/ko/security'
+import * as zhHant from '@/content/pages/i18n/zh-hant/security'
+import * as tr from '@/content/pages/i18n/tr/security'
+import * as nl from '@/content/pages/i18n/nl/security'
+import * as kaCopy from '@/content/pages/i18n/ka/security'
+import * as caCopy from '@/content/pages/i18n/ca/security'
+import * as msCopy from '@/content/pages/i18n/ms/security'
+import * as srCopy from '@/content/pages/i18n/sr/security'
+import * as hrCopy from '@/content/pages/i18n/hr/security'
+import * as ruCopy from '@/content/pages/i18n/ru/security'
+import * as roCopy from '@/content/pages/i18n/ro/security'
+import * as heCopy from '@/content/pages/i18n/he/security'
+import * as thCopy from '@/content/pages/i18n/th/security'
+import * as idCopy from '@/content/pages/i18n/id/security'
+import * as svCopy from '@/content/pages/i18n/sv/security'
+import * as plCopy from '@/content/pages/i18n/pl/security'
+import * as arCopy from '@/content/pages/i18n/ar/security'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/security'
 
 export type SecurityCopy = {
   metaTitle: string
@@ -138,4 +159,25 @@ export const securityCopy: Localized<SecurityCopy> = {
       { q: 'Quelles données quittent mon Mac ?', a: 'Uniquement votre clé de licence et un identifiant matériel haché lors de l’activation, le total d’espace nettoyé en offre gratuite (un seul nombre), la page de paiement lors d’un achat et une vérification de version pour les mises à jour. Aucun nom, chemin ou contenu de fichier n’est envoyé.' },
     ],
   },
+  ja: ja.securityCopy,
+  it: it.securityCopy,
+  'pt-br': ptBr.securityCopy,
+  ko: ko.securityCopy,
+  'zh-hant': zhHant.securityCopy,
+  tr: tr.securityCopy,
+  nl: nl.securityCopy,
+  ka: kaCopy.securityCopy,
+  ca: caCopy.securityCopy,
+  ms: msCopy.securityCopy,
+  sr: srCopy.securityCopy,
+  hr: hrCopy.securityCopy,
+  ru: ruCopy.securityCopy,
+  ro: roCopy.securityCopy,
+  he: heCopy.securityCopy,
+  th: thCopy.securityCopy,
+  id: idCopy.securityCopy,
+  sv: svCopy.securityCopy,
+  pl: plCopy.securityCopy,
+  ar: arCopy.securityCopy,
+  'zh-hans': zhHansCopy.securityCopy,
 }

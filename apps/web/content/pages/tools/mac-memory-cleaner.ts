@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { ToolCopy } from './types'
+import * as ja from '@/content/pages/i18n/ja/mac-memory-cleaner'
+import * as it from '@/content/pages/i18n/it/mac-memory-cleaner'
+import * as ptBr from '@/content/pages/i18n/pt-br/mac-memory-cleaner'
+import * as ko from '@/content/pages/i18n/ko/mac-memory-cleaner'
+import * as zhHant from '@/content/pages/i18n/zh-hant/mac-memory-cleaner'
+import * as tr from '@/content/pages/i18n/tr/mac-memory-cleaner'
+import * as nl from '@/content/pages/i18n/nl/mac-memory-cleaner'
+import * as kaCopy from '@/content/pages/i18n/ka/mac-memory-cleaner'
+import * as caCopy from '@/content/pages/i18n/ca/mac-memory-cleaner'
+import * as msCopy from '@/content/pages/i18n/ms/mac-memory-cleaner'
+import * as srCopy from '@/content/pages/i18n/sr/mac-memory-cleaner'
+import * as hrCopy from '@/content/pages/i18n/hr/mac-memory-cleaner'
+import * as ruCopy from '@/content/pages/i18n/ru/mac-memory-cleaner'
+import * as roCopy from '@/content/pages/i18n/ro/mac-memory-cleaner'
+import * as heCopy from '@/content/pages/i18n/he/mac-memory-cleaner'
+import * as thCopy from '@/content/pages/i18n/th/mac-memory-cleaner'
+import * as idCopy from '@/content/pages/i18n/id/mac-memory-cleaner'
+import * as svCopy from '@/content/pages/i18n/sv/mac-memory-cleaner'
+import * as plCopy from '@/content/pages/i18n/pl/mac-memory-cleaner'
+import * as arCopy from '@/content/pages/i18n/ar/mac-memory-cleaner'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/mac-memory-cleaner'
 
 // Targets "mac memory cleaner", "mac memory cleaner free", "mac memory
 // cleaner download", "free up ram mac" and "mac cleaner software" searches.
@@ -88,7 +109,7 @@ export const macMemoryCleanerCopy: Localized<ToolCopy> = {
       { value: 'Free', label: 'memory monitor and alerts' },
       { value: 'Live', label: 'memory pressure, like Activity Monitor' },
       { value: '$12.99', label: 'one-time Pro, no subscription' },
-      { value: 'M1–M4 & Intel', label: 'macOS 12 or later' },
+      { value: 'M1+ & Intel', label: 'macOS 12 or later' },
     ],
     highlights: {
       title: 'What uses memory on a MacBook',
@@ -195,7 +216,7 @@ export const macMemoryCleanerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner frente a otros limpiadores para la memoria',
     compareLead: 'Una comparación honesta con las apps que más se comparan.',
     rows: [
-      { label: 'Precio', values: ['Plan gratis + Pro por 12,99 $ (pago único)', 'Suscripción (desde unos 39,95 $/año)', 'Gratis', '9,99 $ pago único'] },
+      { label: 'Precio', values: ['Plan gratis + Pro por $12.99 (pago único)', 'Suscripción (desde unos $39.95/año)', 'Gratis', '$9.99 pago único'] },
       { label: 'Presión de memoria en vivo', values: [true, true, false, false] },
       { label: 'Apps que más memoria usan', values: [true, true, false, false] },
       { label: 'Avisos de poca memoria', values: [true, true, false, false] },
@@ -203,13 +224,13 @@ export const macMemoryCleanerCopy: Localized<ToolCopy> = {
       { label: 'Sin suscripción', values: [true, false, true, true] },
     ],
     faq: [
-      { q: '¿Hay un limpiador de memoria gratis para Mac?', a: 'Sí. MacDiskCleaner se descarga gratis: el monitor de memoria en vivo, el widget de la barra de menús y los avisos de poca memoria son gratis. Pro, un pago único de 12,99 $, añade cerrar apps pesadas desde la barra de menús, el historial completo del monitor y limpieza ilimitada.' },
+      { q: '¿Hay un limpiador de memoria gratis para Mac?', a: 'Sí. MacDiskCleaner se descarga gratis: el monitor de memoria en vivo, el widget de la barra de menús y los avisos de poca memoria son gratis. Pro, un pago único de $12.99, añade cerrar apps pesadas desde la barra de menús, el historial completo del monitor y limpieza ilimitada.' },
       { q: '¿Cómo libero RAM en mi Mac?', a: 'Cierra las apps que más memoria usan (a menudo un navegador con muchas pestañas), reinicia las apps abiertas desde hace días y quita los ítems de inicio que no necesitas. Si la presión de memoria es alta todos los días, puede que tu Mac necesite más RAM para tu trabajo.' },
       { q: '¿Funcionan los limpiadores de RAM para Mac?', a: 'No como prometen. “Purgar” la RAM vacía la caché que macOS vuelve a llenar en minutos y puede ralentizar el Mac un momento. Lo que ayuda es ver qué app causa la presión y cerrarla.' },
       { q: '¿Por qué mi Mac dice que tiene poca memoria libre?', a: 'macOS llena la RAM de caché a propósito, porque la memoria sin usar se desperdicia. Fíjate en la presión de memoria: verde está bien, amarillo indica esfuerzo y rojo que las apps necesitan más de la que hay.' },
       { q: '¿Poco espacio en disco puede ralentizar el Mac?', a: 'Sí. Cuando falta memoria, macOS usa el disco de arranque como intercambio. Con poco espacio libre, todo va más lento. Deja libre al menos un 10–15 % del disco.' },
       { q: '¿Es seguro descargar MacDiskCleaner?', a: 'Sí. Está firmado y notarizado por Apple, funciona solo en tu Mac y lo que limpia va a la Papelera para que puedas recuperarlo.' },
-      { q: '¿Cuál es el mejor limpiador de memoria para MacBook?', a: 'Uno que muestre la presión de memoria y las apps que más usan, en lugar de vaciar la RAM. MacDiskCleaner lo hace gratis en la barra de menús y avisa cuando falta memoria. Pro, 12,99 $ una vez, añade cerrar apps pesadas desde la barra de menús y un historial más largo.' },
+      { q: '¿Cuál es el mejor limpiador de memoria para MacBook?', a: 'Uno que muestre la presión de memoria y las apps que más usan, en lugar de vaciar la RAM. MacDiskCleaner lo hace gratis en la barra de menús y avisa cuando falta memoria. Pro, $12.99 una vez, añade cerrar apps pesadas desde la barra de menús y un historial más largo.' },
       { q: '¿Un MacBook Air de 8 GB necesita un limpiador de memoria?', a: 'Le viene bien un monitor de memoria. Con 8 GB, un navegador y unas cuantas apps de chat pueden llenar la memoria; ver la presión y la app más pesada te ayuda a decidir qué cerrar antes de que el Mac vaya lento.' },
     ],
     related: [
@@ -227,8 +248,8 @@ export const macMemoryCleanerCopy: Localized<ToolCopy> = {
     stats: [
       { value: 'Gratis', label: 'monitor de memoria y avisos' },
       { value: 'En vivo', label: 'presión de memoria, como el Monitor de Actividad' },
-      { value: '12,99 $', label: 'Pro en un solo pago, sin suscripción' },
-      { value: 'M1–M4 e Intel', label: 'macOS 12 o posterior' },
+      { value: '$12.99', label: 'Pro en un solo pago, sin suscripción' },
+      { value: 'M1+ e Intel', label: 'macOS 12 o posterior' },
     ],
     highlights: {
       title: 'Qué usa la memoria en un MacBook',
@@ -335,7 +356,7 @@ export const macMemoryCleanerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner im Vergleich für den Arbeitsspeicher',
     compareLead: 'Ein ehrlicher Blick auf die am häufigsten verglichenen Apps.',
     rows: [
-      { label: 'Preis', values: ['Gratis-Version + Pro für 12,99 $ (einmalig)', 'Abo (ab ca. 39,95 $/Jahr)', 'Kostenlos', '9,99 $ einmalig'] },
+      { label: 'Preis', values: ['Gratis-Version + Pro für $12.99 (einmalig)', 'Abo (ab ca. $39.95/Jahr)', 'Kostenlos', '$9.99 einmalig'] },
       { label: 'Speicherdruck live', values: [true, true, false, false] },
       { label: 'Apps mit dem meisten Speicher', values: [true, true, false, false] },
       { label: 'Hinweise bei wenig Speicher', values: [true, true, false, false] },
@@ -343,13 +364,13 @@ export const macMemoryCleanerCopy: Localized<ToolCopy> = {
       { label: 'Kein Abo', values: [true, false, true, true] },
     ],
     faq: [
-      { q: 'Gibt es einen kostenlosen Memory Cleaner für den Mac?', a: 'Ja. MacDiskCleaner ist kostenlos: Live-Speichermonitor, Menüleisten-Widget und Hinweise bei wenig Speicher sind gratis. Pro für einmalig 12,99 $ ergänzt das Beenden schwerer Apps aus der Menüleiste, den vollen Monitor-Verlauf und unbegrenztes Aufräumen.' },
+      { q: 'Gibt es einen kostenlosen Memory Cleaner für den Mac?', a: 'Ja. MacDiskCleaner ist kostenlos: Live-Speichermonitor, Menüleisten-Widget und Hinweise bei wenig Speicher sind gratis. Pro für einmalig $12.99 ergänzt das Beenden schwerer Apps aus der Menüleiste, den vollen Monitor-Verlauf und unbegrenztes Aufräumen.' },
       { q: 'Wie gebe ich auf dem Mac Arbeitsspeicher frei?', a: 'Beende die Apps mit dem meisten Speicher (oft ein Browser mit vielen Tabs), starte Apps neu, die seit Tagen laufen, und entferne unnötige Anmeldeobjekte. Ist der Speicherdruck jeden Tag hoch, braucht dein Mac für deine Arbeit vielleicht einfach mehr RAM.' },
       { q: 'Funktionieren RAM-Cleaner für den Mac?', a: 'Nicht so, wie sie versprechen. RAM „leeren“ wirft Cache weg, den macOS in Minuten wieder füllt, und kann den Mac kurz verlangsamen. Hilfreich ist, die App mit dem Speicherdruck zu finden und zu beenden.' },
       { q: 'Warum zeigt mein Mac so wenig freien Speicher?', a: 'macOS füllt den RAM absichtlich mit Cache, denn ungenutzter Speicher ist verschwendet. Achte auf den Speicherdruck: Grün ist gut, Gelb heißt, der Mac arbeitet hart, Rot heißt, Apps brauchen mehr als vorhanden.' },
       { q: 'Kann wenig Speicherplatz den Mac langsam machen?', a: 'Ja. Wird der RAM knapp, lagert macOS auf das Startvolume aus. Mit wenig freiem Platz wird alles langsamer. Halte mindestens 10–15 % frei.' },
       { q: 'Ist der Download von MacDiskCleaner sicher?', a: 'Ja. Die App ist von Apple signiert und notariell beglaubigt, arbeitet nur auf deinem Mac und legt alles Bereinigte in den Papierkorb, sodass du es zurücklegen kannst.' },
-      { q: 'Welcher Memory Cleaner ist der beste fürs MacBook?', a: 'Einer, der Speicherdruck und die Apps mit dem meisten Speicher zeigt, statt RAM zu leeren. MacDiskCleaner macht das gratis in der Menüleiste und warnt bei knappem Speicher. Pro für einmalig 12,99 $ ergänzt das Beenden schwerer Apps aus der Menüleiste und einen längeren Verlauf.' },
+      { q: 'Welcher Memory Cleaner ist der beste fürs MacBook?', a: 'Einer, der Speicherdruck und die Apps mit dem meisten Speicher zeigt, statt RAM zu leeren. MacDiskCleaner macht das gratis in der Menüleiste und warnt bei knappem Speicher. Pro für einmalig $12.99 ergänzt das Beenden schwerer Apps aus der Menüleiste und einen längeren Verlauf.' },
       { q: 'Braucht ein MacBook Air mit 8 GB einen Memory Cleaner?', a: 'Ein RAM-Monitor hilft. Mit 8 GB können ein Browser und ein paar Chat-Apps den Speicher füllen; Speicherdruck und die schwerste App zu sehen hilft dir zu entscheiden, was du schließt, bevor der Mac langsam wird.' },
     ],
     related: [
@@ -367,8 +388,8 @@ export const macMemoryCleanerCopy: Localized<ToolCopy> = {
     stats: [
       { value: 'Gratis', label: 'RAM-Monitor und Hinweise' },
       { value: 'Live', label: 'Speicherdruck wie in der Aktivitätsanzeige' },
-      { value: '12,99 $', label: 'Pro einmalig, kein Abo' },
-      { value: 'M1–M4 & Intel', label: 'ab macOS 12' },
+      { value: '$12.99', label: 'Pro einmalig, kein Abo' },
+      { value: 'M1+ & Intel', label: 'ab macOS 12' },
     ],
     highlights: {
       title: 'Was auf einem MacBook Arbeitsspeicher belegt',
@@ -475,7 +496,7 @@ export const macMemoryCleanerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner face aux autres nettoyeurs pour la mémoire',
     compareLead: 'Une comparaison honnête avec les apps les plus souvent comparées.',
     rows: [
-      { label: 'Prix', values: ['Version gratuite + Pro à 12,99 $ (paiement unique)', 'Abonnement (dès environ 39,95 $/an)', 'Gratuit', '9,99 $ paiement unique'] },
+      { label: 'Prix', values: ['Version gratuite + Pro à $12.99 (paiement unique)', 'Abonnement (dès environ $39.95/an)', 'Gratuit', '$9.99 paiement unique'] },
       { label: 'Pression mémoire en direct', values: [true, true, false, false] },
       { label: 'Apps qui utilisent le plus de mémoire', values: [true, true, false, false] },
       { label: 'Alertes de mémoire faible', values: [true, true, false, false] },
@@ -483,13 +504,13 @@ export const macMemoryCleanerCopy: Localized<ToolCopy> = {
       { label: 'Sans abonnement', values: [true, false, true, true] },
     ],
     faq: [
-      { q: 'Existe-t-il un nettoyeur de mémoire gratuit pour Mac ?', a: 'Oui. MacDiskCleaner se télécharge gratuitement : le moniteur de mémoire en direct, le widget de barre des menus et les alertes de mémoire faible sont gratuits. Pro, à 12,99 $ en une fois, ajoute la fermeture des apps lourdes depuis la barre des menus, l’historique complet du moniteur et le nettoyage illimité.' },
+      { q: 'Existe-t-il un nettoyeur de mémoire gratuit pour Mac ?', a: 'Oui. MacDiskCleaner se télécharge gratuitement : le moniteur de mémoire en direct, le widget de barre des menus et les alertes de mémoire faible sont gratuits. Pro, à $12.99 en une fois, ajoute la fermeture des apps lourdes depuis la barre des menus, l’historique complet du moniteur et le nettoyage illimité.' },
       { q: 'Comment libérer de la RAM sur mon Mac ?', a: 'Quittez les apps qui utilisent le plus de mémoire (souvent un navigateur avec beaucoup d’onglets), relancez les apps ouvertes depuis des jours et retirez les éléments d’ouverture inutiles. Si la pression mémoire reste élevée chaque jour, votre Mac a peut-être simplement besoin de plus de RAM.' },
       { q: 'Les nettoyeurs de RAM pour Mac fonctionnent-ils ?', a: 'Pas comme ils le promettent. « Purger » la RAM vide un cache que macOS remplit de nouveau en quelques minutes, et peut ralentir le Mac un instant. Ce qui aide, c’est de trouver l’app qui crée la pression et de la quitter.' },
       { q: 'Pourquoi mon Mac indique-t-il peu de mémoire libre ?', a: 'macOS remplit volontairement la RAM de cache, car la mémoire inutilisée est gaspillée. Regardez plutôt la pression mémoire : vert, tout va bien ; jaune, le Mac force ; rouge, les apps demandent plus qu’il n’y en a.' },
       { q: 'Un disque presque plein peut-il ralentir le Mac ?', a: 'Oui. Quand la mémoire manque, macOS utilise le disque de démarrage comme swap. Avec peu d’espace libre, tout ralentit. Gardez au moins 10 à 15 % du disque libre.' },
       { q: 'MacDiskCleaner est-il sûr à télécharger ?', a: 'Oui. Il est signé et notarié par Apple, fonctionne uniquement sur votre Mac et place ce qu’il nettoie dans la Corbeille pour que vous puissiez le récupérer.' },
-      { q: 'Quel est le meilleur nettoyeur de mémoire pour MacBook ?', a: 'Celui qui montre la pression mémoire et les apps les plus gourmandes au lieu de purger la RAM. MacDiskCleaner le fait gratuitement dans la barre des menus et prévient quand la mémoire manque. Le Pro, 12,99 $ une fois, ajoute la fermeture des apps lourdes depuis la barre des menus et un historique plus long.' },
+      { q: 'Quel est le meilleur nettoyeur de mémoire pour MacBook ?', a: 'Celui qui montre la pression mémoire et les apps les plus gourmandes au lieu de purger la RAM. MacDiskCleaner le fait gratuitement dans la barre des menus et prévient quand la mémoire manque. Le Pro, $12.99 une fois, ajoute la fermeture des apps lourdes depuis la barre des menus et un historique plus long.' },
       { q: 'Un MacBook Air de 8 Go a-t-il besoin d’un nettoyeur de mémoire ?', a: 'Un moniteur de mémoire l’aide. Avec 8 Go, un navigateur et quelques messageries peuvent remplir la mémoire ; voir la pression et l’app la plus lourde aide à décider quoi fermer avant que le Mac ralentisse.' },
     ],
     related: [
@@ -507,8 +528,8 @@ export const macMemoryCleanerCopy: Localized<ToolCopy> = {
     stats: [
       { value: 'Gratuit', label: 'moniteur mémoire et alertes' },
       { value: 'En direct', label: 'pression mémoire, comme le Moniteur d’activité' },
-      { value: '12,99 $', label: 'Pro en un seul paiement, sans abonnement' },
-      { value: 'M1–M4 et Intel', label: 'macOS 12 ou plus récent' },
+      { value: '$12.99', label: 'Pro en un seul paiement, sans abonnement' },
+      { value: 'M1+ et Intel', label: 'macOS 12 ou plus récent' },
     ],
     highlights: {
       title: 'Ce qui utilise la mémoire sur un MacBook',
@@ -570,4 +591,25 @@ export const macMemoryCleanerCopy: Localized<ToolCopy> = {
       ctaText: 'Téléchargement gratuit. Le moniteur mémoire, le widget de la barre des menus et l’alerte de mémoire faible sont gratuits.',
     },
   },
+  ja: ja.macMemoryCleanerCopy,
+  it: it.macMemoryCleanerCopy,
+  'pt-br': ptBr.macMemoryCleanerCopy,
+  ko: ko.macMemoryCleanerCopy,
+  'zh-hant': zhHant.macMemoryCleanerCopy,
+  tr: tr.macMemoryCleanerCopy,
+  nl: nl.macMemoryCleanerCopy,
+  ka: kaCopy.macMemoryCleanerCopy,
+  ca: caCopy.macMemoryCleanerCopy,
+  ms: msCopy.macMemoryCleanerCopy,
+  sr: srCopy.macMemoryCleanerCopy,
+  hr: hrCopy.macMemoryCleanerCopy,
+  ru: ruCopy.macMemoryCleanerCopy,
+  ro: roCopy.macMemoryCleanerCopy,
+  he: heCopy.macMemoryCleanerCopy,
+  th: thCopy.macMemoryCleanerCopy,
+  id: idCopy.macMemoryCleanerCopy,
+  sv: svCopy.macMemoryCleanerCopy,
+  pl: plCopy.macMemoryCleanerCopy,
+  ar: arCopy.macMemoryCleanerCopy,
+  'zh-hans': zhHansCopy.macMemoryCleanerCopy,
 }

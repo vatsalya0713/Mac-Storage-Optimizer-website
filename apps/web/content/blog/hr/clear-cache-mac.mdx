@@ -1,0 +1,78 @@
+---
+title: "Kako sigurno očistiti predmemoriju na Macu (aplikacije i preglednici)"
+description: "Gdje je predmemorija na Macu, što smijete izbrisati i kako očistiti predmemoriju aplikacija, Safarija, Chromea, Firefoxa i DNS-a, a da ništa ne pokvarite."
+date: "2026-10-09"
+keywords: ["čišćenje predmemorije mac", "kako očistiti cache na macu", "brisanje cachea mac", "brisanje predmemorije na macbooku", "očistiti cache safari mac", "dns cache mac"]
+tldr: "Za čišćenje predmemorije aplikacije na Macu zatvorite aplikaciju, otvorite Finder → Idi → Idi na mapu…, upišite ~/Library/Caches i premjestite mapu aplikacije u Smeće. Preglednici imaju svoju mogućnost: u Safariju Razvoj → Isprazni predmemorije (⌥⌘E), u Chromeu brisanje podataka o pregledavanju → predmemorirane slike i datoteke. Predmemorija se sama ponovno stvara, pa čišćenje privremeno oslobađa prostor i rješava smetnje, ali ne ubrzava trajno."
+related: ["clear-browser-cache-mac", "how-to-clean-junk-files-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "Je li sigurno izbrisati predmemorirane datoteke na Macu?"
+    a: "Čišćenje predmemorije vlastitih aplikacija u ~/Library/Caches je sigurno; aplikacije je ponovno stvaraju. Najprije zatvorite aplikaciju, mape premjestite u Smeće umjesto trajnog brisanja i ne dirajte sistemsku predmemoriju u /System."
+  - q: "Hoće li Mac biti brži nakon čišćenja predmemorije?"
+    a: "Obično ne zadugo. Predmemorija postoji da ubrza stvari, pa aplikacije odmah nakon čišćenja mogu biti sporije. Pomaže kad je predmemorija oštećena (aplikacija se čudno ponaša) ili kad brzo trebate prostor."
+  - q: "Kako očistiti predmemoriju Safarija na Macu?"
+    a: "U Safari → Postavke → Napredno uključite značajke za web-programere, a zatim odaberite Razvoj → Isprazni predmemorije ili pritisnite Option-Command-E."
+  - q: "Kako isprazniti DNS predmemoriju na Macu?"
+    a: "U Terminalu pokrenite: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder, a zatim upišite lozinku."
+  - q: "Koliko prostora zauzima predmemorija?"
+    a: "Jako se razlikuje: nekoliko stotina megabajta na novom Macu, a mnogo gigabajta na onom koji se puno koristi za pregledavanje, slušanje glazbe, dizajn ili razvoj."
+---
+
+Predmemorija je skup datoteka koje aplikacija čuva da isto ne bi preuzimala ili računala dvaput. Korisna je, ali raste, može se oštetiti i ubraja se u „Podatke sustava” i „Ostalo”. Evo kako je sigurno očistiti.
+
+## Gdje se čuva predmemorija na Macu
+
+| Predmemorija | Mjesto | Smije li se brisati? |
+|---|---|---|
+| Predmemorija vaših aplikacija | `~/Library/Caches` | Da, najprije zatvorite aplikaciju |
+| Predmemorija preglednika | U svakom pregledniku (vidi dolje) | Da |
+| Zajednička predmemorija aplikacija | `/Library/Caches` | Uglavnom; treba administrator, birajte pažljivo |
+| Sistemska predmemorija macOS-a | `/System/Library/Caches` | Ne, zaštićena je i njome upravlja macOS |
+| Razvojna predmemorija (Xcode, npm, Gradle…) | `~/Library/Developer`, `~/.npm`, `~/.gradle` | Da, alati je ponovno stvaraju |
+
+Znak `~` znači vašu osobnu mapu. `~/Library` je prema zadanim postavkama skrivena; otvorite je u Finderu preko **Idi → Idi na mapu…** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>).
+
+## Očistite predmemoriju aplikacija
+
+1. Zatvorite aplikaciju čiju predmemoriju želite očistiti.
+2. U Finderu pritisnite <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>, upišite `~/Library/Caches` i pritisnite Return.
+3. Prijeđite na prikaz popisa i u **Prikaz → Prikaži opcije prikaza** uključite izračun svih veličina da vidite najveće mape.
+4. Premjestite mape te aplikacije (nazivi poput `com.spotify.client`) u Smeće.
+5. Ponovno otvorite aplikaciju, a Smeće ispraznite kad sve radi.
+
+Savjet: premjestite **sadržaj**, a ne samu mapu `~/Library/Caches`.
+
+## Očistite predmemoriju preglednika
+
+- **Safari:** Safari → **Postavke → Napredno** i uključite **značajke za web-programere**. Zatim **Razvoj → Isprazni predmemorije** (<Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>E</Kbd>). Za brisanje povijesti i kolačića odaberite **Povijest → Očisti povijest**.
+- **Chrome:** pritisnite <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> da otvorite **brisanje podataka o pregledavanju**, odaberite razdoblje i označite **predmemorirane slike i datoteke**.
+- **Firefox:** u postavkama pod **Privatnost i sigurnost** pronađite **kolačiće i podatke stranica**, odaberite brisanje podataka i označite predmemorirani web-sadržaj.
+- **Edge:** u postavkama pod **Privatnost, pretraživanje i usluge** odaberite brisanje podataka pregledavanja i zatim što izbrisati.
+
+Ako očistite samo predmemoriju, ostajete prijavljeni; brisanje kolačića odjavljuje vas s web-stranica.
+
+<DownloadCTA />
+
+## Ispraznite DNS predmemoriju
+
+Ako se web-stranice ne učitavaju nakon promjene mreže, često pomaže pražnjenje DNS-a:
+
+```bash
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
+
+To ne oslobađa prostor na disku, samo poništava popis adresa web-stranica koji Mac pamti.
+
+## Razvojna predmemorija
+
+Xcode DerivedData, datoteke simulatora i predmemorije upravitelja paketa (npm, Yarn, CocoaPods, Gradle, Cargo) često su najveće na Macu programera. Sigurno ih je očistiti jer ih alati ponovno stvaraju; što je što i kako se vraća, pogledajte na stranici [MacDiskCleaner za programere](/developers).
+
+## Što čišćenje predmemorije ne rješava
+
+- **Mac je spor jer je memorija puna:** pogledajte Praćenje aktivnosti.
+- **Disk je pun velikih datoteka:** predmemorija je rijetko glavni krivac; obično su to duplikati, videozapisi, stare kopije i Podaci sustava.
+- **Dugoročna brzina:** predmemorija opet raste čim koristite aplikacije.
+
+## Sigurno čišćenje predmemorije u jednom koraku
+
+Skeniranje MacDiskCleanera pronalazi predmemorije aplikacija, zapisnike i razvojne predmemorije na cijelom Macu, pokazuje koliko svaka zauzima i premješta odabrano u Smeće. Ako se neka aplikacija nakon toga čudno ponaša, predmemoriju možete vratiti. Zaštićenu sistemsku predmemoriju nikad ne dira.

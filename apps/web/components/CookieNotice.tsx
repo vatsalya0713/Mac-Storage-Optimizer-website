@@ -1,14 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { readConsent, saveConsent } from "@/lib/analytics";
 
-declare global {
-  interface Window { gtag?: (...args: unknown[]) => void }
-}
-
-const KEY = "mdc-analytics-consent";
-
-// Analytics stays off (Google consent mode: denied) until the visitor allows it.
+// Analytics is not loaded at all until the visitor allows it (lib/analytics.ts).
 // A slim, full-width bar rather than a floating card — reads as a standard
 // site-wide disclosure, not an interruption asking for something.
 export function CookieNotice() {
@@ -16,16 +11,11 @@ export function CookieNotice() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    try {
-      if (!localStorage.getItem(KEY)) setVisible(true);
-    } catch {
-      setVisible(true);
-    }
+    if (!readConsent()) setVisible(true);
   }, []);
 
   const choose = (granted: boolean) => {
-    try { localStorage.setItem(KEY, granted ? "granted" : "denied"); } catch {}
-    window.gtag?.("consent", "update", { analytics_storage: granted ? "granted" : "denied" });
+    saveConsent(granted ? "granted" : "denied");
     setVisible(false);
   };
 

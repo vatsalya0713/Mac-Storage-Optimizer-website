@@ -1,0 +1,67 @@
+---
+title: "Što zauzima prostor na mom Macu? Saznajte za 2 minute"
+description: "Točno vidite što puni pohranu Maca (aplikacije, dokumenti, Podaci sustava, predmemorije, preuzimanja, kopije) i koje mape najprije sigurno očistiti."
+date: "2026-12-14"
+keywords: ["što zauzima prostor na macu", "što puni pohranu mac", "pohrana na macu puna", "pregled pohrane mac", "analiza pohrane mac", "analiza diska mac", "kako vidjeti što zauzima prostor na macu", "karta diska mac"]
+tldr: "Da vidite što zauzima prostor na Macu, otvorite Postavke sustava ▸ Općenito ▸ Pohrana za okvirnu podjelu po kategorijama. Za pravi odgovor koristite analizu diska: zaslon Storage MacDiskCleanera prikazuje prostor po kategorijama, a Space Lens crta svaku mapu kao blok velik koliko i prostor koji zauzima, pa krivci upadaju u oči. Uobičajeni sumnjivci: stara preuzimanja i instalacije, kopije iPhonea, Xcode i razvojni podaci, predmemorije aplikacija, privici Maila i Poruka te lokalne snimke stanja Time Machinea."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Kako vidjeti što zauzima prostor na Macu?"
+    a: "Za kategorije otvorite Postavke sustava ▸ Općenito ▸ Pohrana. Za prikaz po mapama koristite analizu diska poput Space Lensa u MacDiskCleaneru, koji svaku mapu prikazuje prema zauzetom prostoru."
+  - q: "Zašto su Podaci sustava na mom Macu tako veliki?"
+    a: "Podaci sustava uključuju predmemorije, zapisnike, lokalne snimke stanja Time Machinea, kopije iPhonea, virtualna računala i razvojne datoteke. Što možete ukloniti, piše u vodiču o brisanju Podataka sustava."
+  - q: "Koja je najbolja besplatna analiza pohrane za Mac?"
+    a: "Tražite onu koja prikazuje stvarne mape i omogućuje sigurno djelovanje. Zaslon Storage i Space Lens MacDiskCleanera su besplatni; DaisyDisk je poznata plaćena karta diska."
+  - q: "Je li sigurno izbrisati ono što analiza pohrane pronađe?"
+    a: "Brišite samo ono što prepoznajete. MacDiskCleaner označava što je sigurno (predmemorije, stare instalacije), sve najprije premješta u Smeće i omogućuje vraćanje iz Recently Deleted (Nedavno obrisano)."
+---
+
+„Disk je gotovo pun.” Otvorite Postavke sustava, vidite veliku traku *Podaci sustava* ili *Dokumenti* i još ne znate što izbrisati. Evo kako točno saznati što zauzima prostor na Macu i što možete sigurno očistiti.
+
+## 1. korak: brzi pregled u macOS-u
+
+Otvorite **Postavke sustava ▸ Općenito ▸ Pohrana**. Vidite šarenu traku po kategorijama (Aplikacije, Dokumenti, Fotografije, Poruke, Podaci sustava…), a ispod nje preporuke. Dobar početak, ali kategorije ne govore *koja je mapa* problem, a „Podaci sustava” su crna kutija.
+
+## 2. korak: pogledajte svaku mapu uz analizu pohrane
+
+![Zaslon Storage MacDiskCleanera prikazuje prostor po kategorijama](/real-app-storage.png)
+
+
+Analiza pohrane (ili diska) čita disk i pokazuje kamo prostor stvarno odlazi.
+
+U [MacDiskCleaneru](/disk-space-analyzer-mac):
+
+- **Storage** (Pohrana) prikazuje disk po kategorijama (Aplikacije, Dokumenti, Preuzimanja, Programer, Mail, Fotografije i druge) s veličinom svake; kliknite kategoriju da vidite što je unutra.
+- **Space Lens** (karta diska) crta osobnu mapu ili cijeli disk kao šarene blokove, velike koliko i zauzeti prostor. Najveći blok je najveći problem. Kliknite blok da uđete u njega, vidite kad je stvoren i zadnji put otvoren i otvorite ga u Finderu.
+
+Oboje je besplatno i samo čita disk dok sami ne odlučite nešto ukloniti.
+
+## 3. korak: provjerite uobičajene sumnjivce
+
+Na većini Mac računala prostor odlazi na ista mjesta:
+
+| Što | Gdje | Uobičajena veličina |
+|---|---|---|
+| Stara preuzimanja, instalacije (.dmg, .zip) | ~/Downloads | 2–30 GB |
+| Sigurnosne kopije iPhonea i iPada | ~/Library/Application Support/MobileSync | 5–100 GB |
+| Razvojni podaci (Xcode, node_modules, predmemorije) | ~/Library/Developer, projekti | 10–100 GB |
+| Predmemorije aplikacija | ~/Library/Caches | 2–20 GB |
+| Privici Maila i Poruka | ~/Library/Mail, ~/Library/Messages | 1–50 GB |
+| Lokalne snimke stanja Time Machinea | Podaci sustava | 5–100 GB |
+| Duplikati fotografija i datoteka | posvuda | različito |
+
+Vodiči za svaku stavku: [kopije iPhonea](/blog/iphone-backups-location-mac), [predmemorija Xcodea](/blog/clear-xcode-cache), [privici Maila](/blog/mail-attachments-storage-mac), [lokalne snimke stanja](/blog/time-machine-local-snapshots), [duplikati fotografija](/blog/duplicate-photos-mac).
+
+## 4. korak: najprije očistite ono sigurno
+
+Počnite s prostorom koji vam neće nedostajati: predmemorije, zapisnici, stare instalacije i ostaci izbrisanih aplikacija. Zaslon **Cleanup** (Čišćenje) MacDiskCleanera navodi ih uz razlog za svaku stavku, a sve najprije ide u Smeće. Zatim prijeđite na [velike datoteke](/blog/find-delete-large-files-mac) i duplikate, gdje odlučujete datoteku po datoteku.
+
+## 5. korak: neka se ne napuni opet
+
+- Uključite **Auto-Clean** (automatsko čišćenje) da se predmemorije i zapisnici čiste svakih 7 dana ili mjesečno; pogledajte [kako automatski čistiti Mac](/blog/auto-clean-mac-automatically).
+- Uključite upozorenje za **gotovo pun pokretački disk** da za to saznate prije nego što javi macOS.
+- Ako prostor stalno nestaje, pročitajte [zašto se pohrana Maca stalno puni](/blog/mac-storage-keeps-filling-up).
+
+## Ukratko
+
+macOS vam kaže kategoriju, a analiza pohrane mapu. [Besplatno preuzmite MacDiskCleaner](/downloads), otvorite **Space Lens** i počnite od najvećeg bloka.

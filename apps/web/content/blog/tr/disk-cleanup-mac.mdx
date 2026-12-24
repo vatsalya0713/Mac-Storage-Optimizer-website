@@ -1,0 +1,77 @@
+---
+title: "Mac'te disk temizleme: Windows Disk Temizleme'nin Mac karşılığı"
+description: "Mac'te Windows'taki gibi bir Disk Temizleme uygulaması yoktur. Mac'teki karşılığı adım adım: Saklama Alanı ayarları, Finder ve bir disk temizleyici."
+date: "2026-10-09"
+keywords: ["mac disk temizleme", "imac disk temizleme", "macbook temizleme", "mac temizleme programı", "mac temizleme uygulaması", "mac disk temizleyici ücretsiz", "mac temizleyici"]
+tldr: "Mac'te “Disk Temizleme” uygulaması yoktur. Yerleşik karşılığı Sistem Ayarları → Genel → Saklama Alanı'dır; öneriler sunar (iCloud'da saklama, depolamayı iyileştirme, Çöp Sepeti'ni otomatik boşaltma) ve büyük dosyaları, indirilenleri ve uygulamaları gözden geçirmenizi sağlar. Saklama Alanı'nın göstermediği önbellekler, yinelenenler ve kalıntılar için Finder ve Terminal'i ya da MacDiskCleaner gibi bir disk temizleyiciyi kullanın."
+related: ["how-to-clean-up-mac-hard-drive", "how-to-clean-junk-files-mac", "defragment-mac"]
+faq:
+  - q: "Mac'te Windows gibi bir Disk Temizleme var mı?"
+    a: "Hayır. En yakın yerleşik araç Sistem Ayarları → Genel → Saklama Alanı'dır. Neyin yer kapladığını gösterir ve önerir, ama önbellekleri, yinelenenleri veya uygulama kalıntılarını temizlemez."
+  - q: "iMac'te disk temizleme nasıl yapılır?"
+    a: "MacBook'takiyle aynı: Sistem Ayarları → Genel → Saklama Alanı bölümünü açın, önerileri izleyin, Belgeler ve Uygulamalar'ı gözden geçirin, sonra Çöp Sepeti'ni boşaltın. Daha derin bir temizlik için önbellekleri, yinelenenleri ve büyük dosyaları tarayın."
+  - q: "Disk İzlencesi bir disk temizleme aracı mı?"
+    a: "Pek sayılmaz. Disk İzlencesi'nin İlk Yardım özelliği disk hatalarını denetler ve onarır; gereksiz dosyaları silmez ve yer açmaz."
+  - q: "Mac'imin diskini ne sıklıkta temizlemeliyim?"
+    a: "Saklama Alanı'na ayda bir veya iki ayda bir ya da boş alan diskin yaklaşık %15–20'sinin altına düştüğünde bakın. Böylece macOS güncellemeleri ve normal geçici dosyalar için yer kalır."
+---
+
+Windows'tan geldiyseniz birkaç onay kutusuyla geçici dosyaları silen **Disk Temizleme** aracını arıyor olabilirsiniz. macOS'te bu adda bir uygulama yok, ama karşılıkları var. MacBook Air, MacBook Pro ve iMac dahil her Mac'te düzgün bir disk temizliğini nasıl yapacağınızı anlatıyoruz.
+
+## Windows Disk Temizleme ve Mac'teki karşılıkları
+
+| Windows Disk Temizleme öğesi | Mac karşılığı |
+|---|---|
+| Geçici dosyalar | Yeniden başlatınca otomatik temizlenir; uygulama önbellekleri `~/Library/Caches` içinde |
+| Geri Dönüşüm Kutusu | Çöp Sepeti, <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> ile boşaltın |
+| İndirilen program dosyaları | İndirilenler'deki eski `.dmg` ve `.pkg` yükleyiciler |
+| Küçük resim önbelleği | Göz At önbelleği (kendiliğinden yeniden oluşur) |
+| Sistem hatası bellek dökümleri | `~/Library/Logs/DiagnosticReports` |
+| Windows Update temizliği | macOS halleder; yer gerektiğinde yerel Time Machine anlık görüntüleri silinir |
+
+## Adım 1: yerleşik Saklama Alanı ayarlarını kullanın
+
+**Sistem Ayarları → Genel → Saklama Alanı** bölümünü açın (macOS Ventura ve sonrası; daha eski sürümlerde: Apple menüsü → Bu Mac Hakkında → Saklama Alanı → Yönet). Çubuğun hesaplamayı bitirmesini bekleyin, sonra **Öneriler**'i uygulayın:
+
+- **iCloud'da Sakla**: Masaüstü, Belgeler ve Fotoğraflar'ı iCloud'da tutar ve gerektiğinde indirir.
+- **En İyi Şekilde Depolayın**: izlenen Apple TV filmlerini ve dizilerini kaldırır.
+- **Çöp Sepeti'ni Otomatik Olarak Boşaltın**: öğeleri Çöp Sepeti'nde 30 gün kaldıktan sonra siler.
+
+Önerilerin altında, öğeleri gözden geçirip silmek için her kategorinin (Uygulamalar, Belgeler, iOS Dosyaları, Mail…) yanındaki **ⓘ** düğmesini tıklayın. En hızlı sonuç **Belgeler → Büyük Dosyalar**'dadır.
+
+## Adım 2: eski indirilenleri ve yükleyicileri temizleyin
+
+Finder'da **İndirilenler**'i açın, liste görüntüsüne geçin (<Kbd>⌘</Kbd> <Kbd>2</Kbd>) ve **Büyüklük**'e göre sıralayın. Yükleyiciler (`.dmg`, `.pkg`, `.zip`) uygulama yüklendikten sonra güvenle silinebilir.
+
+## Adım 3: uygulama önbelleklerini ve günlükleri kaldırın
+
+Önbellekler ve günlükler Mac'in “geçici dosyalarıdır”. Finder'da **Git → Klasöre Git…** seçeneğini açın ve şunlara gidin:
+
+- `~/Library/Caches`: çok kullandığınız uygulamaların klasörlerini Çöp Sepeti'ne taşıyın (önce uygulamalardan çıkın).
+- `~/Library/Logs`: eski günlükler ve çökme raporları.
+
+Uygulamalar gerekenleri yeniden oluşturur. Neyin güvenli olduğu için [önbellek kılavuzumuza](/blog/clear-cache-mac) bakın.
+
+## Adım 4: kullanmadığınız uygulamaları kaldırın
+
+**Uygulamalar** klasöründe kullanmadıklarınızı Çöp Sepeti'ne sürükleyin. Birçoğu `~/Library/Application Support` ve `~/Library/Containers` içinde ayar ve önbellek bırakır. O klasörleri de kaldırın ya da onları bulan bir kaldırıcı kullanın.
+
+<DownloadCTA />
+
+## Adım 5: yinelenenleri ve büyük dosyaları bulun
+
+Saklama Alanı ayarları yinelenen dosyaları aramaz ve birçok büyük dosyayı klasörlerin içinde gizler. Finder aramasını (<Kbd>⌘</Kbd> <Kbd>F</Kbd> → **Dosya Büyüklüğü** → 1 GB'dan **büyük**) veya bir tarama uygulamasını kullanın. [Büyük dosyalar nasıl bulunur](/blog/find-delete-large-files-mac) yazısına bakın.
+
+## Adım 6: Çöp Sepeti'ni boşaltın ve yeniden başlatın
+
+Alan ancak Çöp Sepeti boşaltılınca açılır. Yeniden başlatmak da geçici ve takas dosyalarını temizler. Saklama Alanı'na tekrar bakın; güncellenmesi birkaç dakika sürebilir.
+
+## Hepsini bir seferde yapmak
+
+MacDiskCleaner bu adımları birleştiren bir Mac disk temizleyicisidir: tek tarama gereksiz dosyaları ve önbellekleri, yinelenenleri, büyük ve eski dosyaları, eski indirilenleri ve geliştirici verilerini boyutlarıyla gösterir. Neyin gideceğine siz karar verirsiniz ve her şey önce Çöp Sepeti'ne gider. Tarama ücretsizdir, 2 GB'a kadar temizlik de öyle: [nelerin dahil olduğunu görün](/free-mac-cleaner).
+
+## Neleri “temizlememeli”
+
+- `/System` veya `/Library/Apple` içindeki hiçbir şeyi; bunları macOS korur.
+- `~/Library` içindeki Keychains ve Preferences.
+- Saklama Alanı'nda görünen **temizlenebilir** alan: macOS gerektiğinde kendisi açar, sizin yapmanız gerekmez.

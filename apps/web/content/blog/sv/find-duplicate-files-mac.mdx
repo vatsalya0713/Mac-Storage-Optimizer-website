@@ -1,0 +1,189 @@
+---
+title: "Så hittar du dubblettfiler på en MacBook (gratis och säkert)"
+description: "Hitta dubblettfiler på MacBook eller Mac med Finder, Bilder, Musik och Terminal, kontrollera att de verkligen är lika och radera de extra kopiorna säkert."
+date: "2026-12-24"
+keywords: ["hitta dubblettfiler macbook", "hitta dubbletter mac", "hitta dubbletter mac gratis", "radera dubblettfiler mac", "dubbletter terminal mac", "smart mapp dubbletter mac", "dubblettprogram macbook"]
+tldr: "macOS har ingen enskild knapp som hittar dubblettfiler. Använd Bilder → Verktyg → Dubbletter för bilder och Musik → Arkiv → Bibliotek → Visa dubbla objekt för låtar. För allt annat sorterar du en smart mapp i Finder efter storlek för att hitta troliga kopior, eller jämför filernas innehåll med en kontrollsumma i Terminal eller en app som MacDiskCleaner. Radera en kopia bara när innehållet stämmer, och behåll alltid en."
+related: ["duplicate-photos-mac", "find-delete-large-files-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Har en MacBook en inbyggd dubblettsökning?"
+    a: "Bara för två sorters filer. Bilder har samlingen Dubbletter (macOS Ventura och senare) och Musik kan visa dubbla låtar. Finder kan inte jämföra innehållet i vanliga filer, så för dokument, videor och hämtningar behövs en smart mapp och lite handarbete, ett kommando i Terminal eller ett dubblettprogram."
+  - q: "Hur hittar jag dubblettfiler på en Mac gratis?"
+    a: "Sortera en smart mapp i Finder efter storlek och leta efter grannar med samma storlek, eller kör ett kommando med kontrollsumma i Terminal. MacDiskCleaner hittar också dubbletter gratis, och gratisplanen kan ta bort upp till 2 GB totalt."
+  - q: "Är det säkert att radera dubblettfiler på en Mac?"
+    a: "Ja, om innehållet är identiskt, du behåller en kopia och filerna är dina egna dokument, hämtningar eller medier. Låt dubbletter i appar, systemmappar, ~/Library och foto- eller musikbibliotek vara."
+  - q: "Varför fick jag inget utrymme tillbaka när jag raderade dubbletter?"
+    a: "Antingen är papperskorgen inte tömd, eller så gjordes kopiorna i Finder på samma disk. På en APFS-disk låter macOS sådana kopior dela samma lagring, så att ta bort en frigör lite eller inget."
+  - q: "Kan två filer med olika namn vara dubbletter?"
+    a: "Ja. Namnet är inte en del av innehållet, så invoice.pdf och scan-0042.pdf kan vara samma fil. Därför fungerar det bättre att jämföra innehåll än att söka på namn."
+  - q: "Hur hittar jag dubbletter på en extern disk?"
+    a: "Rikta verktyget mot disken i stället för hemmappen. I Terminal byter du ut ~/Downloads mot diskens sökväg under /Volumes. I MacDiskCleaner väljer du Choose folder… (välj mapp) i skanningsfönstret och markerar disken."
+---
+
+Du hämtar samma pdf två gånger, kopierar en projektmapp ”för säkerhets skull” och sparar en video som redan ligger i en annan mapp. Ett år senare är din MacBook full av filer du äger två eller tre gånger. Den här guiden visar hur du hittar dem med verktygen som redan finns på datorn, hur du blir säker på att två filer verkligen är samma och vilka kopior du aldrig ska röra.
+
+## Vad räknas som en dubblettfil?
+
+En dubblett är en fil vars **innehåll** är identiskt med en annan fils, byte för byte. Namn, mapp och datum kan alla skilja sig. Det ger tre enkla regler:
+
+- **Samma namn** bevisar inget. Varje projekt har en `notes.txt`.
+- **Samma storlek** är en ledtråd. Två stora filer med exakt samma antal byte är ofta kopior, men inte alltid.
+- **Samma innehåll** är bevis. Det kontrolleras med en kontrollsumma, ett kort fingeravtryck som räknas ut från allt i filen.
+
+<Figure src="/infographics/duplicate-check-it.svg" width="640" height="688" alt="Tre kontroller av en dubblettfil: samma namn bevisar inget, samma storlek är en ledtråd, samma kontrollsumma är bevis" caption="Bara den tredje kontrollen säger att en fil säkert kan behandlas som en kopia." />
+
+Två redigerade versioner av ett foto, eller en Word-fil och dess pdf-export, är *liknande*, inte dubbletter. Inget verktyg kan avgöra åt dig vilken du ska behålla.
+
+## Vilken metod ska du använda?
+
+| Var kopiorna finns | Bästa verktyg | Jämför innehåll? | Kostnad |
+|---|---|---|---|
+| Bilder-biblioteket | Bilder → Dubbletter | Ja, görs av Bilder | Inbyggt |
+| Musikbiblioteket | Musik → Visa dubbla objekt | Nej, efter låtinformation | Inbyggt |
+| En mapp, till exempel Hämtningar | Finder sorterat efter storlek | Nej, du kontrollerar själv | Inbyggt |
+| Flera mappar | Kontrollsumma i Terminal | Ja | Inbyggt |
+| Hela hemmappen eller en extern disk | Dubblettprogram | Ja | Gratis att skanna med MacDiskCleaner |
+
+## Metod 1: hitta troliga kopior i Finder
+
+Finder kan inte jämföra innehåll men kan lägga misstänkta filer bredvid varandra.
+
+### Sök efter namn på kopior
+
+macOS lägger till ordet ”kopia” (”copy” på engelska system) när du duplicerar en fil, och webbläsare lägger till en siffra när du hämtar något två gånger.
+
+1. Öppna **Finder** och tryck på <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Klicka på **Denna Mac**, eller namnet på aktuell mapp för att bara söka där.
+3. Ändra den första menyn från **Typ** till **Namn**, välj **innehåller** och skriv `kopia`.
+4. Upprepa sökningen med `(1)` och `-1`.
+
+Det går snabbt men missar alla kopior som bytt namn.
+
+### Skapa en smart mapp sorterad efter storlek
+
+En smart mapp är en sparad sökning som uppdaterar sig själv. Den passar bra för dubbletter eftersom identiska filer alltid har identisk storlek.
+
+1. Välj **Arkiv → Ny smart mapp** i Finder.
+2. Klicka på **+** under sökfältet.
+3. Ställ in **Typ** på **Dokument**, **Film**, **Bild** eller det du vill kontrollera.
+4. Välj **Innehåll → Som lista** och tryck på <Kbd>⌘</Kbd> <Kbd>J</Kbd>. Se till att **Storlek** är markerat.
+5. Klicka på kolumnrubriken **Storlek**. Filer med samma storlek hamnar nu sida vid sida.
+6. Klicka på **Spara** för att behålla den smarta mappen i sidofältet.
+
+Visar två grannar samma storlek markerar du båda och trycker på <Kbd>Space</Kbd> för att se dem i Överblick. Finder avrundar storlekar, så tryck på <Kbd>⌘</Kbd> <Kbd>I</Kbd> för varje fil och jämför exakt antal byte.
+
+## Metod 2: ta bort dubbla foton i appen Bilder
+
+Bilder är det enda stället där macOS gör hela jobbet åt dig. Kräver macOS Ventura eller senare.
+
+1. Öppna **Bilder**.
+2. Öppna **Verktyg** i sidofältet och klicka på **Dubbletter**.
+3. Markera kopiorna på en eller flera rader.
+4. Klicka på **Slå ihop objekt** och bekräfta.
+
+Ett objekt stannar i biblioteket och de andra flyttas till **Senast raderade**, där du kan återställa dem i 30 dagar. Saknas Dubbletter eller är den tom ger du Bilder tid: biblioteket analyseras i bakgrunden, och ett stort tar en stund.
+
+Bilder letar bara i sitt eget bibliotek. En bild som också ligger i Hämtningar eller på Skrivbordet syns inte här. Mer om fotobibliotek finns i vår guide om [dubbla foton på Mac](/blog/duplicate-photos-mac).
+
+## Metod 3: hitta dubbla låtar i Musik
+
+1. Öppna **Musik** och klicka på **Låtar** i sidofältet.
+2. Välj **Arkiv → Bibliotek → Visa dubbla objekt** för att lista låtar med samma titel och artist.
+3. Håll ned <Kbd>⌥</Kbd> Alternativ medan menyn är öppen och välj **Visa exakta dubbla objekt** för att även matcha album och version.
+
+Använd det andra valet innan du raderar något. Det första listar även live- och studioversionen av samma låt, och dem vill du nog behålla.
+
+## Metod 4: jämför filernas innehåll i Terminal
+
+Det här är den mest exakta gratismetoden för vanliga filer. Kommandot nedan läser varje fil över 1 MB i Hämtningar och Dokument, räknar ut en SHA-256-kontrollsumma för var och en och skriver bara ut grupperna som matchar:
+
+```bash
+find ~/Downloads ~/Documents -type f -size +1M -exec shasum -a 256 {} + 2>/dev/null | awk '{a[$1]=a[$1] $0 "\n"; n[$1]++} END {for (h in n) if (n[h]>1) print a[h]}'
+```
+
+Varje block med rader är en uppsättning identiska filer. Den långa koden i början är kontrollsumman, följd av sökvägen. Kommandot **listar bara filer och raderar inget**. Ber Terminal om åtkomst till dina mappar tillåter du det, annars hoppas de över.
+
+För att kontrollera bara två filer använder du `cmp`. Skrivs inget ut är de identiska:
+
+```bash
+cmp ~/Downloads/video.mov ~/Movies/video.mov
+```
+
+<Callout type="note">
+**Använder du iCloud Drive med optimerad lagring på Mac?** Filer med en molnsymbol finns inte på datorn. För att jämföra innehållet måste macOS hämta dem först, så kontrollera lokala mappar före synkade.
+</Callout>
+
+## Metod 5: hitta dubblettfiler med MacDiskCleaner
+
+Terminal är exakt, men du måste ändå läsa långa sökvägar och bestämma vad som ska bort. [Dubblettsökningen i MacDiskCleaner](/duplicate-file-finder-mac) gör samma sorts jämförelse i ett fönster och lämnar alltid kvar en kopia. Den körs på macOS 12 Monterey och senare, med Apple silicon och Intel.
+
+![Översikten i MacDiskCleaner med kortet Duplicates, som fylls i efter en djup skanning](/real-app-dashboard-v2.png)
+
+1. [Hämta MacDiskCleaner](/downloads) och öppna den. Tillåt **full skivtillgång** om du vill ta med Skrivbord, Dokument och Hämtningar.
+2. Starta en skanning och välj **Deep scan** (djup skanning). Quick scan (snabb skanning) hoppar över dubbletter, för att jämföra innehåll är det långsammaste steget.
+3. Under **Where** (var) väljer du hemmappen, Hämtningar, Skrivbord och Dokument, eller **Choose folder…** (välj mapp) för en enskild mapp eller extern disk.
+4. Öppna **Duplicates** (dubbletter) i sidofältet. Grupperna som ger tillbaka mest utrymme ligger överst.
+5. Kontrollera kopian märkt **Keep** (behåll). Appen föreslår en utifrån plats, datum och namn som ”copy”. Klicka på **Keep This** (behåll denna) på en annan rad om du föredrar den.
+6. Klicka på **Select Duplicates** (markera dubbletter) i gruppen, sedan **Move to Trash** (flytta till papperskorgen) och bekräfta.
+7. Titta igenom papperskorgen och töm den sedan för att få tillbaka utrymmet.
+
+Kopian märkt Keep går inte att markera, så du kan inte ta bort en hel grupp av misstag. **Smart Clean All** (rensa allt smart) samlar de extra kopiorna från alla grupper på en gång. Den följer appens egna förslag, så om du valt en annan kopia med Keep This rensar du den gruppen med dess egen knapp i stället.
+
+**Vad är gratis och vad är Pro?** Att hitta dubbletter är gratis. Gratisplanen kan flytta upp till 2 GB till papperskorgen totalt, i hela appen. Pro är en engångsbetalning på $12.99 och tar bort gränsen.
+
+**Det skanningen utelämnar.** Filer under 100 KB, dolda filer, cachemappar och innehållet i appar och fotobibliotek hoppas över med flit. Filer över 500 MB matchas på exakt storlek och stickprov från början, mitten och slutet, för att läsa dem helt skulle ta mycket lång tid. Innan du raderar en stor, oersättlig video kör du kommandot `cmp` ovan som en sista kontroll.
+
+<DownloadCTA />
+
+## Vilka dubbletter är säkra att radera?
+
+<Figure src="/infographics/duplicate-where-it.svg" width="640" height="846" alt="Där dubbletter är säkra att radera: Hämtningar, Skrivbord och Dokument ja, synkade mappar med försiktighet, foto- och musikbibliotek bara i sin egen app, system- och appmappar aldrig" caption="Platsen säger mer om risken än filtypen gör." />
+
+**Oftast säkert**, när innehållet stämmer:
+
+- Installationsfiler och arkiv du hämtat två gånger (`.dmg`, `.pkg`, `.zip`)
+- Samma bilaga sparad från flera mejl
+- Videor och foton som finns både i Hämtningar och i sin rätta mapp
+- Gamla ”för säkerhets skull”-kopior av ett projekt du redan är klar med
+
+**Kontrollera först:**
+
+- **Synkade mappar.** Raderar du en fil i iCloud Drive, Dropbox eller Google Drive försvinner den även från dina andra enheter.
+- **Projektmappar.** Design-, video- och kodprojekt behöver ofta en fil på exakt den platsen. Tar du bort ”kopian” går projektet sönder.
+- **Säkerhetskopior.** En andra kopia på en extern disk är inte slöseri. Tack vare den har du kvar filerna när datorn går sönder.
+
+**Låt vara:**
+
+- Allt i `/System` och `/Library` och det mesta av `~/Library`
+- Filer inuti en app. Många appar innehåller identiska filer, och tar du bort en kan appen sluta öppnas.
+- Filer i ett bibliotek för Bilder, Musik, iMovie eller Final Cut. Använd appen som äger biblioteket.
+
+Vår lista över [vad som är säkert att radera på en Mac](/blog/what-is-safe-to-delete-on-mac) går igenom fler mappar.
+
+## Varför raderade dubbletter ibland inte frigör utrymme
+
+Det här förvånar många. Dagens Mac-datorer använder filsystemet APFS. När du duplicerar en fil i Finder på samma disk skriver macOS inte data en gång till. Båda filerna pekar på samma lagring tills du ändrar en av dem. Finder visar ändå full storlek för båda, så en video på 4 GB och dess kopia ser ut som 8 GB men använder ungefär 4 GB.
+
+I praktiken betyder det:
+
+- Kopior du **hämtat två gånger**, importerat två gånger eller fått från en annan disk tar verklig plats. Börja med dem.
+- Kopior du gjort med **Duplicera** i Finder ger kanske lite eller inget tillbaka. Det blir prydligare, men räkna inte med gigabyte.
+- Därför är summan i alla dubblettprogram en uppskattning. Det verkliga resultatet är det lediga utrymmet i **Systeminställningar → Allmänt → Lagring** när du tömt papperskorgen.
+
+## Fem vanliga misstag
+
+1. **Lita på filnamnet.** `contract.pdf` och `contract (1).pdf` kan vara två olika versioner. Jämför innehållet.
+2. **Radera båda kopiorna.** Det händer lätt när du rensar två mappar efter varandra. Bestäm först vilken mapp som är filens ”hem”.
+3. **Börja i mappen Bibliotek.** Där finns många upprepningar, och nästan alla hör till appar.
+4. **Tömma papperskorgen direkt.** Arbeta som vanligt en dag eller två först. Saknas något väljer du **Lägg tillbaka**.
+5. **Jaga småfiler.** Tusen dubbla symboler tar mindre plats än en video. Sortera efter storlek och sluta när siffrorna blir små.
+
+## Så hindrar du dubbletter från att komma tillbaka
+
+- **Töm Hämtningar en gång i månaden.** Där börjar de flesta oavsiktliga kopior. Vår [guide för att städa Hämtningar](/blog/clean-up-downloads-folder-mac) tar ungefär tio minuter.
+- **Flytta filer i stället för att kopiera.** Drar du till en annan disk blir det en kopia. Håll ned <Kbd>⌘</Kbd> medan du drar för att flytta filen.
+- **Importera foton en gång.** Låt Bilder hoppa över det som redan finns och töm kamerans kort när du har en säkerhetskopia.
+- **Skicka länkar i stället för bilagor** för filer som gruppen redigerar tillsammans.
+- **Använd Time Machine för historik,** inte mappar som heter ”final”, ”final 2” och ”final på riktigt”.
+
+Är disken fortfarande full var dubbletter inte huvudproblemet. Leta efter de [största filerna på din Mac](/blog/find-delete-large-files-mac) härnäst, för en bortglömd video väger ofta mer än hundratals kopior.

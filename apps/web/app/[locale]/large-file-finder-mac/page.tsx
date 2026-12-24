@@ -17,5 +17,5 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function LargeFileFinderPage({ params }: { params: Promise<Params> }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <ToolLanding locale={locale} path={PATH} copy={pick(largeFileFinderCopy, locale)} image={{ src: '/real-app-largefiles-new.png', width: 1514, height: 1039 }} />
+  return <ToolLanding locale={locale} path={PATH} copy={pick(largeFileFinderCopy, locale)} image={{ src: '/real-app-largefiles-v2.png', width: 1514, height: 1039 }} />
 }

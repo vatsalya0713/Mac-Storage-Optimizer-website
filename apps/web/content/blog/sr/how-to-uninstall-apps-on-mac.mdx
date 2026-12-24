@@ -1,0 +1,136 @@
+---
+title: "Kako deinstalirati aplikacije na Macu i MacBooku (5 načina)"
+description: "Deinstalirajte ili obrišite aplikacije na svakom Macu: Finder, Launchpad, Storage, sopstveni program za deinstalaciju, Homebrew i šta kad se aplikacija ne briše."
+date: "2026-12-19"
+keywords: ["kako deinstalirati aplikaciju na macu", "kako obrisati aplikaciju na macu", "deinstalacija aplikacija macbook", "kako obrisati program na macu", "brisanje aplikacija mac", "deinstalacija programa macos"]
+tldr: "Zatvorite aplikaciju, otvorite Finder → Applications i prevucite je u korpu (ili pritisnite Command-Delete), a zatim ispraznite korpu. Aplikacije iz prodavnice App Store možete da uklonite i u Launchpadu, a na macOS Venturi i novijim i u System Settings → General → Storage → Applications. Ako aplikacija ima sopstveni program za deinstalaciju, koristite njega. Prevlačenjem u korpu ostaju podešavanja i keš, pa uklonite i njih ako vam aplikacija više ne treba."
+related: ["uninstall-apps-completely-mac", "how-to-delete-files-mac-wont-delete", "mac-startup-items"]
+faq:
+  - q: "Kako da deinstaliram aplikaciju na Macu?"
+    a: "Zatvorite aplikaciju, otvorite Finder, kliknite na Applications u bočnoj traci, prevucite aplikaciju u korpu (ili je izaberite i pritisnite Command-Delete), a zatim ispraznite korpu. Isto je na svakom Macu, uključujući MacBook Air i MacBook Pro."
+  - q: "Da li je brisanje aplikacije na Macu isto što i deinstalacija?"
+    a: "Da. Za većinu aplikacija Mac nema zaseban korak: premeštanje u korpu i pražnjenje deinstalira aplikaciju. Razlika su ostaci: podešavanja, keš i prateći fajlovi ostaju u folderu Library dok ih ne uklonite."
+  - q: "Kako s MacBooka da obrišem aplikaciju koja neće u korpu?"
+    a: "Prvo je zatvorite, uključujući ikonu u traci menija. Ako macOS kaže da je otvorena, prinudno je zatvorite (Option-Command-Esc) ili upotrebite Activity Monitor pa pokušajte ponovo. Ako kaže da je macOS-u potrebna, to je ugrađena Appleova aplikacija koja ne može da se ukloni."
+  - q: "Zašto na aplikaciji u Launchpadu nema znaka X?"
+    a: "Launchpad prikazuje X samo na aplikacijama iz prodavnice App Store. Aplikacije preuzete sa sajtova uklonite iz foldera Applications u Finderu."
+  - q: "Da li se brisanjem aplikacije otkazuje pretplata?"
+    a: "Ne. Pretplata se nastavlja i posle brisanja. Otkažite je u prodavnici App Store (kliknite na svoje ime, zatim podešavanja naloga → pretplate) ili kod firme kojoj plaćate."
+  - q: "Kako da uklonim aplikaciju s Docka?"
+    a: "Prevucite ikonu s Docka dok se ne pojavi natpis o uklanjanju ili desnim klikom pod Options izaberite Remove from Dock. Uklanja se samo prečica, ne i aplikacija."
+  - q: "Mogu li ponovo da instaliram aplikaciju posle brisanja?"
+    a: "Da. Aplikacije iz prodavnice App Store ostaju na spisku kupovina vašeg naloga, a ostale možete ponovo da preuzmete sa sajta programera. Podešavanja se vraćaju samo ako ste zadržali fajlove aplikacije u folderu Library."
+---
+
+Deinstalacija aplikacije na Macu uglavnom znači da je prevučete u korpu. Za većinu nema kontrolne table ni čarobnjaka: premestite je u korpu, ispraznite je i gotovo. Iznenađenja su oko toga: aplikacije koje neće da se obrišu, one sa sopstvenim programom za deinstalaciju i fajlovi koji ostaju u folderu Library.
+
+Ovaj vodič obuhvata sve načine deinstalacije na Macu i MacBooku, koji izabrati i šta da uradite kad aplikacija neće da ode.
+
+## Pre deinstalacije: zatvorite aplikaciju
+
+macOS ne premešta u korpu aplikaciju koja radi. Prvo je zatvorite:
+
+- U traci menija izaberite **naziv aplikacije → Quit** (zatvori) ili pritisnite <Kbd>⌘</Kbd> <Kbd>Q</Kbd>.
+- Pogledajte desnu stranu trake menija. Mnoge aplikacije tamo rade i posle zatvaranja prozora.
+- Ako se ne zatvara, pritisnite <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>Esc</Kbd>, izaberite je i kliknite na **Force Quit** (prinudno zatvori).
+
+## 1. način: prevucite aplikaciju u korpu u Finderu (za svaku aplikaciju)
+
+To je uobičajen način brisanja aplikacije na Macu i važi i za prodavnicu App Store i za aplikacije sa sajtova.
+
+1. Otvorite **Finder** i kliknite na **Applications** (aplikacije) u bočnoj traci (ili pritisnite <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>A</Kbd>).
+2. Pronađite aplikaciju. Neke su u folderu istog naziva; otvorite ga i ako tamo postoji program za deinstalaciju, koristite 4. način.
+3. Prevucite aplikaciju u korpu na Docku ili je izaberite i pritisnite <Kbd>⌘</Kbd> <Kbd>Delete</Kbd>.
+4. Ukucajte lozinku Maca ako se traži. Za aplikacije instalirane za sve korisnike treba administrator.
+5. Desnim klikom na korpu izaberite **Empty Trash** (isprazni korpu) kad ste sigurni u izbor.
+
+Dok je ne ispraznite, možete da opozovete: otvorite korpu, desnim klikom na aplikaciju izaberite **Put Back** (vrati).
+
+## 2. način: obrišite aplikacije iz prodavnice App Store u Launchpadu
+
+Na macOS Sequoiji i starijim Launchpad je najbrži način brisanja aplikacije iz prodavnice App Store:
+
+1. Otvorite **Launchpad** s Docka ili skupite palac i tri prsta na trackpadu.
+2. Držite taster <Kbd>⌥</Kbd> Option ili pritisnite i držite bilo koju ikonu dok sve ne počnu da se tresu.
+3. Kliknite na **✕** na aplikaciji i potvrdite sa **Delete** (obriši).
+
+Aplikacija se uklanja odmah, bez korpe. Ako nema znaka ✕, nije iz prodavnice App Store, pa koristite Finder. Na macOS Tahoeu Launchpad je zamenjen prikazom aplikacija, zato koristite Finder ili Storage.
+
+## 3. način: uklonite aplikacije u System Settings → Storage
+
+Ovaj način pokazuje koliko svaka aplikacija zauzima, što je korisno kad brišete radi prostora. Treba macOS Ventura ili noviji.
+
+1. Otvorite **Apple meni → System Settings → General → Storage**.
+2. Kliknite na **ⓘ** pored stavke **Applications**.
+3. Poređajte po **veličini** ili po **poslednjem otvaranju** da vidite najveće i najmanje korišćene aplikacije.
+4. Izaberite aplikaciju i kliknite na **Delete** (obriši).
+
+Na macOS Montereyju i starijim isti je spisak u **Apple meni → About This Mac → Storage → Manage → Applications**.
+
+## 4. način: sopstveni program za deinstalaciju
+
+Neke aplikacije instaliraju više od sebe: drajvere, sistemska proširenja, pozadinske servise ili pomoćnika u traci menija. Obično imaju sopstveni program za deinstalaciju i vredi ga koristiti, jer posle prevlačenja u korpu ti delovi nastavljaju da rade. Potražite:
+
+- Aplikaciju **Uninstall [App]** u folderu aplikacije unutar foldera Applications.
+- Mogućnost deinstalacije u meniju ili podešavanjima aplikacije.
+- Originalnu instalaciju (.dmg ili .pkg): neke sadrže skriptu za deinstalaciju.
+- Stranicu za podršku programera, gde su obično navedeni koraci uklanjanja.
+
+To je uobičajeno za bezbednosni softver, VPN, audio i video drajvere, softver štampača i velike kreativne pakete.
+
+## 5. način: deinstalirajte aplikacije instalirane Homebrewom
+
+Ako ste aplikaciju instalirali Homebrewom, njime je i uklonite da prestane da je prati:
+
+```bash
+brew uninstall --cask app-name
+```
+
+Dodajte `--zap` da uklonite i podešavanja i keš za koje Homebrew zna. Za alate komandne linije izostavite `--cask`. Šta Homebrew vodi, pokazuje `brew list --cask`.
+
+## Koji način izabrati?
+
+| Situacija | Najbolji način |
+|---|---|
+| Bilo koja aplikacija, bilo koji Mac | Finder → Applications → korpa |
+| Aplikacija iz App Storea, macOS Sequoia i stariji | Launchpad, držite dok ikone ne počnu da se tresu, ✕ |
+| Oslobađate prostor i želite da vidite veličine | System Settings → General → Storage → Applications |
+| Aplikacija s drajverima, proširenjima ili VPN-om | Njen program za deinstalaciju |
+| Instalirana Homebrewom | `brew uninstall --cask` |
+| Želite da uklonite i ostatke | Deinstalirajte, zatim očistite fajlove u folderu Library (dole) |
+
+<DownloadCTA />
+
+## Kad se aplikacija ne briše
+
+**„The item can’t be moved to the Trash because it’s open.”** (Stavka ne može da se premesti u korpu jer je otvorena.) Aplikacija ili njen pomoćnik još radi. Zatvorite je iz trake menija, a zatim u aplikaciji **Activity Monitor** (Applications → Utilities) potražite procese s nazivom aplikacije, izaberite ih i dugmetom ✕ zaustavite. Isključite je i u **System Settings → General → Login Items & Extensions**, a ako se vraća, ponovo pokrenite Mac.
+
+**„Can’t be modified or deleted because it’s required by macOS.”** (Ne može da se menja ni obriše jer je potrebna macOS-u.) To je Appleova aplikacija koja je deo sistema, poput Safarija, Maila ili Photos. Zaštićene su i ne mogu da se uklone, što je normalno. Appleove aplikacije koje ste sami instalirali iz prodavnice App Store, poput Pagesa ili iMovieja, možete da obrišete.
+
+**Traži se lozinka koju nemate.** Aplikacija je instalirana za sve korisnike i može da je ukloni samo administratorski nalog. Na poslovnom ili školskom Macu aplikacije organizacije mogu da budu zaključane; obratite se IT podršci.
+
+**Aplikacija se stalno vraća.** Nešto je ponovo instalira, obično pomoćnik u stavkama za prijavu ili profil za upravljanje na poslovnom Macu. Uklonite stavku za prijavu, deinstalirajte pomoćnika programom za deinstalaciju i opet obrišite aplikaciju. Gde se kriju, pokazuje vodič o [stavkama pokretanja na Macu](/blog/mac-startup-items).
+
+**Aplikacija je u korpi, ali korpa neće da se isprazni.** Pogledajte [šta da uradite kad se fajlovi na Macu ne brišu](/blog/how-to-delete-files-mac-wont-delete).
+
+## Šta ostaje posle prevlačenja u korpu
+
+Brisanjem se uklanja paket aplikacije, odnosno ono u folderu Applications. Fajlovi koje je napravila tokom korišćenja ostaju u vašem folderu Library:
+
+- **Application Support**: podaci i podešavanja aplikacije
+- **Caches**: privremeni fajlovi, ponekad nekoliko gigabajta
+- **Preferences**: mali fajlovi podešavanja `.plist`
+- **Containers** i **Group Containers**: podaci izolovanih aplikacija i onih iz prodavnice App Store
+- **Logs**, **Saved Application State** i **LaunchAgents** (pomoćnici koji se pokreću pri prijavi)
+
+Ako aplikaciju više nećete koristiti, to možete bezbedno da obrišete, a kod velikih aplikacija može da zauzima više od njih samih. Ako ćete je možda ponovo instalirati i želite podešavanja, zadržite ih. Vodič korak po korak o [uklanjanju ostataka aplikacija na Macu](/blog/uninstall-apps-completely-mac) pokazuje svaki folder i šta smete da uklonite.
+
+## Deinstalacija aplikacija na MacBooku
+
+Sve navedeno isto radi na MacBook Airu, MacBook Prou, iMacu i Mac miniju, na Apple silicon i Intel računarima. Na MacBooku se aplikacije češće brišu radi prostora jer je unutrašnji disk često manji. Tada počnite s 3. načinom da vidite najveće aplikacije, a za ostalo pogledajte [kako osloboditi prostor na MacBooku](/blog/macbook-storage-cleaner).
+
+## Obrišite aplikaciju i ostatke odjednom
+
+[Deinstalacija u MacDiskCleaneru](/mac-uninstaller) navodi svaku aplikaciju s punom veličinom uključujući ostatke, pronalazi njene prateće fajlove, keš, podešavanja i kontejnere i omogućava da pre uklanjanja poništite izbor onoga što želite da zadržite. Sve prvo ide u korpu, pa možete da vratite. Ugrađene Appleove aplikacije su zaštićene i ne mogu da se uklone. Deinstalacija je deo paketa Pro ($12.99 jednokratno); besplatna verzija pokazuje koje aplikacije zauzimaju najviše prostora.
+
+<DownloadCTA />

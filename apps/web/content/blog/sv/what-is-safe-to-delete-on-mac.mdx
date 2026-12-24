@@ -1,0 +1,65 @@
+---
+title: "Vad är säkert att radera på en Mac? En tydlig lista (och vad du undviker)"
+description: "En enkel lista över filer och mappar du säkert kan radera på en Mac för att frigöra plats (cache, loggar, installationsfiler, gamla kopior) och de du aldrig ska röra."
+date: "2026-12-14"
+keywords: ["vad kan man radera på mac", "vad är säkert att ta bort på mac", "vilka filer kan jag radera på mac", "mappar att ta bort mac", "kan jag radera library caches", "vad ska man inte radera på mac", "radera filer mac frigöra utrymme"]
+tldr: "Säkert att radera på en Mac: innehållet i ~/Library/Caches och ~/Library/Logs, gamla .dmg- och .pkg-installationsfiler och zip-filer i Hämtningar, appar som heter ”Installera macOS” efter uppdatering, säkerhetskopior av iPhone för enheter du inte längre använder, Xcode DerivedData och simulatorer du inte behöver samt rester av appar du raderat. Radera aldrig /System, /Library/Extensions, ~/Library/Keychains, inställningar för appar du använder eller något du inte känner igen. Flytta saker till papperskorgen först så att du kan ångra."
+related: ["delete-log-files-mac", "is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "Är det säkert att radera mappen Library Caches?"
+    a: "Att radera filerna i ~/Library/Caches är säkert, för apparna bygger upp dem igen. Radera inte själva mappen Caches, och avsluta appar först."
+  - q: "Kan jag radera gamla säkerhetskopior av iPhone?"
+    a: "Ja, för enheter du inte längre använder eller som säkerhetskopieras till iCloud. Radera dem i Finder → din enhet → Hantera säkerhetskopior."
+  - q: "Är det säkert att radera ”Installera macOS” från Appar?"
+    a: "Ja, när uppdateringen är installerad. Du kan hämta den igen från App Store eller Programuppdatering."
+  - q: "Vad ska jag aldrig radera på en Mac?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, databaserna för Mail och Meddelanden samt mapparna Preferences och Application Support för appar du fortfarande använder."
+---
+
+Raderar du fel fil på en Mac kan en app sluta fungera eller data gå förlorade. Raderar du rätt filer kan tiotals gigabyte frigöras. Här är den tydliga listan.
+
+## ✅ Säkert att radera
+
+| Vad | Var | Vanlig storlek |
+|---|---|---|
+| Appcache | ~/Library/Caches (filerna i den) | 2–20 GB |
+| Loggar | ~/Library/Logs | under 1 GB |
+| Gamla installationsfiler (.dmg, .pkg) och zip-filer | ~/Downloads | 1–30 GB |
+| Appar som heter ”Installera macOS …” | /Applications | ca 13 GB var |
+| Säkerhetskopior av gamla iPhone och iPad | Finder → enhet → Hantera säkerhetskopior | 5–100 GB |
+| Xcode DerivedData, gamla simulatorer | ~/Library/Developer | 10–100 GB |
+| node_modules i gamla projekt | dina projektmappar | 1–20 GB |
+| Rester av raderade appar | ~/Library/Application Support, Containers | 1–10 GB |
+| Dubblettfiler | var som helst | varierar |
+| Hämtningar i Mail som redan sparats på annan plats | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+Guider: [cache i Bibliotek](/blog/is-it-safe-to-delete-library-caches), [Xcode-cache](/blog/clear-xcode-cache), [säkerhetskopior av iPhone](/blog/iphone-backups-location-mac), [avinstallera appar helt](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Radera försiktigt
+
+- **Lokala ögonblicksbilder från Time Machine**: macOS tar bort dem självt, se [lokala ögonblicksbilder](/blog/time-machine-local-snapshots).
+- **Foton och videor**: kontrollera först att de finns i iCloud eller är säkerhetskopierade.
+- **Bilagor i Meddelanden**: radera dem inuti Meddelanden så att konversationen förblir hel.
+- **Docker-avbilder och virtuella maskiner**: ta bort dem inifrån Docker eller appen för virtuella maskiner.
+
+## ❌ Radera aldrig
+
+- **/System**, **/usr**, **/bin**, **/sbin**: det är själva macOS.
+- **/Library/Extensions** och systemets bakgrundstjänster.
+- **~/Library/Keychains**: dina lösenord.
+- Mapparna **Preferences** och **Application Support** för appar du fortfarande använder.
+- Något i Bibliotek som du inte känner igen.
+
+## Så gör du det säkert
+
+1. **Flytta till papperskorgen, radera inte direkt.** Då kan du lägga tillbaka.
+2. **Avsluta appar** innan du rensar deras cache.
+3. **Starta om** efteråt så att apparna bygger upp det de behöver.
+
+[MacDiskCleaner](/downloads) gör det här åt dig: **Cleanup** (rensning) listar bara objekt från den säkra listan, vart och ett med skälet till att det är säkert och var det ligger. Skyddade platser som systemmappar, nyckelringar och inställningar är spärrade, och allt hamnar i papperskorgen först, med **Recently Deleted** (Senast raderade) för att ångra.
+
+![Skärmen Cleanup i MacDiskCleaner listar cache med skälet till att var och en är säker](/real-app-cleanup-v2.png)
+
+## Kortversionen
+
+Cache, loggar, installationsfiler, gamla säkerhetskopior, utvecklardata och apprester är säkra. Systemmappar, nyckelringar och allt du inte känner igen är det inte. [Hämta MacDiskCleaner gratis](/downloads) för att se den säkra listan för din Mac.

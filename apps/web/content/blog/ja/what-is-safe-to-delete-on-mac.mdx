@@ -1,0 +1,65 @@
+---
+title: "Macで削除しても安全なファイルと、消してはいけないもの"
+description: "容量を空けるためにMacで安全に削除できるファイルとフォルダ（キャッシュ、ログ、インストーラ、古いバックアップ）と、絶対に削除してはいけないものを一覧にしました。"
+date: "2026-12-14"
+keywords: ["mac 削除してもいいファイル", "mac 消していいファイル", "mac 不要ファイル 削除", "mac ライブラリ 削除していいもの", "mac キャッシュ 削除 大丈夫", "mac 削除してはいけないファイル", "mac 容量 空ける"]
+tldr: "Macで安全に削除できるもの：~/Library/Cachesと~/Library/Logsの中身、ダウンロードにある古い.dmg/.pkgインストーラとzip、アップデート後の「macOSインストール」アプリ、もう使っていないデバイスのiPhoneバックアップ、不要なXcodeのDerivedDataとシミュレータ、削除したアプリの残りファイル。絶対に削除してはいけないもの：/System、/Library/Extensions、~/Library/Keychains、使っているアプリのPreferences、見覚えのないもの。まずゴミ箱に移動すれば、元に戻せます。"
+related: ["delete-log-files-mac", "is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "ライブラリのCachesフォルダを削除しても安全ですか？"
+    a: "~/Library/Cachesの中のファイルを削除するのは安全です。アプリが作り直します。Cachesフォルダ自体は削除せず、先にアプリを終了してください。"
+  - q: "古いiPhoneのバックアップは削除できますか？"
+    a: "はい。もう使っていないデバイスや、iCloudにバックアップ済みのデバイスのものは削除できます。Finder ▸ デバイス ▸ バックアップを管理から削除します。"
+  - q: "アプリケーションにある「macOSインストール」を削除しても安全ですか？"
+    a: "はい、アップデートが終わっていれば安全です。App Storeかソフトウェアアップデートからもう一度ダウンロードできます。"
+  - q: "Macで絶対に削除してはいけないものは？"
+    a: "/System、/usr、/bin、/Library/Extensions、~/Library/Keychains、メールとメッセージのデータベース、今も使っているアプリのPreferencesとApplication Supportのフォルダです。"
+---
+
+Macで間違ったファイルを削除すると、アプリが壊れたりデータが失われたりします。正しいものを削除すれば、数十GBを空けられます。分かりやすい一覧にまとめました。
+
+## ✅ 削除しても安全
+
+| 項目 | 場所 | 一般的なサイズ |
+|---|---|---|
+| アプリのキャッシュ | ~/Library/Caches（中のファイル） | 2–20 GB |
+| ログ | ~/Library/Logs | 1 GB未満 |
+| 古いインストーラ（.dmg、.pkg）とzip | ~/Downloads | 1–30 GB |
+| 「macOS …インストール」アプリ | /Applications | 1つ約13 GB |
+| 古いiPhone/iPadのバックアップ | Finder ▸ デバイス ▸ バックアップを管理 | 5–100 GB |
+| XcodeのDerivedData、古いシミュレータ | ~/Library/Developer | 10–100 GB |
+| 古いプロジェクトのnode_modules | 自分のプロジェクトフォルダ | 1–20 GB |
+| 削除したアプリの残りファイル | ~/Library/Application Support、Containers | 1–10 GB |
+| 重複ファイル | あらゆる場所 | さまざま |
+| 別の場所に保存済みのメールの添付ファイル | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+ガイド：[ライブラリのキャッシュ](/blog/is-it-safe-to-delete-library-caches)、[Xcodeのキャッシュ](/blog/clear-xcode-cache)、[iPhoneのバックアップ](/blog/iphone-backups-location-mac)、[アプリの完全なアンインストール](/blog/uninstall-apps-completely-mac)
+
+## ⚠️ 注意して削除する
+
+- **Time Machineのローカルスナップショット**：macOSが自動で削除します。[ローカルスナップショット](/blog/time-machine-local-snapshots)をご覧ください。
+- **写真とビデオ**：iCloudにあるか、バックアップ済みかを先に確認してください。
+- **メッセージの添付ファイル**：チャットの内容が崩れないよう、メッセージアプリの中で削除してください。
+- **Dockerのイメージと仮想マシン**：Dockerや仮想マシンのアプリの中から削除してください。
+
+## ❌ 絶対に削除しない
+
+- **/System**、**/usr**、**/bin**、**/sbin**：macOSそのものです。
+- **/Library/Extensions**とシステムの起動デーモン。
+- **~/Library/Keychains**：あなたのパスワードです。
+- 今も使っているアプリの**Preferences**と**Application Support**のフォルダ。
+- ライブラリの中の見覚えのないもの。
+
+## 安全な進め方
+
+1. <strong>消去せず、ゴミ箱に移動する。</strong>あとで戻せます。
+2. キャッシュを消す前に**アプリを終了する**。
+3. 最後に**再起動する**。アプリが必要なものを作り直します。
+
+[MacDiskCleaner](/downloads)なら、これを代わりに行えます。**Cleanup**（クリーンアップ）には安全な項目だけが、安全な理由と場所とともに表示されます。システムフォルダ、Keychains、Preferencesなどの保護された場所はブロックされ、すべてがまずゴミ箱に入り、**Recently Deleted**（最近削除した項目）から元に戻せます。
+
+![キャッシュの一覧と、それぞれが安全な理由を表示するMacDiskCleanerのCleanup画面](/real-app-cleanup-v2.png)
+
+## まとめ
+
+キャッシュ、ログ、インストーラ、古いバックアップ、開発データ、アプリの残りファイルは安全です。システムフォルダ、Keychains、見覚えのないものは安全ではありません。[MacDiskCleanerを無料でダウンロード](/downloads)して、あなたのMacで安全に消せるものを確認しましょう。

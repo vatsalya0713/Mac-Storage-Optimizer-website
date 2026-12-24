@@ -1,0 +1,67 @@
+---
+title: "Què ocupa espai al meu Mac? Descobreix-ho en 2 minuts"
+description: "Mira exactament què omple el disc del Mac (apps, documents, dades del sistema, memòria cau, descàrregues, còpies) i quines carpetes netejar primer."
+date: "2026-12-14"
+keywords: ["què ocupa espai al mac", "què omple el disc mac", "disc ple mac", "veure emmagatzematge mac", "analitzar emmagatzematge mac", "analitzador de disc mac", "com veure què ocupa espai al mac", "mapa del disc mac"]
+tldr: "Per veure què ocupa espai al Mac, obre Configuració del Sistema ▸ General ▸ Emmagatzematge i tindràs un repartiment aproximat per categories. Per a la resposta real, fes servir un analitzador de disc: la pantalla Storage de MacDiskCleaner mostra l'espai per categories, i Space Lens dibuixa cada carpeta com un bloc tan gran com l'espai que ocupa, de manera que els culpables salten a la vista. Els sospitosos habituals: descàrregues i instal·ladors antics, còpies de l'iPhone, Xcode i dades de desenvolupament, memòria cau d'apps, adjunts del Mail i Missatges i instantànies locals del Time Machine."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Com veig què ocupa espai al Mac?"
+    a: "Per a les categories, obre Configuració del Sistema ▸ General ▸ Emmagatzematge. Per veure-ho per carpetes, fes servir un analitzador de disc com Space Lens de MacDiskCleaner, que mostra cada carpeta segons l'espai que ocupa."
+  - q: "Per què les dades del sistema del meu Mac són tan grans?"
+    a: "Les dades del sistema inclouen memòria cau, registres, instantànies locals del Time Machine, còpies de l'iPhone, màquines virtuals i arxius de desenvolupament. A la guia sobre com eliminar-les trobaràs què es pot treure."
+  - q: "Quin és el millor analitzador d'emmagatzematge gratuït per al Mac?"
+    a: "Busca'n un que mostri les carpetes reals i et deixi actuar amb seguretat. La pantalla Storage i Space Lens de MacDiskCleaner són gratuïts; DaisyDisk és un mapa del disc de pagament molt conegut."
+  - q: "És segur eliminar el que troba l'analitzador?"
+    a: "Elimina només el que reconeguis. MacDiskCleaner marca el que és segur (memòria cau, instal·ladors antics), ho trasllada tot primer a la paperera i et deixa recuperar-ho des de Recently Deleted (eliminats fa poc)."
+---
+
+“El disc és gairebé ple.” Obres Configuració del Sistema, veus una barra enorme de *Dades del sistema* o *Documents* i encara no saps què eliminar. Aquí tens com saber exactament què ocupa espai al Mac i què pots netejar amb seguretat.
+
+## Pas 1: una visió ràpida al macOS
+
+Obre **Configuració del Sistema ▸ General ▸ Emmagatzematge**. Veuràs una barra de colors per categories (Aplicacions, Documents, Fotos, Missatges, Dades del sistema…) i recomanacions a sota. És un bon començament, però les categories no et diuen *quina carpeta* és el problema, i les dades del sistema són una caixa negra.
+
+## Pas 2: mira cada carpeta amb un analitzador
+
+![La pantalla Storage de MacDiskCleaner mostra l'espai per categories](/real-app-storage.png)
+
+
+Un analitzador d'emmagatzematge (o de disc) llegeix el disc i mostra on va realment l'espai.
+
+A [MacDiskCleaner](/disk-space-analyzer-mac):
+
+- **Storage** (emmagatzematge) mostra el disc per categories (apps, documents, descàrregues, desenvolupament, Mail, fotos i més) amb la mida de cadascuna; fes clic en una categoria per veure què hi ha.
+- **Space Lens** (mapa del disc) dibuixa la carpeta d'inici o tot el disc com blocs de colors, tan grans com l'espai que ocupen. El bloc més gran és el problema més gran. Fes clic en un bloc per entrar-hi, mira quan es va crear i obrir per última vegada i obre'l al Finder.
+
+Tots dos són gratuïts i només llegeixen el disc fins que tu decideixes eliminar alguna cosa.
+
+## Pas 3: comprova els sospitosos habituals
+
+A la majoria de Mac, l'espai va als mateixos llocs:
+
+| Què | On | Mida habitual |
+|---|---|---|
+| Descàrregues i instal·ladors antics (.dmg, .zip) | ~/Downloads | 2–30 GB |
+| Còpies de l'iPhone i l'iPad | ~/Library/Application Support/MobileSync | 5–100 GB |
+| Dades de desenvolupament (Xcode, node_modules, memòria cau) | ~/Library/Developer, projectes | 10–100 GB |
+| Memòria cau de les apps | ~/Library/Caches | 2–20 GB |
+| Adjunts del Mail i Missatges | ~/Library/Mail, ~/Library/Messages | 1–50 GB |
+| Instantànies locals del Time Machine | Dades del sistema | 5–100 GB |
+| Fotos i arxius duplicats | pertot arreu | variable |
+
+Guies per a cada ítem: [còpies de l'iPhone](/blog/iphone-backups-location-mac), [memòria cau de l'Xcode](/blog/clear-xcode-cache), [adjunts del Mail](/blog/mail-attachments-storage-mac), [instantànies locals](/blog/time-machine-local-snapshots), [fotos duplicades](/blog/duplicate-photos-mac).
+
+## Pas 4: neteja primer el que és segur
+
+Comença per l'espai que no trobaràs a faltar: memòria cau, registres, instal·ladors antics i restes d'apps eliminades. La pantalla **Cleanup** (neteja) de MacDiskCleaner ho llista amb el motiu de cada ítem, i tot va primer a la paperera. Després passa als [arxius grans](/blog/find-delete-large-files-mac) i als duplicats, on decideixes arxiu per arxiu.
+
+## Pas 5: que no es torni a omplir
+
+- Activa **Auto-Clean** (neteja automàtica) per buidar la memòria cau i els registres cada 7 dies o cada mes; mira [com netejar el Mac automàticament](/blog/auto-clean-mac-automatically).
+- Activa l'avís de **disc d'arrencada gairebé ple** per saber-ho abans que t'ho digui el macOS.
+- Si l'espai continua desapareixent, llegeix [per què el disc del Mac sempre s'omple](/blog/mac-storage-keeps-filling-up).
+
+## En resum
+
+El macOS et diu la categoria; un analitzador et diu la carpeta. [Descarrega MacDiskCleaner gratis](/downloads), obre **Space Lens** i comença pel bloc més gran.

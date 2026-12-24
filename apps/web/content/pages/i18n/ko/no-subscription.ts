@@ -1,0 +1,63 @@
+import type { ToolCopy } from '@/content/pages/tools/types'
+
+export const noSubscriptionCopy: ToolCopy = {
+  metaTitle: '구독 없는 Mac 클리너 — $12.99 한 번만 결제 | MacDiskCleaner',
+  metaDescription: '한 번만 사는 Mac 클리너: $12.99로 무제한 정리, 평생 업데이트, 30일 환불. 연간 플랜도 자동 갱신도 없습니다. 무료 버전 포함.',
+  keywords: ['구독 없는 맥 클리너', '맥 클리너 일시불', '맥 클리너 평생 라이선스', 'cleanmymac 대체 구독 없는', '맥 클리너 구독 없음', '한 번 결제 맥 정리 앱'],
+  breadcrumb: '구독 없음',
+  h1: '매년이 아니라',
+  h1Accent: '한 번만 결제하는 Mac 클리너.',
+  lead: 'MacDiskCleaner Pro는 $12.99를 한 번만 결제합니다. 연간 플랜도, 자동 갱신도, 계정도 없습니다. 무제한 정리, 모든 Pro 도구, 평생 업데이트를 받으며, 결제하지 않아도 무료 버전은 계속 작동합니다.',
+  heroPoints: ['$12.99 한 번 결제', '평생 업데이트', '30일 환불 보장', '무료 버전 포함'],
+  imageAlt: 'MacDiskCleaner 대시보드: 한 번 결제로 판매하는 Mac 클리너',
+  whatIsTitle: '구독 없는 Mac 클리너를 고르는 이유',
+  whatIsText: '대부분 저장 공간이 부족할 때, 1년에 몇 번만 Mac을 정리합니다. 이를 위해 매년 구독료를 내면 금세 큰 금액이 됩니다. 한 번 결제하는 라이선스는 길게 보면 더 저렴하고, 신경 쓰지 않아도 계속 작동하며, 모르는 사이에 갱신되지 않습니다.',
+  featuresTitle: '한 번 결제에 포함된 모든 것',
+  featuresLead: '더 비싼 연간 플랜에만 있는 기능은 없습니다.',
+  features: [
+    { title: '무제한 정리', text: '2 GB 한도 없음: 불필요한 파일, 중복, 대용량 파일, 개발 데이터를 원하는 만큼 정리하세요.' },
+    { title: '앱 제거', text: '캐시, 환경설정, 지원 파일까지 앱과 함께 삭제합니다.', pro: true },
+    { title: '개인정보 클리너', text: '브라우저 방문 기록, 캐시, 쿠키, 훑어보기 축소판.', pro: true },
+    { title: '시작 항목 관리', text: '로그인할 때마다 열리는 앱을 확인하고 제거합니다.', pro: true },
+    { title: '예약 스캔', text: '백그라운드에서 조용히 확인하고 확보할 공간이 있으면 알려 줍니다.', pro: true },
+    { title: '평생 업데이트', text: '추가 비용 없는 새 기능과 새 macOS 지원, 그리고 우선 지원.' },
+  ],
+  stepsTitle: '무료로 써 보고, 도움이 되면 한 번만 구매하세요',
+  steps: [
+    { title: '무료 다운로드', text: '계정도 카드도 필요 없습니다. Mac 전체를 스캔하고 모든 결과를 보세요.' },
+    { title: '2 GB 무료 정리', text: '무료 정리 한도로 내 파일에서 앱이 어떻게 작동하는지 확인하세요.' },
+    { title: '한 번만 업그레이드', text: '$12.99를 한 번 결제하면 한도가 사라집니다. 맞지 않으면 30일 안에 환불해 드립니다.' },
+  ],
+  compareTitle: '한 번 결제와 구독 비교',
+  compareLead: '사람들이 가장 많이 비교하는 클리너의 비용입니다.',
+  rows: [
+    { label: '가격', values: ['무료 버전 + Pro $12.99 한 번 결제', '구독(연 약 $39.95부터)', '무료', '$9.99 한 번 결제'] },
+    { label: '무료 사용 범위', values: ['전체 스캔 + 2 GB 정리, 기간 제한 없음', '7일 체험판', '완전 무료', '체험판은 스캔만, 삭제 불가'] },
+    { label: '불필요한 파일 및 캐시 정리', values: [true, true, true, false] },
+    { label: '중복 파일 찾기', values: [true, true, false, false] },
+    { label: '앱 제거(남은 파일까지 삭제)', values: ['Pro', true, false, false] },
+    { label: '악성 코드 검사', values: [false, true, false, false] },
+  ],
+  faq: [
+    {
+      q: '구독 없는 좋은 Mac 클리너가 있나요?',
+      a: '네. MacDiskCleaner Pro는 평생 업데이트가 포함된 $12.99 한 번 결제 제품입니다. OnyX는 무료이고, DaisyDisk($9.99)는 한 번 결제지만 디스크 공간 분석만 합니다. CleanMyMac은 주로 연간 구독으로 판매됩니다.',
+    },
+    { q: '결제한 뒤에는 어떻게 되나요?', a: '앱 안에서 구매하면 Pro가 바로 활성화되고 라이선스 키도 이메일로 받습니다. 갱신할 것도, 관리할 계정도 없습니다.' },
+    { q: '업데이트에 추가 비용이 드나요?', a: '아니요. 앞으로의 모든 업데이트가 한 번 결제한 가격에 포함됩니다.' },
+    {
+      q: '라이선스를 새 Mac으로 옮길 수 있나요?',
+      a: '네. 기존 Mac에서 “Deactivate License”(라이선스 비활성화)를 선택한 뒤 새 Mac에서 키를 활성화하세요. 기존 Mac이 없다면 지원팀에 문의하세요. 도와드리겠습니다.',
+    },
+    { q: '나에게 맞지 않으면 어떻게 하나요?', a: '30일 이내라면 이유를 묻지 않고 전액 환불해 드립니다. 라이선스 키와 함께 지원팀에 이메일을 보내세요.' },
+    { q: '무료 버전에 기간 제한이 있나요?', a: '아니요. 스캔과 모든 결과 보기는 평생 무료이며 총 2 GB까지 비용 없이 정리할 수 있습니다.' },
+  ],
+  related: [
+    { href: '/pricing', label: '가격 및 플랜' },
+    { href: '/vs/cleanmymac', label: 'MacDiskCleaner와 CleanMyMac 비교' },
+    { href: '/free-mac-cleaner', label: '무료 Mac 클리너: 포함된 기능' },
+    { href: '/mac-cleaner', label: 'Mac 클리너 앱' },
+  ],
+  ctaTitle: '한 번만 결제하고 Mac을 깨끗하게.',
+  ctaText: '무료로 다운로드해 내 파일로 써 보고, 도움이 될 때만 업그레이드하세요.',
+}

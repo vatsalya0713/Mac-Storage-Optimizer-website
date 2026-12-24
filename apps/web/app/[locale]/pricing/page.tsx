@@ -62,7 +62,7 @@ export default async function PricingPage({ params }: { params: Promise<Params> 
             </div>
 
             <div className="bento-card p-8 border-2 border-[#007AFF] relative flex flex-col">
-              <span className="absolute -top-3 left-8 bg-[#007AFF] text-white text-[11px] font-bold px-3 py-1 rounded-full">{c.proBadge}</span>
+              <span className="absolute -top-3 start-8 bg-[#007AFF] text-white text-[11px] font-bold px-3 py-1 rounded-full">{c.proBadge}</span>
               <h2 className="text-[14px] font-semibold text-[#007AFF] mb-1">{c.proName}</h2>
               <p className="text-[40px] font-extrabold text-[#1D1D1F] mb-1">$12.99</p>
               <p className="text-[13px] text-[#6E6E73] mb-6">{family ? `${c.macsPro} · ${c.proSub}` : c.proSub}</p>
@@ -83,7 +83,7 @@ export default async function PricingPage({ params }: { params: Promise<Params> 
 
             {family && (
               <div className="bento-card p-8 border-2 border-[#5856D6] relative flex flex-col">
-                <span className="absolute -top-3 left-8 bg-[#5856D6] text-white text-[11px] font-bold px-3 py-1 rounded-full">{tp('family.badge')}</span>
+                <span className="absolute -top-3 start-8 bg-[#5856D6] text-white text-[11px] font-bold px-3 py-1 rounded-full">{tp('family.badge')}</span>
                 <h2 className="text-[14px] font-semibold text-[#5856D6] mb-1">{tp('family.name')}</h2>
                 <p className="text-[40px] font-extrabold text-[#1D1D1F] mb-1">{tp('family.price')}</p>
                 <p className="text-[13px] text-[#6E6E73] mb-6">{tp('family.sub')}</p>
@@ -109,10 +109,10 @@ export default async function PricingPage({ params }: { params: Promise<Params> 
           <div className="max-w-[760px] mx-auto">
             <h2 className="text-[24px] font-extrabold tracking-tight text-[#1D1D1F] mb-6 text-center">{c.compareTitle}</h2>
             <div className="overflow-x-auto">
-              <table className="w-full border-collapse bento-card overflow-hidden text-[14px]">
+              <table className="w-full border-collapse bento-card overflow-hidden text-[14px] min-w-[460px]">
                 <thead>
                   <tr className="bg-[#F5F5F7] border-b border-[rgba(0,0,0,0.06)]">
-                    <th className="text-left p-4 font-semibold text-[#6E6E73]">&nbsp;</th>
+                    <th className="text-start p-4 font-semibold text-[#6E6E73]">&nbsp;</th>
                     <th className="p-4 font-bold text-[#1D1D1F]">{c.freeName}</th>
                     <th className="p-4 font-bold text-[#007AFF]">{c.proName}</th>
                     {family && <th className="p-4 font-bold text-[#5856D6]">{tp('family.name')}</th>}

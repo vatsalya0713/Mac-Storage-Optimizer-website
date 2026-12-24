@@ -1,0 +1,78 @@
+---
+title: "Cache wissen op een Mac (apps, browser en systeem), veilig uitgelegd"
+description: "Waar caches op je Mac staan, welke je kunt verwijderen, en hoe je app-, Safari-, Chrome-, Firefox- en DNS-cache wist zonder iets kapot te maken."
+date: "2026-10-09"
+keywords: ["cache wissen mac", "mac cache legen", "macbook cache wissen", "cachebestanden verwijderen mac", "safari cache wissen mac", "dns cache wissen mac"]
+tldr: "Om app-caches op een Mac te wissen, stop je de app, open je Finder → Ga → Ga naar map…, voer je ~/Library/Caches in en verplaats je de map van die app naar de prullenmand. Browsers hebben een eigen instelling: in Safari gebruik je Ontwikkel → Leeg caches (⌥⌘E), in Chrome Browsegegevens verwijderen → Gecachete afbeeldingen en bestanden. Caches worden vanzelf opnieuw gemaakt. Wissen geeft dus tijdelijk ruimte en lost kleine storingen op, maar maakt een Mac niet blijvend sneller."
+related: ["clear-browser-cache-mac", "how-to-clean-junk-files-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "Is het veilig om cachebestanden op een Mac te verwijderen?"
+    a: "App-caches van de gebruiker in ~/Library/Caches wissen is veilig: apps maken ze opnieuw. Stop eerst de app, verplaats mappen naar de prullenmand in plaats van ze meteen te wissen, en laat systeemcaches in /System met rust."
+  - q: "Wordt een Mac sneller als je de cache wist?"
+    a: "Meestal niet lang. Caches zijn er juist om dingen sneller te maken, dus direct na het wissen kunnen apps trager aanvoelen. Wissen helpt als een cache beschadigd is (een app doet vreemd) of als je dringend ruimte nodig hebt."
+  - q: "Hoe wis ik de Safari-cache op een Mac?"
+    a: "Zet ‘Toon functies voor webontwikkelaars’ aan in Safari → Instellingen → Geavanceerd en kies daarna Ontwikkel → Leeg caches, of druk op Option-Command-E."
+  - q: "Hoe wis ik de DNS-cache op een Mac?"
+    a: "Voer in Terminal uit: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder en voer je wachtwoord in."
+  - q: "Hoeveel ruimte nemen caches in?"
+    a: "Dat verschilt: een paar honderd megabyte op een nieuwe Mac, tot vele gigabytes op een Mac met druk gebruikte browsers, muziekstreaming, ontwerp- of ontwikkelapps."
+---
+
+Een cache is een verzameling bestanden die een app bewaart om iets niet twee keer te hoeven downloaden of berekenen. Caches zijn nuttig, maar ze groeien, kunnen beschadigd raken en tellen mee bij ‘Systeemgegevens’ en ‘Overig’ in je opslag. Zo wis je ze veilig.
+
+## Waar een Mac caches bewaart
+
+| Cache | Locatie | Veilig te wissen? |
+|---|---|---|
+| Caches van je apps | `~/Library/Caches` | Ja, stop eerst de app |
+| Browsercaches | In elke browser (zie hieronder) | Ja |
+| App-caches voor het hele systeem | `/Library/Caches` | Meestal, als beheerder; wees kieskeurig |
+| Systeemcaches van macOS | `/System/Library/Caches` | Nee, beveiligd en beheerd door macOS |
+| Developercaches (Xcode, npm, Gradle…) | `~/Library/Developer`, `~/.npm`, `~/.gradle` | Ja, de tools maken ze opnieuw |
+
+De `~` staat voor je thuismap. `~/Library` is standaard verborgen; open die in de Finder met **Ga → Ga naar map…** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>).
+
+## App-caches wissen
+
+1. Stop de apps waarvan je de cache wilt wissen.
+2. Druk in de Finder op <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>, typ `~/Library/Caches` en druk op Return.
+3. Ga naar de lijstweergave en zet **Weergave → Toon weergaveopties → Bereken alle groottes** aan om te zien welke mappen het grootst zijn.
+4. Verplaats de mappen van die app (met namen als `com.spotify.client`) naar de prullenmand.
+5. Open de app opnieuw en leeg de prullenmand als alles werkt.
+
+Tip: verplaats de **inhoud** van de map, niet `~/Library/Caches` zelf.
+
+## Browsercache wissen
+
+- **Safari:** Safari → **Instellingen → Geavanceerd** → vink **Toon functies voor webontwikkelaars** aan. Daarna **Ontwikkel → Leeg caches** (<Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>E</Kbd>). Wil je ook geschiedenis en cookies wissen, gebruik dan **Geschiedenis → Wis geschiedenis**.
+- **Chrome:** druk op <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> om **Browsegegevens verwijderen** te openen, kies een periode en vink **Gecachete afbeeldingen en bestanden** aan.
+- **Firefox:** **Instellingen → Privacy en beveiliging → Cookies en websitegegevens → Gegevens wissen…** en vink **Webinhoud in de buffer** aan.
+- **Edge:** **Instellingen → Privacy, zoeken en services → Browsegegevens wissen → Kiezen wat u wilt wissen**.
+
+Als je alleen de cache wist, blijf je ingelogd; als je cookies wist, word je op websites uitgelogd.
+
+<DownloadCTA />
+
+## De DNS-cache wissen
+
+Openen websites niet meer na een wijziging van netwerk, dan helpt het vaak om de DNS-cache te wissen:
+
+```bash
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
+
+Dit maakt geen schijfruimte vrij; het wist alleen de lijst met websiteadressen die je Mac heeft onthouden.
+
+## Developercaches
+
+Xcode DerivedData, simulatorbestanden en caches van pakketbeheerders (npm, Yarn, CocoaPods, Gradle, Cargo) zijn vaak de grootste caches op de Mac van een developer. Je kunt ze veilig verwijderen omdat de tools ze opnieuw maken. Op [MacDiskCleaner voor developers](/developers) lees je wat elke cache is en hoe je die terugkrijgt.
+
+## Wat cache wissen niet oplost
+
+- **Een trage Mac door vol geheugen**: kijk dan in Activiteitenweergave.
+- **Een schijf vol grote bestanden**: caches zijn zelden de grootste boosdoener; meestal zijn het duplicaten, video's, oude back-ups en Systeemgegevens.
+- **Snelheid op de lange termijn**: caches groeien terug zodra je de apps gebruikt.
+
+## Caches veilig wissen in één stap
+
+De opschoonscan van MacDiskCleaner vindt app-caches, logs en developercaches op je hele Mac, toont hoeveel elk inneemt en verplaatst wat je selecteert naar de prullenmand. Doet een app daarna vreemd, dan zet je de cache terug. Beveiligde systeemcaches worden nooit aangeraakt.

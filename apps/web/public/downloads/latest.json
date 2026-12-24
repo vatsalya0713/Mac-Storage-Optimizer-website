@@ -1,17 +1,18 @@
 {
-  "version": "1.2.2",
-  "build": 38,
-  "releasedAt": "2026-12-14",
+  "version": "1.2.3",
+  "build": 41,
+  "releasedAt": "2026-12-24",
   "notes": [
-    "Closing the window keeps MacDiskCleaner running in the menu bar, with alerts on",
-    "New alert when one app keeps the processor busy for 5 minutes, naming the app",
-    "Option to open at login in the menu bar, and a heat check right at launch",
-    "Search understands Spanish, German and French, like \"PDFs von Gmail\"",
-    "Finds Gmail, Outlook and Google Drive downloads and screen recordings reliably",
-    "Full-colour app icon in the menu bar and many small fixes"
+    "Now in 25 languages, with a right-to-left layout for Arabic and Hebrew",
+    "Search understands all 25 languages and also finds files in iCloud Drive, Dropbox, Google Drive and OneDrive",
+    "Faster scans: many folders are read at the same time",
+    "Safer duplicate cleanup: every copy is checked again right before it goes to the Trash",
+    "Monitor is easier to reach: near the top of the sidebar, in the toolbar and with ⌘6",
+    "Updates no longer get stuck on “Installing”, plus many small fixes",
+    "Updating from 1.2.0–1.2.2 and it stays on “Installing”? Press ⌥⌘Esc, choose MacDiskCleaner and Force Quit: the update then finishes by itself"
   ],
-  "url": "https://www.macdiskcleaner.com/downloads/MacDiskCleaner-1.2.2.dmg",
-  "sha256": "73fd5a49a2884097b10c7a96c356e4b71beebbc09cf34abf351745ed7f18e1e2",
-  "sizeBytes": 7751043,
+  "url": "https://www.macdiskcleaner.com/downloads/MacDiskCleaner-1.2.3.dmg",
+  "sha256": "c830877c148d7bd030e713322a0143258aab39f5c77e128acaa2c1797124761a",
+  "sizeBytes": 8634251,
   "minMacOS": "12"
 }

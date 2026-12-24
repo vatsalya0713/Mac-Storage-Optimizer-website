@@ -1,0 +1,189 @@
+---
+title: "Com trobar arxius duplicats al MacBook (gratis i amb seguretat)"
+description: "Troba arxius duplicats a qualsevol Mac amb el Finder, Fotos, Música i el Terminal, comprova que són iguals i elimina les còpies sobreres amb seguretat."
+date: "2026-12-24"
+keywords: ["com trobar arxius duplicats al macbook", "arxius duplicats mac", "trobar arxius iguals mac", "eliminar arxius duplicats mac", "duplicats terminal mac", "carpeta intel·ligent duplicats mac", "cercador de duplicats macbook"]
+tldr: "El macOS no té cap botó que trobi arxius duplicats. Per a les imatges, fes servir Fotos → Utilitats → Duplicats, i per a les cançons Música → Arxiu → Biblioteca → mostrar els ítems duplicats. Per a la resta, ordena una carpeta intel·ligent del Finder per mida per veure les còpies probables, o compara el contingut amb una suma de verificació al Terminal o amb una app com MacDiskCleaner. Elimina una còpia només quan el contingut coincideixi, i conserva'n sempre una."
+related: ["duplicate-photos-mac", "find-delete-large-files-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "El MacBook té un cercador de duplicats integrat?"
+    a: "Només per a dos tipus d'arxiu. Fotos té la col·lecció Duplicats (macOS Ventura i posteriors) i Música pot mostrar cançons iguals. El Finder no pot comparar el contingut d'arxius normals, així que per a documents, vídeos i descàrregues necessites una carpeta intel·ligent i comprovar-ho a mà, una ordre del Terminal o una app de duplicats."
+  - q: "Com trobo duplicats al Mac gratis?"
+    a: "Ordena una carpeta intel·ligent del Finder per mida i busca veïns amb la mateixa mida, o executa una ordre de suma de verificació al Terminal. MacDiskCleaner també troba duplicats gratis, i amb la versió gratuïta en pots eliminar fins a 2 GB en total."
+  - q: "És segur eliminar arxius duplicats al Mac?"
+    a: "Sí, si el contingut és igual, en conserves una còpia i són documents, descàrregues o arxius multimèdia teus. No toquis els duplicats de dins de les apps, les carpetes del sistema, ~/Library ni les biblioteques de fotos i música."
+  - q: "Per què no he guanyat espai després d'eliminar duplicats?"
+    a: "O encara no has buidat la paperera, o les còpies es van fer al Finder dins del mateix disc. En un disc APFS, el macOS fa que aquestes còpies comparteixin el mateix espai, així que eliminar-ne una n'allibera poc o gens."
+  - q: "Els arxius amb noms diferents poden ser duplicats?"
+    a: "Sí. El nom no forma part del contingut de l'arxiu, així que invoice.pdf i scan-0042.pdf poden ser el mateix arxiu. Per això comparar el contingut és millor que buscar per nom."
+  - q: "Com trobo duplicats en un disc extern?"
+    a: "Apunta l'eina al disc en lloc de la carpeta d'inici. Al Terminal, canvia ~/Downloads per la ruta del disc dins de /Volumes. A MacDiskCleaner, tria Choose folder… (tria una carpeta) a la finestra d'anàlisi i després el disc."
+---
+
+Descarregues el mateix PDF dues vegades, copies una carpeta de projecte “per si de cas” i deses un vídeo que ja és en una altra carpeta. Un any després, el MacBook és ple d'arxius que tens dues o tres vegades. Aquesta guia mostra com trobar-los amb les eines que el Mac ja té, com assegurar-te que dos arxius són iguals de debò i quines còpies no s'han de tocar mai.
+
+## Què compta com a duplicat?
+
+Un duplicat és un arxiu amb un **contingut** igual byte a byte al d'un altre. El nom, la carpeta i la data poden ser diferents. D'aquí surten tres regles senzilles:
+
+- **El mateix nom** no demostra res. Cada projecte té un `notes.txt`.
+- **La mateixa mida** és una pista. Dos arxius grans amb exactament els mateixos bytes sovint són còpies, però no sempre.
+- **El mateix contingut** és la prova. Es comprova amb una suma de verificació, una empremta curta calculada a partir de tot l'arxiu.
+
+<Figure src="/infographics/duplicate-check-it.svg" width="640" height="688" alt="Tres comprovacions de duplicats: el mateix nom no demostra res, la mateixa mida és una pista, la mateixa suma de verificació és la prova" caption="Només la tercera comprovació et diu que pots tractar un arxiu com a còpia." />
+
+Dues versions editades d'una foto, o un arxiu de Word i la seva exportació a PDF, són *semblants*, no duplicats. Cap eina no pot decidir per tu quina conservar.
+
+## Quina manera has de triar?
+
+| On són les còpies | Millor eina | Compara el contingut? | Preu |
+|---|---|---|---|
+| Fototeca de Fotos | Fotos → Duplicats | Sí, ho fa Fotos | Integrada |
+| Biblioteca de Música | Música → ítems duplicats | No, per les dades de la cançó | Integrada |
+| Una carpeta, p. ex. Descàrregues | Finder ordenat per mida | No, ho comproves tu | Integrada |
+| Diverses carpetes | Suma de verificació al Terminal | Sí | Integrada |
+| Tota la carpeta d'inici o un disc extern | App de duplicats | Sí | Anàlisi gratuïta amb MacDiskCleaner |
+
+## Manera 1: troba còpies probables al Finder
+
+El Finder no pot comparar el contingut, però pot posar els arxius sospitosos de costat.
+
+### Busca noms de còpia
+
+Quan dupliques un arxiu, el macOS afegeix al nom una paraula com “còpia”, i els navegadors hi afegeixen un número quan descarregues una cosa dues vegades.
+
+1. Obre el **Finder** i prem <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Fes clic a **Aquest Mac** o al nom de la carpeta actual per buscar només allà.
+3. Canvia el primer menú de **Tipus** a **Nom**, tria **conté** i escriu `còpia` (o copy, si tens el Mac en anglès).
+4. Repeteix la cerca amb `(1)` i `-1`.
+
+És ràpid, però es deixa totes les còpies amb un altre nom.
+
+### Crea una carpeta intel·ligent ordenada per mida
+
+Una carpeta intel·ligent és una cerca desada que s'actualitza sola. Va bé per als duplicats, perquè els arxius iguals sempre tenen la mateixa mida.
+
+1. Al Finder, tria **Arxiu → Nova carpeta intel·ligent**.
+2. Fes clic al botó **+** sota el camp de cerca.
+3. Posa **Tipus** a **Document**, **Pel·lícula**, **Imatge** o el que vulguis comprovar.
+4. Tria **Vista → com a llista** i prem <Kbd>⌘</Kbd> <Kbd>J</Kbd>. Comprova que **Mida** estigui marcada.
+5. Fes clic a la capçalera de la columna **Mida**. Ara els arxius amb la mateixa mida són l'un al costat de l'altre.
+6. Fes clic a **Desa** per conservar la carpeta intel·ligent a la barra lateral.
+
+Quan dos veïns tenen la mateixa mida, selecciona'ls tots dos i prem <Kbd>Space</Kbd> per veure'ls amb la vista ràpida. El Finder arrodoneix les mides, així que prem <Kbd>⌘</Kbd> <Kbd>I</Kbd> a cada arxiu i compara el nombre exacte de bytes.
+
+## Manera 2: duplicats a l'app Fotos
+
+Fotos és l'únic lloc on el macOS ho fa tot per tu. Necessites macOS Ventura o posterior.
+
+1. Obre **Fotos**.
+2. A la barra lateral, obre **Utilitats** i fes clic a **Duplicats**.
+3. Selecciona les còpies d'una o més files.
+4. Fes clic a **Fusiona** i confirma-ho.
+
+Un ítem es queda a la fototeca i els altres van a **Eliminats fa poc**, d'on els pots recuperar durant 30 dies. Si l'àlbum Duplicats no hi és o és buit, espera: l'app revisa la fototeca en segon pla, i una de gran necessita temps.
+
+Fotos només mira la seva fototeca. Una imatge que també és a Descàrregues o a l'escriptori no hi surt. La guia de [fotos duplicades al Mac](/blog/duplicate-photos-mac) explica més coses de les fototeques.
+
+## Manera 3: cançons iguals a Música
+
+1. Obre **Música** i fes clic a **Cançons** a la barra lateral.
+2. Tria **Arxiu → Biblioteca** i l'opció de mostrar els ítems duplicats, per veure cançons amb el mateix títol i artista.
+3. Mantén premuda <Kbd>⌥</Kbd> Opció amb el menú obert i tria mostrar els duplicats exactes, perquè també coincideixin l'àlbum i la versió.
+
+Fes servir la segona opció abans d'eliminar. La primera també mostra la versió en directe i la d'estudi de la mateixa cançó, i probablement les vols conservar totes dues.
+
+## Manera 4: compara el contingut al Terminal
+
+És la manera gratuïta més precisa per a arxius normals. L'ordre de sota llegeix tots els arxius de més d'1 MB de Descàrregues i Documents, en calcula la suma SHA-256 i només mostra els grups que coincideixen:
+
+```bash
+find ~/Downloads ~/Documents -type f -size +1M -exec shasum -a 256 {} + 2>/dev/null | awk '{a[$1]=a[$1] $0 "\n"; n[$1]++} END {for (h in n) if (n[h]>1) print a[h]}'
+```
+
+Cada bloc de línies és un conjunt d'arxius iguals. El codi llarg del començament és la suma, seguida de la ruta de l'arxiu. L'ordre **només mostra arxius i no elimina res**. Si el Terminal demana accés a les teves carpetes, permet-l'hi; si no, se les saltarà.
+
+Per comprovar només dos arxius, fes servir `cmp`. Si no mostra res, són iguals:
+
+```bash
+cmp ~/Downloads/video.mov ~/Movies/video.mov
+```
+
+<Callout type="note">
+**Fas servir l'iCloud Drive amb l'emmagatzematge del Mac optimitzat?** Els arxius amb la icona d'un núvol no són al Mac. Per comparar-ne el contingut, el macOS primer els ha de descarregar, així que revisa les carpetes locals abans que les sincronitzades.
+</Callout>
+
+## Manera 5: troba duplicats amb MacDiskCleaner
+
+El Terminal és precís, però encara has de llegir rutes llargues i decidir què se'n va. El [cercador de duplicats de MacDiskCleaner](/duplicate-file-finder-mac) fa la mateixa comparació en una finestra i sempre deixa una còpia al seu lloc. Funciona amb macOS 12 Monterey i posteriors, en Apple silicon i Intel.
+
+![El tauler de MacDiskCleaner amb la targeta de duplicats, que s'omple després d'una anàlisi a fons](/real-app-dashboard-v2.png)
+
+1. [Descarrega MacDiskCleaner](/downloads) i obre'l. Permet l'**accés complet al disc** si vols incloure Escriptori, Documents i Descàrregues.
+2. Inicia una anàlisi i tria **Deep scan** (anàlisi a fons). Quick scan (anàlisi ràpida) se salta els duplicats perquè comparar el contingut és el pas més lent.
+3. A **Where** (on), tria la carpeta d'inici, Descàrregues, Escriptori i Documents, o **Choose folder…** (tria una carpeta) per a una sola carpeta o un disc extern.
+4. Obre **Duplicates** (duplicats) a la barra lateral. Els grups que més espai alliberen són a dalt.
+5. Comprova la còpia marcada com a **Keep** (conserva). L'app la proposa segons la ubicació, la data i noms com “copy”. Si en vols una altra, fes clic a **Keep This** (conserva aquesta) a la seva fila.
+6. Al grup, fes clic a **Select Duplicates** (selecciona els duplicats), després a **Move to Trash** (trasllada a la paperera) i confirma-ho.
+7. Revisa la paperera i després buida-la per recuperar l'espai.
+
+La còpia marcada com a Keep no es pot seleccionar, així que no pots eliminar tot un grup per accident. **Smart Clean All** (neteja intel·ligent de tot) recull alhora les còpies sobreres de tots els grups. Segueix les propostes de l'app, així que si has triat una altra còpia amb Keep This, neteja aquell grup amb el seu botó.
+
+**Què és gratuït i què és Pro?** Trobar duplicats és gratuït. La versió gratuïta pot traslladar a la paperera fins a 2 GB en total, en tota l'app. Pro és un sol pagament de $12.99 i treu aquest límit.
+
+**Què no s'analitza.** Els arxius de menys de 100 KB, els ocults, les carpetes de memòria cau i el contingut de les apps i les fototeques se salten expressament. Els arxius de més de 500 MB es comparen per la mida exacta i mostres del principi, el mig i el final, perquè llegir-los sencers trigaria molt. Abans d'eliminar un vídeo gran i irreemplaçable, executa l'ordre `cmp` de dalt com a última comprovació.
+
+<DownloadCTA />
+
+## Quins duplicats es poden eliminar amb seguretat?
+
+<Figure src="/infographics/duplicate-where-it.svg" width="640" height="846" alt="On es poden eliminar duplicats amb seguretat: Descàrregues, Escriptori i Documents sí, carpetes sincronitzades amb cura, biblioteques de fotos i música només dins de la seva app, carpetes del sistema i de les apps mai" caption="La ubicació diu més del risc que el tipus d'arxiu." />
+
+**Normalment segurs**, quan el contingut coincideix:
+
+- Instal·ladors i arxius comprimits descarregats dues vegades (`.dmg`, `.pkg`, `.zip`)
+- El mateix adjunt desat des de diversos correus
+- Vídeos i imatges que són a Descàrregues i també a la seva carpeta
+- Còpies antigues “per si de cas” d'un projecte acabat
+
+**Comprova-ho abans:**
+
+- **Carpetes sincronitzades.** Si elimines un arxiu de l'iCloud Drive, el Dropbox o el Google Drive, també desapareix dels altres dispositius.
+- **Carpetes de projectes.** Els projectes de disseny, vídeo i programació sovint necessiten l'arxiu en aquell lloc. Treure una “còpia” espatlla el projecte.
+- **Còpies de seguretat.** Una segona còpia en un disc extern no sobra. Gràcies a ella encara tens els arxius si falla el Mac.
+
+**No els toquis:**
+
+- Res de `/System` ni `/Library`, ni la major part de `~/Library`
+- Arxius de dins d'una app. Moltes en contenen d'iguals, i sense un d'ells potser l'app no s'obrirà.
+- Arxius de dins d'una biblioteca de Fotos, Música, iMovie o Final Cut. Fes servir l'app a la qual pertany.
+
+La nostra llista de [què es pot eliminar amb seguretat al Mac](/blog/what-is-safe-to-delete-on-mac) repassa més carpetes.
+
+## Per què eliminar duplicats de vegades no allibera espai
+
+Això sorprèn molta gent. Els Mac actuals fan servir el sistema d'arxius APFS. Quan dupliques un arxiu al Finder dins del mateix disc, el macOS no escriu les dades una segona vegada. Tots dos arxius apunten al mateix espai fins que en canvies un. El Finder igualment mostra la mida completa de cadascun, així que un vídeo de 4 GB i la seva còpia semblen 8 GB però n'ocupen uns 4.
+
+A la pràctica vol dir:
+
+- Les còpies **descarregades dues vegades**, importades dues vegades o vingudes d'un altre disc ocupen espai real. Comença per aquestes.
+- Les còpies fetes amb l'ordre **Duplica** del Finder poden tornar poc espai o gens. Treure-les va bé per endreçar, però no n'esperis gigabytes.
+- Per això el total de qualsevol cercador de duplicats és una estimació. El resultat real és l'espai lliure a **Configuració del Sistema → General → Emmagatzematge** després de buidar la paperera.
+
+## Cinc errors habituals
+
+1. **Refiar-se del nom de l'arxiu.** `contract.pdf` i `contract (1).pdf` poden ser dues versions diferents. Compara el contingut.
+2. **Eliminar totes dues còpies.** Passa fàcilment quan neteges dues carpetes seguides. Decideix abans quina carpeta és la “casa” de l'arxiu.
+3. **Començar per la Biblioteca.** Hi ha molts duplicats, i gairebé tots són de les apps.
+4. **Buidar la paperera de seguida.** Treballa abans un dia o dos amb normalitat. Si falta alguna cosa, tria **Treu de la paperera**.
+5. **Perseguir arxius petits.** Mil icones iguals ocupen menys que un sol vídeo. Ordena per mida i para quan les xifres siguin petites.
+
+## Com evitar que tornin els duplicats
+
+- **Buida Descàrregues un cop al mes.** Allà neixen la majoria de còpies accidentals. La [guia per netejar les descàrregues](/blog/clean-up-downloads-folder-mac) són uns deu minuts.
+- **Mou els arxius en lloc de copiar-los.** Arrossegar a un altre disc crea una còpia. Mantén premuda <Kbd>⌘</Kbd> mentre arrossegues per moure'l.
+- **Importa les fotos una sola vegada.** Deixa que Fotos se salti les que ja té i buida la targeta de la càmera quan en tinguis una còpia de seguretat.
+- **Envia enllaços en lloc d'adjunts** per als arxius que edita tot l'equip.
+- **Per a l'historial, fes servir el Time Machine,** no carpetes “final”, “final 2” i “final de debò”.
+
+Si el disc continua ple després d'això, els duplicats no eren el problema principal. Busca els [arxius més grans del Mac](/blog/find-delete-large-files-mac), perquè un sol vídeo oblidat sovint ocupa més que centenars de còpies.

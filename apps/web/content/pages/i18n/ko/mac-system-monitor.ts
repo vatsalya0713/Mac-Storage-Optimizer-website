@@ -1,0 +1,83 @@
+import type { ToolCopy } from '@/content/pages/tools/types'
+
+export const macSystemMonitorCopy: ToolCopy = {
+  metaTitle: 'Mac 시스템 모니터: CPU, 메모리, 메뉴 막대(무료) | MacDiskCleaner',
+  metaDescription: '무료 Mac 시스템 모니터: 실시간 CPU, 메모리 압력, 디스크, 네트워크, 배터리 상태와 온도, 가장 바쁜 앱, 스마트 알림이 있는 메뉴 막대 위젯.',
+  keywords: [
+    '맥 시스템 모니터',
+    '맥 cpu 사용량 확인',
+    '맥 메뉴바 시스템 모니터',
+    '맥 활성 상태 보기 대체',
+    '맥북 배터리 상태 확인',
+    '맥 온도 확인',
+    '맥 메모리 사용량 확인',
+    '맥 성능 모니터 무료',
+  ],
+  breadcrumb: 'Mac 시스템 모니터',
+  h1: 'Mac이 무엇을 하는지',
+  h1Accent: '한눈에 확인하세요.',
+  lead: 'MacDiskCleaner 모니터는 CPU, 메모리 압력, 디스크, 네트워크, 배터리 상태와 온도를 실시간으로 보여 주고, 가장 많이 쓰는 앱을 순서대로 보여 주며, Mac이 느려지거나 가득 차기 전에 메뉴 막대에서 바로 알려 줍니다.',
+  heroPoints: ['무료', '메뉴 막대 위젯', '스마트 알림', 'Apple Silicon 및 Intel'],
+  imageAlt: '실시간 CPU, 메모리, 디스크, 네트워크, 배터리, 상위 앱을 보여 주는 MacDiskCleaner 모니터 화면',
+  whatIsTitle: 'Mac에서 시스템 모니터를 쓰는 이유',
+  whatIsText: '활성 상태 보기는 모든 프로세스를 보여 주지만, 팬이 왜 시끄러운지 Mac이 왜 느린지만 알고 싶을 때는 너무 많습니다. 시스템 모니터는 CPU, 메모리 압력, 스왑, 디스크 활동, 배터리, 온도처럼 중요한 수치를 한 화면에 모으고, 원인이 되는 앱을 가리키며, 살펴볼 일이 있으면 알려 줍니다.',
+  featuresTitle: '중요한 모든 것을 한 화면에',
+  featuresLead: '실시간 수치, 원인이 되는 앱, 필요할 때의 알림.',
+  features: [
+    { title: '실시간 CPU 및 메모리', text: 'CPU는 사용자와 시스템으로, 메모리는 앱, 와이어드, 압축됨으로 나눠 보여 주고 메모리 압력과 스왑도 표시합니다.' },
+    { title: '디스크 및 네트워크', text: '디스크 읽기/쓰기와 네트워크 다운로드/업로드를 2초마다 업데이트합니다.' },
+    { title: '배터리 상태', text: '충전량, 충전 상태, 사이클 수, 배터리 상태를 카드 하나에.' },
+    { title: '온도 상태', text: 'Normal(정상), Warm(따뜻함), Hot(뜨거움)으로 표시하고 Mac이 뜨거워지면 알려 줍니다.' },
+    { title: '상위 앱', text: 'CPU, 메모리, 디스크를 가장 많이 쓰는 앱. 무료는 상위 3개, Pro는 전체를 보여 주고 종료도 할 수 있습니다.', pro: true },
+    {
+      title: '메뉴 막대 위젯 및 알림',
+      text: '여유 공간, CPU, 메모리, 배터리를 시계 옆에 표시하고 메모리 부족, CPU를 독차지하는 앱, 뜨거운 Mac, 거의 찬 디스크를 알려 줍니다.',
+    },
+  ],
+  stepsTitle: '3단계로 Mac이 느린 이유 찾기',
+  steps: [
+    { title: '모니터 열기', text: '또는 메뉴 막대 아이콘을 클릭해 간단히 보세요.' },
+    { title: '원인 찾기', text: '높은 메모리 압력, 바쁜 CPU, 뜨거운 Mac, 그리고 그 원인이 되는 앱.' },
+    { title: '해결하기', text: '앱을 종료하고, 스왑용 디스크 공간을 비우고, 필요 없는 로그인 항목을 제거하세요.' },
+  ],
+  compareTitle: '시스템 모니터링: MacDiskCleaner와 다른 Mac 앱',
+  compareLead: '사람들이 가장 많이 비교하는 앱을 솔직하게 살펴봅니다.',
+  rows: [
+    { label: '가격', values: ['무료 버전 + Pro $12.99 한 번 결제', '구독(연 약 $39.95부터)', '무료', '$9.99 한 번 결제'] },
+    { label: '실시간 메모리 압력', values: [true, true, false, false] },
+    { label: '메모리를 가장 많이 쓰는 앱', values: [true, true, false, false] },
+    { label: '메모리 부족 알림', values: [true, true, false, false] },
+    { label: '구독 없음', values: [true, false, true, true] },
+  ],
+  faq: [
+    {
+      q: '무료 Mac 시스템 모니터가 있나요?',
+      a: '네. MacDiskCleaner의 모니터, 메뉴 막대 위젯, 스마트 알림은 무료입니다. Pro($12.99 한 번 결제)는 15분 기록, 모든 앱 목록, 모니터에서 앱 종료를 더합니다.',
+    },
+    {
+      q: 'Mac 배터리 상태는 어떻게 확인하나요?',
+      a: '시스템 설정 ▸ 배터리를 열고 배터리 상태 옆의 정보 버튼을 클릭하거나, MacDiskCleaner의 모니터에서 충전량, 사이클 수, 상태를 한 번에 확인하세요.',
+    },
+    {
+      q: 'CPU와 메모리를 메뉴 막대에서 보려면?',
+      a: 'MacDiskCleaner의 Settings ▸ Alerts & Menu Bar(설정 ▸ 알림 및 메뉴 막대)에서 메뉴 막대 위젯을 켜고 아이콘 옆에 표시할 항목(여유 공간, CPU, 메모리, 배터리)을 고르세요.',
+    },
+    {
+      q: 'Mac이 왜 뜨거워지나요?',
+      a: '대개 앱 하나가 CPU를 계속 쓰고 있습니다. 브라우저 탭, 비디오 내보내기, 멈춘 보조 프로그램 등입니다. 모니터에서 맨 위의 앱을 확인해 종료하거나 다시 시작하면 보통 Mac이 식습니다.',
+    },
+    { q: '모니터 때문에 Mac이 느려지나요?', a: '아니요. 2초마다 시스템 수치를 읽을 뿐이며 CPU를 아주 조금만 씁니다.' },
+  ],
+  related: [
+    { href: '/blog/see-ram-usage-mac-menu-bar', label: '메뉴 막대에서 RAM 사용량 보기' },
+    { href: '/blog/find-app-slowing-down-mac', label: '어떤 앱이 내 Mac을 느리게 하나요?' },
+    { href: '/blog/what-is-draining-battery-mac', label: 'MacBook 배터리를 소모하는 것은 무엇인가요?' },
+    { href: '/blog/activity-monitor-alternative-mac', label: '활성 상태 보기 대체 앱' },
+    { href: '/blog/mac-menu-bar-system-monitor', label: '메뉴 막대 시스템 모니터 가이드' },
+    { href: '/mac-memory-cleaner', label: 'Mac 메모리 클리너' },
+    { href: '/blog/speed-up-mac', label: '느린 Mac을 빠르게 하는 방법' },
+    { href: '/blog/how-to-free-up-memory-on-mac', label: 'Mac 메모리 확보하는 방법' },
+  ],
+  ctaTitle: 'Mac이 느려지는 이유를 알아보세요',
+  ctaText: '무료로 다운로드하고 메뉴 막대 위젯을 켜세요. 계정이 필요 없습니다.',
+}

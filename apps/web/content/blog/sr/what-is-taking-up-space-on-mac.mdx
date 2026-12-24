@@ -1,0 +1,67 @@
+---
+title: "Šta zauzima prostor na mom Macu? Saznajte za 2 minuta"
+description: "Tačno vidite šta puni disk Maca (aplikacije, dokumenti, System Data, keš, preuzimanja, kopije) i koje foldere prvo bezbedno da očistite."
+date: "2026-12-14"
+keywords: ["šta zauzima prostor na macu", "šta puni disk mac", "disk na macu pun", "pregled prostora mac", "analiza prostora mac", "analiza diska mac", "kako videti šta zauzima prostor na macu", "mapa diska mac"]
+tldr: "Da vidite šta zauzima prostor na Macu, otvorite System Settings ▸ General ▸ Storage za okvirnu podelu po kategorijama. Za pravi odgovor koristite analizu diska: ekran Storage u MacDiskCleaneru prikazuje prostor po kategorijama, a Space Lens crta svaki folder kao blok velik koliko i prostor koji zauzima, pa krivci upadaju u oči. Uobičajeni sumnjivci: stara preuzimanja i instalacije, kopije iPhonea, Xcode i razvojni podaci, keš aplikacija, prilozi iz aplikacija Mail i Messages i lokalni snimci stanja Time Machinea."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Kako da vidim šta zauzima prostor na Macu?"
+    a: "Za kategorije otvorite System Settings ▸ General ▸ Storage. Za prikaz po folderima koristite analizu diska poput Space Lensa u MacDiskCleaneru, koji svaki folder prikazuje prema zauzetom prostoru."
+  - q: "Zašto je System Data na mom Macu tako velik?"
+    a: "System Data obuhvata keš, logove, lokalne snimke stanja Time Machinea, kopije iPhonea, virtuelne mašine i razvojne fajlove. Šta možete da uklonite, piše u vodiču o brisanju System Data."
+  - q: "Koja je najbolja besplatna analiza prostora za Mac?"
+    a: "Tražite onu koja prikazuje stvarne foldere i omogućava bezbedno delovanje. Ekran Storage i Space Lens u MacDiskCleaneru su besplatni; DaisyDisk je poznata plaćena mapa diska."
+  - q: "Da li je bezbedno obrisati ono što analiza prostora pronađe?"
+    a: "Brišite samo ono što prepoznajete. MacDiskCleaner označava šta je bezbedno (keš, stare instalacije), sve prvo premešta u korpu i omogućava vraćanje iz Recently Deleted (nedavno obrisano)."
+---
+
+„Disk je skoro pun.” Otvorite System Settings, vidite veliku traku *System Data* ili *Documents* i još ne znate šta da obrišete. Evo kako da tačno saznate šta zauzima prostor na Macu i šta možete bezbedno da očistite.
+
+## 1. korak: brz pregled u macOS-u
+
+Otvorite **System Settings ▸ General ▸ Storage**. Vidite šarenu traku po kategorijama (Applications, Documents, Photos, Messages, System Data…), a ispod nje preporuke. Dobar početak, ali kategorije ne govore *koji je folder* problem, a System Data je crna kutija.
+
+## 2. korak: pogledajte svaki folder uz analizu prostora
+
+![Ekran Storage u MacDiskCleaneru prikazuje prostor po kategorijama](/real-app-storage.png)
+
+
+Analiza prostora (ili diska) čita disk i pokazuje kuda prostor stvarno odlazi.
+
+U [MacDiskCleaneru](/disk-space-analyzer-mac):
+
+- **Storage** (prostor) prikazuje disk po kategorijama (aplikacije, dokumenti, preuzimanja, programer, Mail, fotografije i druge) s veličinom svake; kliknite na kategoriju da vidite šta je unutra.
+- **Space Lens** (mapa diska) crta lični folder ili ceo disk kao šarene blokove, velike koliko i zauzet prostor. Najveći blok je najveći problem. Kliknite na blok da uđete u njega, vidite kad je napravljen i poslednji put otvoren i otvorite ga u Finderu.
+
+Oba su besplatna i samo čitaju disk dok sami ne odlučite da nešto uklonite.
+
+## 3. korak: proverite uobičajene sumnjivce
+
+Na većini Mac računara prostor odlazi na ista mesta:
+
+| Šta | Gde | Uobičajena veličina |
+|---|---|---|
+| Stara preuzimanja, instalacije (.dmg, .zip) | ~/Downloads | 2–30 GB |
+| Rezervne kopije iPhonea i iPada | ~/Library/Application Support/MobileSync | 5–100 GB |
+| Razvojni podaci (Xcode, node_modules, keš) | ~/Library/Developer, projekti | 10–100 GB |
+| Keš aplikacija | ~/Library/Caches | 2–20 GB |
+| Prilozi iz aplikacija Mail i Messages | ~/Library/Mail, ~/Library/Messages | 1–50 GB |
+| Lokalni snimci stanja Time Machinea | System Data | 5–100 GB |
+| Duple fotografije i fajlovi | svuda | različito |
+
+Vodiči za svaku stavku: [kopije iPhonea](/blog/iphone-backups-location-mac), [keš Xcodea](/blog/clear-xcode-cache), [prilozi iz Maila](/blog/mail-attachments-storage-mac), [lokalni snimci stanja](/blog/time-machine-local-snapshots), [duple fotografije](/blog/duplicate-photos-mac).
+
+## 4. korak: prvo očistite ono bezbedno
+
+Počnite s prostorom koji vam neće nedostajati: keš, logovi, stare instalacije i ostaci obrisanih aplikacija. Ekran **Cleanup** (čišćenje) u MacDiskCleaneru navodi ih uz razlog za svaku stavku, a sve prvo ide u korpu. Zatim pređite na [velike fajlove](/blog/find-delete-large-files-mac) i duplikate, gde odlučujete fajl po fajl.
+
+## 5. korak: neka se ne napuni opet
+
+- Uključite **Auto-Clean** (automatsko čišćenje) da se keš i logovi čiste na 7 dana ili mesečno; pogledajte [kako automatski čistiti Mac](/blog/auto-clean-mac-automatically).
+- Uključite upozorenje za **skoro pun disk za pokretanje** da za to saznate pre nego što javi macOS.
+- Ako prostor stalno nestaje, pročitajte [zašto se disk Maca stalno puni](/blog/mac-storage-keeps-filling-up).
+
+## Ukratko
+
+macOS vam kaže kategoriju, a analiza prostora folder. [Besplatno preuzmite MacDiskCleaner](/downloads), otvorite **Space Lens** i počnite od najvećeg bloka.

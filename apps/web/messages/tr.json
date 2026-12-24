@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "homeTitle": "MacDiskCleaner — Mac temizleme ve disk alanı açma uygulaması",
+    "homeDescription": "macOS için depolama temizleyicisi: gereksiz dosyaları silin, yinelenenleri bulun, uygulamaları tamamen kaldırın ve gigabaytlarca yer açın. Ücretsiz indirin.",
+    "siteName": "MacDiskCleaner"
+  },
+  "nav": {
+    "product": "Ürün",
+    "features": "Özellikler",
+    "howit": "Nasıl çalışır?",
+    "pricing": "Fiyatlar",
+    "freeMacCleaner": "Ücretsiz sürümde neler var?",
+    "compare": "vs. CleanMyMac",
+    "resources": "Kaynaklar",
+    "support": "Sık sorulan sorular",
+    "blog": "Blog",
+    "contact": "İletişim",
+    "download": "Ücretsiz indir"
+  },
+  "hero": {
+    "badge": "macOS 12 ve sonrası · Apple Silicon ve Intel’de yerel çalışır",
+    "titleLine1": "Mac için geliştirilen",
+    "titleAccent": "Mac temizleyicisi.",
+    "subtitle": "Gigabaytlarca yer açın, gizli gereksiz dosyaları ve yinelenenleri kaldırın, herhangi bir dosyayı tarif ederek bulun; işlemciyi, belleği ve pili doğrudan menü çubuğunda görün.",
+    "ctaPrimary": "Ücretsiz indir",
+    "ctaSecondary": "Nasıl çalıştığını görün",
+    "trust": [
+      "Abonelik yok",
+      "Tek seferlik satın alma",
+      "Her şey önce Çöp Sepeti’ne",
+      "30 gün içinde iade"
+    ],
+    "scanLabel": "Tarama tamamlandı",
+    "scanValue": "23.4 GB",
+    "scanSub": "kazanılabilir alan bulundu",
+    "scanRows": [
+      [
+        "Gereksiz dosyalar",
+        "2.1 GB"
+      ],
+      [
+        "Yinelenenler",
+        "1.3 GB"
+      ],
+      [
+        "Günlükler",
+        "0.8 GB"
+      ]
+    ],
+    "scanCta": "Şimdi temizle"
+  },
+  "stats": {
+    "items": [
+      {
+        "num": "$12.99",
+        "label": "Pro için tek ödeme, abonelik yok"
+      },
+      {
+        "num": "2 GB",
+        "label": "ücretsiz temizlik, deneme süresi yok"
+      },
+      {
+        "num": "%100",
+        "label": "Tarama yalnızca Mac’inizde"
+      },
+      {
+        "num": "30 gün",
+        "label": "Para iade garantisi"
+      }
+    ]
+  },
+  "features": {
+    "label": "Özellikler",
+    "title": "Mac’inizin ihtiyaç duyduğu tüm araçlar.",
+    "subtitle": "macOS için hazırlanmış eksiksiz bir araç takımı. Apple’ın donanımına gösterdiği özenle tasarlandı.",
+    "items": [
+      {
+        "title": "Gereksiz dosya temizliği",
+        "desc": "Önbellekleri, günlükleri ve gereksiz sistem dosyalarını otomatik olarak temizleyin. Uğraşmadan saniyeler içinde gigabaytlarca yer kazanın."
+      },
+      {
+        "title": "Yinelenen dosya bulucu",
+        "desc": "Dosya içeriklerini karşılaştırarak birebir kopyaları bulur; yalnızca birbirine benzeyen dosyalar işaretlenmez. En iyi kopyayı tutun, gerisini Çöp Sepeti’ne gönderin."
+      },
+      {
+        "title": "Depolama analizi ve alan haritası",
+        "desc": "Diskinizi, her klasörün kapladığı alan kadar büyük göründüğü renkli bir harita olarak görün. İçine girmek için tıklayın, göstermek veya kaldırmak için sağ tıklayın."
+      },
+      {
+        "title": "Gizlilik koruması",
+        "desc": "Tarayıcı geçmişini, çerezleri ve uygulama izlerini silin. Gizliliğiniz tamamen sizin kontrolünüzde."
+      },
+      {
+        "title": "Geliştirici ve yapay zekâ temizliği",
+        "desc": "Xcode derleme verilerini, node_modules’u, paket önbelleklerini ve yerel yapay zekâ modellerini (Ollama, Hugging Face, LM Studio) temizleyin; nelerin yeniden indirileceği belirtilir."
+      },
+      {
+        "title": "Büyük dosya tarayıcı",
+        "desc": "Yıllardır yer kaplayan eski indirmeleri, arşivleri ve unutulmuş dosyaları anında bulup kaldırın."
+      },
+      {
+        "title": "Akıllı arama",
+        "desc": "Aradığınızı kendi sözcüklerinizle, Türkçe ya da uygulamanın 25 dilinden birinde tarif edin; örneğin “gmail’den gelen pdf’ler” ya da “1 GB’tan büyük, 6 aydan eski videolar”. Adlarda, dosya içindeki metinlerde ve dosyanın geldiği yerde arar."
+      },
+      {
+        "title": "Menü çubuğu ve akıllı uyarılar",
+        "desc": "Boş alan, işlemci, bellek, ağ veya pil bilgisi saatin yanında. Bir uygulama işlemciyi meşgul ettiğinde, bellek azaldığında, Mac ısındığında veya disk dolduğunda haberiniz olur."
+      },
+      {
+        "title": "Canlı sistem monitörü",
+        "desc": "İşlemci, bellek sıkıntısı, disk, ağ, pil sağlığı ve sıcaklığı gerçek zamanlı; ayrıca en çok kaynak kullanan uygulamalar. Her 2 saniyede bir güncellenir."
+      },
+      {
+        "title": "Geri alınabilir güvenli silme",
+        "desc": "Her şey önce Çöp Sepeti’ne gider. Tek tıklamayla geri alın veya emin olduğunuzda kalıcı olarak silin."
+      },
+      {
+        "title": "Uygulama kaldırıcı",
+        "desc": "Bir uygulamayı gizli destek dosyaları, önbellekleri ve tercihleriyle birlikte kaldırın; geride hiçbir şey kalmasın."
+      },
+      {
+        "title": "Başlangıç yöneticisi",
+        "desc": "Oturum açıldığında başlayan veya arka planda çalışan tüm uygulama ve yardımcıları görün, Mac’inizi yavaşlatanları kapatın."
+      }
+    ]
+  },
+  "lifestyle": {
+    "label": "Kusursuz deneyim",
+    "title": "Yerel hissettirir.",
+    "titleAccent": "Çünkü öyle.",
+    "body": "MacDiskCleaner, macOS için sıfırdan geliştirildi. Yerel API’leri kullanır, sisteminizin güvenlik modeline uyar ve hem Apple Silicon hem de Intel Mac’lerde yerel olarak çalışır.",
+    "points": [
+      "macOS’e özgü tasarım",
+      "Apple Silicon ve Intel için optimize edildi",
+      "Yalnızca Mac’te, gizlilik öncelikli tarama",
+      "Zamanlanmış taramalar arka planda sessizce çalışır"
+    ]
+  },
+  "howit": {
+    "label": "Nasıl çalışır?",
+    "title": "Üç adım. Gerçek sonuçlar.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "İndirin ve yükleyin",
+        "desc": "Apple Silicon ve Intel’de yerel çalışan, macOS 12 ve sonrası için tek bir küçük dosya (10 MB’ın altında). Uygulamalar klasörüne sürükleyin, hazırsınız."
+      },
+      {
+        "num": "02",
+        "title": "Akıllı tarama başlatın",
+        "desc": "Tek tıklama tüm Mac’inizi derinlemesine tarar: gereksiz dosyalar, yinelenenler, büyük dosyalar ve daha fazlası."
+      },
+      {
+        "num": "03",
+        "title": "Güvenle temizleyin",
+        "desc": "Bulunanları inceleyin, kaldırılacakları seçin ve alanınızı güvenle geri kazanın. Sürpriz yok."
+      }
+    ]
+  },
+  "screenshots": {
+    "label": "Uygulama önizlemesi",
+    "titleStart": "Her ekranı görün.",
+    "titleAccent": "Her ayrıntıyı sevin.",
+    "subtitle": "Gerçek MacDiskCleaner arayüzünü keşfedin: güzel, anlaşılır ve etkili.",
+    "tabs": [
+      {
+        "id": "dashboard",
+        "label": "Pano",
+        "title": "Akıllı pano",
+        "desc": "Mac depolama alanınızın tam görünümü: disk kullanım grafiği, kazanılabilir alan ve size özel temizlik önerileri tek yerde."
+      },
+      {
+        "id": "duplicates",
+        "label": "Yinelenenler",
+        "title": "Yinelenen dosya bulucu",
+        "desc": "Tüm Mac’inizdeki birebir aynı dosyaları bulup kaldırın. Gruplar sayesinde asılları tutup kopyaları silebilirsiniz."
+      },
+      {
+        "id": "largefiles",
+        "label": "Büyük dosyalar",
+        "title": "Büyük dosya tarayıcı",
+        "desc": "Sessizce yer kaplayan dev dosyaları anında bulun. Boyuta göre sıralayın ve hızla yer açın."
+      },
+      {
+        "id": "oldfiles",
+        "label": "Eski dosyalar",
+        "title": "Eski dosya temizliği",
+        "desc": "Aylardır veya yıllardır açmadığınız dosyaları bulun. Güvenle arşivleyin ya da silin ve boşa giden gigabaytları geri kazanın."
+      },
+      {
+        "id": "cleanup",
+        "label": "Akıllı temizlik",
+        "title": "Tek tıkla temizlik",
+        "desc": "Gereksiz dosyaları tek tıkla kaldırın. Önbellek, geliştirici önbelleği, geçici dosyalar, günlükler, indirmeler ve yinelenenler tek seferde bulunur ve güvenle temizlenir."
+      },
+      {
+        "id": "uninstaller",
+        "label": "Kaldırıcı",
+        "title": "Uygulama kaldırıcı",
+        "desc": "Her uygulamanın verileriyle birlikte gerçek boyutunu görün, 90 gündür açmadıklarınızı bulun ve bir uygulamayı önbellekleri, tercihleri ve destek dosyalarıyla birlikte kaldırın."
+      },
+      {
+        "id": "privacy",
+        "label": "Gizlilik temizleyici",
+        "title": "Gizlilik temizleyici",
+        "desc": "Tarayıcı geçmişini, önbelleğini ve çerezleri ile Göz At küçük resim önbelleğini tek yerden silin."
+      },
+      {
+        "id": "startup",
+        "label": "Başlangıç yöneticisi",
+        "title": "Başlangıç yöneticisi",
+        "desc": "Oturum açıldığında otomatik başlayan her şeyi görün ve gerekmeyenleri kapatarak daha hızlı, daha sessiz bir Mac’e kavuşun."
+      }
+    ]
+  },
+  "pricing": {
+    "label": "Fiyatlar",
+    "title": "Basit. Dürüst. Tek fiyat.",
+    "subtitle": "Abonelik yok. Gizli ücret yok. Sonsuza dek sizin.",
+    "free": {
+      "name": "Ücretsiz",
+      "price": "$0",
+      "sub": "Her zaman ücretsiz.",
+      "features": [
+        "Tüm Mac’inizi tarayın; gizlenen veya bulanıklaştırılan sonuç yok",
+        "Yinelenenler, büyük ve eski dosyalar, indirmeler ve gereksiz dosyalar; hepsi görünür",
+        "Toplam 2 GB’a kadar ücretsiz temizlik (ömür boyu sınır)",
+        "Sınırsız tarama",
+        "Auto-Clean (otomatik temizlik), akıllı uyarılar ve menü çubuğu araç takımı",
+        "Canlı sistem monitörü"
+      ],
+      "cta": "Ücretsiz indir"
+    },
+    "pro": {
+      "badge": "EN AVANTAJLI",
+      "name": "Pro",
+      "price": "$12.99",
+      "sub": "Tek ödeme. Asla abonelik yok.",
+      "features": [
+        "Sınırsız temizlik; 2 GB sınırı yok",
+        "Büyük dosyaları ve gereksiz geliştirici dosyalarını kaldırma (Xcode, node_modules)",
+        "Uygulama kaldırıcı: geride kalan destek dosyalarını da siler",
+        "Gizlilik temizleyici: tarayıcı geçmişi, önbellek, çerezler, küçük resimler",
+        "Sınırsız Auto-Clean: 7 günde bir veya her ay",
+        "Başlangıç yöneticisi: oturum açma öğelerini ve arka plan yardımcılarını kaldırma",
+        "Tam monitör: 15 dakikalık geçmiş, tüm uygulamalar, ağır uygulamaları kapatma",
+        "Zamanlanmış taramalar: arka planda otomatik tarama",
+        "Ömür boyu güncelleme"
+      ],
+      "cta": "Pro’yu alın — $12.99",
+      "macs": "1 Mac için"
+    },
+    "family": {
+      "badge": "5 MAC",
+      "name": "Aile",
+      "price": "$24.99",
+      "sub": "Tek ödeme. Tek anahtarla en fazla 5 Mac.",
+      "features": [
+        "Pro’daki her şey",
+        "En fazla 5 Mac’te kullanım",
+        "Tüm ev için tek lisans anahtarı",
+        "Mac’leri istediğiniz zaman değiştirin",
+        "Ömür boyu güncelleme"
+      ],
+      "cta": "Aile planını alın — $24.99"
+    }
+  },
+  "faq": {
+    "label": "Sık sorulan sorular",
+    "title": "Sık sorulan sorular.",
+    "items": [
+      {
+        "q": "Kullanması güvenli mi?",
+        "a": "Evet. MacDiskCleaner yalnızca açıkça onayladığınız dosyaları siler. Her şey kalıcı olarak silinmeden önce Çöp Sepeti’ne taşınır, yani geri alınabilir; kaldırılmasının güvenli olduğunu doğrulamadığı sistem dosyalarına asla dokunmaz."
+      },
+      {
+        "q": "Mac’imde çalışır mı?",
+        "a": "Evet. MacDiskCleaner, en son sürüm dahil macOS 12 Monterey ve sonrasını, hem Apple Silicon (M1 ve daha yeni) hem de Intel Mac’lerde destekler. Rosetta gerekmez."
+      },
+      {
+        "q": "İşlemci ve bellek kullanımını menü çubuğunda görebilir miyim?",
+        "a": "Evet, ücretsiz olarak. Uygulamada Settings → Alerts & Menu Bar (Ayarlar → Uyarılar ve Menü Çubuğu) bölümünde simgenin yanında boş alan, işlemci, bellek, ağ veya pilden hangisinin görüneceğini seçin. Tek tıklama işlemciyi, belleği, diski, ağı, pili ve en çok kaynak kullanan üç uygulamayı açar."
+      },
+      {
+        "q": "PDF, ZIP veya Word dosyalarını bulabilir mi?",
+        "a": "Evet. Arama; dosyaları ada, içindeki metne, boyuta, tarihe ve indirildikleri yere göre bulur. İngilizce olarak “pdfs from gmail”, “zips bigger than 500 MB” veya “excel from last year” yazmayı deneyin. Arama ücretsizdir."
+      },
+      {
+        "q": "Ücretsiz sürüm gerçekten ücretsiz mi?",
+        "a": "Evet. Deneme süresi yoktur ve hiçbir şeyin süresi dolmaz: tarama ve tüm sonuçları görme her zaman ücretsizdir, toplam 2 GB’ı ücret ödemeden temizleyebilirsiniz. 2 GB’tan sonra uygulama, silmeye devam etmek için Pro veya lisans anahtarı ister."
+      },
+      {
+        "q": "Pro tam olarak neyin kilidini açar?",
+        "a": "Pro, 2 GB’lık ücretsiz temizlik sınırını kaldırır; büyük dosya ve geliştirici temizliğini, uygulama kaldırıcıyı, gizlilik temizleyiciyi, başlangıç yöneticisini, zamanlanmış taramaları, sınırsız Auto-Clean’i ve tam monitörü (tüm uygulamalar, 15 dakikalık geçmiş, ağır uygulamaları kapatma) açar. Ömür boyu güncelleme ve öncelikli destek de dahildir. Tek ödeme: 1 Mac için $12.99 veya en fazla 5 Mac için $24.99."
+      },
+      {
+        "q": "Eski Mac’lerde çalışır mı?",
+        "a": "MacDiskCleaner, Intel veya Apple Silicon üzerinde macOS 12 Monterey ya da sonrasını gerektirir; tek bir indirme desteklenen tüm Mac’lerde çalışır. macOS 11 Big Sur ve öncesinde açılmaz. Rehberlerimiz, Mac’inizin güncellenip güncellenemeyeceğini ve elle nasıl yer açılacağını gösterir."
+      },
+      {
+        "q": "Abonelik mi?",
+        "a": "Hayır. Pro, tek seferlik $12.99 ödemedir; yinelenen hiçbir ücret yoktur. Lisans sizindir."
+      },
+      {
+        "q": "Bir lisansı kaç Mac’te kullanabilirim?",
+        "a": "Pro 1 Mac’te etkinleştirilir. Aile planı ($24.99, tek ödeme) aynı anahtarla en fazla 5 Mac’te etkinleştirilir. Yeni Mac mi aldınız? Eskisinde “Deactivate License” (lisansı devre dışı bırak) seçeneğini seçin ve anahtarı yenisinde etkinleştirin."
+      },
+      {
+        "q": "İade alabilir miyim?",
+        "a": "Evet. Tüm Pro satın alımlarında 30 gün içinde, soru sorulmadan tam iade yapılır. İletişim sayfasından (macdiskcleaner.com/contact) lisans anahtarınızla birlikte bize yazın."
+      },
+      {
+        "q": "CleanMyMac veya OnyX’ten farkı ne?",
+        "a": "MacDiskCleaner, CleanMyMac’in yinelenen planlarının aksine aboneliksiz, tek seferlik bir satın almadır; OnyX’te bulunmayan rehberli yinelenen dosya bulucu ve büyük dosya tarayıcı da içerir. Ayrıntılar için özellik özellik karşılaştırmamıza bakın."
+      },
+      {
+        "q": "Verilerimi topluyor veya yüklüyor mu?",
+        "a": "Hayır. Tarama, yinelenen dosya tespiti ve temizlik Mac’inizde yapılır; dosya içerikleri, adları ve klasör yolları hiçbir yere gönderilmez. Uygulama yalnızca lisansınızı etkinleştirmek, güncellemeleri denetlemek, ücretsiz 2 GB sayacını tutmak ve günde bir kez anonim kullanım sayısı göndermek (uygulama sürümü, macOS, dil, Ücretsiz veya Pro) için internete bağlanır; bu sayımı ayarlardan kapatabilirsiniz."
+      },
+      {
+        "q": "Pro ne kadar?",
+        "a": "Pro $12.99’dır ve bir kez ödenir. Son tutar, siz ödeme yapmadan önce ödeme sayfasında gösterilir."
+      },
+      {
+        "q": "Yardıma ihtiyacım olursa?",
+        "a": "Doğrudan desteğe ulaşmak için İletişim sayfasını (macdiskcleaner.com/contact) kullanın. Her mesajı yanıtlıyoruz; Pro müşterilere öncelik veriyoruz."
+      },
+      {
+        "q": "Kullanmak için internet bağlantısı gerekir mi?",
+        "a": "Yalnızca Pro lisansınızı ilk kez etkinleştirirken ve güncellemeleri denetlerken kısa süreliğine. Tarama ve temizlik çevrimdışı çalışır."
+      }
+    ],
+    "moreTitle": "Başka sorunuz mu var?",
+    "moreText": "Her mesajı okuyor ve 1–2 iş günü içinde yanıtlıyoruz.",
+    "moreCta": "Bize ulaşın"
+  },
+  "footer": {
+    "privacy": "Gizlilik Politikası",
+    "terms": "Koşullar",
+    "tagline": "Dünyanın dört bir yanındaki Mac kullanıcıları için <heart></heart> ile yapıldı.",
+    "copyright": "© 2026 MacDiskCleaner. All rights reserved."
+  },
+  "success": {
+    "title": "Her şey hazır.",
+    "subtitle": "MacDiskCleaner Pro lisans anahtarınız hazır. Size e-postayla da gönderdik.",
+    "keyLabel": "Lisans anahtarınız",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "instructionsTitle": "Sonraki adımlar",
+    "step1": "MacDiskCleaner’ı Mac’inize indirip açın.",
+    "step2": "Uygulamada MacDiskCleaner › Enter License Key… (lisans anahtarı gir) seçeneğini seçin ve yukarıdaki anahtarı yapıştırın.",
+    "step3": "“Activate” (etkinleştir) düğmesini tıklayın; hemen Pro’ya geçersiniz.",
+    "downloadCta": "MacDiskCleaner’ı indir",
+    "supportNote": "E-posta gelmedi mi? İstenmeyen posta klasörünüze bakın veya macdiskcleaner.com/contact adresinden bize yazın.",
+    "appNote": "Uygulama içinden mi satın aldınız? MacDiskCleaner’a dönün; Pro birkaç saniye içinde otomatik açılır. Bir şey yapıştırmanız gerekmez."
+  },
+  "common": {
+    "home": "MacDiskCleaner",
+    "download": "Ücretsiz indir",
+    "downloadForMac": "Mac için ücretsiz indir",
+    "ctaTitle": "Mac’inizi temizlemeye hazır mısınız?",
+    "ctaSubtitle": "İndirmesi ücretsiz. Başlamak için hesap gerekmez.",
+    "versionLine": "Sürüm {version} · {size} MB · macOS 12 ve sonrası · Apple Silicon ve Intel",
+    "faqTitle": "Sık sorulan sorular",
+    "relatedTitle": "İlgili rehberler",
+    "updated": "Güncelleme: {date}",
+    "readTime": "{minutes} dk okuma",
+    "quickAnswer": "Kısa yanıt",
+    "inlineCtaTitle": "MacDiskCleaner ile tek taramada halledin",
+    "inlineCtaText": "Mac’inizdeki gereksiz, yinelenen ve büyük dosyaları bulur, hepsini ücretsiz gösterir ve seçtiklerinizi önce Çöp Sepeti’ne taşır; böylece yanlışlıkla hiçbir şey kaybolmaz.",
+    "allGuides": "Tüm rehberler",
+    "blogTitle": "Mac temizlik rehberleri ve depolama ipuçları",
+    "blogDescription": "Mac’te yer açmak için pratik ve doğru rehberler: gereksiz dosyalar, Sistem Verileri, yinelenenler, büyük dosyalar, Çöp Sepeti ve daha fazlası.",
+    "blogH1": "Mac temizlik rehberleri",
+    "blogLead": "Yer açmak ve Mac’inizi hızlı tutmak için pratik ve doğru rehberler.",
+    "blogBreadcrumb": "Blog",
+    "moreInEnglish": "İngilizce diğer kılavuzlar"
+  },
+  "footerLinks": {
+    "developers": "Geliştiriciler için",
+    "changelog": "Sürüm notları",
+    "safety": "Güvenlik",
+    "vsCleanMyMac": "vs. CleanMyMac",
+    "contact": "İletişim",
+    "help": "Yardım",
+    "download": "İndir",
+    "guides": "Rehberler",
+    "systemData": "Sistem Verileri",
+    "macCleaner": "Mac temizleyici",
+    "diskAnalyzer": "Disk analizi",
+    "macOptimizer": "Mac optimizasyonu",
+    "macStorageCleaner": "Mac depolama temizliği",
+    "macMemoryCleaner": "Mac bellek temizliği",
+    "systemMonitor": "Mac sistem monitörü",
+    "fileSearch": "Mac dosya arama",
+    "uninstaller": "Kaldırıcı",
+    "duplicates": "Yinelenen dosya bulucu",
+    "largeFiles": "Büyük dosyalar",
+    "noSubscription": "Abonelik yok"
+  },
+  "downloadStarter": {
+    "started": "İndirme başladı",
+    "notStarted": "Başlamadı mı? <link>İndirmek için burayı tıklayın</link>.",
+    "firstTime": "Bir dakikadan kısa sürede yükleyin:",
+    "step1": "İndirilen <b>MacDiskCleaner.dmg</b> dosyasını açın ve <b>MacDiskCleaner</b>’ı <b>Uygulamalar</b> klasörüne sürükleyin.",
+    "step2": "MacDiskCleaner’ı Uygulamalar’dan açın. macOS ilk seferde internetten indirilen bir uygulamayı açmak istediğinizi onaylamanızı ister; <b>Aç</b>’ı tıklayın. Uygulama Apple tarafından imzalanmış ve onaylanmıştır.",
+    "step3": "Hepsi bu kadar. Yeni sürüm çıktığında uygulama haber verir ve tek tıkla güncellenir."
+  },
+  "contact": {
+    "metaTitle": "MacDiskCleaner desteğine ulaşın",
+    "metaDescription": "Lisans anahtarları, Pro’yu yeni bir Mac’e taşıma, iade, hata bildirimi veya özellik önerileri için MacDiskCleaner desteğine ulaşın. 1–2 iş günü içinde yanıtlıyoruz.",
+    "title": "Bize yazın",
+    "lead": "Sorular, hata bildirimleri veya özellik önerileri: hepsini okuyor ve 1–2 iş günü içinde yanıtlıyoruz.",
+    "sentTitle": "Mesaj gönderildi",
+    "sentText": "Teşekkürler, en kısa sürede size döneceğiz.",
+    "sendAnother": "Başka bir mesaj gönder",
+    "name": "Ad",
+    "email": "E-posta",
+    "topic": "Konu",
+    "message": "Mesaj",
+    "send": "Mesajı gönder",
+    "catGeneral": "Genel soru",
+    "catSupport": "Destek / teknik sorun",
+    "catBug": "Hata bildir",
+    "catSuggestion": "Özellik öner",
+    "errorGeneric": "Bir sorun oluştu. Lütfen yeniden deneyin veya aşağıdaki adrese doğrudan e-posta gönderin.",
+    "errorNetwork": "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin veya aşağıdaki adrese doğrudan e-posta gönderin.",
+    "emailNote": "Pro müşterileri: öncelikli yardım için mesajınıza lisans anahtarınızı ekleyin. Genellikle 1–2 iş günü içinde e-postayla yanıtlıyoruz.",
+    "helpTitle": "Hızlı yanıtlar",
+    "helpLead": "Birçok sorunun yanıtı bir dakikada bulunur. Sizinki burada yoksa yukarıdan bize mesaj gönderin.",
+    "faq": [
+      {
+        "q": "Pro satın aldım ama lisans anahtarımı bulamıyorum",
+        "a": "Uygulama içinden satın aldıysanız Pro birkaç saniye içinde kendiliğinden açılır. Anahtar, ödeme sırasında kullandığınız adrese license@macdiskcleaner.com adresinden de gönderilir; istenmeyen posta klasörünüze de bakın. Hâlâ yok mu? O e-posta adresini belirterek bize yazın, yeniden gönderelim."
+      },
+      {
+        "q": "Lisansımı yeni bir Mac’e nasıl taşırım?",
+        "a": "Eski Mac’te Settings → License → Manage… (Ayarlar → Lisans → Yönet) bölümünü açıp “Deactivate on This Mac” (bu Mac’te devre dışı bırak) seçeneğini seçin, sonra aynı anahtarı yeni Mac’e girin. Eski Mac artık yoksa veya silindiyse anahtarınızı bize gönderin, biz serbest bırakalım."
+      },
+      {
+        "q": "Anahtarımın zaten kullanıldığı söyleniyor",
+        "a": "Her Pro anahtarı bir Mac içindir (Aile planı beş Mac). Mac’inizi değiştirdiyseniz veya sıfırladıysanız eski Mac hâlâ yer tutuyor olabilir. Anahtarınızı ve kullanmak istediğiniz Mac’in adını gönderin, eski yeri boşaltalım."
+      },
+      {
+        "q": "İade alabilir miyim?",
+        "a": "Evet. Tüm Pro ve Aile satın alımları 30 gün içinde iade edilebilir. Yukarıda “Destek / teknik sorun” seçeneğini seçin ve satın alırken kullandığınız e-posta adresini yazın."
+      },
+      {
+        "q": "Hata nasıl bildirilir?",
+        "a": "“Hata bildir” seçeneğini seçin; Mac modelinizi, macOS sürümünüzü, MacDiskCleaner sürümünü (MacDiskCleaner → About) ve soruna yol açan adımları yazın. Ekran görüntüsü çok işe yarar."
+      }
+    ],
+    "linksTitle": "Daha fazla yardım",
+    "linkHelp": "Yardım merkezi: başlangıç, temizlik, uyarılar ve lisanslar",
+    "linkPricing": "Planlar ve fiyatlar: Ücretsiz, Pro ve Aile",
+    "linkSecurity": "Güvenlik ve gizlilik: uygulama neyi okur, neyi gönderir",
+    "linkDownloads": "En son sürümü indir"
+  },
+  "notFound": {
+    "title": "Bu sayfa burada değil.",
+    "text": "Bağlantı eski veya yanlış yazılmış olabilir. En çok aranan sayfalar şunlar:",
+    "home": "Ana sayfa",
+    "pricing": "Fiyatlar",
+    "guides": "Rehberler",
+    "contact": "Desteğe ulaş"
+  },
+  "cookie": {
+    "text": "İzin verirseniz bu site, hangi sayfaların yararlı olduğunu görmek için Google Analytics kullanır; reklam yok, veri satışı yok. <link>Gizlilik Politikamıza</link> bakın.",
+    "decline": "Reddet",
+    "accept": "Kabul et",
+    "label": "Çerez tercihleri"
+  },
+  "macCheck": {
+    "supported": "Mac’iniz: {mac}. MacDiskCleaner bu Mac’te çalışır.",
+    "tooOldTitle": "Mac’inizde {mac} çalışıyor",
+    "tooOldText": "MacDiskCleaner macOS 12 Monterey veya sonrasını gerektirdiği için bu Mac’te açılmaz. Yine de şu ücretsiz rehberlerle elle yer açabilirsiniz:",
+    "guide1": "Mac’iniz Monterey’e güncellenebilir mi? Modelinizi kontrol edin",
+    "guide2": "Big Sur veya Catalina’da elle yer açma",
+    "downloadAnyway": "Yine de indir",
+    "unknown": "macOS 12 Monterey ve sonrasında, Apple Silicon ve Intel’de çalışır. Kontrol etmek için: Apple menüsü → Bu Mac Hakkında.",
+    "otherTitle": "MacDiskCleaner bir Mac uygulamasıdır",
+    "otherText": "İndirmek için bu sayfayı Mac’inizde açın: macdiskcleaner.com/downloads"
+  },
+  "homeMore": {
+    "menubar": {
+      "label": "Menü çubuğu monitörü",
+      "title": "Mac’inizin durumu,",
+      "titleAccent": "bir tık uzağınızda.",
+      "body": "Tek bir pencere açmadan Mac’inizin ne yaptığını görün. MacDiskCleaner saatin yanında durur ve küçük sorunlar yavaşlamaya dönüşmeden sizi uyarır.",
+      "points": [
+        "Simgenin yanında işlemci, bellek, boş alan, ağ veya pil",
+        "İşlemciyi, belleği veya diski en çok kullanan 3 uygulama tek tıkla",
+        "Yoğun çalışan uygulama, düşük bellek, ısınma ve dolu disk uyarıları",
+        "Oturum açıldığında başlar, pencere kapalıyken de izlemeyi sürdürür"
+      ],
+      "cta": "Sistem monitörünü keşfedin",
+      "alt": "İşlemci, bellek, disk, ağ ve pil bilgilerini gösteren MacDiskCleaner monitörü"
+    },
+    "search": {
+      "label": "Akıllı arama",
+      "title": "Her dosyayı bulun.",
+      "titleAccent": "Tarif etmeniz yeter.",
+      "body": "Klasörlerde dolaşmayı bırakın. Dosya türü, boyut, tarih veya geldiği yer gibi hatırladığınız şeyi yazın; MacDiskCleaner, PDF ve belgelerin içindeki sözcükler dahil hemen bulsun.",
+      "examples": [
+        "videos over 1 GB older than 6 months",
+        "zips bigger than 500 MB",
+        "dmgs older than a month",
+        "pdfs from gmail",
+        "screenshots from last year",
+        "screen recordings over 500 MB"
+      ],
+      "cta": "Aramanın yapabildiği her şeyi görün",
+      "alt": "Örnek sorgular ve hızlı erişim içeren MacDiskCleaner arama ekranı"
+    },
+    "pros": {
+      "label": "Her tür iş için",
+      "title": "Çalışma biçiminize uygun.",
+      "subtitle": "Mac’inizle ne yaparsanız yapın, onu hızlı ve ferah tutmanız için pratik rehberler.",
+      "items": [
+        {
+          "title": "Geliştiriciler",
+          "desc": "Kontrolden çıkan derlemeleri, izleyicileri ve Docker’ı bulun; Xcode ve npm önbelleklerini temizleyin.",
+          "href": "/blog/mac-performance-for-developers"
+        },
+        {
+          "title": "Video kurgucuları",
+          "desc": "Dışa aktarma sırasında ısıyı ve boş alanı izleyin, eski çekimleri arşivleyin.",
+          "href": "/blog/mac-performance-for-video-editors"
+        },
+        {
+          "title": "Müzik yapımcıları",
+          "desc": "Çıtırtı ve kesintilere yol açmadan arka plan uygulamalarını yakalayın.",
+          "href": "/blog/mac-performance-for-music-producers"
+        },
+        {
+          "title": "Tasarımcılar",
+          "desc": "Photoshop ve Figma için belleği ve çalışma diskini boş tutun.",
+          "href": "/blog/mac-performance-for-designers"
+        },
+        {
+          "title": "Uzaktan çalışanlar",
+          "desc": "Kesilen görüşmenin Mac’ten mi ağdan mı kaynaklandığını saniyeler içinde anlayın.",
+          "href": "/blog/mac-performance-for-remote-workers"
+        },
+        {
+          "title": "Fotoğrafçılar",
+          "desc": "Diskinizi dolduran yinelenen fotoğrafları ve dev RAW dosyalarını bulun.",
+          "href": "/blog/mac-storage-for-photographers"
+        },
+        {
+          "title": "Öğrenciler",
+          "desc": "Ödevlerinizi kaybetmeden küçük MacBook SSD’nizde yer açın.",
+          "href": "/blog/mac-storage-for-students"
+        },
+        {
+          "title": "Eski Mac’ler",
+          "desc": "Eski bir Mac’i adım adım yeniden hızlandırın.",
+          "href": "/blog/speed-up-old-mac"
+        }
+      ]
+    },
+    "guides": {
+      "label": "Rehberler",
+      "title": "Popüler Mac rehberleri.",
+      "all": "Tüm rehberlere göz atın",
+      "compare": "Uygulamaları mı karşılaştırıyorsunuz?",
+      "vs": "MacDiskCleaner vs"
+    }
+  },
+  "a11y": {
+    "toggleMenu": "Menüyü aç veya kapat",
+    "changeLanguage": "Dili değiştir",
+    "breadcrumb": "Gezinme yolu",
+    "yes": "Evet",
+    "no": "Hayır",
+    "love": "sevgi",
+    "laptopAlt": "MacBook Pro üzerinde MacDiskCleaner",
+    "deskAlt": "Masa üzerinde MacBook Pro"
+  }
+}

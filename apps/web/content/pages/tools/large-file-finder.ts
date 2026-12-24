@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { ToolCopy } from './types'
+import * as ja from '@/content/pages/i18n/ja/large-file-finder'
+import * as it from '@/content/pages/i18n/it/large-file-finder'
+import * as ptBr from '@/content/pages/i18n/pt-br/large-file-finder'
+import * as ko from '@/content/pages/i18n/ko/large-file-finder'
+import * as zhHant from '@/content/pages/i18n/zh-hant/large-file-finder'
+import * as tr from '@/content/pages/i18n/tr/large-file-finder'
+import * as nl from '@/content/pages/i18n/nl/large-file-finder'
+import * as kaCopy from '@/content/pages/i18n/ka/large-file-finder'
+import * as caCopy from '@/content/pages/i18n/ca/large-file-finder'
+import * as msCopy from '@/content/pages/i18n/ms/large-file-finder'
+import * as srCopy from '@/content/pages/i18n/sr/large-file-finder'
+import * as hrCopy from '@/content/pages/i18n/hr/large-file-finder'
+import * as ruCopy from '@/content/pages/i18n/ru/large-file-finder'
+import * as roCopy from '@/content/pages/i18n/ro/large-file-finder'
+import * as heCopy from '@/content/pages/i18n/he/large-file-finder'
+import * as thCopy from '@/content/pages/i18n/th/large-file-finder'
+import * as idCopy from '@/content/pages/i18n/id/large-file-finder'
+import * as svCopy from '@/content/pages/i18n/sv/large-file-finder'
+import * as plCopy from '@/content/pages/i18n/pl/large-file-finder'
+import * as arCopy from '@/content/pages/i18n/ar/large-file-finder'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/large-file-finder'
 
 // Targets "find large files mac", "large file finder mac" and "find big
 // files on mac".
@@ -30,7 +51,7 @@ export const largeFileFinderCopy: Localized<ToolCopy> = {
     featuresLead: 'See the files worth removing first.',
     features: [
       { title: 'Size filters', text: 'Show files over 100 MB, 500 MB, 1 GB or 5 GB, biggest first.' },
-      { title: 'Old files', text: 'Files you haven’t opened in a long time, from 30 days to 2 years — your choice.' },
+      { title: 'Old files', text: 'Files you haven’t opened in a long time, from 30 days to 1 year — your choice.' },
       { title: 'Plain-word search', text: 'Type “movies over 2 GB” or “zip files older than a year” and get the list right away.' },
       { title: 'Space Lens map', text: 'See where big files sit inside your folders as a color map sized by space used.' },
       { title: 'Open or reveal', text: 'Open a file or show it in Finder before you decide to remove it.' },
@@ -94,7 +115,7 @@ export const largeFileFinderCopy: Localized<ToolCopy> = {
     featuresLead: 'Mira primero los archivos que merece la pena quitar.',
     features: [
       { title: 'Filtros de tamaño', text: 'Muestra archivos de más de 100 MB, 500 MB, 1 GB o 5 GB, de mayor a menor.' },
-      { title: 'Archivos antiguos', text: 'Archivos que no abres hace tiempo, de 30 días a 2 años, como prefieras.' },
+      { title: 'Archivos antiguos', text: 'Archivos que no abres hace tiempo, de 30 días a 1 año, como prefieras.' },
       { title: 'Búsqueda con palabras normales', text: 'Escribe «películas de más de 2 GB» o «zip de hace más de un año» y obtén la lista al momento.' },
       { title: 'Mapa Space Lens', text: 'Mira dónde están los archivos grandes dentro de tus carpetas en un mapa de colores.' },
       { title: 'Abre o localiza', text: 'Abre un archivo o muéstralo en Finder antes de decidir si lo quitas.' },
@@ -109,7 +130,7 @@ export const largeFileFinderCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner frente a otras formas de buscar archivos grandes',
     compareLead: 'Cómo encuentran los archivos grandes las apps que más se comparan.',
     rows: [
-      { label: 'Precio', values: ['Plan gratis + Pro por 12,99 $ (pago único)', 'Suscripción (desde unos 39,95 $/año)', 'Gratis', '9,99 $ (pago único)'] },
+      { label: 'Precio', values: ['Plan gratis + Pro por $12.99 (pago único)', 'Suscripción (desde unos $39.95/año)', 'Gratis', '$9.99 (pago único)'] },
       { label: 'Archivos grandes y antiguos', values: [true, true, false, 'A mano, con el mapa'] },
       { label: 'Mapa visual de carpetas', values: [true, true, false, true] },
       { label: 'Buscador de duplicados', values: [true, true, false, false] },
@@ -119,7 +140,7 @@ export const largeFileFinderCopy: Localized<ToolCopy> = {
     faq: [
       { q: '¿Cómo encuentro archivos grandes en el Mac?', a: 'En Finder pulsa ⌘F, elige Tipo → Otro → Tamaño del archivo y pon «es mayor que» 1 GB. En Ajustes del Sistema → General → Almacenamiento → Documentos también ves archivos grandes. MacDiskCleaner los lista todos en un solo lugar, de mayor a menor.' },
       { q: '¿Qué archivos grandes se pueden borrar?', a: 'Normalmente instaladores antiguos (.dmg, .pkg), comprimidos ya extraídos, vídeos descargados que ya viste y copias antiguas del iPhone. Evita archivos dentro de carpetas del sistema y de apps; MacDiskCleaner los bloquea por ti.' },
-      { q: '¿El buscador de archivos grandes es gratis?', a: 'Sí, encontrarlos lo es. Analizar y listar archivos grandes y antiguos es gratis y sin límite de tiempo. Mover archivos grandes a la Papelera desde la lista forma parte de Pro (12,99 $, pago único); los archivos antiguos cuentan para los 2 GB de limpieza gratis.' },
+      { q: '¿El buscador de archivos grandes es gratis?', a: 'Sí, encontrarlos lo es. Analizar y listar archivos grandes y antiguos es gratis y sin límite de tiempo. Mover archivos grandes a la Papelera desde la lista forma parte de Pro ($12.99, pago único); los archivos antiguos cuentan para los 2 GB de limpieza gratis.' },
       { q: '¿Puedo deshacer el borrado de un archivo grande?', a: 'Sí. MacDiskCleaner envía los archivos a la Papelera. Usa Devolver en la pantalla Eliminados recientemente o en la Papelera de Finder hasta vaciarla.' },
       { q: '¿Por qué no veo algunas carpetas?', a: 'macOS protege algunas carpetas hasta que concedes Acceso total al disco. Actívalo en Ajustes del Sistema → Privacidad y seguridad → Acceso total al disco para incluir Escritorio, Documentos y Descargas.' },
     ],
@@ -158,7 +179,7 @@ export const largeFileFinderCopy: Localized<ToolCopy> = {
     featuresLead: 'Sieh zuerst die Dateien, bei denen sich das Entfernen lohnt.',
     features: [
       { title: 'Größenfilter', text: 'Dateien über 100 MB, 500 MB, 1 GB oder 5 GB, die größten zuerst.' },
-      { title: 'Alte Dateien', text: 'Dateien, die du lange nicht geöffnet hast – von 30 Tagen bis 2 Jahren, wie du willst.' },
+      { title: 'Alte Dateien', text: 'Dateien, die du lange nicht geöffnet hast – von 30 Tagen bis 1 Jahr, wie du willst.' },
       { title: 'Suche in normalen Worten', text: 'Tippe „Filme über 2 GB“ oder „ZIP-Dateien älter als ein Jahr“ und erhalte sofort die Liste.' },
       { title: 'Space-Lens-Karte', text: 'Sieh als Farbkarte, wo große Dateien in deinen Ordnern liegen.' },
       { title: 'Öffnen & im Finder zeigen', text: 'Öffne eine Datei oder zeige sie im Finder, bevor du sie entfernst.' },
@@ -173,7 +194,7 @@ export const largeFileFinderCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner im Vergleich: große Dateien finden',
     compareLead: 'Wie die am häufigsten verglichenen Apps große Dateien finden.',
     rows: [
-      { label: 'Preis', values: ['Gratis-Version + Pro für einmalig 12,99 $', 'Abo (ab ca. 39,95 $/Jahr)', 'Kostenlos', 'Einmalig 9,99 $'] },
+      { label: 'Preis', values: ['Gratis-Version + Pro für einmalig $12.99', 'Abo (ab ca. $39.95/Jahr)', 'Kostenlos', 'Einmalig $9.99'] },
       { label: 'Große & alte Dateien finden', values: [true, true, false, 'Manuell über die Karte'] },
       { label: 'Ordner als Karte', values: [true, true, false, true] },
       { label: 'Duplikate finden', values: [true, true, false, false] },
@@ -183,7 +204,7 @@ export const largeFileFinderCopy: Localized<ToolCopy> = {
     faq: [
       { q: 'Wie finde ich große Dateien auf dem Mac?', a: 'Drücke im Finder ⌘F, wähle Art → Andere → Dateigröße und stelle „ist größer als“ 1 GB ein. Auch unter Systemeinstellungen → Allgemein → Speicher → Dokumente siehst du große Dateien. MacDiskCleaner listet alle großen Dateien des Mac an einem Ort, die größten zuerst.' },
       { q: 'Welche großen Dateien kann ich gefahrlos löschen?', a: 'Meist alte Installer (.dmg, .pkg), bereits entpackte Archive, gesehene heruntergeladene Videos und alte iPhone-Backups. Finger weg von Dateien in System- und App-Ordnern – MacDiskCleaner sperrt diese für dich.' },
-      { q: 'Ist die Suche nach großen Dateien kostenlos?', a: 'Ja, das Finden schon. Scannen und Auflisten großer und alter Dateien ist ohne Zeitlimit kostenlos. Große Dateien aus der Liste in den Papierkorb zu legen gehört zu Pro (einmalig 12,99 $); alte Dateien zählen zu den kostenlosen 2 GB.' },
+      { q: 'Ist die Suche nach großen Dateien kostenlos?', a: 'Ja, das Finden schon. Scannen und Auflisten großer und alter Dateien ist ohne Zeitlimit kostenlos. Große Dateien aus der Liste in den Papierkorb zu legen gehört zu Pro (einmalig $12.99); alte Dateien zählen zu den kostenlosen 2 GB.' },
       { q: 'Kann ich das Löschen rückgängig machen?', a: 'Ja. MacDiskCleaner legt Dateien in den Papierkorb. Nutze „Zurücklegen“ unter „Zuletzt gelöscht“ oder im Finder-Papierkorb, bis du ihn leerst.' },
       { q: 'Warum sehe ich manche Ordner nicht?', a: 'macOS schützt manche Ordner, bis du den Festplattenvollzugriff erlaubst. Aktiviere ihn unter Systemeinstellungen → Datenschutz & Sicherheit → Festplattenvollzugriff, um Schreibtisch, Dokumente und Downloads einzubeziehen.' },
     ],
@@ -222,7 +243,7 @@ export const largeFileFinderCopy: Localized<ToolCopy> = {
     featuresLead: 'Voyez d’abord les fichiers qui valent la peine d’être supprimés.',
     features: [
       { title: 'Filtres de taille', text: 'Fichiers de plus de 100 Mo, 500 Mo, 1 Go ou 5 Go, du plus gros au plus petit.' },
-      { title: 'Fichiers anciens', text: 'Fichiers non ouverts depuis longtemps, de 30 jours à 2 ans, au choix.' },
+      { title: 'Fichiers anciens', text: 'Fichiers non ouverts depuis longtemps, de 30 jours à 1 an, au choix.' },
       { title: 'Recherche en langage courant', text: 'Tapez « films de plus de 2 Go » ou « zip de plus d’un an » et obtenez la liste aussitôt.' },
       { title: 'Carte Space Lens', text: 'Voyez sur une carte en couleurs où se trouvent les gros fichiers dans vos dossiers.' },
       { title: 'Ouvrir ou afficher', text: 'Ouvrez un fichier ou affichez-le dans le Finder avant de le supprimer.' },
@@ -237,7 +258,7 @@ export const largeFileFinderCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner face aux autres façons de trouver les gros fichiers',
     compareLead: 'Comment les apps les plus comparées trouvent les gros fichiers.',
     rows: [
-      { label: 'Prix', values: ['Offre gratuite + Pro à 12,99 $ (paiement unique)', 'Abonnement (à partir d’environ 39,95 $/an)', 'Gratuit', '9,99 $ (paiement unique)'] },
+      { label: 'Prix', values: ['Offre gratuite + Pro à $12.99 (paiement unique)', 'Abonnement (à partir d’environ $39.95/an)', 'Gratuit', '$9.99 (paiement unique)'] },
       { label: 'Gros fichiers et fichiers anciens', values: [true, true, false, 'À la main, via la carte'] },
       { label: 'Carte visuelle des dossiers', values: [true, true, false, true] },
       { label: 'Recherche de doublons', values: [true, true, false, false] },
@@ -247,7 +268,7 @@ export const largeFileFinderCopy: Localized<ToolCopy> = {
     faq: [
       { q: 'Comment trouver les gros fichiers sur mon Mac ?', a: 'Dans le Finder, appuyez sur ⌘F, choisissez Type → Autre → Taille du fichier et réglez « est supérieure à » 1 Go. Réglages Système → Général → Stockage → Documents montre aussi les gros fichiers. MacDiskCleaner les liste tous au même endroit, du plus gros au plus petit.' },
       { q: 'Quels gros fichiers peut-on supprimer sans risque ?', a: 'En général les anciens installeurs (.dmg, .pkg), les archives déjà extraites, les vidéos téléchargées déjà vues et les vieilles sauvegardes d’iPhone. Évitez les fichiers des dossiers système et des apps — MacDiskCleaner les bloque pour vous.' },
-      { q: 'La recherche de gros fichiers est-elle gratuite ?', a: 'Oui, pour les trouver. Analyser et lister les fichiers volumineux et anciens est gratuit et sans limite de durée. Mettre les gros fichiers à la Corbeille depuis la liste fait partie de Pro (12,99 $ une fois) ; les fichiers anciens comptent dans les 2 Go de nettoyage gratuit.' },
+      { q: 'La recherche de gros fichiers est-elle gratuite ?', a: 'Oui, pour les trouver. Analyser et lister les fichiers volumineux et anciens est gratuit et sans limite de durée. Mettre les gros fichiers à la Corbeille depuis la liste fait partie de Pro ($12.99 une fois) ; les fichiers anciens comptent dans les 2 Go de nettoyage gratuit.' },
       { q: 'Puis-je annuler la suppression d’un gros fichier ?', a: 'Oui. MacDiskCleaner place les fichiers dans la Corbeille. Utilisez Remettre dans l’écran Supprimés récemment ou dans la Corbeille du Finder tant qu’elle n’est pas vidée.' },
       { q: 'Pourquoi certains dossiers n’apparaissent-ils pas ?', a: 'macOS protège certains dossiers tant que l’accès complet au disque n’est pas autorisé. Activez-le dans Réglages Système → Confidentialité et sécurité → Accès complet au disque pour inclure Bureau, Documents et Téléchargements.' },
     ],
@@ -260,4 +281,25 @@ export const largeFileFinderCopy: Localized<ToolCopy> = {
     ctaTitle: 'Trouvez vos plus gros fichiers',
     ctaText: 'Téléchargez gratuitement et voyez en quelques secondes les plus gros fichiers de votre Mac.',
   },
+  ja: ja.largeFileFinderCopy,
+  it: it.largeFileFinderCopy,
+  'pt-br': ptBr.largeFileFinderCopy,
+  ko: ko.largeFileFinderCopy,
+  'zh-hant': zhHant.largeFileFinderCopy,
+  tr: tr.largeFileFinderCopy,
+  nl: nl.largeFileFinderCopy,
+  ka: kaCopy.largeFileFinderCopy,
+  ca: caCopy.largeFileFinderCopy,
+  ms: msCopy.largeFileFinderCopy,
+  sr: srCopy.largeFileFinderCopy,
+  hr: hrCopy.largeFileFinderCopy,
+  ru: ruCopy.largeFileFinderCopy,
+  ro: roCopy.largeFileFinderCopy,
+  he: heCopy.largeFileFinderCopy,
+  th: thCopy.largeFileFinderCopy,
+  id: idCopy.largeFileFinderCopy,
+  sv: svCopy.largeFileFinderCopy,
+  pl: plCopy.largeFileFinderCopy,
+  ar: arCopy.largeFileFinderCopy,
+  'zh-hans': zhHansCopy.largeFileFinderCopy,
 }

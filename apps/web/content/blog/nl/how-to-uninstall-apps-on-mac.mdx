@@ -1,0 +1,136 @@
+---
+title: "Apps verwijderen op een Mac en MacBook (5 manieren die werken)"
+description: "Verwijder apps op elke Mac of MacBook: Finder, Launchpad, Opslaginstellingen, de uninstaller van de app, Homebrew, en wat je doet als een app niet weg wil."
+date: "2026-12-19"
+keywords: ["app verwijderen mac", "programma verwijderen mac", "apps verwijderen macbook", "mac programma's verwijderen", "mac app deïnstalleren", "mac app laat zich niet verwijderen"]
+tldr: "Stop de app, open Finder → Apps en sleep de app naar de prullenmand (of druk op Command-Delete). Leeg daarna de prullenmand. Apps uit de App Store kun je ook via Launchpad verwijderen, en in macOS Ventura of nieuwer via Systeeminstellingen → Algemeen → Opslag → Apps. Heeft de app een eigen uninstaller, gebruik die dan. Als je een app naar de prullenmand sleept, blijven instellingen en caches achter; verwijder die ook als je de app niet meer gebruikt."
+related: ["uninstall-apps-completely-mac", "how-to-delete-files-mac-wont-delete", "mac-startup-items"]
+faq:
+  - q: "Hoe verwijder ik een app op een Mac?"
+    a: "Stop de app, open de Finder, klik op Apps in de navigatiekolom, sleep de app naar de prullenmand (of selecteer hem en druk op Command-Delete) en leeg de prullenmand. Het werkt op elke Mac hetzelfde, ook op een MacBook Air en MacBook Pro."
+  - q: "Is een app verwijderen op een Mac hetzelfde als deïnstalleren?"
+    a: "Ja. De meeste Mac-apps hebben geen aparte stap om te deïnstalleren: verplaats de app naar de prullenmand, leeg die en de app is weg. Het verschil zit in de resten: instellingen, caches en ondersteunende bestanden blijven in de map Bibliotheek tot je ze verwijdert."
+  - q: "Hoe verwijder ik een app van mijn MacBook die niet naar de prullenmand wil?"
+    a: "Stop de app eerst, ook het symbool in de menubalk. Zegt macOS dat de app geopend is, gebruik dan Forceer stop (Option-Command-Esc) of Activiteitenweergave en probeer het opnieuw. Zegt macOS dat de app nodig is, dan is het een ingebouwde Apple-app die je niet kunt verwijderen."
+  - q: "Waarom staat er in Launchpad geen X op de app?"
+    a: "Launchpad toont de X alleen bij apps uit de App Store. Apps die je van een website hebt gedownload, verwijder je in de Finder uit de map Apps."
+  - q: "Wordt mijn abonnement opgezegd als ik een app verwijder?"
+    a: "Nee. Een abonnement loopt door nadat je de app hebt verwijderd. Zeg het op in de App Store (klik op je naam en dan op Accountinstellingen → Abonnementen) of bij het bedrijf waaraan je betaalt."
+  - q: "Hoe verwijder ik een app uit het Dock?"
+    a: "Sleep het symbool uit het Dock tot je Verwijder ziet, of klik er met de rechtermuisknop op en kies Opties → Verwijder uit Dock. Dat verwijdert alleen de snelkoppeling, niet de app."
+  - q: "Kan ik een app opnieuw installeren nadat ik hem heb verwijderd?"
+    a: "Ja. Apps uit de App Store staan in de lijst Aankopen van je account, andere apps kun je opnieuw downloaden van de site van de ontwikkelaar. Je instellingen komen alleen terug als je de bestanden van de app in de Bibliotheek hebt bewaard."
+---
+
+Een app verwijderen op een Mac is meestal een kwestie van slepen. De meeste apps hebben geen configuratiescherm en geen wizard: je verplaatst de app naar de prullenmand, leegt die en je bent klaar. Lastig is de rest: apps die zich niet laten verwijderen, apps met een eigen uninstaller en de bestanden die een app in de map Bibliotheek achterlaat.
+
+Deze gids laat elke manier zien om een app op een Mac of MacBook te verwijderen, welke je gebruikt en wat je doet als een app niet weg wil.
+
+## Voordat je begint: stop de app
+
+macOS verplaatst een app niet naar de prullenmand zolang die actief is. Stop hem dus eerst:
+
+- Kies **Appnaam → Stop** in de menubalk of druk op <Kbd>⌘</Kbd> <Kbd>Q</Kbd>.
+- Kijk rechts in de menubalk. Veel apps blijven daar actief nadat je het venster hebt gesloten.
+- Stopt de app niet, druk dan op <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>Esc</Kbd>, selecteer de app en klik op **Forceer stop**.
+
+## Methode 1: sleep de app in de Finder naar de prullenmand (werkt met elke app)
+
+Dit is de standaardmanier om een app op een Mac te verwijderen. Het werkt voor apps uit de App Store en voor apps van het web.
+
+1. Open de **Finder** en klik op **Apps** in de navigatiekolom (of druk op <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>A</Kbd>).
+2. Zoek de app. Sommige staan in een map met hun eigen naam. Open die en gebruik methode 4 als er een uninstaller in zit.
+3. Sleep de app naar de prullenmand in het Dock, of selecteer hem en druk op <Kbd>⌘</Kbd> <Kbd>Delete</Kbd>.
+4. Voer het wachtwoord van je Mac in als daarom wordt gevraagd. Apps die voor alle gebruikers zijn geïnstalleerd, kan alleen een beheerder verwijderen.
+5. Klik als je zeker bent met de rechtermuisknop op de prullenmand en kies **Leeg prullenmand**.
+
+Tot je de prullenmand leegt, kun je het terugdraaien: open de prullenmand, klik met de rechtermuisknop op de app en kies **Zet terug**.
+
+## Methode 2: verwijder App Store-apps via Launchpad
+
+In macOS Sequoia en ouder is Launchpad de snelste manier om een app uit de App Store te verwijderen:
+
+1. Open **Launchpad** vanuit het Dock of door je duim en drie vingers samen te knijpen op het trackpad.
+2. Houd de <Kbd>⌥</Kbd> Option-toets ingedrukt, of houd een symbool ingedrukt tot de symbolen gaan trillen.
+3. Klik op de **✕** bij de app en bevestig met **Verwijder**.
+
+De app is meteen weg en gaat niet via de prullenmand. Zie je geen ✕, dan komt de app niet uit de App Store en gebruik je de Finder. In macOS Tahoe is Launchpad vervangen door de weergave Apps, dus gebruik daar de Finder of de Opslaginstellingen.
+
+## Methode 3: verwijder apps in Systeeminstellingen → Opslag
+
+Deze methode toont hoeveel ruimte elke app gebruikt, handig als je apps verwijdert om ruimte te maken. Je hebt macOS Ventura of nieuwer nodig.
+
+1. Open het **Apple-menu → Systeeminstellingen → Algemeen → Opslag**.
+2. Klik op **ⓘ** naast **Apps**.
+3. Sorteer op **Grootte** of **Laatst geopend** om de grootste en minst gebruikte apps te zien.
+4. Selecteer een app en klik op **Verwijder**.
+
+In macOS Monterey en ouder staat dezelfde lijst onder **Apple-menu → Over deze Mac → Opslag → Beheer → Apps**.
+
+## Methode 4: gebruik de uninstaller van de app
+
+Sommige apps installeren meer dan alleen zichzelf: drivers, systeemextensies, achtergrondservices of een hulpje in de menubalk. Ze hebben meestal een eigen uninstaller, en die moet je ook gebruiken, want als je de app naar de prullenmand sleept blijven die onderdelen draaien. Zoek naar:
+
+- Een app **Uninstall [App]** in de map van de app in Apps.
+- Een optie om te verwijderen in het menu of de instellingen van de app.
+- Het oorspronkelijke installatiebestand (.dmg of .pkg): soms zit er een script in om te verwijderen.
+- De supportsite van de ontwikkelaar, waar meestal de stappen staan.
+
+Dit komt veel voor bij beveiligingssoftware, VPN's, audio- en videodrivers, printersoftware en grote creatieve pakketten.
+
+## Methode 5: verwijder apps die je met Homebrew hebt geïnstalleerd
+
+Heb je een app met Homebrew geïnstalleerd, verwijder hem dan ook met Homebrew, zodat die hem niet blijft bijhouden:
+
+```bash
+brew uninstall --cask app-name
+```
+
+Voeg `--zap` toe om ook instellingen en caches te verwijderen die Homebrew kent. Laat bij commandoregeltools die je met Homebrew hebt geïnstalleerd `--cask` weg. Met `brew list --cask` zie je wat Homebrew beheert.
+
+## Welke methode gebruik je?
+
+| Situatie | Beste methode |
+|---|---|
+| Elke app, elke Mac | Finder → Apps → prullenmand |
+| App uit de App Store, macOS Sequoia of ouder | Launchpad, ingedrukt houden tot de symbolen trillen, ✕ |
+| Je wilt ruimte vrijmaken en de grootte zien | Systeeminstellingen → Algemeen → Opslag → Apps |
+| App met drivers, extensies of een VPN | De uninstaller van de app |
+| Geïnstalleerd met Homebrew | `brew uninstall --cask` |
+| Je wilt ook de resten weg | Verwijder de app en ruim daarna de Bibliotheek op (hieronder) |
+
+<DownloadCTA />
+
+## Als een app zich niet laat verwijderen
+
+**Er staat dat het onderdeel niet naar de prullenmand kan omdat het geopend is.** De app of een hulpje ervan is nog actief. Stop hem via de menubalk en zoek daarna in **Activiteitenweergave** (in Apps → Hulpprogramma's) naar processen met de naam van de app, selecteer ze en klik op de ✕-knop om ze te stoppen. Komt de app steeds terug, zet hem dan ook uit in **Systeeminstellingen → Algemeen → Inlogonderdelen en extensies** en herstart.
+
+**Er staat dat de app niet kan worden gewijzigd of verwijderd omdat macOS hem nodig heeft.** Dit is een Apple-app die bij het systeem hoort, zoals Safari, Mail of Foto's. Die zijn beveiligd en kun je niet verwijderen; dat is normaal. Apple-apps die je zelf uit de App Store hebt geïnstalleerd, zoals Pages of iMovie, kun je wel verwijderen.
+
+**Er wordt een wachtwoord gevraagd dat je niet hebt.** De app is voor alle gebruikers geïnstalleerd en alleen een beheerdersaccount kan hem verwijderen. Op een Mac van werk of school kunnen apps van de organisatie vergrendeld zijn; vraag het de IT-afdeling.
+
+**De app komt steeds terug.** Iets installeert hem opnieuw, meestal een achtergebleven hulpje bij Inlogonderdelen of een beheerprofiel op een werk-Mac. Verwijder het inlogonderdeel, verwijder het hulpje met de uninstaller van de app en verwijder de app opnieuw. Onze gids over [opstartonderdelen op de Mac](/blog/mac-startup-items) laat zien waar ze zich verstoppen.
+
+**De app zit in de prullenmand, maar die laat zich niet legen.** Zie [wat je doet als bestanden zich niet laten verwijderen op een Mac](/blog/how-to-delete-files-mac-wont-delete).
+
+## Wat er achterblijft als je een app naar de prullenmand sleept
+
+Als je de app verwijdert, verdwijnt het pakket dat in Apps staat. De bestanden die hij tijdens het gebruik maakte, blijven in je eigen Bibliotheek:
+
+- **Application Support**: gegevens en instellingen van de app
+- **Caches**: tijdelijke bestanden, soms meerdere gigabytes
+- **Preferences**: kleine `.plist`-bestanden met instellingen
+- **Containers** en **Group Containers**: gegevens van sandbox-apps en App Store-apps
+- **Logs**, **Saved Application State** en **LaunchAgents** (hulpjes die bij het inloggen starten)
+
+Gebruik je de app niet meer, dan kun je deze bestanden veilig verwijderen. Bij grote apps kunnen ze meer ruimte innemen dan de app zelf. Wil je de app misschien opnieuw installeren met je instellingen, bewaar ze dan. De stapsgewijze gids voor [app-resten verwijderen op een Mac](/blog/uninstall-apps-completely-mac) toont elke map en wat je veilig kunt verwijderen.
+
+## Verwijderen op een MacBook
+
+Alles hierboven werkt hetzelfde op een MacBook Air, MacBook Pro, iMac of Mac mini, met Apple Silicon en met Intel. Op een MacBook verwijder je apps vaker om ruimte te maken, omdat de interne schijf meestal kleiner is. Begin dan met methode 3 om de grootste apps te zien, en lees [ruimte vrijmaken op een MacBook](/blog/macbook-storage-cleaner) voor wat er nog meer plaats inneemt.
+
+## Een app en de resten in één keer verwijderen
+
+De [uninstaller van MacDiskCleaner](/mac-uninstaller) toont elke app met de volledige grootte inclusief resten, vindt de ondersteunende bestanden, caches, voorkeuren en containers, en laat je vóór het verwijderen uitvinken wat je wilt bewaren. Alles gaat eerst naar de prullenmand, dus je kunt het terugzetten. Ingebouwde Apple-apps zijn beveiligd en kunnen niet worden verwijderd. De uninstaller hoort bij Pro (eenmalig $12.99); de gratis versie toont welke apps de meeste ruimte innemen.
+
+<DownloadCTA />

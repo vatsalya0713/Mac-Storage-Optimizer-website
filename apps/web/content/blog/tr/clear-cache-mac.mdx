@@ -1,0 +1,78 @@
+---
+title: "Mac'te önbellek nasıl güvenle temizlenir (uygulama, tarayıcı ve sistem)"
+description: "Mac önbellekleri nerede durur, hangileri silinebilir ve uygulama, Safari, Chrome, Firefox ve DNS önbellekleri bir şey bozulmadan nasıl temizlenir."
+date: "2026-10-09"
+keywords: ["mac önbellek temizleme", "mac önbellek silme", "macbook önbellek temizleme", "mac cache temizleme", "safari önbellek temizleme mac", "mac dns önbelleği temizleme"]
+tldr: "Mac'te uygulama önbelleklerini temizlemek için uygulamadan çıkın, Finder → Git → Klasöre Git… seçeneğini açın, ~/Library/Caches yazın ve o uygulamanın klasörünü Çöp Sepeti'ne taşıyın. Tarayıcıların kendi ayarı vardır: Safari'de Geliştirme → Önbellekleri Boşalt (⌥⌘E), Chrome'da Tarama verilerini sil → Önbelleğe alınan resimler ve dosyalar. Önbellekler kendiliğinden yeniden oluşur; temizlemek bir süreliğine yer açar ve küçük hataları giderir, ama Mac'i kalıcı olarak hızlandırmaz."
+related: ["clear-browser-cache-mac", "how-to-clean-junk-files-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "Mac'te önbellek dosyalarını silmek güvenli mi?"
+    a: "~/Library/Caches içindeki kullanıcı uygulama önbelleklerini temizlemek güvenlidir; uygulamalar onları yeniden oluşturur. Önce uygulamadan çıkın, klasörleri doğrudan silmek yerine Çöp Sepeti'ne taşıyın ve /System içindeki sistem önbelleklerine dokunmayın."
+  - q: "Önbelleği temizlemek Mac'i hızlandırır mı?"
+    a: "Genellikle uzun süreliğine değil. Önbellekler işleri hızlandırmak için vardır, bu yüzden temizlemenin hemen ardından uygulamalar daha yavaş gelebilir. Bir önbellek bozulduğunda (uygulama tuhaf davrandığında) veya acil disk alanı gerektiğinde temizlemek işe yarar."
+  - q: "Mac'te Safari önbelleğini nasıl temizlerim?"
+    a: "Safari → Ayarlar → İleri Düzey bölümünde “Web geliştiriciler için özellikleri göster” seçeneğini açın, sonra Geliştirme → Önbellekleri Boşalt'ı seçin veya Option-Command-E tuşlarına basın."
+  - q: "Mac'te DNS önbelleğini nasıl temizlerim?"
+    a: "Terminal'de şunu çalıştırın: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder ve parolanızı girin."
+  - q: "Önbellekler ne kadar yer kaplar?"
+    a: "Değişir: yeni bir Mac'te birkaç yüz megabayt, yoğun tarayıcı, müzik yayını, tasarım veya geliştirme kullanımı olan bir Mac'te çok sayıda gigabayt."
+---
+
+Önbellek, bir uygulamanın aynı şeyi iki kez indirmemek veya hesaplamamak için tuttuğu dosyalardır. Yararlıdır, ama büyür, bozulabilir ve saklama alanınızda “Sistem Verileri” ile “Diğer”e sayılır. Nasıl güvenle temizleyeceğinizi anlatıyoruz.
+
+## Mac'te önbellekler nerede tutulur
+
+| Önbellek | Konum | Temizlemek güvenli mi? |
+|---|---|---|
+| Uygulamalarınızın önbellekleri | `~/Library/Caches` | Evet, önce uygulamadan çıkın |
+| Tarayıcı önbellekleri | Her tarayıcının içinde (aşağıya bakın) | Evet |
+| Sistem genelindeki uygulama önbellekleri | `/Library/Caches` | Çoğunlukla, yönetici gerekir; seçici olun |
+| macOS sistem önbellekleri | `/System/Library/Caches` | Hayır, macOS tarafından korunur ve yönetilir |
+| Geliştirici önbellekleri (Xcode, npm, Gradle…) | `~/Library/Developer`, `~/.npm`, `~/.gradle` | Evet, araçlar yeniden oluşturur |
+
+`~` işareti ana klasörünüz demektir. `~/Library` normalde gizlidir; Finder'da **Git → Klasöre Git…** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>) ile açın.
+
+## Uygulama önbelleklerini temizleyin
+
+1. Önbelleğini temizlemek istediğiniz uygulamalardan çıkın.
+2. Finder'da <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> tuşlarına basın, `~/Library/Caches` yazın ve Return tuşuna basın.
+3. Liste görüntüsüne geçin ve hangi klasörlerin en büyük olduğunu görmek için **Görüntü → Görüntü Seçeneklerini Göster → Tüm büyüklükleri hesapla** seçeneğini açın.
+4. O uygulamanın klasörlerini (`com.spotify.client` gibi adları olur) Çöp Sepeti'ne taşıyın.
+5. Uygulamayı yeniden açın ve her şey çalışıyorsa Çöp Sepeti'ni boşaltın.
+
+İpucu: `~/Library/Caches` klasörünün kendisini değil, **içindekileri** taşıyın.
+
+## Tarayıcı önbelleğini temizleyin
+
+- **Safari:** Safari → **Ayarlar → İleri Düzey** → **Web geliştiriciler için özellikleri göster**'i işaretleyin. Sonra **Geliştirme → Önbellekleri Boşalt** (<Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>E</Kbd>). Geçmişi ve çerezleri de silmek için **Geçmiş → Geçmişi Sil**'i kullanın.
+- **Chrome:** **Tarama verilerini sil** penceresini açmak için <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> tuşlarına basın, zaman aralığını seçin ve **Önbelleğe alınan resimler ve dosyalar**'ı işaretleyin.
+- **Firefox:** **Ayarlar → Gizlilik ve Güvenlik → Çerezler ve site verileri → Verileri temizle…** ve **Önbelleğe alınmış web içeriği**'ni işaretleyin.
+- **Edge:** **Ayarlar → Gizlilik, arama ve hizmetler → Tarama verilerini temizle → Neyin temizleneceğini seçin**.
+
+Yalnızca önbelleği temizlerseniz oturumlarınız açık kalır; çerezleri silerseniz sitelerdeki oturumlarınız kapanır.
+
+<DownloadCTA />
+
+## DNS önbelleğini temizleyin
+
+Ağ değişikliğinden sonra web siteleri açılmıyorsa DNS önbelleğini temizlemek çoğu zaman işe yarar:
+
+```bash
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
+
+Bu, disk alanı açmaz; yalnızca Mac'inizin hatırladığı site adresleri listesini sıfırlar.
+
+## Geliştirici önbellekleri
+
+Xcode DerivedData, simülatör dosyaları ve paket yöneticisi önbellekleri (npm, Yarn, CocoaPods, Gradle, Cargo), bir geliştiricinin Mac'indeki en büyük önbelleklerdir. Araçlar yeniden oluşturduğu için silmek güvenlidir. Her birinin ne olduğu ve nasıl geri alınacağı için [geliştiriciler için MacDiskCleaner](/developers) sayfasına bakın.
+
+## Önbelleği temizlemenin çözmedikleri
+
+- **Bellek dolduğu için yavaşlayan Mac**: bunun yerine Etkinlik Monitörü'ne bakın.
+- **Büyük dosyalarla dolu disk**: önbellekler nadiren en büyük sorumludur; genellikle yinelenenler, videolar, eski yedekler ve Sistem Verileri'dir.
+- **Uzun vadeli hız**: uygulamaları kullandıkça önbellekler geri gelir.
+
+## Önbellekleri tek adımda güvenle temizleyin
+
+MacDiskCleaner'ın temizlik taraması, tüm Mac'inizdeki uygulama önbelleklerini, günlükleri ve geliştirici önbelleklerini bulur, her birinin ne kadar yer kapladığını gösterir ve seçtiklerinizi Çöp Sepeti'ne taşır. Bir uygulama sonradan tuhaf davranırsa önbelleğini yerine koyabilirsiniz. Korunan sistem önbelleklerine asla dokunmaz.

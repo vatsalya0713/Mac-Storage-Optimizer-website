@@ -1,0 +1,193 @@
+---
+title: "Cara mencari file besar di MacBook atau Mac (menurut ukuran)"
+description: "Cari file besar di MacBook dengan Finder, Penyimpanan, Spotlight, dan Terminal. Ketahui file besar mana yang aman dihapus dan cara mengosongkan ruang."
+date: "2026-02-11"
+updated: "2026-12-24"
+keywords: ["mencari file besar di macbook", "cara mencari file besar di mac", "cari file besar mac", "cari file berdasarkan ukuran mac", "file besar di macbook", "file terbesar mac terminal", "hapus file besar mac"]
+tldr: "Di Finder, tekan Command-F, klik Mac Ini, ubah Jenis ke Lainnya… → Ukuran File, dan atur “lebih dari” 1 GB. Atau buka Pengaturan Sistem → Umum → Penyimpanan, klik ⓘ di samping Dokumen, dan lihat file besar di sana. Keduanya gratis dan bawaan. Untuk folder yang dilewati pencarian Finder, pakai Terminal atau pemindai disk. Pindahkan file ke Tong Sampah dulu dan kosongkan hanya setelah tidak ada yang kurang."
+related: ["find-duplicate-files-mac", "how-to-clean-up-mac-hard-drive", "what-is-taking-up-space-on-mac"]
+faq:
+  - q: "Bagaimana melihat file terbesar di MacBook?"
+    a: "Buka Pengaturan Sistem → Umum → Penyimpanan, klik ⓘ di samping Dokumen, dan pilih tampilan file besar, atau urutkan penelusur file menurut ukuran. Di Finder, cari di Mac Ini dengan Ukuran File “lebih dari” 1 GB dan urutkan hasilnya menurut ukuran."
+  - q: "Bagaimana mencari file menurut ukuran di Finder?"
+    a: "Tekan Command-F, klik Mac Ini, buka menu pertama, pilih Lainnya…, centang Ukuran File, dan klik OK. Lalu pilih “lebih dari”, ketik angkanya, dan pilih MB atau GB."
+  - q: "File besar mana yang aman dihapus di Mac?"
+    a: "File pemasang lama (.dmg, .pkg), arsip zip yang sudah diekstrak, video yang sudah ditonton, hasil ekspor yang sudah selesai, dan salinan berlebih. Jangan hapus apa pun di /System, di dalam aplikasi, atau di dalam perpustakaan foto atau video."
+  - q: "Mengapa Finder tidak menemukan beberapa file besar?"
+    a: "Pencarian Finder memakai indeks Spotlight dan melewati file sistem serta sebagian besar folder Perpustakaan. Tambahkan syarat “File sistem disertakan”, atau pakai Terminal atau pemindai disk."
+  - q: "Bagaimana menemukan file besar tersembunyi di Mac?"
+    a: "Di Terminal, jalankan find ~ -type f -size +1G. Ini mencakup file tersembunyi dan folder Perpustakaan. Di Finder, Shift-Command-titik menampilkan file tersembunyi di folder yang terbuka."
+  - q: "Mengapa Mac masih penuh setelah menghapus file besar?"
+    a: "Ruang baru kosong saat Tong Sampah dikosongkan. Jika masih belum, snapshot lokal Time Machine bisa menahan datanya hingga sehari, atau ruangnya ada di Data Sistem, bukan di file tunggal."
+---
+
+Sepuluh file terlupakan bisa memakan MacBook lebih banyak daripada sepuluh ribu dokumen. Karena itu mencari menurut ukuran adalah cara tercepat mendapatkan penyimpanan kembali, apalagi pada model 256 GB. Ini lima cara, dari dua klik di pengaturan sampai perintah Terminal yang melihat semuanya, disusul saran apa yang boleh dihapus.
+
+## Cara mana yang sebaiknya dipakai?
+
+| Cara | Terbaik untuk | Melihat file tersembunyi dan Perpustakaan? | Waktu |
+|---|---|---|---|
+| Penyimpanan di pengaturan | Tinjauan awal cepat | Tidak | 1 menit |
+| Pencarian Finder | Ukuran, jenis, atau tanggal tertentu | Sebagian | 2 menit |
+| Ukuran folder di Finder | Menemukan folder yang berat | Hanya di folder yang dibuka | 5 menit |
+| Terminal | Semuanya, termasuk file tersembunyi | Ya | 5 menit |
+| MacDiskCleaner | Daftar terurut, peta, dan penghapusan aman | Perpustakaan ya, file tersembunyi di Space Lens | Beberapa menit |
+
+## Cara 1: periksa Penyimpanan
+
+Ini awal paling mudah, dan berlaku di macOS Ventura dan semua versi sesudahnya.
+
+1. Buka **menu Apple → Pengaturan Sistem → Umum → Penyimpanan**.
+2. Tunggu bilah berwarna selesai menghitung.
+3. Klik **ⓘ** di samping **Dokumen**.
+4. Buka tampilan **file besar**. Ada juga untuk **Unduhan**, dan **penelusur file** menampilkan seluruh folder dengan ukurannya.
+5. Klik **Ukuran** di atas daftar untuk mengurutkan. **Terakhir Diakses** menunjukkan yang sudah lama tidak dipakai.
+
+Klik **Tampilkan di Finder** sebelum menghapus apa pun, agar Anda tahu apa filenya dan milik siapa. Tombol **Hapus** di sini tidak singgah di Tong Sampah seperti biasa, jadi anggap permanen.
+
+**Di macOS Monterey**, alat yang sama ada di **menu Apple → Mengenai Mac Ini → Penyimpanan → Kelola**.
+
+Jika tampilan file besar kosong meski disk penuh, pakai penelusur file atau lanjut ke cara 2. Pengguna Mac lain juga melaporkan daftar kosong yang sama.
+
+## Cara 2: cari file besar di Finder
+
+Pencarian Finder memberi kendali paling banyak, karena ukuran bisa digabung dengan jenis file dan tanggal.
+
+1. Buka **Finder** dan tekan <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Di samping **Cari**, klik **Mac Ini**.
+3. Klik menu pertama bertuliskan **Jenis** dan pilih **Lainnya…**.
+4. Centang **Ukuran File** dan klik **OK**.
+5. Atur menu berikutnya ke **lebih dari**, `1`, dan **GB**.
+6. Pilih **Lihat → sebagai Daftar** dan klik kolom **Ukuran** agar file terbesar ada di atas.
+
+Jika tidak ada hasil, coba 500 MB, lalu 100 MB.
+
+### Gabungkan ukuran dengan jenis dan tanggal
+
+Klik **+** untuk menambah baris. Kombinasi yang berguna:
+
+- **Ukuran File** di atas 500 MB dan **Jenis** adalah **Film**: video dan perekaman layar lama
+- **Ukuran File** di atas 200 MB dan **Nama** berisi `.dmg`: file pemasang yang tertinggal
+- **Ukuran File** di atas 1 GB dan **Terakhir Dibuka** sebelum tanggal setahun lalu: file terlupakan
+
+### Simpan pencarian sebagai Folder Cerdas
+
+Klik **Simpan** di bawah kotak pencarian, beri nama “File Besar”, dan biarkan **Tambahkan ke Bar Samping** tercentang. Selanjutnya satu klik menampilkan semua file besar di Mac, selalu terbaru.
+
+### Sertakan file sistem
+
+Finder menyembunyikan file sistem dari hasil. Untuk melihatnya, klik **+**, pilih **Lainnya…**, centang **File Sistem**, dan atur ke **disertakan**. Pakai untuk memahami ke mana ruang pergi, bukan sebagai daftar yang harus dihapus.
+
+## Cara 3: tampilkan ukuran folder di Finder
+
+Kadang tidak ada satu file raksasa, melainkan folder berisi ribuan file sedang. Finder biasanya hanya menampilkan garis untuk folder.
+
+1. Buka folder rumah dengan <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>H</Kbd>.
+2. Pilih **Lihat → sebagai Daftar**.
+3. Tekan <Kbd>⌘</Kbd> <Kbd>J</Kbd> dan centang **Hitung semua ukuran**.
+4. Urutkan menurut **Ukuran**, buka folder terbesar, dan ulangi.
+
+Angkanya bisa perlu beberapa menit untuk muncul. Cocok untuk **Film**, **Dokumen**, dan **Unduhan**.
+
+## Cara 4: temukan file besar dengan Terminal
+
+Terminal melihat file tersembunyi dan folder Perpustakaan. Perintah di bawah **hanya menampilkan file dan tidak menghapus apa pun**.
+
+30 file terbesar di atas 1 GB di folder rumah:
+
+```bash
+find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -hr | head -30
+```
+
+Folder terbesar di folder rumah dan Perpustakaan:
+
+```bash
+du -sh ~/* ~/Library/* 2>/dev/null | sort -hr | head -20
+```
+
+Pencarian jauh lebih cepat yang memakai indeks Spotlight tetapi punya celah yang sama dengan Finder:
+
+```bash
+mdfind -onlyin ~ 'kMDItemFSSize > 1000000000'
+```
+
+Ganti `+1G` dengan `+500M` untuk menyertakan file lebih kecil. Jika Terminal meminta akses ke Desktop, Dokumen, atau Unduhan, izinkan, karena jika tidak foldernya dilewati.
+
+<Callout type="note">
+**Mengapa Terminal dan Finder kadang berbeda.** Sebagian file mengaku lebih besar daripada sebenarnya. Disk Docker atau mesin virtual bisa tampil 60 GB di Finder dan hanya memakai 12 GB. Perintah pertama memakai `du`, yang melaporkan ruang yang benar-benar terpakai di disk. Begitu pula, file iCloud bersimbol awan punya ukuran tetapi tidak memakan ruang di Mac.
+</Callout>
+
+## Cara 5: temukan dan hapus file besar dengan MacDiskCleaner
+
+[Pencari file besar di MacDiskCleaner](/large-file-finder-mac) menyatukan semua ini dalam satu jendela dan memberi tiga cara mencari.
+
+### Daftar Large Files (file besar)
+
+1. [Unduh MacDiskCleaner](/downloads), buka, dan izinkan **Akses Disk Penuh** agar Desktop, Dokumen, dan Unduhan ikut disertakan.
+2. Mulai pemindaian. **Quick scan** (pemindaian cepat) cukup untuk file besar.
+3. Buka **Large Files** di bar samping. Daftarnya memuat file mulai 100 MB, yang terbesar lebih dulu.
+4. Ganti filter ke **> 500 MB**, **> 1 GB**, atau **> 5 GB**.
+5. Klik **Last Opened** (terakhir dibuka) untuk menemukan file yang tidak dipakai. Klik dua kali file untuk membukanya, atau klik kanan dan pilih **Reveal in Finder** (tampilkan di Finder).
+6. Pilih yang tidak perlu, klik **Move to Trash** (pindahkan ke Tong Sampah), dan konfirmasi.
+
+### Cari dengan kata biasa
+
+Buka **Search** (pencarian) dan ketik maksud Anda, misalnya `video di atas 1 GB yang lebih lama dari 6 bulan`. Search memahami bahasa Indonesia dan semua 25 bahasa aplikasi. Ada pintasan siap pakai untuk video besar, file pemasang, arsip, dan file yang tidak disentuh selama setahun.
+
+![Search di MacDiskCleaner dengan contoh pencarian menurut ukuran dan umur serta pintasan video, file pemasang, arsip, dan file terlupakan](/real-app-search.png)
+
+### Space Lens (peta ruang) dan Storage (penyimpanan)
+
+**Space Lens** menggambar folder sebagai peta agar yang terberat menonjol, termasuk di tempat yang dilewati pencarian Finder. **Storage** menunjukkan pembagian disk antara dokumen, aplikasi, data aplikasi, file developer, dan cache.
+
+![Layar Storage MacDiskCleaner dengan pemakaian disk terbagi menjadi dokumen, data aplikasi, file developer, cache, dan aplikasi](/real-app-storage.png)
+
+**Mana yang gratis dan mana yang Pro?** Memindai dan melihat semua hasil gratis. Menghapus file langsung dari daftar Large Files memerlukan Pro, sekali bayar $12.99. Di paket gratis, Anda tetap bisa menghapus file dari Search, Space Lens, dan Old Files (file lama), total hingga 2 GB, atau memakai **Reveal in Finder** dan menghapusnya sendiri.
+
+Tidak ada yang melewati Tong Sampah tanpa Anda ditanya. Jika berubah pikiran, buka **Recently Deleted** (Baru Dihapus) di aplikasi dan klik **Put Back** (letakkan kembali), selama Tong Sampah belum dikosongkan. Daftar Large Files melewati isi aplikasi dan perpustakaan foto serta folder developer dan cache, karena file tunggal di sana tidak semestinya dihapus manual.
+
+<DownloadCTA />
+
+## Tempat file besar bersembunyi di MacBook
+
+<Figure src="/infographics/large-files-where-it.svg" width="640" height="994" alt="Tempat umum file besar di Mac: Unduhan, Film, cadangan iPhone di MobileSync, mesin virtual dan Docker, serta file developer" caption="Periksa lima tempat ini dulu. Kebanyakan MacBook penuh karena ini." />
+
+- **Unduhan:** file pemasang, arsip zip, dan video yang hanya diperlukan sekali
+- **Film:** perekaman layar, hasil ekspor, dan perpustakaan iMovie atau Final Cut
+- **Cadangan iPhone dan iPad:** di `~/Library/Application Support/MobileSync/Backup`. Hapus lewat Finder: sambungkan perangkat, buka **Umum → Kelola Cadangan**, dan hapus yang lama di sana. Lihat [lokasi cadangan iPhone](/blog/iphone-backups-location-mac).
+- **Mesin virtual dan Docker:** satu image disk bisa puluhan gigabyte. Hapus dari dalam aplikasi pembuatnya.
+- **File developer:** simulator dan data build Xcode di `~/Library/Developer`
+- **Mail dan Pesan:** lampiran bertahun-tahun, tersebar di banyak file
+
+Untuk membuka folder di Perpustakaan, tekan <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> di Finder dan tempel jalurnya.
+
+## File besar mana yang aman dihapus?
+
+<Figure src="/infographics/large-files-safe-it.svg" width="640" height="722" alt="Lampu lalu lintas file besar: hapus file pemasang lama dan arsip yang sudah diekstrak, pindahkan atau periksa video, cadangan, dan mesin virtual, jangan pernah hapus file sistem, isi aplikasi, atau isi perpustakaan" caption="Hijau boleh dihapus, kuning perlu dilihat, merah tetap di tempat." />
+
+| File | Yang dilakukan | Alasannya |
+|---|---|---|
+| File pemasang (`.dmg` dan `.pkg`) | Hapus | Aplikasinya sudah terpasang dan bisa diunduh lagi |
+| Arsip `.zip` yang sudah diekstrak | Hapus | Isinya sudah ada |
+| Film dan acara yang sudah ditonton | Hapus | Pembelian biasanya bisa diunduh lagi |
+| Video dan hasil ekspor Anda sendiri | Pindahkan ke drive eksternal | Tidak tergantikan |
+| Cadangan iPhone | Periksa tanggalnya, lalu hapus di Finder | Yang lama mungkin satu-satunya salinan ponsel yang hilang |
+| Disk mesin virtual | Hapus di aplikasi mesin virtual | Semua isinya ikut hilang |
+| `.photoslibrary`, `.fcpbundle` | Simpan, rapikan di aplikasinya | Ini seluruh perpustakaan dalam satu file |
+| `/System`, image tidur, file swap | Biarkan | macOS mengelolanya sendiri |
+
+## Cara menghapus file besar dengan aman
+
+1. **Kenali filenya.** Tekan <Kbd>Space</Kbd> untuk pratinjau, atau cari nama persisnya di web.
+2. **Periksa kapan terakhir dibuka** dengan <Kbd>⌘</Kbd> <Kbd>I</Kbd>.
+3. **Pindahkan yang tidak tergantikan** ke drive eksternal atau awan. Buka salinannya sekali sebelum menghapus yang asli. Panduan [memindahkan file ke drive eksternal](/blog/move-files-external-drive-mac) menunjukkan caranya.
+4. **Pindahkan sisanya ke Tong Sampah** dengan <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>.
+5. **Pakai Mac sehari**, lalu kosongkan Tong Sampah. Baru sekarang ruangnya benar-benar kosong.
+
+## Kesalahan umum
+
+- **Menghapus file karena namanya aneh.** Nama acak yang panjang biasanya milik aplikasi. Lihat folder tempatnya berada.
+- **Menghapus dari iCloud Drive demi ruang.** Filenya hilang dari semua perangkat. Klik kanan dan pilih **Hapus Unduhan**: file tetap di iCloud tetapi hilang dari Mac.
+- **Membuka perpustakaan dengan Tampilkan Konten Paket** lalu menghapus file terbesarnya. Ini merusak perpustakaannya.
+- **Hanya mencari file besar.** Cache, email, dan duplikat terdiri dari file kecil. Jika pencarian hanya menemukan sedikit, cari [file duplikat](/blog/find-duplicate-files-mac) dan periksa [Data Sistem](/clear-system-data-mac).
+- **Tidak pernah mengulanginya.** Lihat Folder Cerdas “File Besar” sebulan sekali agar disk tidak diam-diam penuh.

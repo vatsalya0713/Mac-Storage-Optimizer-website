@@ -72,12 +72,12 @@ function SuccessContent() {
         <p className="text-[16px] text-[#6E6E73] mb-8">{t("subtitle")}</p>
 
         {fromApp && (
-          <div className="bg-[#EDF4FF] text-[#0A4FB3] rounded-xl px-4 py-3 mb-6 text-[14px] font-medium text-left">
+          <div className="bg-[#EDF4FF] text-[#0A4FB3] rounded-xl px-4 py-3 mb-6 text-[14px] font-medium text-start">
             {t("appNote")}
           </div>
         )}
 
-        <div className="bento-card p-6 mb-8 text-left">
+        <div className="bento-card p-6 mb-8 text-start">
           <p className="text-[13px] font-semibold text-[#6E6E73] mb-2">{t("keyLabel")}</p>
           {key ? (
             <div className="flex items-center justify-between gap-3 bg-[#F5F5F7] rounded-xl px-4 py-3">

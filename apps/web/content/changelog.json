@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.2.3",
+    "date": "2026-12-24",
+    "notes": [
+      "Now in 25 languages, with a right-to-left layout for Arabic and Hebrew",
+      "Search understands all 25 languages and also finds files in iCloud Drive, Dropbox, Google Drive and OneDrive",
+      "Faster scans: many folders are read at the same time",
+      "Safer duplicate cleanup: every copy is checked again right before it goes to the Trash",
+      "Monitor is easier to reach: near the top of the sidebar, in the toolbar and with ⌘6",
+      "Updates no longer get stuck on “Installing”, plus many small fixes",
+      "Updating from 1.2.0–1.2.2 and it stays on “Installing”? Press ⌥⌘Esc, choose MacDiskCleaner and Force Quit: the update then finishes by itself"
+    ]
+  },
+  {
     "version": "1.2.2",
     "date": "2026-12-14",
     "notes": [

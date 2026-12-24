@@ -46,7 +46,7 @@ export function GuardedDownloadLink({ href, className, children }: { href: strin
         </TooOldNote>
       )}
       {held && check?.kind === "other" && (
-        <div className="mt-5 rounded-2xl bg-[#F5F5F7] p-5 text-left max-w-[560px] mx-auto">
+        <div className="mt-5 rounded-2xl bg-[#F5F5F7] p-5 text-start max-w-[560px] mx-auto">
           <p className="text-[15px] font-bold text-[#1D1D1F] mb-1">{t("otherTitle")}</p>
           <p className="text-[13px] text-[#6E6E73] mb-2">{t("otherText")}</p>
           <a href="/api/download?src=dmg-not-mac" className="inline-block text-[13px] text-[#6E6E73] underline">

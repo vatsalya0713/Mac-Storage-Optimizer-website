@@ -1,79 +1,193 @@
 ---
-title: "Große Dateien auf dem Mac finden: Finder, Einstellungen, Terminal"
-description: "Die größten Dateien auf dem Mac finden – über Speicher-Einstellungen, Finder-Suche nach Größe, Terminal oder Gratis-Apps – und sicher löschen."
+title: "Große Dateien auf dem MacBook finden: nach Größe suchen"
+description: "Große Dateien auf MacBook und Mac finden: mit Finder, Speicher-Einstellungen und Terminal. Plus: welche großen Dateien du löschen darfst und welche nicht."
 date: "2026-02-11"
-updated: "2026-10-09"
-keywords: ["große dateien finden mac", "mac große dateien suchen", "mac speicherfresser finden", "mac dateien nach größe suchen", "mac speicherplatz freigeben"]
-tldr: "Am schnellsten findest du große Dateien auf dem Mac über Systemeinstellungen → Allgemein → Speicher → Dokumente (ⓘ) → Große Dateien. Im Finder drückst du ⌘F, wählst „Diesen Mac“, fügst das Attribut „Dateigröße“ hinzu und stellst „ist größer als 1 GB“ ein. Im Terminal listet find ~ -type f -size +1G alle Dateien über 1 GB in deinem Benutzerordner."
-related: ["how-to-clean-up-mac-hard-drive", "duplicate-photos-mac", "mac-running-out-of-storage-fix-guide"]
+updated: "2026-12-24"
+keywords: ["große dateien finden mac", "große dateien auf macbook finden", "mac große dateien suchen", "mac nach dateigröße suchen", "speicherfresser mac finden", "größte dateien mac terminal", "große dateien löschen mac"]
+tldr: "Drücke im Finder Befehl-F, klicke auf „Diesen Mac“, ändere „Art“ über „Andere …“ in „Dateigröße“ und stelle „ist größer als“ 1 GB ein. Oder öffne Systemeinstellungen → Allgemein → Speicher, klicke auf das ⓘ neben Dokumente und sieh dir dort die großen Dateien an. Beides ist kostenlos und in macOS enthalten. Ordner, die der Finder auslässt, zeigen das Terminal oder ein Speicher-Scanner. Lege Dateien erst in den Papierkorb und leere ihn, wenn nichts fehlt."
+related: ["find-duplicate-files-mac", "how-to-clean-up-mac-hard-drive", "what-is-taking-up-space-on-mac"]
 faq:
-  - q: "Wie sehe ich die größten Dateien auf meinem Mac?"
-    a: "Systemeinstellungen → Allgemein → Speicher öffnen, auf das ⓘ neben Dokumente klicken und Große Dateien wählen. Dort stehen Dateien ab einigen Hundert Megabyte, die größten zuerst."
+  - q: "Wie sehe ich die größten Dateien auf meinem MacBook?"
+    a: "Öffne Systemeinstellungen → Allgemein → Speicher, klicke auf das ⓘ neben Dokumente und wähle die Ansicht für große Dateien oder sortiere den Dateibrowser nach Größe. Im Finder suchst du auf diesem Mac nach „Dateigröße ist größer als 1 GB“ und sortierst die Treffer nach Größe."
   - q: "Wie suche ich im Finder nach Dateigröße?"
-    a: "Befehl-F drücken, Diesen Mac wählen, auf das erste Attribut-Menü klicken, Andere … wählen und Dateigröße ankreuzen. Dann „ist größer als“ und eine Größe wie 500 MB einstellen."
-  - q: "Welche großen Dateien kann ich auf dem Mac löschen?"
-    a: "Alte Installer (.dmg, .pkg), heruntergeladene Videos, exportierte Projekte, bereits entpackte Zip-Archive, alte Geräte-Backups und doppelte Kopien. Keine Dateien in /System und keine Container noch genutzter Apps."
-  - q: "Warum findet der Finder Dateien nicht, die der Speicher anzeigt?"
-    a: "Die Finder-Suche überspringt System- und versteckte Orte wie ~/Library. Große versteckte Objekte – Caches, Backups, Entwicklerdaten – findest du leichter mit dem Terminal oder einem Speicher-Scanner."
+    a: "Drücke Befehl-F, klicke auf „Diesen Mac“, öffne das erste Menü, wähle „Andere …“, hake „Dateigröße“ an und klicke auf OK. Danach wählst du „ist größer als“, gibst eine Zahl ein und stellst MB oder GB ein."
+  - q: "Welche großen Dateien darf ich auf dem Mac löschen?"
+    a: "Alte Installer (.dmg, .pkg), entpackte Zip-Archive, gesehene Videos, fertige Exporte und doppelte Kopien. Lösche nichts in /System, in Apps oder in Foto- und Videomediatheken."
+  - q: "Warum findet der Finder manche großen Dateien nicht?"
+    a: "Die Finder-Suche nutzt den Spotlight-Index und lässt Systemdateien und große Teile der Library aus. Ergänze das Kriterium „Systemdateien einschließen“ oder nimm das Terminal oder einen Speicher-Scanner."
+  - q: "Wie finde ich große versteckte Dateien?"
+    a: "Mit find ~ -type f -size +1G im Terminal. Der Befehl erfasst auch versteckte Dateien und die Library. Im Finder blendet Umschalt-Befehl-Punkt versteckte Dateien im geöffneten Ordner ein."
+  - q: "Warum ist mein Mac nach dem Löschen immer noch voll?"
+    a: "Der Platz wird erst frei, wenn du den Papierkorb leerst. Fehlt er danach noch, halten lokale Time-Machine-Schnappschüsse die Daten oft bis zu einem Tag fest, oder der Platz steckt in den Systemdaten statt in einzelnen Dateien."
 ---
 
-Ein paar große Dateien belegen oft mehr Platz als Tausende kleine. Diese vier Methoden finden sie – von der einfachsten bis zur gründlichsten.
+Zehn vergessene Dateien können auf dem MacBook mehr Platz brauchen als zehntausend Dokumente. Nach Größe zu suchen ist deshalb der schnellste Weg zu freiem Speicher, vor allem bei Modellen mit 256 GB. Hier sind fünf Methoden, von zwei Klicks in den Einstellungen bis zum Terminal-Befehl, der alles sieht. Danach erfährst du, was du löschen darfst.
 
-## Methode 1: Speicher-Einstellungen (am einfachsten)
+## Welche Methode passt zu dir?
 
-1. **Systemeinstellungen → Allgemein → Speicher** öffnen.
-2. Auf das **ⓘ** neben **Dokumente** klicken.
-3. **Große Dateien** wählen, um alles ab einigen Hundert Megabyte zu sehen, die größten zuerst. Auch **Downloads** ist dort aufgeführt.
+| Methode | Ideal für | Sieht versteckte Dateien und Library? | Dauer |
+|---|---|---|---|
+| Speicher-Einstellungen | Den ersten Überblick | Nein | 1 Minute |
+| Finder-Suche | Genaue Größe, Art oder Datum | Teilweise | 2 Minuten |
+| Ordnergrößen im Finder | Den dicken Ordner finden | Nur in Ordnern, die du öffnest | 5 Minuten |
+| Terminal | Alles, auch Verstecktes | Ja | 5 Minuten |
+| MacDiskCleaner | Sortierte Liste, Karte, sicheres Entfernen | Library ja, versteckte Dateien in Space Lens | Wenige Minuten |
 
-Dateien auswählen und auf **Löschen …** klicken – das löscht sofort statt über den Papierkorb.
+## Methode 1: Speicher-Einstellungen öffnen
 
-## Methode 2: Finder-Suche nach Größe
+Das ist der einfachste Einstieg. Er klappt mit macOS Ventura und allen neueren Versionen.
 
-1. Im Finder <Kbd>⌘</Kbd> <Kbd>F</Kbd> drücken und **Diesen Mac** wählen.
-2. Auf das erste Menü klicken (zeigt „Art“) und **Andere …** wählen.
-3. **Dateigröße** ankreuzen und auf **OK** klicken.
-4. **ist größer als** einstellen und eine Größe eingeben, z. B. **1 GB**.
-5. Mit rechts auf die Spaltenköpfe klicken, **Größe** hinzufügen und danach sortieren.
+1. Öffne **Apfel-Menü → Systemeinstellungen → Allgemein → Speicher**.
+2. Warte, bis der farbige Balken fertig berechnet ist.
+3. Klicke auf das **ⓘ** neben **Dokumente**.
+4. Öffne die Ansicht für **große Dateien**. Auch für **Downloads** gibt es eine, und der Dateibrowser zeigt ganze Ordner mit Größe.
+5. Klicke oben auf **Größe**, um die Liste zu sortieren. An der Spalte für den letzten Zugriff erkennst du, was du lange nicht gebraucht hast.
 
-Mit **Sichern** legst du die Suche für später in der Finder-Seitenleiste ab.
+Klicke vor dem Löschen auf **Im Finder anzeigen**. So weißt du, was die Datei ist und wozu sie gehört. Die Löschtaste an dieser Stelle macht nicht den üblichen Umweg über den Papierkorb. Betrachte sie als endgültig.
 
-## Methode 3: Terminal (am gründlichsten)
+**Unter macOS Monterey** findest du das gleiche Werkzeug unter **Apfel-Menü → Über diesen Mac → Festplatten → Verwalten**.
 
-Das Terminal sieht Orte, die die Finder-Suche überspringt. Alle Dateien über 1 GB in deinem Benutzerordner:
+Ist die Liste leer, obwohl die Festplatte voll ist, nimm den Dateibrowser oder Methode 2. Von der leeren Liste berichten auch andere Mac-Nutzer.
+
+## Methode 2: Große Dateien im Finder suchen
+
+Die Finder-Suche gibt dir die meiste Kontrolle, weil du Größe, Dateityp und Datum kombinieren kannst.
+
+1. Öffne den **Finder** und drücke <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Klicke neben **Suchen** auf **Diesen Mac**.
+3. Klicke auf das erste Menü (dort steht **Art**) und wähle **Andere …**.
+4. Hake **Dateigröße** an und klicke auf **OK**.
+5. Stelle die nächsten Felder auf **ist größer als**, `1` und **GB**.
+6. Wähle **Darstellung → Als Liste** und klicke auf die Spalte **Größe**, damit die größten Dateien oben stehen.
+
+Keine Treffer? Versuche es mit 500 MB und dann mit 100 MB.
+
+### Größe, Art und Datum kombinieren
+
+Mit **+** fügst du eine weitere Zeile hinzu. Nützliche Kombinationen:
+
+- **Dateigröße** über 500 MB und **Art** ist **Film**: alte Videos und Bildschirmaufnahmen
+- **Dateigröße** über 200 MB und **Name** enthält `.dmg`: übrig gebliebene Installer
+- **Dateigröße** über 1 GB und **Letztes Öffnungsdatum** vor mehr als einem Jahr: vergessene Dateien
+
+### Als intelligenten Ordner sichern
+
+Klicke unter dem Suchfeld auf **Sichern**, nenne den Ordner „Große Dateien“ und lass **Zur Seitenleiste hinzufügen** angehakt. Ab jetzt siehst du mit einem Klick alle großen Dateien, immer aktuell.
+
+### Systemdateien einbeziehen
+
+Systemdateien lässt der Finder weg. Um sie zu sehen, klicke auf **+**, wähle **Andere …**, hake **Systemdateien** an und stelle **einschließen** ein. So verstehst du, wo der Platz geblieben ist. Eine Löschliste ist das nicht.
+
+## Methode 3: Ordnergrößen im Finder anzeigen
+
+Manchmal gibt es keine einzelne Riesendatei, sondern einen Ordner mit Tausenden mittelgroßen. Bei Ordnern zeigt der Finder normalerweise nur Striche.
+
+1. Öffne deinen Benutzerordner mit <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>H</Kbd>.
+2. Wähle **Darstellung → Als Liste**.
+3. Drücke <Kbd>⌘</Kbd> <Kbd>J</Kbd> und hake **Alle Größen berechnen** an.
+4. Sortiere nach **Größe**, öffne den größten Ordner und wiederhole das Ganze.
+
+Bis alle Werte da sind, können ein paar Minuten vergehen. Gut funktioniert das in **Filme**, **Dokumente** und **Downloads**.
+
+## Methode 4: Große Dateien im Terminal finden
+
+Das Terminal sieht auch versteckte Dateien und die Library. Die folgenden Befehle **listen nur auf und löschen nichts**.
+
+Die 30 größten Dateien über 1 GB in deinem Benutzerordner:
 
 ```bash
-find ~ -type f -size +1G -exec ls -lh {} + 2>/dev/null | awk '{print $5, $9}'
+find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -hr | head -30
 ```
 
-Die größten Ordner in deinem Benutzerordner, die größten zuletzt:
+Die größten Ordner in Benutzerordner und Library:
 
 ```bash
-du -sh ~/* ~/Library/* 2>/dev/null | sort -h | tail -20
+du -sh ~/* ~/Library/* 2>/dev/null | sort -hr | head -20
 ```
 
-Diese Befehle **listen** nur – sie löschen nichts.
+Deutlich schneller geht es mit dem Spotlight-Index. Er hat aber die gleichen Lücken wie der Finder:
 
-## Methode 4: Speicherplatz-Apps
+```bash
+mdfind -onlyin ~ 'kMDItemFSSize > 1000000000'
+```
 
-- **DaisyDisk** (9,99 $) – eine interaktive Sunburst-Karte; die Testversion scannt, löscht aber nicht.
-- **MacDiskCleaner** (Scan kostenlos) – eine Liste großer Dateien plus alte Dateien, Downloads und Duplikate, jeweils mit Größe und Speicherort. Mit Space Lens durchsuchst du Ordner nach Größe.
+Mit `+500M` statt `+1G` erfasst du auch kleinere Dateien. Fragt das Terminal nach Zugriff auf Schreibtisch, Dokumente oder Downloads, erlaube ihn. Sonst fehlen diese Ordner.
+
+<Callout type="note">
+**Warum sich Terminal und Finder manchmal widersprechen:** Manche Dateien geben sich größer, als sie sind. Das Laufwerk von Docker oder einer virtuellen Maschine kann im Finder 60 GB groß sein und nur 12 GB belegen. Der erste Befehl nutzt `du` und zeigt den wirklich belegten Platz. Ähnlich ist es bei iCloud-Dateien mit Wolkensymbol: Sie haben eine Größe, brauchen auf dem Mac aber keinen Platz.
+</Callout>
+
+## Methode 5: Große Dateien mit MacDiskCleaner finden und entfernen
+
+Die [Suche nach großen Dateien in MacDiskCleaner](/large-file-finder-mac) bringt all das in ein Fenster. Du hast drei Wege zu den Speicherfressern.
+
+### Die Liste „Große Dateien“
+
+1. [Lade MacDiskCleaner](/downloads), öffne die App und erlaube den **Festplattenvollzugriff**, damit Schreibtisch, Dokumente und Downloads dabei sind.
+2. Starte einen Scan. Für große Dateien reicht **Schneller Scan**.
+3. Öffne **Große Dateien** in der Seitenleiste. Du siehst Dateien ab 100 MB, die größten zuerst.
+4. Stelle den Filter auf **> 500 MB**, **> 1 GB** oder **> 5 GB**.
+5. Klicke auf **Zuletzt geöffnet**, um Ungenutztes zu finden. Ein Doppelklick öffnet die Datei, ein Rechtsklick bietet **Im Finder zeigen**.
+6. Markiere, was du nicht brauchst, klicke auf **In den Papierkorb** und bestätige.
+
+### Suchen in normalen Worten
+
+Öffne **Suchen** und tippe, was du meinst, zum Beispiel `Videos größer als 1 GB älter als 6 Monate`. Für große Videos, Installer, Archive und Dateien, die ein Jahr lang niemand angefasst hat, gibt es fertige Kacheln.
+
+![Suche in MacDiskCleaner mit Beispielen nach Größe und Alter sowie Kacheln für Videos, Installer, Archive und vergessene Dateien](/real-app-search.png)
+
+### Space Lens und Speicher
+
+**Space Lens** zeichnet deine Ordner als Karte. Der größte fällt sofort auf, auch an Orten, die der Finder auslässt. **Speicher** zeigt, wie sich die Festplatte auf Dokumente, Apps, App-Daten, Entwicklerdateien und Caches verteilt.
+
+![Speicher-Bildschirm von MacDiskCleaner, aufgeteilt in Dokumente, App-Daten, Entwicklerdateien, Caches und Programme](/real-app-storage.png)
+
+**Was ist kostenlos, was ist Pro?** Scannen und alle Ergebnisse ansehen kostet nichts. Um Dateien direkt aus der Liste „Große Dateien“ zu entfernen, brauchst du Pro für einmalig $12.99. Im Gratis-Plan entfernst du Dateien über Suchen, Space Lens und Alte Dateien, insgesamt bis zu 2 GB. Oder du klickst auf **Im Finder zeigen** und löschst sie selbst.
+
+Ohne deine Zustimmung geht nichts am Papierkorb vorbei. Hast du dich geirrt, öffne in der App **Zuletzt gelöscht** und klicke auf **Zurücklegen**, solange der Papierkorb nicht geleert ist. Das Innere von Apps und Fotomediatheken sowie Entwickler- und Cache-Ordner fehlen in der Liste „Große Dateien“ mit Absicht: Dort solltest du keine einzelnen Dateien löschen.
 
 <DownloadCTA />
 
-## Wo große Dateien meist stecken
+## Wo sich große Dateien auf dem MacBook verstecken
 
-- **Downloads** – vergessene Installer, Videos und Zips.
-- **Filme** – Bildschirmaufnahmen, Exporte und iMovie- oder Final-Cut-Mediatheken.
-- **`~/Library/Application Support/MobileSync/Backup`** – iPhone- und iPad-Backups.
-- **`~/Library/Developer`** – Xcode-Daten und Simulatoren.
-- **Virtuelle Maschinen und Docker-Images.**
-- **Mail- und Nachrichten-Anhänge** in deiner Library.
+<Figure src="/infographics/large-files-where-de.svg" width="640" height="926" alt="Typische Orte für große Dateien auf dem Mac: Downloads, Filme, iPhone-Backups in MobileSync, virtuelle Maschinen und Docker, Entwicklerdateien" caption="Sieh zuerst an diesen fünf Orten nach. Sie erklären die meisten vollen MacBooks." />
 
-## Bevor du löschst
+- **Downloads:** Installer, Zip-Archive und Videos, die du nur einmal gebraucht hast
+- **Filme:** Bildschirmaufnahmen, Exporte und Mediatheken von iMovie oder Final Cut
+- **iPhone- und iPad-Backups:** in `~/Library/Application Support/MobileSync/Backup`. Lösche sie im Finder: Gerät anschließen, **Allgemein → Backups verwalten** öffnen und alte entfernen. Mehr dazu: [Wo liegen iPhone-Backups?](/blog/iphone-backups-location-mac)
+- **Virtuelle Maschinen und Docker:** Ein einziges Image kann Dutzende Gigabyte groß sein. Lösche es in der App, die es angelegt hat.
+- **Entwicklerdateien:** Xcode-Simulatoren und Build-Daten in `~/Library/Developer`
+- **Mail und Nachrichten:** Anhänge aus vielen Jahren, verteilt auf viele Dateien
 
-1. **Zuletzt-geöffnet-Datum prüfen** (Informationen, <Kbd>⌘</Kbd> <Kbd>I</Kbd>). Ein Jahr unberührt heißt meist: kann ins Archiv.
-2. **Archivieren statt löschen**, was du vielleicht noch brauchst – externe Laufwerke sind günstig.
-3. **Den Papierkorb nutzen**, nicht sofortiges Löschen, damit Fehler umkehrbar sind.
-4. **Papierkorb leeren**, um den Platz wirklich freizugeben.
+Einen Library-Ordner öffnest du im Finder mit <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>. Füge dort den Pfad ein.
 
-Steckt der Platz nicht in großen Dateien, sieh dir als Nächstes [Duplikate](/blog/duplicate-photos-mac) und die [Systemdaten](/clear-system-data-mac) an.
+## Welche großen Dateien darf ich löschen?
+
+<Figure src="/infographics/large-files-safe-de.svg" width="640" height="722" alt="Ampel für große Dateien: alte Installer und entpackte Archive löschen, Videos, Backups und virtuelle Maschinen prüfen, Systemdateien, App-Inhalte und Mediatheken nie löschen" caption="Grün kann weg, Gelb erst prüfen, Rot bleibt." />
+
+| Datei | Was tun? | Warum? |
+|---|---|---|
+| Installer `.dmg` und `.pkg` | Löschen | Die App ist installiert und lässt sich neu laden |
+| Entpackte `.zip`-Archive | Löschen | Den Inhalt hast du schon |
+| Gesehene Filme und Serien | Löschen | Käufe kannst du normalerweise neu laden |
+| Eigene Videos und Exporte | Auf eine externe Festplatte bewegen | Sie sind nicht ersetzbar |
+| iPhone-Backups | Datum prüfen, dann im Finder löschen | Ein altes kann die einzige Kopie eines verlorenen iPhones sein |
+| Laufwerke virtueller Maschinen | In der VM-App löschen | Alles darin geht verloren |
+| `.photoslibrary`, `.fcpbundle` | Behalten, in der App aufräumen | Das ist deine ganze Mediathek in einer Datei |
+| `/System`, Ruhezustand- und Swap-Dateien | Nicht anfassen | macOS verwaltet sie selbst |
+
+## Große Dateien sicher löschen
+
+1. **Finde heraus, was es ist.** Drücke die <Kbd>Leertaste</Kbd> für eine Vorschau oder suche im Netz nach dem genauen Namen.
+2. **Prüfe, wann sie zuletzt geöffnet wurde**, mit <Kbd>⌘</Kbd> <Kbd>I</Kbd>.
+3. **Bring Unersetzliches in Sicherheit**, auf eine externe Festplatte oder in die Cloud. Öffne die Kopie einmal, bevor du das Original löschst. So geht’s: [Dateien auf eine externe Festplatte bewegen](/blog/move-files-external-drive-mac).
+4. **Lege den Rest in den Papierkorb** mit <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>.
+5. **Nutze den Mac einen Tag lang**, dann leere den Papierkorb. Erst jetzt ist der Platz frei.
+
+## Häufige Fehler
+
+- **Eine Datei löschen, weil der Name seltsam aussieht.** Lange Zufallsnamen gehören meist zu einer App. Schau nach, in welchem Ordner sie liegt.
+- **In iCloud Drive löschen, um Platz zu sparen.** Die Datei verschwindet dann von allen Geräten. Wähle per Rechtsklick **Download entfernen**: Sie bleibt in iCloud und verlässt nur den Mac.
+- **Eine Mediathek mit „Paketinhalt zeigen“ öffnen** und die größten Dateien löschen. Das beschädigt die Mediathek.
+- **Nur nach großen Dateien suchen.** Caches, Mails und Duplikate bestehen aus kleinen Dateien. Bringt die Suche wenig, sieh nach [doppelten Dateien](/blog/find-duplicate-files-mac) und den [Systemdaten](/clear-system-data-mac).
+- **Nur einmal aufräumen.** Wirf einmal im Monat einen Blick in deinen Ordner „Große Dateien“. Dann läuft die Festplatte nicht mehr unbemerkt voll.

@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { ToolCopy } from './types'
+import * as ja from '@/content/pages/i18n/ja/mac-uninstaller'
+import * as it from '@/content/pages/i18n/it/mac-uninstaller'
+import * as ptBr from '@/content/pages/i18n/pt-br/mac-uninstaller'
+import * as ko from '@/content/pages/i18n/ko/mac-uninstaller'
+import * as zhHant from '@/content/pages/i18n/zh-hant/mac-uninstaller'
+import * as tr from '@/content/pages/i18n/tr/mac-uninstaller'
+import * as nl from '@/content/pages/i18n/nl/mac-uninstaller'
+import * as kaCopy from '@/content/pages/i18n/ka/mac-uninstaller'
+import * as caCopy from '@/content/pages/i18n/ca/mac-uninstaller'
+import * as msCopy from '@/content/pages/i18n/ms/mac-uninstaller'
+import * as srCopy from '@/content/pages/i18n/sr/mac-uninstaller'
+import * as hrCopy from '@/content/pages/i18n/hr/mac-uninstaller'
+import * as ruCopy from '@/content/pages/i18n/ru/mac-uninstaller'
+import * as roCopy from '@/content/pages/i18n/ro/mac-uninstaller'
+import * as heCopy from '@/content/pages/i18n/he/mac-uninstaller'
+import * as thCopy from '@/content/pages/i18n/th/mac-uninstaller'
+import * as idCopy from '@/content/pages/i18n/id/mac-uninstaller'
+import * as svCopy from '@/content/pages/i18n/sv/mac-uninstaller'
+import * as plCopy from '@/content/pages/i18n/pl/mac-uninstaller'
+import * as arCopy from '@/content/pages/i18n/ar/mac-uninstaller'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/mac-uninstaller'
 
 // Targets "mac uninstaller", "uninstall apps mac completely" and "remove app
 // leftovers mac".
@@ -112,7 +133,7 @@ export const macUninstallerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner frente a otras formas de desinstalar',
     compareLead: 'Cómo desinstalan las apps que más se comparan.',
     rows: [
-      { label: 'Precio', values: ['Plan gratis + Pro por 12,99 $ (pago único)', 'Suscripción (desde unos 39,95 $/año)', 'Gratis', '9,99 $ (pago único)'] },
+      { label: 'Precio', values: ['Plan gratis + Pro por $12.99 (pago único)', 'Suscripción (desde unos $39.95/año)', 'Gratis', '$9.99 (pago único)'] },
       { label: 'Desinstalador (borra restos)', values: ['Pro', true, false, false] },
       { label: 'Muestra cada resto antes de borrar', values: [true, true, false, false] },
       { label: 'Limpieza de basura y cachés', values: [true, true, true, false] },
@@ -122,7 +143,7 @@ export const macUninstallerCopy: Localized<ToolCopy> = {
     faq: [
       { q: '¿Cómo desinstalo una app del Mac por completo?', a: 'Cierra la app, arrástrala de Aplicaciones a la Papelera y borra sus restos de ~/Library: Application Support, Caches, Preferences, Containers, Group Containers y Logs. El Desinstalador de MacDiskCleaner encuentra esos archivos y los quita con la app en un solo paso.' },
       { q: '¿Arrastrar una app a la Papelera la desinstala?', a: 'Quita la app, pero no los archivos que creó en tu carpeta Library. Esas cachés, preferencias y archivos de soporte siguen en el Mac hasta que los borres.' },
-      { q: '¿El Desinstalador es gratis?', a: 'El Desinstalador forma parte de Pro (12,99 $, pago único). En la versión gratis, el Panel muestra igualmente cuántas apps tienes y cuánto ocupan junto con sus datos.' },
+      { q: '¿El Desinstalador es gratis?', a: 'El Desinstalador forma parte de Pro ($12.99, pago único). En la versión gratis, el Panel muestra igualmente cuántas apps tienes y cuánto ocupan junto con sus datos.' },
       { q: '¿Puedo desinstalar las apps de Apple?', a: 'No. Las apps que forman parte de macOS, como Safari, están protegidas por el sistema y MacDiskCleaner no las borra.' },
       { q: '¿Qué apps encuentra el Desinstalador?', a: 'Las apps de la carpeta Aplicaciones y de tu carpeta Aplicaciones personal, incluidas las que están una carpeta más abajo. Las apps de Apple se omiten, y MacDiskCleaner no puede desinstalarse a sí mismo mientras está abierto.' },
       { q: '¿Puedo restablecer una app sin desinstalarla?', a: 'Sí. Desmarca la app y deja seleccionados sus restos; después haz clic en Eliminar selección…. La app sigue instalada y arranca como la primera vez.' },
@@ -179,7 +200,7 @@ export const macUninstallerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner im Vergleich mit anderen Wegen zu deinstallieren',
     compareLead: 'Wie die am häufigsten verglichenen Apps deinstallieren.',
     rows: [
-      { label: 'Preis', values: ['Gratis-Version + Pro für einmalig 12,99 $', 'Abo (ab ca. 39,95 $/Jahr)', 'Kostenlos', 'Einmalig 9,99 $'] },
+      { label: 'Preis', values: ['Gratis-Version + Pro für einmalig $12.99', 'Abo (ab ca. $39.95/Jahr)', 'Kostenlos', 'Einmalig $9.99'] },
       { label: 'Deinstaller (entfernt Reste)', values: ['Pro', true, false, false] },
       { label: 'Zeigt jeden Rest vor dem Entfernen', values: [true, true, false, false] },
       { label: 'Junk & Caches entfernen', values: [true, true, true, false] },
@@ -189,7 +210,7 @@ export const macUninstallerCopy: Localized<ToolCopy> = {
     faq: [
       { q: 'Wie deinstalliere ich eine App auf dem Mac vollständig?', a: 'Beende die App, ziehe sie aus „Programme“ in den Papierkorb und entferne ihre Reste aus ~/Library: Application Support, Caches, Preferences, Containers, Group Containers und Logs. Der Deinstaller von MacDiskCleaner findet diese Dateien und entfernt sie mit der App in einem Schritt.' },
       { q: 'Reicht es, eine App in den Papierkorb zu ziehen?', a: 'Damit verschwindet die App, aber nicht die Dateien, die sie in deinem Library-Ordner angelegt hat. Diese Caches, Einstellungen und Supportdateien bleiben, bis du sie löschst.' },
-      { q: 'Ist die Deinstallation kostenlos?', a: 'Die Deinstallation gehört zu Pro (12,99 $, einmalig). In der Gratisversion zeigt die Übersicht trotzdem, wie viele Apps du hast und wie viel Platz sie samt Daten belegen.' },
+      { q: 'Ist die Deinstallation kostenlos?', a: 'Die Deinstallation gehört zu Pro ($12.99, einmalig). In der Gratisversion zeigt die Übersicht trotzdem, wie viele Apps du hast und wie viel Platz sie samt Daten belegen.' },
       { q: 'Kann ich Apples eigene Apps deinstallieren?', a: 'Nein. Apps, die zu macOS gehören, etwa Safari, sind vom System geschützt, und MacDiskCleaner entfernt sie nicht.' },
       { q: 'Welche Apps findet die Deinstallation?', a: 'Apps im Ordner „Programme“ und in deinem persönlichen Programme-Ordner, auch eine Ordnerebene tiefer. Apples eigene Apps werden übersprungen, und MacDiskCleaner kann sich nicht selbst deinstallieren, solange es läuft.' },
       { q: 'Kann ich eine App zurücksetzen, ohne sie zu deinstallieren?', a: 'Ja. Entferne das Häkchen bei der App selbst, lass ihre Reste ausgewählt und klicke auf „Auswahl entfernen …“. Die App bleibt installiert und startet wie beim ersten Mal.' },
@@ -245,7 +266,7 @@ export const macUninstallerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner face aux autres façons de désinstaller',
     compareLead: 'Comment les apps les plus comparées gèrent la désinstallation.',
     rows: [
-      { label: 'Prix', values: ['Offre gratuite + Pro à 12,99 $ (paiement unique)', 'Abonnement (à partir d’environ 39,95 $/an)', 'Gratuit', '9,99 $ (paiement unique)'] },
+      { label: 'Prix', values: ['Offre gratuite + Pro à $12.99 (paiement unique)', 'Abonnement (à partir d’environ $39.95/an)', 'Gratuit', '$9.99 (paiement unique)'] },
       { label: 'Désinstalleur (supprime les restes)', values: ['Pro', true, false, false] },
       { label: 'Montre chaque reste avant suppression', values: [true, true, false, false] },
       { label: 'Nettoyage des fichiers inutiles et caches', values: [true, true, true, false] },
@@ -255,7 +276,7 @@ export const macUninstallerCopy: Localized<ToolCopy> = {
     faq: [
       { q: 'Comment désinstaller complètement une app sur Mac ?', a: 'Quittez l’app, glissez-la d’Applications vers la Corbeille, puis supprimez ses restes dans ~/Library : Application Support, Caches, Preferences, Containers, Group Containers et Logs. Le Désinstalleur de MacDiskCleaner trouve ces fichiers et les supprime avec l’app en une seule étape.' },
       { q: 'Glisser une app dans la Corbeille suffit-il ?', a: 'Cela supprime l’app, mais pas les fichiers qu’elle a créés dans votre dossier Bibliothèque. Ces caches, préférences et fichiers de support restent jusqu’à ce que vous les supprimiez.' },
-      { q: 'Le Désinstalleur est-il gratuit ?', a: 'Le Désinstalleur fait partie de Pro (12,99 $, paiement unique). Avec la version gratuite, le Tableau de bord indique tout de même combien d’apps vous avez et l’espace qu’elles occupent avec leurs données.' },
+      { q: 'Le Désinstalleur est-il gratuit ?', a: 'Le Désinstalleur fait partie de Pro ($12.99, paiement unique). Avec la version gratuite, le Tableau de bord indique tout de même combien d’apps vous avez et l’espace qu’elles occupent avec leurs données.' },
       { q: 'Puis-je désinstaller les apps intégrées d’Apple ?', a: 'Non. Les apps qui font partie de macOS, comme Safari, sont protégées par le système et MacDiskCleaner ne les supprime pas.' },
       { q: 'Quelles apps le Désinstalleur trouve-t-il ?', a: 'Les apps du dossier Applications et de votre dossier Applications personnel, y compris celles placées un dossier plus bas. Les apps d’Apple sont ignorées, et MacDiskCleaner ne peut pas se désinstaller lui-même pendant qu’il est ouvert.' },
       { q: 'Puis-je réinitialiser une app sans la désinstaller ?', a: 'Oui. Décochez l’app elle-même, laissez ses restes sélectionnés, puis cliquez sur Supprimer la sélection…. L’app reste installée et redémarre comme au premier lancement.' },
@@ -271,4 +292,25 @@ export const macUninstallerCopy: Localized<ToolCopy> = {
     ctaTitle: 'Supprimez les apps complètement',
     ctaText: 'Téléchargez gratuitement et voyez la place réelle de chaque app et de ses restes.',
   },
+  ja: ja.macUninstallerCopy,
+  it: it.macUninstallerCopy,
+  'pt-br': ptBr.macUninstallerCopy,
+  ko: ko.macUninstallerCopy,
+  'zh-hant': zhHant.macUninstallerCopy,
+  tr: tr.macUninstallerCopy,
+  nl: nl.macUninstallerCopy,
+  ka: kaCopy.macUninstallerCopy,
+  ca: caCopy.macUninstallerCopy,
+  ms: msCopy.macUninstallerCopy,
+  sr: srCopy.macUninstallerCopy,
+  hr: hrCopy.macUninstallerCopy,
+  ru: ruCopy.macUninstallerCopy,
+  ro: roCopy.macUninstallerCopy,
+  he: heCopy.macUninstallerCopy,
+  th: thCopy.macUninstallerCopy,
+  id: idCopy.macUninstallerCopy,
+  sv: svCopy.macUninstallerCopy,
+  pl: plCopy.macUninstallerCopy,
+  ar: arCopy.macUninstallerCopy,
+  'zh-hans': zhHansCopy.macUninstallerCopy,
 }

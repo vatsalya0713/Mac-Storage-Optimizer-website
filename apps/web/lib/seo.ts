@@ -1,14 +1,8 @@
 import type { Metadata } from 'next'
-import { routing, type Locale } from '@/i18n/routing'
+import { routing } from '@/i18n/routing'
+import { isLocale, languageTag, ogLocale } from '@/i18n/locales'
 
 export const SITE_URL = 'https://www.macdiskcleaner.com'
-
-// Open Graph wants language_TERRITORY; these are the markets each locale targets.
-const OG_LOCALE: Record<Locale, string> = { en: 'en_US', es: 'es_ES', de: 'de_DE', fr: 'fr_FR' }
-
-export function isLocale(value: string): value is Locale {
-  return (routing.locales as readonly string[]).includes(value)
-}
 
 /** '/pricing' → '/pricing' (en), '/es/pricing' (es). '/' → '/' or '/es'. */
 export function localizedPath(locale: string, pathname: string) {
@@ -33,13 +27,20 @@ export function localeAlternates(
   available: readonly string[] = routing.locales,
 ): NonNullable<Metadata['alternates']> {
   const languages: Record<string, string> = {}
-  for (const l of available) languages[l] = localizedPath(l, pathname)
+  for (const l of available) languages[languageTag(l)] = localizedPath(l, pathname)
   if (available.includes(routing.defaultLocale)) languages['x-default'] = localizedPath(routing.defaultLocale, pathname)
   return { canonical: localizedPath(locale, pathname), languages }
 }
 
-/** Full metadata for a translated page: title, description, hreflang, OG and Twitter. */
 const BRAND_SUFFIX = ' | MacDiskCleaner'
+
+// Search results cut titles by width, and a Chinese, Japanese or Korean
+// character is about as wide as two Latin letters.
+function displayWidth(text: string) {
+  return [...text].reduce((w, c) => w + (/[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uff60]/.test(c) ? 2 : 1), 0)
+}
+
+/** Full metadata for a translated page: title, description, hreflang, OG and Twitter. */
 
 export function pageMetadata({
   locale,
@@ -62,12 +63,11 @@ export function pageMetadata({
   modifiedTime?: string
   keywords?: string[]
 }): Metadata {
-  const ogLocale = isLocale(locale) ? OG_LOCALE[locale] : OG_LOCALE.en
   return {
     // Titles that already name the brand skip the "| MacDiskCleaner" suffix
     // from the layout template, so they don't repeat it. So do titles the
     // suffix would push past ~70 characters, where search results cut them.
-    title: title.includes('MacDiskCleaner') || title.length + BRAND_SUFFIX.length > 70 ? { absolute: title } : title,
+    title: title.includes('MacDiskCleaner') || displayWidth(title) + BRAND_SUFFIX.length > 70 ? { absolute: title } : title,
     description,
     keywords,
     alternates: localeAlternates(locale, pathname, available),
@@ -76,8 +76,8 @@ export function pageMetadata({
       description,
       url: localizedPath(locale, pathname),
       siteName: 'MacDiskCleaner',
-      locale: ogLocale,
-      alternateLocale: available.filter((l) => l !== locale && isLocale(l)).map((l) => OG_LOCALE[l as Locale]),
+      locale: ogLocale(locale),
+      alternateLocale: available.filter((l) => l !== locale && isLocale(l)).map(ogLocale),
       type,
       images: ['/hero-macbook.jpg'],
       ...(type === 'article' ? { publishedTime, modifiedTime } : {}),
@@ -88,7 +88,7 @@ export function pageMetadata({
 
 /** Formats an ISO date (YYYY-MM-DD) for display in the page's language. */
 export function formatDate(iso: string, locale: string) {
-  const tag = locale === 'en' ? 'en-US' : locale
+  const tag = locale === 'en' ? 'en-US' : languageTag(locale)
   return new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString(tag, {
     year: 'numeric',
     month: 'long',

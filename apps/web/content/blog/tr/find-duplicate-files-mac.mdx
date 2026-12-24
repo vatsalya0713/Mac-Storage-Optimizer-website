@@ -1,0 +1,189 @@
+---
+title: "MacBook'ta yinelenen dosyalar nasıl bulunur (ücretsiz ve güvenli yollar)"
+description: "Finder, Fotoğraflar, Müzik ve Terminal ile her MacBook veya Mac'te yinelenen dosyaları bulun, gerçekten aynı olduklarını doğrulayın ve fazla kopyaları güvenle silin."
+date: "2026-12-24"
+keywords: ["mac yinelenen dosyalar", "macbook yinelenen dosya bulma", "mac yinelenen dosyaları silme", "mac yinelenen dosya bulucu ücretsiz", "mac aynı dosyaları bulma", "mac terminal yinelenen dosyalar", "mac çift dosya bulma"]
+tldr: "macOS'te yinelenen dosyaları bulmak için tek bir düğme yoktur. Görüntüler için Fotoğraflar → Diğer → Yinelenenler'i, şarkılar için Müzik → Dosya → Arşiv → Yinelenen Öğeleri Göster'i kullanın. Geri kalan her şey için olası kopyaları görmek üzere bir Finder akıllı klasörünü büyüklüğe göre sıralayın ya da dosya içeriğini Terminal'de sağlama toplamıyla veya MacDiskCleaner gibi bir yinelenen dosya bulucuyla karşılaştırın. Bir kopyayı yalnızca içerik aynıysa silin ve her zaman birini tutun."
+related: ["duplicate-photos-mac", "find-delete-large-files-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "MacBook'ta yerleşik bir yinelenen dosya bulucu var mı?"
+    a: "Yalnızca iki tür dosya için. Fotoğraflar'da Yinelenenler koleksiyonu vardır (macOS Ventura ve sonrası), Müzik de yinelenen şarkıları gösterebilir. Finder normal dosyaların içeriğini karşılaştıramaz; bu yüzden belgeler, videolar ve indirilenler için elle kontrol edilen bir akıllı klasöre, bir Terminal komutuna veya bir yinelenen dosya bulucuya ihtiyacınız olur."
+  - q: "Mac'te yinelenen dosyaları ücretsiz nasıl bulurum?"
+    a: "Bir Finder akıllı klasörünü büyüklüğe göre sıralayıp yan yana duran aynı boyutta dosyaları arayın ya da Terminal'de bir sağlama toplamı komutu çalıştırın. MacDiskCleaner da yinelenenleri ücretsiz bulur ve ücretsiz plan toplam 2 GB'a kadar kaldırabilir."
+  - q: "Mac'te yinelenen dosyaları silmek güvenli mi?"
+    a: "Evet, içerik aynıysa, bir kopyayı tutuyorsanız ve dosyalar kendi belgeleriniz, indirdikleriniz veya medyanızsa. Uygulamaların, sistem klasörlerinin, ~/Library klasörünün ve fotoğraf veya müzik arşivlerinin içindeki yinelenenlere dokunmayın."
+  - q: "Yinelenenleri sildikten sonra neden yer açılmadı?"
+    a: "Ya Çöp Sepeti henüz boşaltılmamıştır ya da kopyalar Finder'da aynı diskte oluşturulmuştur. APFS diskte macOS bu kopyalara aynı alanı paylaştırır, bu yüzden birini kaldırmak çok az yer açar veya hiç açmaz."
+  - q: "Farklı adlı iki dosya yinelenen olabilir mi?"
+    a: "Evet. Ad, dosya içeriğinin parçası değildir; invoice.pdf ile scan-0042.pdf aynı dosya olabilir. İçeriği karşılaştırmanın ad aramaktan daha iyi sonuç vermesi bundandır."
+  - q: "Harici diskte yinelenen dosyaları nasıl bulurum?"
+    a: "Aracı ana klasörünüz yerine diske yönlendirin. Terminal'de ~/Downloads yerine diskin /Volumes altındaki yolunu yazın. MacDiskCleaner'da tarama penceresinde Choose folder… (klasör seç) seçeneğini kullanın ve diski seçin."
+---
+
+Aynı PDF'i iki kez indirirsiniz, bir proje klasörünü “ne olur ne olmaz” diye kopyalarsınız, başka bir klasörde zaten olan bir videoyu kaydedersiniz. Bir yıl sonra MacBook'unuz iki üç kez bulunan dosyalarla dolmuştur. Bu kılavuz onları Mac'inizde zaten olan araçlarla nasıl bulacağınızı, iki dosyanın gerçekten aynı olduğundan nasıl emin olacağınızı ve hangi kopyalara asla dokunmamanız gerektiğini gösterir.
+
+## Hangi dosya yinelenen sayılır?
+
+Yinelenen dosya, **içeriği** başka bir dosyayla bayt bayt aynı olan dosyadır. Adı, klasörü ve tarihi farklı olabilir. Buradan üç basit kural çıkar:
+
+- **Aynı ad** hiçbir şeyi kanıtlamaz. Her projede bir `notes.txt` vardır.
+- **Aynı boyut** bir ipucudur. Bayt sayısı tam olarak aynı olan iki büyük dosya çoğunlukla kopyadır, ama her zaman değil.
+- **Aynı içerik** kanıttır. Bu, dosyadaki her şeyden hesaplanan kısa bir parmak iziyle, yani sağlama toplamıyla doğrulanır.
+
+<Figure src="/infographics/duplicate-check-it.svg" width="640" height="688" alt="Yinelenen dosya için üç kontrol: aynı ad hiçbir şeyi kanıtlamaz, aynı boyut bir ipucudur, aynı sağlama toplamı kanıttır" caption="Bir dosyayı güvenle kopya sayabileceğinizi yalnızca üçüncü kontrol söyler." />
+
+Bir fotoğrafın düzenlenmiş iki sürümü ya da bir Word dosyası ile PDF'i *benzerdir*, yinelenen değildir. Hangisini tutacağınıza hiçbir araç sizin yerinize karar veremez.
+
+## Hangi yöntemi kullanmalı?
+
+| Kopyalar nerede | En iyi araç | İçeriği karşılaştırır mı? | Maliyet |
+|---|---|---|---|
+| Fotoğraflar arşivi | Fotoğraflar → Yinelenenler | Evet, Fotoğraflar yapar | Yerleşik |
+| Müzik arşivi | Müzik → Yinelenen Öğeleri Göster | Hayır, şarkı bilgilerine göre | Yerleşik |
+| İndirilenler gibi tek klasör | Büyüklüğe göre sıralı Finder | Hayır, gözle kontrol edersiniz | Yerleşik |
+| Birkaç klasör | Terminal'de sağlama toplamı | Evet | Yerleşik |
+| Tüm ana klasör veya harici disk | Yinelenen dosya bulucu uygulama | Evet | MacDiskCleaner ile tarama ücretsiz |
+
+## Yöntem 1: olası kopyaları Finder ile görün
+
+Finder içeriği karşılaştıramaz, ama şüpheli dosyaları yan yana getirebilir.
+
+### Kopya adlarını arayın
+
+Bir dosyayı çoğalttığınızda macOS ada “kopyası” sözcüğünü ekler, aynı şeyi iki kez indirdiğinizde tarayıcılar bir sayı ekler.
+
+1. **Finder**'ı açın ve <Kbd>⌘</Kbd> <Kbd>F</Kbd> tuşlarına basın.
+2. **Bu Mac**'i ya da yalnızca orada aramak için o anki klasörün adını tıklayın.
+3. İlk menüyü **Tür**'den **Ad**'a çevirin, **içeriyor**'u seçin ve `kopyası` yazın.
+4. Aynı aramayı `(1)` ve `-1` ile yineleyin.
+
+Bu hızlıdır, ama adı değiştirilmiş her kopyayı kaçırır.
+
+### Büyüklüğe göre sıralı bir akıllı klasör oluşturun
+
+Akıllı klasör, kendini güncelleyen kayıtlı bir aramadır. Aynı dosyaların boyutu her zaman aynı olduğu için yinelenenlerde işe yarar.
+
+1. Finder'da **Dosya → Yeni Akıllı Klasör**'ü seçin.
+2. Arama alanının altındaki **+** düğmesini tıklayın.
+3. **Tür**'ü **Belge**, **Film**, **Görüntü** veya neyi kontrol etmek istiyorsanız ona ayarlayın.
+4. **Görüntü → Liste Olarak**'ı seçin ve <Kbd>⌘</Kbd> <Kbd>J</Kbd> tuşlarına basın. **Büyüklük**'ün işaretli olduğundan emin olun.
+5. **Büyüklük** sütun başlığını tıklayın. Aynı boyuttaki dosyalar artık yan yanadır.
+6. Akıllı klasörü kenar çubuğunda tutmak için **Kaydet**'i tıklayın.
+
+Yan yana iki dosya aynı boyutu gösteriyorsa ikisini de seçin ve Göz At ile bakmak için <Kbd>Space</Kbd> tuşuna basın. Finder boyutları yuvarlar; tam bayt sayısını karşılaştırmak için her dosyada <Kbd>⌘</Kbd> <Kbd>I</Kbd> tuşlarına basın.
+
+## Yöntem 2: Fotoğraflar uygulamasında yinelenen fotoğrafları kaldırın
+
+Fotoğraflar, macOS'in bütün işi sizin yerinize yaptığı tek yerdir. macOS Ventura veya sonrası gerekir.
+
+1. **Fotoğraflar**'ı açın.
+2. Kenar çubuğunda **Diğer**'i açın ve **Yinelenenler**'i tıklayın.
+3. Bir satırdaki veya birkaç satırdaki kopyaları seçin.
+4. **Öğeyi Birleştir** düğmesini tıklayın ve onaylayın.
+
+Bir öğe arşivinizde kalır, diğerleri **Son Silinenler**'e gider ve 30 gün boyunca kurtarılabilir. Yinelenenler yoksa veya boşsa Fotoğraflar'a zaman tanıyın: arşivi arka planda inceler ve büyük bir arşiv zaman alır.
+
+Fotoğraflar yalnızca kendi arşivine bakar. İndirilenler'de veya Masaüstü'nde de duran bir görüntü burada çıkmaz. Fotoğraf arşivleri hakkında daha fazlası için [Mac'te yinelenen fotoğraflar](/blog/duplicate-photos-mac) kılavuzuna bakın.
+
+## Yöntem 3: Müzik'te yinelenen şarkıları bulun
+
+1. **Müzik**'i açın ve kenar çubuğunda **Parçalar**'ı tıklayın.
+2. Aynı ada ve sanatçıya sahip şarkıları listelemek için **Dosya → Arşiv → Yinelenen Öğeleri Göster**'i seçin.
+3. Menü açıkken <Kbd>⌥</Kbd> Option tuşunu basılı tutun ve albümü ve sürümü de eşleştirmek için **Bire Bir Yinelenen Öğeleri Göster**'i seçin.
+
+Bir şey silmeden önce ikinci seçeneği kullanın. Birincisi aynı şarkının konser ve stüdyo kayıtlarını da listeler; büyük olasılıkla ikisini de istersiniz.
+
+## Yöntem 4: dosya içeriğini Terminal'de karşılaştırın
+
+Normal dosyalar için en kesin ücretsiz yöntem budur. Aşağıdaki komut İndirilenler ve Belgeler'deki 1 MB'tan büyük her dosyayı okur, her biri için bir SHA-256 sağlama toplamı hesaplar ve yalnızca eşleşen grupları gösterir:
+
+```bash
+find ~/Downloads ~/Documents -type f -size +1M -exec shasum -a 256 {} + 2>/dev/null | awk '{a[$1]=a[$1] $0 "\n"; n[$1]++} END {for (h in n) if (n[h]>1) print a[h]}'
+```
+
+Her satır bloğu bir aynı dosya grubudur. Baştaki uzun kod sağlama toplamıdır, ardından yol gelir. Komut **yalnızca dosyaları listeler, hiçbir şeyi silmez**. Terminal klasörlerinize erişmek isterse izin verin, yoksa o klasörler atlanır.
+
+Yalnızca iki dosyayı kontrol etmek için `cmp` kullanın. Hiçbir şey yazmazsa aynıdırlar:
+
+```bash
+cmp ~/Downloads/video.mov ~/Movies/video.mov
+```
+
+<Callout type="note">
+**iCloud Drive'ı “Mac Saklama Alanını En İyi Duruma Getir” ile mi kullanıyorsunuz?** Bulut simgeli dosyalar Mac'inizde saklanmaz. İçeriklerini karşılaştırmak için macOS'in önce onları indirmesi gerekir; bu yüzden eşzamanlanan klasörlerden önce yerel klasörleri kontrol edin.
+</Callout>
+
+## Yöntem 5: MacDiskCleaner ile yinelenen dosyaları bulun
+
+Terminal kesindir, ama uzun yolları okuyup neyin silineceğine yine siz karar verirsiniz. [MacDiskCleaner'ın yinelenen dosya bulucusu](/duplicate-file-finder-mac) aynı tür karşılaştırmayı bir pencerede yapar ve her zaman bir kopyayı yerinde bırakır. macOS 12 Monterey ve sonrasında, Apple Silicon ve Intel'de çalışır.
+
+![MacDiskCleaner Dashboard ekranı ve Deep scan sonrasında dolan Duplicates (yinelenenler) kartı](/real-app-dashboard-v2.png)
+
+1. [MacDiskCleaner'ı indirin](/downloads) ve açın. Masaüstü, Belgeler ve İndirilenler de dahil olsun istiyorsanız **Tam Disk Erişimi**'ne izin verin.
+2. Taramayı başlatın ve **Deep scan**'i (derin tarama) seçin. İçerik karşılaştırmak en yavaş adım olduğundan Quick scan (hızlı tarama) yinelenenleri atlar.
+3. **Where** (nerede) altında ana klasörünüzü, İndirilenler'i, Masaüstü ve Belgeler'i ya da tek bir klasör veya harici disk için **Choose folder…** (klasör seç) seçeneğini belirleyin.
+4. Kenar çubuğunda **Duplicates**'i (yinelenenler) açın. En çok yer kazandıran gruplar en üsttedir.
+5. **Keep** (tut) işaretli kopyayı kontrol edin. Uygulama konuma, tarihe ve “copy” gibi adlara bakarak birini önerir. Başkasını istiyorsanız o satırda **Keep This**'i (bunu tut) tıklayın.
+6. Grupta **Select Duplicates**'i (yinelenenleri seç), sonra **Move to Trash**'i (Çöp Sepeti'ne taşı) tıklayın ve onaylayın.
+7. Çöp Sepeti'ne göz atın, sonra alanı geri almak için boşaltın.
+
+Keep işaretli kopya seçilemez, yani yanlışlıkla bütün bir grubu kaldıramazsınız. **Smart Clean All** (tümünü akıllıca temizle) her grubun fazla kopyalarını tek seferde toplar. Uygulamanın kendi önerilerini izler; Keep This ile başka bir kopya seçtiyseniz o grubu kendi düğmesiyle temizleyin.
+
+**Ne ücretsiz, ne Pro?** Yinelenenleri bulmak ücretsizdir. Ücretsiz plan, tüm uygulamada toplam 2 GB'a kadar dosyayı Çöp Sepeti'ne taşıyabilir. Pro bir kez $12.99'dır ve bu sınırı kaldırır.
+
+**Taramanın dışarıda bıraktıkları.** 100 KB'tan küçük dosyalar, gizli dosyalar, önbellek klasörleri ve uygulamaların ve fotoğraf arşivlerinin içi bilerek atlanır. 500 MB'tan büyük dosyalar, tamamını okumak çok uzun süreceği için, tam boyutları ve başından, ortasından ve sonundan alınan örneklerle karşılaştırılır. Yeri doldurulamaz büyük bir videoyu silmeden önce son kontrol olarak yukarıdaki `cmp` komutunu çalıştırın.
+
+<DownloadCTA />
+
+## Hangi yinelenenleri silmek güvenli?
+
+<Figure src="/infographics/duplicate-where-it.svg" width="640" height="846" alt="Yinelenenleri nerede silmek güvenli: İndirilenler, Masaüstü ve Belgeler evet, eşzamanlanan klasörler dikkatle, fotoğraf ve müzik arşivleri yalnızca kendi uygulamasında, sistem ve uygulama klasörleri asla" caption="Riski dosya türünden çok konum gösterir." />
+
+İçerik eşleşiyorsa **genellikle güvenli**:
+
+- İki kez indirilen yükleyiciler ve arşivler (`.dmg`, `.pkg`, `.zip`)
+- Birkaç e-postadan kaydedilen aynı ek
+- Hem İndirilenler'de hem de asıl klasöründe duran video ve fotoğraflar
+- Bitirdiğiniz bir projenin eski “ne olur ne olmaz” kopyaları
+
+**Önce kontrol edin:**
+
+- **Eşzamanlanan klasörler.** iCloud Drive, Dropbox veya Google Drive'da silinen dosya diğer aygıtlarınızdan da kalkar.
+- **Proje klasörleri.** Tasarım, video ve kod projeleri çoğu zaman bir dosyaya tam o yerde ihtiyaç duyar. “Kopyayı” kaldırmak projeyi bozar.
+- **Yedekler.** Harici diskteki ikinci kopya israf değildir. Mac'iniz bozulursa dosyalarınızın hâlâ durmasının nedeni odur.
+
+**Dokunmayın:**
+
+- `/System` veya `/Library` içindeki her şey ve `~/Library` klasörünün çoğu
+- Bir uygulamanın içindeki dosyalar. Birçok uygulamada aynı dosyalar bulunur ve birini kaldırmak uygulamanın açılmasını engelleyebilir.
+- Fotoğraflar, Müzik, iMovie veya Final Cut arşivinin içindeki dosyalar. Arşivi yöneten uygulamayı kullanın.
+
+[Mac'te neler güvenle silinebilir](/blog/what-is-safe-to-delete-on-mac) listemiz daha fazla klasörü kapsar.
+
+## Yinelenenleri silmek neden bazen yer açmaz
+
+Bu birçok kişiyi şaşırtır. Güncel Mac'ler APFS dosya sistemini kullanır. Finder'da bir dosyayı aynı diskte çoğalttığınızda macOS veriyi ikinci kez yazmaz. Birini değiştirene kadar iki dosya da aynı alanı gösterir. Finder yine her biri için tam boyutu yazar; 4 GB'lık bir video ve kopyası 8 GB gibi görünür ama yaklaşık 4 GB kullanır.
+
+Pratikte bu şu demektir:
+
+- **İki kez indirilen**, iki kez içe aktarılan veya başka bir diskten gelen kopyalar gerçek yer kaplar. Bunlardan başlayın.
+- Finder'da **Çoğalt** ile yapılan kopyalar çok az yer kazandırabilir veya hiç kazandırmayabilir. Kaldırmak düzen sağlar, ama gigabaytlar beklemeyin.
+- Bu yüzden herhangi bir yinelenen dosya bulucunun gösterdiği toplam bir tahmindir. Gerçek sonuç, Çöp Sepeti'ni boşalttıktan sonra **Sistem Ayarları → Genel → Saklama Alanı** içindeki boş alandır.
+
+## Sık yapılan beş hata
+
+1. **Dosya adına güvenmek.** `contract.pdf` ile `contract (1).pdf` iki farklı sürüm olabilir. İçeriği karşılaştırın.
+2. **İki kopyayı da silmek.** İki klasörü art arda temizlerken kolayca olur. Önce hangi klasörün dosyanın “evi” olduğuna karar verin.
+3. **Arşiv klasöründen başlamak.** Orada çok yinelenen vardır ve neredeyse hepsi uygulamalara aittir.
+4. **Çöp Sepeti'ni hemen boşaltmak.** Önce bir iki gün normal çalışın. Bir şey eksikse **Yerine Koy**'u seçin.
+5. **Minik dosyaların peşine düşmek.** Bin yinelenen simge tek bir videodan az yer kaplar. Büyüklüğe göre sıralayın ve sayılar küçülünce durun.
+
+## Yinelenenlerin geri gelmesi nasıl önlenir
+
+- **İndirilenler'i ayda bir boşaltın.** İstenmeyen kopyaların çoğu orada başlar. [İndirilenler temizliği kılavuzumuz](/blog/clean-up-downloads-folder-mac) yaklaşık on dakika sürer.
+- **Dosyaları kopyalamak yerine taşıyın.** Başka bir diske sürüklemek kopya oluşturur. Dosyayı taşımak için sürüklerken <Kbd>⌘</Kbd> tuşunu basılı tutun.
+- **Fotoğrafları bir kez içe aktarın.** Fotoğraflar zaten bulunan öğeleri atlasın ve kameranın kartını yedekten sonra temizleyin.
+- Ekibinizin birlikte düzenlediği dosyalar için **ek yerine bağlantı gönderin**.
+- **Geçmiş için Time Machine kullanın,** “son”, “son 2” ve “gerçekten son” adlı klasörler değil.
+
+Disk bundan sonra hâlâ doluysa asıl sorun yinelenenler değildi. Şimdi [Mac'inizdeki en büyük dosyaları](/blog/find-delete-large-files-mac) arayın, çünkü unutulmuş tek bir video çoğu zaman yüzlerce kopyadan ağırdır.

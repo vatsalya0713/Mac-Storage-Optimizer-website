@@ -1,0 +1,78 @@
+---
+title: "Kako bezbedno očistiti keš na Macu (aplikacije i pregledači)"
+description: "Gde je keš na Macu, šta smete da obrišete i kako da očistite keš aplikacija, Safarija, Chromea, Firefoxa i DNS-a, a da ništa ne pokvarite."
+date: "2026-10-09"
+keywords: ["čišćenje keša mac", "kako očistiti cache na macu", "brisanje cachea mac", "brisanje keša na macbooku", "očistiti keš safari mac", "dns keš mac"]
+tldr: "Za čišćenje keša aplikacije na Macu zatvorite aplikaciju, otvorite Finder → Go → Go to Folder…, ukucajte ~/Library/Caches i premestite folder aplikacije u korpu. Pregledači imaju svoju mogućnost: u Safariju Develop → Empty Caches (⌥⌘E), u Chromeu brisanje podataka pregledanja → keširane slike i fajlovi. Keš se sam ponovo pravi, pa čišćenje privremeno oslobađa prostor i rešava smetnje, ali ne ubrzava trajno."
+related: ["clear-browser-cache-mac", "how-to-clean-junk-files-mac", "how-to-clear-system-data-mac"]
+faq:
+  - q: "Da li je bezbedno obrisati keširane fajlove na Macu?"
+    a: "Čišćenje keša sopstvenih aplikacija u ~/Library/Caches je bezbedno; aplikacije ga ponovo prave. Prvo zatvorite aplikaciju, foldere premestite u korpu umesto trajnog brisanja i ne dirajte sistemski keš u /System."
+  - q: "Da li će Mac biti brži posle čišćenja keša?"
+    a: "Obično ne zadugo. Keš postoji da ubrza stvari, pa aplikacije odmah posle čišćenja mogu da budu sporije. Pomaže kad je keš oštećen (aplikacija se čudno ponaša) ili kad vam brzo treba prostor."
+  - q: "Kako da očistim keš Safarija na Macu?"
+    a: "U Safari → Settings → Advanced uključite funkcije za veb programere (Show features for web developers), a zatim izaberite Develop → Empty Caches ili pritisnite Option-Command-E."
+  - q: "Kako da ispraznim DNS keš na Macu?"
+    a: "U Terminalu pokrenite: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder, a zatim ukucajte lozinku."
+  - q: "Koliko prostora zauzima keš?"
+    a: "Mnogo se razlikuje: nekoliko stotina megabajta na novom Macu, a mnogo gigabajta na onom koji se često koristi za pregledanje, slušanje muzike, dizajn ili razvoj."
+---
+
+Keš je skup fajlova koje aplikacija čuva da isto ne bi preuzimala ili računala dvaput. Koristan je, ali raste, može da se ošteti i ubraja se u System Data i „Other”. Evo kako da ga bezbedno očistite.
+
+## Gde se čuva keš na Macu
+
+| Keš | Mesto | Sme li da se briše? |
+|---|---|---|
+| Keš vaših aplikacija | `~/Library/Caches` | Da, prvo zatvorite aplikaciju |
+| Keš pregledača | U svakom pregledaču (vidi dole) | Da |
+| Zajednički keš aplikacija | `/Library/Caches` | Uglavnom; treba administrator, birajte pažljivo |
+| Sistemski keš macOS-a | `/System/Library/Caches` | Ne, zaštićen je i njime upravlja macOS |
+| Razvojni keš (Xcode, npm, Gradle…) | `~/Library/Developer`, `~/.npm`, `~/.gradle` | Da, alati ga ponovo prave |
+
+Znak `~` znači vaš lični folder. `~/Library` je podrazumevano skriven; otvorite ga u Finderu preko **Go → Go to Folder…** (<Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>).
+
+## Očistite keš aplikacija
+
+1. Zatvorite aplikaciju čiji keš želite da očistite.
+2. U Finderu pritisnite <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd>, ukucajte `~/Library/Caches` i pritisnite Return.
+3. Pređite na prikaz liste i u **View → Show View Options** uključite izračunavanje svih veličina (Calculate all sizes) da vidite najveće foldere.
+4. Premestite foldere te aplikacije (nazivi poput `com.spotify.client`) u korpu.
+5. Ponovo otvorite aplikaciju, a korpu ispraznite kad sve radi.
+
+Savet: premestite **sadržaj**, a ne sam folder `~/Library/Caches`.
+
+## Očistite keš pregledača
+
+- **Safari:** Safari → **Settings → Advanced** i uključite **funkcije za veb programere**. Zatim **Develop → Empty Caches** (<Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>E</Kbd>). Za brisanje istorije i kolačića izaberite **History → Clear History**.
+- **Chrome:** pritisnite <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> da otvorite **brisanje podataka pregledanja**, izaberite period i označite **keširane slike i fajlove**.
+- **Firefox:** u podešavanjima pod **Privatnost i bezbednost** pronađite **kolačiće i podatke sajtova**, izaberite brisanje podataka i označite keširan veb sadržaj.
+- **Edge:** u podešavanjima pod **Privatnost, pretraga i usluge** izaberite brisanje podataka pregledanja i zatim šta da se obriše.
+
+Ako očistite samo keš, ostajete prijavljeni; brisanje kolačića odjavljuje vas sa sajtova.
+
+<DownloadCTA />
+
+## Ispraznite DNS keš
+
+Ako se sajtovi ne učitavaju posle promene mreže, često pomaže pražnjenje DNS-a:
+
+```bash
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
+
+To ne oslobađa prostor na disku, samo resetuje spisak adresa sajtova koji Mac pamti.
+
+## Razvojni keš
+
+Xcode DerivedData, fajlovi simulatora i keš upravljača paketa (npm, Yarn, CocoaPods, Gradle, Cargo) često su najveći na Macu programera. Bezbedno ih je očistiti jer ih alati ponovo prave; šta je šta i kako se vraća, pogledajte na stranici [MacDiskCleaner za programere](/developers).
+
+## Šta čišćenje keša ne rešava
+
+- **Mac je spor jer je memorija puna:** pogledajte Activity Monitor.
+- **Disk je pun velikih fajlova:** keš je retko glavni krivac; obično su to duplikati, snimci, stare kopije i System Data.
+- **Dugoročna brzina:** keš opet raste čim koristite aplikacije.
+
+## Bezbedno čišćenje keša u jednom koraku
+
+Skeniranje MacDiskCleanera pronalazi keš aplikacija, logove i razvojni keš na celom Macu, pokazuje koliko svaki zauzima i premešta izabrano u korpu. Ako se neka aplikacija posle toga čudno ponaša, keš možete da vratite. Zaštićen sistemski keš nikad ne dira.

@@ -1,0 +1,77 @@
+---
+title: "Oczyszczanie dysku na Macu: odpowiednik narzędzia z Windows"
+description: "Mac nie ma aplikacji Oczyszczanie dysku jak Windows. Oto odpowiednik krok po kroku: ustawienia Miejsce, Finder i program do czyszczenia dysku."
+date: "2026-10-09"
+keywords: ["oczyszczanie dysku mac", "oczyszczanie dysku imac", "czyszczenie dysku mac", "jak oczyścić dysk mac", "program do czyszczenia dysku mac", "czyszczenie dysku macbook", "najlepszy program do czyszczenia dysku mac", "porządki na macu", "darmowe czyszczenie maca"]
+tldr: "Na Macu nie ma aplikacji „Oczyszczanie dysku”. Wbudowany odpowiednik to Ustawienia systemowe → Ogólne → Miejsce, gdzie znajdziesz zalecenia (przechowuj w iCloud, optymalizuj miejsce, opróżniaj Kosz automatycznie) i przejrzysz duże pliki, pobrane pliki i aplikacje. Do pamięci podręcznej, duplikatów i pozostałości, których tam nie widać, użyj Findera i Terminala albo programu takiego jak MacDiskCleaner."
+related: ["how-to-clean-up-mac-hard-drive", "how-to-clean-junk-files-mac", "defragment-mac"]
+faq:
+  - q: "Czy Mac ma Oczyszczanie dysku jak Windows?"
+    a: "Nie. Najbliższe wbudowane narzędzie to Ustawienia systemowe → Ogólne → Miejsce. Pokazuje, co zajmuje dysk, i podaje zalecenia, ale nie usuwa pamięci podręcznej, duplikatów ani pozostałości aplikacji."
+  - q: "Jak oczyścić dysk na iMacu?"
+    a: "Tak samo jak na MacBooku: otwórz Ustawienia systemowe → Ogólne → Miejsce, skorzystaj z zaleceń, przejrzyj Dokumenty i Aplikacje, a potem opróżnij Kosz. Do głębszego czyszczenia poszukaj pamięci podręcznej, duplikatów i dużych plików."
+  - q: "Czy Narzędzie dyskowe służy do oczyszczania dysku?"
+    a: "Nie bardzo. Pierwsza pomoc w Narzędziu dyskowym sprawdza i naprawia błędy dysku; nie usuwa śmieci ani nie zwalnia miejsca."
+  - q: "Jak często czyścić dysk Maca?"
+    a: "Zaglądaj do sekcji Miejsce co miesiąc lub dwa albo gdy wolnego miejsca zostaje mniej niż około 15–20% dysku. To zapas na uaktualnienia macOS i zwykłe pliki tymczasowe."
+---
+
+Jeśli przesiadasz się z Windows, możesz szukać **Oczyszczania dysku**, narzędzia, które kilkoma polami wyboru usuwa pliki tymczasowe. macOS nie ma aplikacji o tej nazwie, ale ma odpowiedniki. Oto jak porządnie oczyścić dysk na każdym Macu, w tym na MacBooku Air, MacBooku Pro i iMacu.
+
+## Oczyszczanie dysku w Windows a to, co ma Mac
+
+| Pozycja w Windows | Odpowiednik na Macu |
+|---|---|
+| Pliki tymczasowe | Usuwane przy ponownym uruchomieniu; pamięć podręczna aplikacji w `~/Library/Caches` |
+| Kosz systemu Windows | Kosz: opróżnij przez <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> |
+| Pobrane pliki programów | Stare instalatory `.dmg` i `.pkg` w Pobranych |
+| Pamięć podręczna miniatur | Pamięć Szybkiego przeglądu (odtwarza się sama) |
+| Zrzuty pamięci po błędach systemu | `~/Library/Logs/DiagnosticReports` |
+| Czyszczenie Windows Update | Robi to macOS; lokalne migawki Time Machine znikają, gdy potrzeba miejsca |
+
+## Krok 1: użyj wbudowanych ustawień Miejsce
+
+Otwórz **Ustawienia systemowe → Ogólne → Miejsce** (macOS Ventura i nowsze; w starszych: menu Apple → Ten Mac → Pamięć masowa → Zarządzaj). Poczekaj, aż pasek skończy obliczenia, i przejdź przez **Zalecenia**:
+
+- **Przechowuj w iCloud**: Biurko, Dokumenty i Zdjęcia trafiają do iCloud i pobierają się tylko w razie potrzeby.
+- **Optymalizuj miejsce**: usuwa obejrzane filmy i programy Apple TV.
+- **Opróżniaj Kosz automatycznie**: usuwa rzeczy po 30 dniach w Koszu.
+
+Pod zaleceniami kliknij **ⓘ** obok każdej kategorii (Aplikacje, Dokumenty, Pliki iOS, Poczta…), by przejrzeć i usunąć rzeczy. **Dokumenty → Duże pliki** to najszybszy zysk.
+
+## Krok 2: usuń stare pobrane pliki i instalatory
+
+Otwórz **Pobrane** w Finderze, przełącz na listę (<Kbd>⌘</Kbd> <Kbd>2</Kbd>) i posortuj według **wielkości**. Instalatory (`.dmg`, `.pkg`, `.zip`) można bezpiecznie usunąć po zainstalowaniu aplikacji.
+
+## Krok 3: usuń pamięć podręczną i logi aplikacji
+
+Pamięć podręczna i logi to „pliki tymczasowe” Maca. W Finderze wybierz **Idź → Idź do folderu…** i otwórz:
+
+- `~/Library/Caches`: przenieś do Kosza foldery często używanych aplikacji (najpierw je zamknij).
+- `~/Library/Logs`: stare logi i raporty awarii.
+
+Aplikacje odtworzą, czego potrzebują. Co jest bezpieczne, wyjaśnia nasz [poradnik o pamięci podręcznej](/blog/clear-cache-mac).
+
+## Krok 4: odinstaluj nieużywane aplikacje
+
+W folderze **Aplikacje** przeciągnij nieużywane aplikacje do Kosza. Wiele zostawia ustawienia i pamięć podręczną w `~/Library/Application Support` i `~/Library/Containers`: usuń też te foldery albo użyj deinstalatora, który je znajdzie.
+
+<DownloadCTA />
+
+## Krok 5: znajdź duplikaty i duże pliki
+
+Ustawienia Miejsce nie szukają duplikatów i nie pokazują wielu dużych plików ukrytych w folderach. Użyj wyszukiwania Findera (<Kbd>⌘</Kbd> <Kbd>F</Kbd> → **Wielkość pliku** → **jest większa niż** 1 GB) albo skanera; zobacz, [jak znaleźć duże pliki](/blog/find-delete-large-files-mac).
+
+## Krok 6: opróżnij Kosz i uruchom ponownie
+
+Miejsce zwalnia się dopiero po opróżnieniu Kosza. Restart usuwa potem pliki tymczasowe i wymiany. Sprawdź Miejsce ponownie; odświeżenie może potrwać kilka minut.
+
+## Wszystko za jednym razem
+
+MacDiskCleaner łączy te kroki: jedno skanowanie pokazuje śmieci i pamięć podręczną, duplikaty, duże i stare pliki, stare pobrane pliki i dane deweloperskie, wraz z rozmiarami. Wybierasz, co usunąć, a wszystko trafia najpierw do Kosza. Skanowanie jest darmowe, podobnie jak czyszczenie do 2 GB: [zobacz, co zawiera](/free-mac-cleaner).
+
+## Czego nie „czyścić”
+
+- Niczego w `/System` ani `/Library/Apple`: chroni je macOS.
+- Pęków kluczy i preferencji w `~/Library`.
+- Miejsca **do zwolnienia** widocznego w sekcji Miejsce: macOS zwalnia je sam, gdy trzeba.

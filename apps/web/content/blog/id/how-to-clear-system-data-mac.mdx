@@ -1,0 +1,99 @@
+---
+title: "Mengapa Data Sistem Mac begitu besar? (100 GB+ dan solusinya)"
+description: "Data Sistem lebih dari 100 GB? Penyebab umumnya (snapshot Time Machine, cadangan iPhone, Xcode, cache, Docker) dan cara mengecilkan masing-masing dengan aman."
+date: "2026-01-20"
+updated: "2026-10-09"
+keywords: ["data sistem mac besar", "hapus data sistem mac", "data sistem mac 100 gb", "cara mengurangi data sistem mac", "system data mac", "apa itu data sistem di mac", "penyimpanan macos penuh", "system data macbook besar", "membersihkan data sistem macbook"]
+tldr: "Jika Data Sistem di Mac melewati 100 GB, penyebabnya biasanya salah satu dari lima: snapshot lokal Time Machine, cadangan iPhone atau iPad lama, data Xcode dan simulator, image disk Docker atau mesin virtual, atau cache aplikasi yang terlalu besar. Periksa masing-masing dengan perintah di bawah, hapus yang tidak perlu, kosongkan Tong Sampah, dan mulai ulang. Jangan sentuh /System dan file yang dilindungi."
+related: ["apple-intelligence-storage-mac", "mac-running-out-of-storage-fix-guide", "clear-cache-mac"]
+faq:
+  - q: "Apakah Data Sistem 100 GB itu normal?"
+    a: "Puluhan gigabyte itu umum. Di atas 100 GB hampir selalu ada penyebab tertentu (snapshot, cadangan perangkat, Xcode, mesin virtual)."
+  - q: "Mengapa Data Sistem saya tiba-tiba naik?"
+    a: "Penyebab umum: unduhan atau pembaruan besar, cadangan iPhone baru, Time Machine baru dinyalakan, Xcode atau simulator baru dipasang, atau mesin virtual maupun image Docker yang membesar."
+  - q: "Bisakah Data Sistem di Mac dihapus?"
+    a: "Tidak sebagai satu item, tetapi penyusunnya bisa: snapshot lama, cadangan, cache, log, data developer, dan sisa aplikasi yang sudah dihapus."
+  - q: "Apakah memasang ulang macOS mengurangi Data Sistem?"
+    a: "Jarang sepadan. Pemasangan ulang mempertahankan data pengguna, dan item besarnya hampir selalu ada di Perpustakaan Anda sendiri, jadi angkanya biasanya kembali."
+---
+
+“Data Sistem” (disebut “Lainnya” di macOS lama) adalah kategori penampung di tampilan penyimpanan Mac. Beberapa puluh gigabyte itu normal. Jika mencapai **100 GB atau lebih**, hampir selalu ada satu penyebab tertentu. Panduan ini menunjukkan cara menemukannya. Untuk panduan lengkap langkah demi langkah, lihat [cara menghapus Data Sistem](/clear-system-data-mac).
+
+## Pertama: dapatkan angka yang benar
+
+Buka **Pengaturan Sistem → Umum → Penyimpanan** dan biarkan selesai menghitung, karena angka pertama sering terlalu tinggi. Lalu mulai ulang Mac dan periksa lagi: mulai ulang membersihkan file swap dan file sementara, serta memberi macOS kesempatan menghapus snapshot yang tidak perlu.
+
+## Penyebab 1: snapshot lokal Time Machine
+
+Jika Time Machine menyala, macOS menyimpan **snapshot lokal** setiap jam di disk internal, terutama saat drive cadangan tidak tersambung. Semuanya dihitung sebagai Data Sistem.
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+Jika entrinya banyak, sambungkan drive cadangan dan biarkan satu pencadangan selesai, atau hapus yang lama menurut tanggal:
+
+```bash
+sudo tmutil deletelocalsnapshots 2026-09-15-101500
+```
+
+macOS menghapus snapshot otomatis saat ruang dibutuhkan, tetapi bilah Penyimpanan tidak selalu langsung mencerminkannya.
+
+## Penyebab 2: cadangan iPhone dan iPad lama
+
+Tiap cadangan lokal bisa **puluhan gigabyte**, dan yang lama tidak pernah dihapus otomatis. Periksa:
+
+`~/Library/Application Support/MobileSync/Backup`
+
+Atau sambungkan perangkat, pilih di bar samping Finder, dan klik **Kelola Cadangan** untuk menghapus yang lama.
+
+## Penyebab 3: Xcode, simulator, dan alat developer
+
+Jika Anda pernah memasang Xcode, periksa `~/Library/Developer`. DerivedData, file iOS DeviceSupport, dan runtime simulator lama mudah mencapai 50 GB atau lebih.
+
+```bash
+du -sh ~/Library/Developer/* 2>/dev/null
+xcrun simctl delete unavailable
+```
+
+[Halaman pembersihan developer](/developers) kami menjelaskan folder mana yang aman dihapus.
+
+## Penyebab 4: Docker, mesin virtual, dan emulator
+
+Docker Desktop menyimpan container dan image dalam satu file image disk yang terus membesar tetapi jarang mengecil. UTM, Parallels, dan VMware menyimpan seluruh mesin virtual sebagai file. Periksa ukurannya di pengaturan tiap aplikasi, dan bebaskan ruang Docker dengan:
+
+```bash
+docker system prune
+```
+
+(Baca apa yang akan dihapus sebelum mengonfirmasi. Container yang berhenti dan image yang tidak dipakai akan dibuang.)
+
+## Penyebab 5: cache dan log
+
+Browser, aplikasi streaming, alat desain, dan aplikasi obrolan masing-masing bisa menyimpan beberapa gigabyte di `~/Library/Caches`. Log dan laporan crash ada di `~/Library/Logs`. Lihat [cara membersihkan cache dengan aman](/blog/clear-cache-mac).
+
+<DownloadCTA />
+
+## Penyebab 6: sisa aplikasi yang sudah dihapus
+
+Menyeret aplikasi ke Tong Sampah meninggalkan file pendukungnya di `~/Library/Application Support` dan `~/Library/Containers`. Game, editor video, dan instrumen virtual bisa meninggalkan folder yang sangat besar.
+
+## Temukan folder terbesar sendiri
+
+Perintah ini menampilkan folder terbesar di Perpustakaan, yang terbesar paling akhir:
+
+```bash
+du -sh ~/Library/* 2>/dev/null | sort -h | tail -15
+```
+
+Mulai dari yang terbesar, tetapi jangan pernah menghapus `Keychains`, `Preferences`, atau container aplikasi yang masih dipakai.
+
+## Yang tidak boleh dilakukan
+
+- **Jangan matikan Perlindungan Integritas Sistem (SIP)** atau menghapus apa pun di `/System`. Itu tidak mengurangi Data Sistem secara berarti dan bisa merusak macOS.
+- **Jangan hapus seluruh disk** untuk memperbaiki angka, kecuali Anda punya cadangan lengkap dan alasan kuat.
+- **Jangan percaya “pembersih” yang berjanji menghapus Data Sistem dengan sekali klik** tanpa menunjukkan isinya.
+
+## Cara yang lebih cepat
+
+Satu pemindaian MacDiskCleaner merinci cache, log, data developer, dan sisa aplikasi di tingkat pengguna, yaitu sebagian besar Data Sistem, beserta ukurannya, lalu memindahkan pilihan Anda ke Tong Sampah. Memindai itu gratis, jadi Anda tahu ke mana ruangnya pergi sebelum memutuskan apa pun.

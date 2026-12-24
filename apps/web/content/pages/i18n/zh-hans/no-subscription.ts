@@ -1,0 +1,63 @@
+import type { ToolCopy } from '@/content/pages/tools/types'
+
+export const noSubscriptionCopy: ToolCopy = {
+  metaTitle: '无需订阅的 Mac 清理工具：$12.99 一次买断 | MacDiskCleaner',
+  metaDescription: '一次买断的 Mac 清理工具：$12.99 即享无限清理、终身更新和 30 天退款。没有年度方案，不会自动续费，还有免费版。',
+  keywords: ['mac 清理软件 不用订阅', 'mac 清理软件 买断', 'mac 清理软件 永久授权', 'cleanmymac 替代 买断', '无订阅 mac 清理工具', 'mac 清理软件 一次付费'],
+  breadcrumb: '无需订阅',
+  h1: '只需付款一次的',
+  h1Accent: 'Mac 清理工具，不用年年付。',
+  lead: 'MacDiskCleaner Pro 只需一次付款 $12.99。没有年度方案，不会自动续费，也不需要账户。你将获得无限清理、所有 Pro 工具和终身更新；即使从不付款，免费版也能一直使用。',
+  heroPoints: ['$12.99 一次付款', '终身更新', '30 天退款', '包含免费版'],
+  imageAlt: 'MacDiskCleaner 仪表盘：一次买断的 Mac 清理工具',
+  whatIsTitle: '为什么选择无需订阅的 Mac 清理工具？',
+  whatIsText: '大多数人一年只在储存空间不足时清理几次 Mac。为此每年付订阅费，很快就会累积成一笔不小的开销。一次性授权长期来看更省钱，不去管它也能继续使用，更不会突然续费。',
+  featuresTitle: '一次付款包含的全部内容',
+  featuresLead: '没有功能被锁在更贵的年度方案里。',
+  features: [
+    { title: '无限清理', text: '没有 2 GB 上限：随时清理垃圾、重复文件、大文件和开发数据。' },
+    { title: 'App 卸载器', text: '移除 App 及其缓存、偏好设置和支持文件。', pro: true },
+    { title: '隐私清理', text: '浏览器历史记录、缓存和 Cookie，以及“快速查看”缩略图。', pro: true },
+    { title: '启动项管理', text: '查看并移除每次登录时启动的 App。', pro: true },
+    { title: '定时扫描', text: '在后台安静检查，有空间可以释放时通知你。', pro: true },
+    { title: '终身更新', text: '新功能和对新 macOS 的支持，不另收费，还有优先支持。' },
+  ],
+  stepsTitle: '免费试用，有帮助再买断',
+  steps: [
+    { title: '免费下载', text: '无需账户和银行卡。扫描整台 Mac，查看所有结果。' },
+    { title: '免费清理 2 GB', text: '用免费清理额度，在自己的文件上看看效果。' },
+    { title: '升级一次', text: '一次付款 $12.99 取消限制。如果不适合你，30 天内可退款。' },
+  ],
+  compareTitle: '买断价格与订阅对比',
+  compareLead: '大家最常比较的清理工具，各需要付多少钱。',
+  rows: [
+    { label: '价格', values: ['免费版 + $12.99 一次买断 Pro', '订阅（约 $39.95/年起）', '免费版', '$9.99 一次买断'] },
+    { label: '免费选项', values: ['完整扫描 + 2 GB 清理，没有时间限制', '7 天试用', '完全免费', '试用版可扫描但不能删除'] },
+    { label: '垃圾和缓存清理', values: [true, true, true, false] },
+    { label: '重复文件查找', values: [true, true, false, false] },
+    { label: 'App 卸载器（移除残留）', values: ['Pro', true, false, false] },
+    { label: '恶意软件扫描', values: [false, true, false, false] },
+  ],
+  faq: [
+    {
+      q: '有不错的、无需订阅的 Mac 清理工具吗？',
+      a: '有。MacDiskCleaner Pro 一次付款 $12.99，包含终身更新。OnyX 免费；DaisyDisk（$9.99）是一次买断，但只分析磁盘空间。CleanMyMac 主要以年度订阅销售。',
+    },
+    { q: '付款之后会怎样？', a: '在 App 内购买，Pro 会立即解锁；你还会收到包含授权密钥的邮件。无需续费，也不用维护账户。' },
+    { q: '更新需要额外付费吗？', a: '不需要。所有未来的更新都包含在一次性价格中。' },
+    {
+      q: '可以将授权转移到新 Mac 吗？',
+      a: '可以。在旧 Mac 上选择 “Deactivate License”（停用授权），再到新 Mac 上激活密钥。如果旧 Mac 已不在，请联系支持，我们会帮忙。',
+    },
+    { q: '如果不适合我呢？', a: '你可以在 30 天内申请全额退款，无需理由。请把授权密钥发邮件给支持团队。' },
+    { q: '免费版有时间限制吗？', a: '没有。扫描和查看所有结果永久免费，并可累计免费清理最多 2 GB。' },
+  ],
+  related: [
+    { href: '/pricing', label: '价格与方案' },
+    { href: '/vs/cleanmymac', label: 'MacDiskCleaner 与 CleanMyMac 对比' },
+    { href: '/free-mac-cleaner', label: '免费 Mac 清理工具：包含什么' },
+    { href: '/mac-cleaner', label: 'Mac 清理软件' },
+  ],
+  ctaTitle: '付款一次，让 Mac 保持干净。',
+  ctaText: '免费下载，在自己的文件上试用，有帮助再升级。',
+}

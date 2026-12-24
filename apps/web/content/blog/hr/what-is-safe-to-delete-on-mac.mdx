@@ -1,0 +1,65 @@
+---
+title: "Što smijete sigurno izbrisati na Macu? Jasan popis"
+description: "Jednostavan popis datoteka i mapa koje na Macu možete sigurno izbrisati radi prostora: predmemorije, zapisnici, instalacije, kopije. I što ne smijete dirati."
+date: "2026-12-14"
+keywords: ["što mogu izbrisati na macu", "koje datoteke mogu izbrisati na macu", "što je sigurno izbrisati na macu", "mape koje se mogu izbrisati mac", "mogu li izbrisati library caches", "što ne brisati na macu", "brisanje datoteka za oslobađanje prostora mac"]
+tldr: "Na Macu možete sigurno izbrisati: sadržaj mapa ~/Library/Caches i ~/Library/Logs, stare .dmg/.pkg instalacije i zip arhive u Preuzimanjima, aplikacije „Install macOS” nakon ažuriranja, sigurnosne kopije iPhonea za uređaje koje ne koristite, Xcode DerivedData i nepotrebne simulatore te ostatke izbrisanih aplikacija. Nikad ne brišite /System, /Library/Extensions, ~/Library/Keychains, postavke aplikacija koje koristite ni ono što ne prepoznajete. Najprije premjestite u Smeće da možete poništiti."
+related: ["delete-log-files-mac", "is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "Je li sigurno izbrisati mapu Library Caches?"
+    a: "Datoteke unutar ~/Library/Caches možete sigurno izbrisati; aplikacije ih ponovno stvaraju. Ne brišite samu mapu Caches i najprije zatvorite aplikacije."
+  - q: "Mogu li izbrisati stare sigurnosne kopije iPhonea?"
+    a: "Da, za uređaje koje više ne koristite ili koji imaju kopiju na iCloudu. Izbrišite ih u Finder ▸ vaš uređaj ▸ Upravljanje sigurnosnim kopijama."
+  - q: "Je li sigurno izbrisati „Install macOS” iz Aplikacija?"
+    a: "Da, nakon što je ažuriranje instalirano. Ponovno ga možete preuzeti u trgovini App Store ili kroz Ažuriranje softvera."
+  - q: "Što na Macu nikad ne treba brisati?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, baze podataka Maila i Poruka te mape Preferences i Application Support aplikacija koje još koristite."
+---
+
+Ako na Macu izbrišete pogrešnu datoteku, možete pokvariti aplikaciju ili izgubiti podatke. Ako izbrišete prave, možete osloboditi desetke gigabajta. Evo jasnog popisa.
+
+## ✅ Sigurno za brisanje
+
+| Što | Gdje | Uobičajena veličina |
+|---|---|---|
+| Predmemorije aplikacija | ~/Library/Caches (datoteke unutra) | 2–20 GB |
+| Zapisnici | ~/Library/Logs | manje od 1 GB |
+| Stare instalacije (.dmg, .pkg) i zip arhive | ~/Downloads | 1–30 GB |
+| Aplikacije „Install macOS …” | /Applications | ~13 GB svaka |
+| Sigurnosne kopije iPhonea/iPada starih uređaja | Finder ▸ uređaj ▸ Upravljanje sigurnosnim kopijama | 5–100 GB |
+| Xcode DerivedData, stari simulatori | ~/Library/Developer | 10–100 GB |
+| node_modules u starim projektima | vaše mape projekata | 1–20 GB |
+| Ostaci izbrisanih aplikacija | ~/Library/Application Support, Containers | 1–10 GB |
+| Duplikati datoteka | bilo gdje | različito |
+| Preuzimanja Maila već spremljena drugdje | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+Vodiči: [predmemorija u Biblioteci](/blog/is-it-safe-to-delete-library-caches), [predmemorija Xcodea](/blog/clear-xcode-cache), [sigurnosne kopije iPhonea](/blog/iphone-backups-location-mac), [potpuna deinstalacija aplikacija](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Brišite oprezno
+
+- **Lokalne snimke stanja Time Machinea**: macOS ih uklanja sam; pogledajte [lokalne snimke stanja](/blog/time-machine-local-snapshots).
+- **Fotografije i videozapisi**: najprije provjerite jesu li na iCloudu ili u sigurnosnoj kopiji.
+- **Privici iz Poruka**: brišite ih u aplikaciji Poruke da razgovor ostane dosljedan.
+- **Docker slike i virtualna računala**: uklonite ih u Dockeru ili u aplikaciji za virtualna računala.
+
+## ❌ Nikad ne brišite
+
+- **/System**, **/usr**, **/bin**, **/sbin**: sam macOS.
+- **/Library/Extensions** i sistemske servise za pokretanje.
+- **~/Library/Keychains**: vaše lozinke.
+- Mape **Preferences** i **Application Support** aplikacija koje još koristite.
+- Bilo što u Biblioteci što ne prepoznajete.
+
+## Kako to sigurno napraviti
+
+1. **Premjestite u Smeće, ne brišite trajno.** Tako možete vratiti.
+2. **Zatvorite aplikacije** prije čišćenja njihove predmemorije.
+3. **Ponovno pokrenite Mac** nakon toga, da aplikacije ponovno stvore što im treba.
+
+[MacDiskCleaner](/downloads) to radi za vas: **Cleanup** (Čišćenje) prikazuje samo stavke sa sigurnog popisa, svaku s razlogom i mjestom. Zaštićena mjesta poput sistemskih mapa, privjeska ključeva i postavki su blokirana, a sve najprije ide u Smeće, uz **Recently Deleted** (Nedavno obrisano) za vraćanje.
+
+![Zaslon za čišćenje MacDiskCleanera prikazuje predmemorije i razlog zašto je svaku stavku sigurno ukloniti](/real-app-cleanup-v2.png)
+
+## Ukratko
+
+Predmemorije, zapisnici, instalacije, stare kopije, razvojni podaci i ostaci aplikacija mogu se izbrisati. Sistemske mape, privjesak ključeva i sve što ne prepoznajete ne. [Besplatno preuzmite MacDiskCleaner](/downloads) i pogledajte siguran popis za svoj Mac.

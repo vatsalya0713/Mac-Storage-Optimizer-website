@@ -1,0 +1,65 @@
+---
+title: "Che cosa si può eliminare sul Mac senza rischi? Elenco chiaro"
+description: "Elenco semplice di file e cartelle che puoi eliminare in sicurezza dal Mac (cache, log, installer, vecchi backup) e di quelli da non toccare mai."
+date: "2026-12-14"
+keywords: ["cosa posso eliminare dal mac", "file da eliminare mac", "quali file posso cancellare sul mac", "cartelle mac da eliminare", "posso eliminare cache libreria mac", "cosa non eliminare sul mac", "liberare spazio mac"]
+tldr: "Sul Mac puoi eliminare senza rischi: il contenuto di ~/Library/Caches e ~/Library/Logs, i vecchi programmi di installazione .dmg/.pkg e gli zip in Download, le app “Installa macOS” dopo l’aggiornamento, i backup di iPhone che non usi più, DerivedData di Xcode e i simulatori che non ti servono, e i residui delle app eliminate. Non eliminare mai /System, /Library/Extensions, ~/Library/Keychains, le Preferences delle app che usi o qualcosa che non riconosci. Sposta tutto prima nel Cestino, così puoi annullare."
+related: ["delete-log-files-mac", "is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "È sicuro eliminare la cartella Caches della Libreria?"
+    a: "Eliminare i file dentro ~/Library/Caches è sicuro: le app li ricreano. Non eliminare la cartella Caches stessa ed esci prima dalle app."
+  - q: "Posso eliminare i vecchi backup dell’iPhone?"
+    a: "Sì, per i dispositivi che non usi più o che hai già salvato su iCloud. Eliminali da Finder ▸ il tuo dispositivo ▸ Gestisci backup."
+  - q: "È sicuro eliminare “Installa macOS” da Applicazioni?"
+    a: "Sì, dopo che l’aggiornamento è stato installato. Puoi scaricarlo di nuovo dall’App Store o da Aggiornamento Software."
+  - q: "Che cosa non dovrei mai eliminare su un Mac?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, i database di Mail e Messaggi e le cartelle Preferences o Application Support delle app che usi ancora."
+---
+
+Eliminare il file sbagliato su un Mac può danneggiare un’app o far perdere dati. Eliminare quelli giusti può liberare decine di gigabyte. Ecco un elenco chiaro.
+
+## ✅ Si può eliminare
+
+| Che cosa | Dove | Dimensione tipica |
+|---|---|---|
+| Cache delle app | ~/Library/Caches (i file all’interno) | 2–20 GB |
+| Log | ~/Library/Logs | meno di 1 GB |
+| Vecchi programmi di installazione (.dmg, .pkg) e zip | ~/Downloads | 1–30 GB |
+| App “Installa macOS …” | /Applications | ~13 GB ciascuna |
+| Backup di vecchi iPhone e iPad | Finder ▸ dispositivo ▸ Gestisci backup | 5–100 GB |
+| DerivedData di Xcode, vecchi simulatori | ~/Library/Developer | 10–100 GB |
+| node_modules di vecchi progetti | le cartelle dei tuoi progetti | 1–20 GB |
+| Residui di app eliminate | ~/Library/Application Support, Containers | 1–10 GB |
+| File duplicati | ovunque | variabile |
+| Allegati di Mail già salvati altrove | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+Guide: [cache della Libreria](/blog/is-it-safe-to-delete-library-caches), [cache di Xcode](/blog/clear-xcode-cache), [backup dell’iPhone](/blog/iphone-backups-location-mac), [disinstallare completamente le app](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Da eliminare con attenzione
+
+- **Istantanee locali di Time Machine**: macOS le rimuove da solo, vedi [istantanee locali](/blog/time-machine-local-snapshots).
+- **Foto e video**: controlla prima che siano su iCloud o in un backup.
+- **Allegati di Messaggi**: eliminali dall’app Messaggi, così la conversazione resta coerente.
+- **Immagini Docker e macchine virtuali**: rimuovile da Docker o dall’app della macchina virtuale.
+
+## ❌ Da non eliminare mai
+
+- **/System**, **/usr**, **/bin**, **/sbin**: sono macOS stesso.
+- **/Library/Extensions** e i daemon di avvio del sistema.
+- **~/Library/Keychains**: le tue password.
+- Le cartelle **Preferences** e **Application Support** delle app che usi ancora.
+- Qualsiasi cosa nella Libreria che non riconosci.
+
+## Il modo sicuro di procedere
+
+1. **Sposta nel Cestino, non eliminare subito.** Potrai ripristinare i file.
+2. **Esci dalle app** prima di svuotarne la cache.
+3. **Riavvia** alla fine, così le app ricreano ciò che serve.
+
+[MacDiskCleaner](/downloads) lo fa per te: **Cleanup** (pulizia) elenca solo elementi sicuri, ognuno con il motivo per cui lo è e la sua posizione. Le posizioni protette, come cartelle di sistema, Keychains e Preferences, sono bloccate, e tutto passa prima dal Cestino, con **Recently Deleted** (eliminati di recente) per annullare.
+
+![Schermata Cleanup di MacDiskCleaner con l’elenco delle cache e il motivo per cui ognuna è sicura](/real-app-cleanup-v2.png)
+
+## In breve
+
+Cache, log, programmi di installazione, vecchi backup, dati di sviluppo e residui delle app si possono eliminare. Cartelle di sistema, Keychains e tutto ciò che non riconosci no. [Scarica MacDiskCleaner gratis](/downloads) per vedere che cosa puoi eliminare in sicurezza dal tuo Mac.

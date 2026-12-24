@@ -27,7 +27,7 @@
     "trust": [
       "Sans abonnement",
       "Achat unique",
-      "100 % sûr et sécurisé",
+      "Tout passe d’abord par la corbeille",
       "Remboursement sous 30 jours"
     ],
     "scanLabel": "Analyse terminée",
@@ -52,7 +52,7 @@
   "stats": {
     "items": [
       {
-        "num": "12,99 $",
+        "num": "$12.99",
         "label": "Pro en paiement unique, sans abonnement"
       },
       {
@@ -100,7 +100,7 @@
       },
       {
         "title": "Recherche intelligente",
-        "desc": "Décrivez ce que vous cherchez, comme « pdf venant de gmail » ou « vidéos de plus de 1 Go plus anciennes que 6 mois », en français, anglais, espagnol ou allemand. Cherche dans les noms, le texte des fichiers et leur provenance."
+        "desc": "Décrivez ce que vous cherchez, comme « pdf venant de gmail » ou « vidéos de plus de 1 Go plus anciennes que 6 mois », en français ou dans l’une des 25 langues de l’app. Cherche dans les noms, le texte des fichiers et leur provenance."
       },
       {
         "title": "Barre des menus et alertes",
@@ -203,7 +203,7 @@
         "id": "privacy",
         "label": "Nettoyeur de confidentialité",
         "title": "Nettoyeur de confidentialité",
-        "desc": "Effacez l'historique, le cache et les cookies du navigateur, ainsi que les éléments récents du Finder et le cache de vignettes Quick Look, en un seul endroit."
+        "desc": "Effacez l'historique, le cache et les cookies du navigateur, ainsi que le cache de vignettes Quick Look, en un seul endroit."
       },
       {
         "id": "startup",
@@ -219,7 +219,7 @@
     "subtitle": "Pas d'abonnement. Pas de frais cachés. À vous pour toujours.",
     "free": {
       "name": "Gratuit",
-      "price": "0 $",
+      "price": "$0",
       "sub": "Gratuit pour toujours.",
       "features": [
         "Analyse de tout votre Mac — rien de masqué ni de flouté",
@@ -234,26 +234,26 @@
     "pro": {
       "badge": "MEILLEUR CHOIX",
       "name": "Pro",
-      "price": "12,99 $",
+      "price": "$12.99",
       "sub": "Achat unique. Jamais d'abonnement.",
       "features": [
         "Nettoyage illimité — plus de limite de 2 Go",
         "Supprimer gros fichiers et restes de dev (Xcode, node_modules)",
         "Désinstallateur — supprime aussi les fichiers résiduels",
-        "Nettoyage de la confidentialité — historique, cache et cookies des navigateurs, éléments récents",
+        "Nettoyage de la confidentialité — historique, cache et cookies des navigateurs, vignettes",
         "Nettoyage auto illimité — tous les 7 jours ou chaque mois",
         "Éléments au démarrage — retirer les éléments d’ouverture et assistants en arrière-plan",
         "Moniteur complet — historique 15 min, toutes les apps, quitter les apps lourdes",
         "Analyses programmées — analyse automatique en arrière-plan",
         "Mises à jour à vie"
       ],
-      "cta": "Obtenir Pro — 12,99 $",
+      "cta": "Obtenir Pro — $12.99",
       "macs": "Pour 1 Mac"
     },
     "family": {
       "badge": "5 MAC",
       "name": "Famille",
-      "price": "24,99 $",
+      "price": "$24.99",
       "sub": "Paiement unique. Jusqu’à 5 Mac avec une clé.",
       "features": [
         "Tout ce qu’offre Pro",
@@ -262,7 +262,7 @@
         "Changez de Mac quand vous voulez",
         "Mises à jour à vie"
       ],
-      "cta": "Obtenir Famille — 24,99 $"
+      "cta": "Obtenir Famille — $24.99"
     }
   },
   "faq": {
@@ -271,11 +271,11 @@
     "items": [
       {
         "q": "Est-ce sûr à utiliser ?",
-        "a": "Absolument. MacDiskCleaner ne supprime que les fichiers que vous approuvez explicitement. Tout est déplacé dans la corbeille avant suppression définitive, rien n'est donc jamais irrécupérable."
+        "a": "Oui. MacDiskCleaner ne supprime que les fichiers que vous approuvez explicitement. Tout est déplacé dans la corbeille avant suppression définitive, vous pouvez donc tout récupérer tant que vous ne la videz pas."
       },
       {
         "q": "Fonctionnera-t-il sur mon Mac ?",
-        "a": "Oui. MacDiskCleaner prend en charge macOS 12 Monterey et les versions plus récentes, sur les Mac Apple Silicon (M1, M2, M3, M4) comme sur les Mac Intel."
+        "a": "Oui. MacDiskCleaner prend en charge macOS 12 Monterey et les versions plus récentes, sur les Mac Apple Silicon (M1 et plus récents) comme sur les Mac Intel."
       },
       {
         "q": "Puis-je voir l'utilisation du processeur et de la RAM dans la barre des menus ?",
@@ -291,7 +291,7 @@
       },
       {
         "q": "Que débloque exactement Pro ?",
-        "a": "Pro supprime la limite gratuite de 2 Go et débloque le nettoyage des gros fichiers et des données de développement, le Désinstallateur, le Nettoyeur de confidentialité, le Gestionnaire de démarrage, les analyses planifiées, l'Auto-Clean illimité et le Moniteur complet (toutes les apps, 15 minutes d'historique, quitter les apps lourdes), plus les mises à jour à vie et un support prioritaire. Un seul paiement : 12,99 $ pour 1 Mac, ou 24,99 $ pour 5 Mac maximum."
+        "a": "Pro supprime la limite gratuite de 2 Go et débloque le nettoyage des gros fichiers et des données de développement, le Désinstallateur, le Nettoyeur de confidentialité, le Gestionnaire de démarrage, les analyses planifiées, l'Auto-Clean illimité et le Moniteur complet (toutes les apps, 15 minutes d'historique, quitter les apps lourdes), plus les mises à jour à vie et un support prioritaire. Un seul paiement : $12.99 pour 1 Mac, ou $24.99 pour 5 Mac maximum."
       },
       {
         "q": "Fonctionne-t-il sur les anciens Mac ?",
@@ -299,11 +299,11 @@
       },
       {
         "q": "Est-ce un abonnement ?",
-        "a": "Non. Pro est un paiement unique de 12,99 $ — jamais de facturation récurrente."
+        "a": "Non. Pro est un paiement unique de $12.99 — jamais de facturation récurrente."
       },
       {
         "q": "Sur combien de Mac puis-je utiliser une licence ?",
-        "a": "Pro s'active sur 1 Mac. La formule Famille (24,99 $, paiement unique) s'active sur 5 Mac maximum avec la même clé. Nouveau Mac ? Choisissez Désactiver la licence sur l'ancien et activez la clé sur le nouveau."
+        "a": "Pro s'active sur 1 Mac. La formule Famille ($24.99, paiement unique) s'active sur 5 Mac maximum avec la même clé. Nouveau Mac ? Choisissez Désactiver la licence sur l'ancien et activez la clé sur le nouveau."
       },
       {
         "q": "Puis-je être remboursé ?",
@@ -318,8 +318,8 @@
         "a": "Non. L'analyse, la recherche de doublons et le nettoyage se font sur votre Mac ; le contenu, le nom et l'emplacement de vos fichiers ne sont jamais envoyés. L'app ne se connecte que pour activer votre licence, chercher les mises à jour, tenir le compteur gratuit de 2 Go et envoyer un décompte d'utilisation anonyme quotidien (version, macOS, langue, Free ou Pro) que vous pouvez désactiver dans les Réglages."
       },
       {
-        "q": "Le prix est-il le même pour les clients américains ?",
-        "a": "Oui — 12,99 $ partout, paiement unique, avec carte, Apple Pay et Google Pay disponibles au paiement."
+        "q": "Combien coûte Pro ?",
+        "a": "Pro coûte $12.99, en un seul paiement. Le montant final s’affiche au moment du paiement, avant que vous ne validiez."
       },
       {
         "q": "Que faire si j'ai besoin d'aide ?",
@@ -373,7 +373,8 @@
     "blogDescription": "Des guides pratiques et précis pour libérer de l’espace sur Mac : fichiers inutiles, Données système, doublons, gros fichiers, Corbeille et plus encore.",
     "blogH1": "Guides pour nettoyer votre Mac",
     "blogLead": "Des guides pratiques et précis pour libérer de l’espace et garder votre Mac rapide.",
-    "blogBreadcrumb": "Blog"
+    "blogBreadcrumb": "Blog",
+    "moreInEnglish": "Autres guides en anglais"
   },
   "footerLinks": {
     "developers": "Pour les développeurs",
@@ -464,7 +465,7 @@
     "contact": "Contacter l’assistance"
   },
   "cookie": {
-    "text": "Ce site utilise une mesure d’audience respectueuse de la vie privée pour savoir quelles pages sont utiles — sans publicité ni revente de données. Voir notre <link>Politique de confidentialité</link>.",
+    "text": "Avec votre accord, ce site utilise Google Analytics pour savoir quelles pages sont utiles — sans publicité ni revente de données. Voir notre <link>Politique de confidentialité</link>.",
     "decline": "Refuser",
     "accept": "Accepter",
     "label": "Préférences de cookies"
@@ -565,5 +566,15 @@
       "compare": "Vous comparez des apps ?",
       "vs": "MacDiskCleaner vs"
     }
+  },
+  "a11y": {
+    "toggleMenu": "Ouvrir ou fermer le menu",
+    "changeLanguage": "Changer de langue",
+    "breadcrumb": "Fil d’Ariane",
+    "yes": "Oui",
+    "no": "Non",
+    "love": "amour",
+    "laptopAlt": "MacDiskCleaner sur un MacBook Pro",
+    "deskAlt": "MacBook Pro sur un bureau"
   }
 }

@@ -27,7 +27,7 @@
     "trust": [
       "Kein Abo",
       "Einmalzahlung",
-      "100 % sicher",
+      "Alles erst in den Papierkorb",
       "30 Tage Geld-zurück-Garantie"
     ],
     "scanLabel": "Scan abgeschlossen",
@@ -52,7 +52,7 @@
   "stats": {
     "items": [
       {
-        "num": "12,99 $",
+        "num": "$12.99",
         "label": "Pro einmalig – kein Abo"
       },
       {
@@ -100,7 +100,7 @@
       },
       {
         "title": "Intelligente Suche",
-        "desc": "Beschreibe, was du suchst, etwa „PDFs von Gmail“ oder „Videos größer als 1 GB älter als 6 Monate“ – auf Deutsch, Englisch, Spanisch oder Französisch. Findet Namen, Text in Dateien und die Download-Quelle."
+        "desc": "Beschreibe, was du suchst, etwa „PDFs von Gmail“ oder „Videos größer als 1 GB älter als 6 Monate“ – auf Deutsch oder in einer der 25 Sprachen der App. Findet Namen, Text in Dateien und die Download-Quelle."
       },
       {
         "title": "Menüleiste & Hinweise",
@@ -203,7 +203,7 @@
         "id": "privacy",
         "label": "Datenschutz-Reiniger",
         "title": "Datenschutz-Reiniger",
-        "desc": "Lösche Browserverlauf, Cache und Cookies sowie Finder-„Zuletzt benutzt“ und den Quick-Look-Miniaturcache, alles an einem Ort."
+        "desc": "Lösche Browserverlauf, Cache und Cookies sowie den Quick-Look-Miniaturcache, alles an einem Ort."
       },
       {
         "id": "startup",
@@ -219,7 +219,7 @@
     "subtitle": "Keine Abos. Keine versteckten Kosten. Für immer deins.",
     "free": {
       "name": "Kostenlos",
-      "price": "0 $",
+      "price": "$0",
       "sub": "Für immer kostenlos.",
       "features": [
         "Deinen ganzen Mac scannen – nichts versteckt oder verschwommen",
@@ -234,26 +234,26 @@
     "pro": {
       "badge": "BESTES ANGEBOT",
       "name": "Pro",
-      "price": "12,99 $",
+      "price": "$12.99",
       "sub": "Einmalzahlung. Niemals ein Abo.",
       "features": [
         "Unbegrenzt aufräumen – keine 2-GB-Grenze",
         "Große Dateien & Entwickler-Müll entfernen (Xcode, node_modules)",
         "App-Deinstallation – entfernt auch Restdateien",
-        "Datenschutz-Bereinigung – Browserverlauf, Cache, Cookies, zuletzt benutzte Objekte",
+        "Datenschutz-Bereinigung – Browserverlauf, Cache, Cookies, Miniaturen",
         "Unbegrenztes Auto-Clean – alle 7 Tage oder monatlich",
         "Startobjekte-Manager – Anmeldeobjekte und Hintergrund-Helfer entfernen",
         "Voller Monitor – 15 Min Verlauf, alle Apps, schwere Apps beenden",
         "Geplante Scans – automatisches Scannen im Hintergrund",
         "Lebenslange Updates"
       ],
-      "cta": "Pro holen — 12,99 $",
+      "cta": "Pro holen — $12.99",
       "macs": "Für 1 Mac"
     },
     "family": {
       "badge": "5 MACS",
       "name": "Familie",
-      "price": "24,99 $",
+      "price": "$24.99",
       "sub": "Einmalig. Bis zu 5 Macs mit einem Schlüssel.",
       "features": [
         "Alles aus Pro",
@@ -262,7 +262,7 @@
         "Macs jederzeit tauschen",
         "Lebenslange Updates"
       ],
-      "cta": "Familie holen – 24,99 $"
+      "cta": "Familie holen – $24.99"
     }
   },
   "faq": {
@@ -271,11 +271,11 @@
     "items": [
       {
         "q": "Ist die Nutzung sicher?",
-        "a": "Absolut. MacDiskCleaner löscht nur Dateien, die du ausdrücklich bestätigst. Alles wandert vor der endgültigen Löschung in den Papierkorb – nichts geht jemals unwiderruflich verloren."
+        "a": "Ja. MacDiskCleaner löscht nur Dateien, die du ausdrücklich bestätigst. Alles wandert vor der endgültigen Löschung in den Papierkorb und lässt sich zurückholen, solange du ihn nicht leerst."
       },
       {
         "q": "Funktioniert es auf meinem Mac?",
-        "a": "Ja. MacDiskCleaner unterstützt macOS 12 Monterey und neuer, sowohl auf Apple-Silicon- (M1, M2, M3, M4) als auch auf Intel-Macs."
+        "a": "Ja. MacDiskCleaner unterstützt macOS 12 Monterey und neuer, sowohl auf Apple-Silicon- (M1 und neuer) als auch auf Intel-Macs."
       },
       {
         "q": "Kann ich CPU- und RAM-Auslastung in der Menüleiste sehen?",
@@ -291,7 +291,7 @@
       },
       {
         "q": "Was schaltet Pro genau frei?",
-        "a": "Pro hebt die kostenlose 2-GB-Grenze auf und schaltet das Entfernen großer Dateien und Entwickler-Daten, die App-Deinstallation, den Datenschutz-Reiniger, den Autostart-Manager, geplante Scans, unbegrenztes Auto-Clean und den vollen Monitor (alle Apps, 15 Minuten Verlauf, schwere Apps beenden) frei – dazu lebenslange Updates und bevorzugten Support. Eine Zahlung: 12,99 $ für 1 Mac oder 24,99 $ für bis zu 5 Macs."
+        "a": "Pro hebt die kostenlose 2-GB-Grenze auf und schaltet das Entfernen großer Dateien und Entwickler-Daten, die App-Deinstallation, den Datenschutz-Reiniger, den Autostart-Manager, geplante Scans, unbegrenztes Auto-Clean und den vollen Monitor (alle Apps, 15 Minuten Verlauf, schwere Apps beenden) frei – dazu lebenslange Updates und bevorzugten Support. Eine Zahlung: $12.99 für 1 Mac oder $24.99 für bis zu 5 Macs."
       },
       {
         "q": "Läuft es auf älteren Macs?",
@@ -299,11 +299,11 @@
       },
       {
         "q": "Ist das ein Abo?",
-        "a": "Nein. Pro ist eine einmalige Zahlung von 12,99 $ — keine wiederkehrende Abrechnung, niemals."
+        "a": "Nein. Pro ist eine einmalige Zahlung von $12.99 — keine wiederkehrende Abrechnung, niemals."
       },
       {
         "q": "Auf wie vielen Macs kann ich eine Lizenz nutzen?",
-        "a": "Pro wird auf 1 Mac aktiviert. Der Family-Plan (24,99 $, einmalig) läuft mit demselben Schlüssel auf bis zu 5 Macs. Neuer Mac? Wähle auf dem alten Lizenz deaktivieren und aktiviere den Schlüssel auf dem neuen."
+        "a": "Pro wird auf 1 Mac aktiviert. Der Family-Plan ($24.99, einmalig) läuft mit demselben Schlüssel auf bis zu 5 Macs. Neuer Mac? Wähle auf dem alten Lizenz deaktivieren und aktiviere den Schlüssel auf dem neuen."
       },
       {
         "q": "Kann ich eine Rückerstattung bekommen?",
@@ -318,8 +318,8 @@
         "a": "Nein. Scannen, Duplikatsuche und Aufräumen laufen auf deinem Mac; Dateiinhalte, -namen und Ordnerpfade werden nie gesendet. Die App geht nur online, um deine Lizenz zu aktivieren, nach Updates zu suchen, den kostenlosen 2-GB-Zähler zu führen und eine anonyme tägliche Nutzungszählung (App-Version, macOS, Sprache, Free oder Pro) zu senden, die du in den Einstellungen abschalten kannst."
       },
       {
-        "q": "Ist der Preis für US-Kunden gleich?",
-        "a": "Ja — 12,99 $ überall, einmalige Zahlung, mit Karte, Apple Pay und Google Pay beim Checkout."
+        "q": "Was kostet Pro?",
+        "a": "Pro kostet einmalig $12.99. Der endgültige Betrag wird im Checkout angezeigt, bevor du bezahlst."
       },
       {
         "q": "Was mache ich, wenn ich Hilfe brauche?",
@@ -373,7 +373,8 @@
     "blogDescription": "Praktische, genaue Anleitungen, um auf dem Mac Speicherplatz freizugeben: Datenmüll, Systemdaten, Duplikate, große Dateien, Papierkorb und mehr.",
     "blogH1": "Anleitungen zum Mac-Aufräumen",
     "blogLead": "Praktische, genaue Anleitungen, um Speicherplatz freizugeben und deinen Mac schnell zu halten.",
-    "blogBreadcrumb": "Blog"
+    "blogBreadcrumb": "Blog",
+    "moreInEnglish": "Weitere Anleitungen auf Englisch"
   },
   "footerLinks": {
     "developers": "Für Entwickler",
@@ -464,7 +465,7 @@
     "contact": "Support kontaktieren"
   },
   "cookie": {
-    "text": "Diese Website nutzt datenschutzfreundliche Statistiken, um zu sehen, welche Seiten hilfreich sind – keine Werbung, kein Datenverkauf. Mehr in unserer <link>Datenschutzerklärung</link>.",
+    "text": "Mit deiner Erlaubnis nutzt diese Website Google Analytics, um zu sehen, welche Seiten hilfreich sind – keine Werbung, kein Datenverkauf. Mehr in unserer <link>Datenschutzerklärung</link>.",
     "decline": "Ablehnen",
     "accept": "Akzeptieren",
     "label": "Cookie-Einstellungen"
@@ -565,5 +566,15 @@
       "compare": "Apps vergleichen?",
       "vs": "MacDiskCleaner vs"
     }
+  },
+  "a11y": {
+    "toggleMenu": "Menü öffnen oder schließen",
+    "changeLanguage": "Sprache ändern",
+    "breadcrumb": "Navigationspfad",
+    "yes": "Ja",
+    "no": "Nein",
+    "love": "Liebe",
+    "laptopAlt": "MacDiskCleaner auf einem MacBook Pro",
+    "deskAlt": "MacBook Pro auf einem Schreibtisch"
   }
 }

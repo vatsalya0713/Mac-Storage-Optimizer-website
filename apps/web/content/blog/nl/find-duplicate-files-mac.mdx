@@ -1,0 +1,189 @@
+---
+title: "Dubbele bestanden vinden op een MacBook (gratis en veilig)"
+description: "Vind dubbele bestanden op elke MacBook of Mac met Finder, Foto's, Muziek en Terminal, controleer of ze echt gelijk zijn en verwijder extra kopieën veilig."
+date: "2026-12-24"
+keywords: ["dubbele bestanden mac", "dubbele bestanden vinden macbook", "dubbele bestanden verwijderen mac", "duplicaten mac gratis", "dubbele bestanden mac terminal", "slimme map duplicaten mac", "duplicaten zoeken mac"]
+tldr: "macOS heeft geen knop die alle dubbele bestanden vindt. Gebruik Foto's → Andere → Dubbele onderdelen voor afbeeldingen en Muziek → Archief → Bibliotheek → Toon dubbele onderdelen voor nummers. Voor de rest sorteer je een slimme map in de Finder op grootte om waarschijnlijke kopieën te zien, of vergelijk je de inhoud met een controlegetal in Terminal of een duplicatenzoeker zoals MacDiskCleaner. Verwijder een kopie alleen als de inhoud gelijk is en bewaar er altijd één."
+related: ["duplicate-photos-mac", "find-delete-large-files-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Heeft een MacBook een ingebouwde duplicatenzoeker?"
+    a: "Alleen voor twee soorten bestanden. Foto's heeft de verzameling Dubbele onderdelen (macOS Ventura en nieuwer) en Muziek kan dubbele nummers tonen. De Finder kan de inhoud van gewone bestanden niet vergelijken. Voor documenten, video's en downloads heb je dus een slimme map met een controle met de hand, een Terminal-commando of een duplicatenzoeker nodig."
+  - q: "Hoe vind ik gratis dubbele bestanden op een Mac?"
+    a: "Sorteer een slimme map in de Finder op grootte en zoek naast elkaar staande bestanden met dezelfde grootte, of voer een commando met controlegetallen uit in Terminal. MacDiskCleaner vindt duplicaten ook gratis, en met de gratis versie kun je er tot 2 GB in totaal verwijderen."
+  - q: "Is het veilig om dubbele bestanden op een Mac te verwijderen?"
+    a: "Ja, als de inhoud gelijk is, je één kopie bewaart en het gaat om je eigen documenten, downloads of media. Laat duplicaten in apps, systeemmappen, ~/Library en foto- of muziekbibliotheken met rust."
+  - q: "Waarom kreeg ik geen ruimte terug na het verwijderen van duplicaten?"
+    a: "Of de prullenmand is nog niet geleegd, of de kopieën zijn in de Finder op dezelfde schijf gemaakt. Op een APFS-schijf laat macOS zulke kopieën dezelfde ruimte delen, dus er een verwijderen maakt weinig of niets vrij."
+  - q: "Kunnen twee bestanden met verschillende namen duplicaten zijn?"
+    a: "Ja. De naam hoort niet bij de inhoud van een bestand, dus invoice.pdf en scan-0042.pdf kunnen hetzelfde bestand zijn. Daarom werkt inhoud vergelijken beter dan op naam zoeken."
+  - q: "Hoe vind ik dubbele bestanden op een externe schijf?"
+    a: "Wijs het hulpmiddel de schijf aan in plaats van je thuismap. Vervang in Terminal ~/Downloads door het pad van de schijf onder /Volumes. Kies in MacDiskCleaner in het scanvenster Choose folder… (kies map) en selecteer de schijf."
+---
+
+Je downloadt dezelfde pdf twee keer, kopieert een projectmap ‘voor de zekerheid’ en bewaart een video die al in een andere map staat. Een jaar later staat je MacBook vol bestanden die je twee of drie keer hebt. Deze gids laat zien hoe je ze vindt met wat er al op je Mac staat, hoe je zeker weet dat twee bestanden echt gelijk zijn en van welke kopieën je altijd afblijft.
+
+## Wanneer is een bestand dubbel?
+
+Een duplicaat is een bestand waarvan de **inhoud** byte voor byte gelijk is aan een ander bestand. Naam, map en datum mogen verschillen. Daaruit volgen drie eenvoudige regels:
+
+- **Dezelfde naam** bewijst niets. Elk project heeft een `notes.txt`.
+- **Dezelfde grootte** is een aanwijzing. Twee grote bestanden met precies evenveel bytes zijn vaak kopieën, maar niet altijd.
+- **Dezelfde inhoud** is het bewijs. Dat controleer je met een controlegetal, een korte vingerafdruk die over de hele inhoud van het bestand wordt berekend.
+
+<Figure src="/infographics/duplicate-check-it.svg" width="640" height="688" alt="Drie controles voor een dubbel bestand: dezelfde naam bewijst niets, dezelfde grootte is een aanwijzing, hetzelfde controlegetal is het bewijs" caption="Alleen de derde controle vertelt je dat je een bestand veilig als kopie kunt behandelen." />
+
+Twee bewerkte versies van een foto, of een Word-bestand en de pdf ervan, *lijken op elkaar* maar zijn geen duplicaten. Geen enkel hulpmiddel kan voor jou beslissen welke je bewaart.
+
+## Welke methode gebruik je?
+
+| Waar staan de kopieën | Beste hulpmiddel | Vergelijkt het de inhoud? | Kosten |
+|---|---|---|---|
+| Fotobibliotheek | Foto's → Dubbele onderdelen | Ja, dat doet Foto's | Ingebouwd |
+| Muziekbibliotheek | Muziek → Toon dubbele onderdelen | Nee, op nummergegevens | Ingebouwd |
+| Eén map, zoals Downloads | Finder, gesorteerd op grootte | Nee, je kijkt zelf | Ingebouwd |
+| Meerdere mappen | Controlegetal in Terminal | Ja | Ingebouwd |
+| De hele thuismap of een externe schijf | Duplicatenzoeker | Ja | Gratis scannen met MacDiskCleaner |
+
+## Methode 1: vind waarschijnlijke kopieën met de Finder
+
+De Finder kan geen inhoud vergelijken, maar wel verdachte bestanden naast elkaar zetten.
+
+### Zoek op namen van kopieën
+
+macOS zet het woord ‘kopie’ in de naam als je een bestand dupliceert, en browsers voegen een nummer toe als je iets twee keer downloadt.
+
+1. Open de **Finder** en druk op <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Klik op **Deze Mac**, of op de naam van de huidige map om alleen daar te zoeken.
+3. Verander het eerste menu van **Soort** in **Naam**, kies **bevat** en typ `kopie`.
+4. Zoek nog een keer met `(1)` en `-1`.
+
+Dit gaat snel, maar mist elke kopie met een andere naam.
+
+### Maak een slimme map die op grootte is gesorteerd
+
+Een slimme map is een bewaarde zoekopdracht die zichzelf bijwerkt. Dat werkt goed voor duplicaten, omdat identieke bestanden altijd even groot zijn.
+
+1. Kies in de Finder **Archief → Nieuwe slimme map**.
+2. Klik op de **+**-knop onder het zoekveld.
+3. Zet **Soort** op **Document**, **Film**, **Afbeelding** of wat je wilt controleren.
+4. Kies **Weergave → Lijst** en druk op <Kbd>⌘</Kbd> <Kbd>J</Kbd>. Zorg dat **Grootte** is aangevinkt.
+5. Klik op de kolomkop **Grootte**. Bestanden van dezelfde grootte staan nu naast elkaar.
+6. Klik op **Bewaar** om de slimme map in de navigatiekolom te houden.
+
+Hebben twee buren dezelfde grootte, selecteer ze dan allebei en druk op <Kbd>Space</Kbd> om ze met Snelle weergave te bekijken. De Finder rondt groottes af, dus druk bij elk bestand op <Kbd>⌘</Kbd> <Kbd>I</Kbd> om het exacte aantal bytes te vergelijken.
+
+## Methode 2: verwijder dubbele foto's in de app Foto's
+
+Foto's is de enige plek waar macOS al het werk voor je doet. Je hebt macOS Ventura of nieuwer nodig.
+
+1. Open **Foto's**.
+2. Open in de navigatiekolom **Andere** en klik op **Dubbele onderdelen**.
+3. Selecteer de kopieën in één rij of in meerdere rijen.
+4. Klik op **Voeg onderdelen samen** en bevestig.
+
+Eén onderdeel blijft in je bibliotheek, de andere gaan naar **Recent verwijderd**, waar je ze 30 dagen kunt terughalen. Ontbreekt Dubbele onderdelen of is het leeg, geef Foto's dan tijd: het onderzoekt de bibliotheek op de achtergrond en een grote duurt even.
+
+Foto's kijkt alleen in de eigen bibliotheek. Een afbeelding die ook in Downloads of op je bureaublad staat, zie je hier niet. Meer over fotobibliotheken lees je in de gids over [dubbele foto's op een Mac](/blog/duplicate-photos-mac).
+
+## Methode 3: vind dubbele nummers in Muziek
+
+1. Open **Muziek** en klik op **Nummers** in de navigatiekolom.
+2. Kies **Archief → Bibliotheek → Toon dubbele onderdelen** om nummers met dezelfde titel en artiest te tonen.
+3. Houd <Kbd>⌥</Kbd> Option ingedrukt terwijl het menu open is en kies **Toon exacte dubbele onderdelen** om ook album en versie te vergelijken.
+
+Gebruik de tweede optie voordat je iets verwijdert. De eerste toont ook de live- en de studioversie van hetzelfde nummer, en die wil je waarschijnlijk allebei houden.
+
+## Methode 4: vergelijk de inhoud van bestanden in Terminal
+
+Voor gewone bestanden is dit de nauwkeurigste gratis methode. Het commando hieronder leest elk bestand boven 1 MB in Downloads en Documenten, berekent voor elk een SHA-256-controlegetal en toont alleen de groepen die gelijk zijn:
+
+```bash
+find ~/Downloads ~/Documents -type f -size +1M -exec shasum -a 256 {} + 2>/dev/null | awk '{a[$1]=a[$1] $0 "\n"; n[$1]++} END {for (h in n) if (n[h]>1) print a[h]}'
+```
+
+Elk blok regels is een groep identieke bestanden. De lange code vooraan is het controlegetal, daarna volgt het pad. Het commando **toont alleen bestanden en verwijdert niets**. Vraagt Terminal om toegang tot je mappen, sta dat dan toe, anders worden die mappen overgeslagen.
+
+Wil je maar twee bestanden controleren, gebruik dan `cmp`. Zie je niets, dan zijn ze identiek:
+
+```bash
+cmp ~/Downloads/video.mov ~/Movies/video.mov
+```
+
+<Callout type="note">
+**Gebruik je iCloud Drive met ‘Optimaliseer Mac-opslag’?** Bestanden met een wolksymbool staan niet op je Mac. Om de inhoud te vergelijken moet macOS ze eerst downloaden, dus controleer lokale mappen vóór gesynchroniseerde.
+</Callout>
+
+## Methode 5: vind dubbele bestanden met MacDiskCleaner
+
+Terminal is nauwkeurig, maar je moet zelf lange paden lezen en beslissen wat weg kan. De [duplicatenzoeker van MacDiskCleaner](/duplicate-file-finder-mac) doet hetzelfde soort vergelijking in een venster en laat altijd één kopie staan. Hij werkt op macOS 12 Monterey en nieuwer, met Apple Silicon en Intel.
+
+![Dashboard van MacDiskCleaner met de kaart Duplicates (duplicaten), die na een Deep scan wordt gevuld](/real-app-dashboard-v2.png)
+
+1. [Download MacDiskCleaner](/downloads) en open het. Sta **Volledige schijftoegang** toe als je Bureaublad, Documenten en Downloads wilt meenemen.
+2. Start een scan en kies **Deep scan** (grondige scan). De Quick scan (snelle scan) slaat duplicaten over, omdat inhoud vergelijken de langzaamste stap is.
+3. Kies bij **Where** (waar) je thuismap, Downloads, Bureaublad en Documenten, of **Choose folder…** (kies map) voor één map of een externe schijf.
+4. Open **Duplicates** (duplicaten) in de navigatiekolom. Groepen die de meeste ruimte opleveren staan bovenaan.
+5. Controleer de kopie met **Keep** (bewaar). De app stelt er een voor op basis van locatie, datum en namen als ‘copy’. Wil je een andere houden, klik dan op **Keep This** (bewaar deze) in die rij.
+6. Klik in de groep op **Select Duplicates** (selecteer duplicaten), daarna op **Move to Trash** (naar prullenmand) en bevestig.
+7. Kijk nog even in de prullenmand en leeg die om de ruimte terug te krijgen.
+
+De kopie met Keep kun je niet selecteren, dus je verwijdert nooit per ongeluk een hele groep. **Smart Clean All** (alles slim opschonen) verzamelt in één keer de extra kopieën van elke groep. Het volgt de voorstellen van de app zelf. Heb je met Keep This een andere kopie gekozen, schoon die groep dan op met de eigen knop.
+
+**Wat is gratis en wat is Pro?** Duplicaten vinden is gratis. Met de gratis versie kun je in de hele app samen tot 2 GB naar de prullenmand verplaatsen. Pro kost eenmalig $12.99 en haalt die grens weg.
+
+**Wat de scan overslaat.** Bestanden kleiner dan 100 KB, verborgen bestanden, cachemappen en de binnenkant van apps en fotobibliotheken worden bewust overgeslagen. Bestanden boven 500 MB worden vergeleken op exacte grootte en op steekproeven uit het begin, het midden en het einde, omdat volledig lezen erg lang zou duren. Voer vóór het verwijderen van een grote, onvervangbare video het `cmp`-commando hierboven uit als laatste controle.
+
+<DownloadCTA />
+
+## Welke duplicaten kun je veilig verwijderen?
+
+<Figure src="/infographics/duplicate-where-it.svg" width="640" height="846" alt="Waar je duplicaten veilig verwijdert: Downloads, Bureaublad en Documenten ja, gesynchroniseerde mappen voorzichtig, foto- en muziekbibliotheken alleen in hun eigen app, systeem- en appmappen nooit" caption="De locatie zegt meer over het risico dan het soort bestand." />
+
+**Meestal veilig**, als de inhoud gelijk is:
+
+- Installatiebestanden en archieven die je twee keer hebt gedownload (`.dmg`, `.pkg`, `.zip`)
+- Dezelfde bijlage, bewaard uit meerdere e-mails
+- Video's en foto's die zowel in Downloads als in de juiste map staan
+- Oude kopieën ‘voor de zekerheid’ van een project dat af is
+
+**Eerst controleren:**
+
+- **Gesynchroniseerde mappen.** Een bestand dat je in iCloud Drive, Dropbox of Google Drive verwijdert, verdwijnt ook van je andere apparaten.
+- **Projectmappen.** Ontwerp-, video- en codeprojecten hebben een bestand vaak precies op die plek nodig. Verwijder je ‘de kopie’, dan werkt het project niet meer.
+- **Back-ups.** Een tweede kopie op een externe schijf is geen verspilling. Daardoor heb je je bestanden nog als je Mac kapotgaat.
+
+**Laten staan:**
+
+- Alles in `/System` of `/Library` en het grootste deel van `~/Library`
+- Bestanden in een app. Veel apps bevatten identieke bestanden, en als je er een verwijdert kan de app soms niet meer openen.
+- Bestanden in een bibliotheek van Foto's, Muziek, iMovie of Final Cut. Gebruik de app die de bibliotheek beheert.
+
+Onze lijst met [wat je veilig kunt verwijderen op een Mac](/blog/what-is-safe-to-delete-on-mac) behandelt meer mappen.
+
+## Waarom duplicaten verwijderen soms geen ruimte oplevert
+
+Dit verrast veel mensen. Huidige Macs gebruiken het bestandssysteem APFS. Als je een bestand in de Finder op dezelfde schijf dupliceert, schrijft macOS de gegevens niet nog een keer. Beide bestanden wijzen naar dezelfde ruimte tot je er een wijzigt. De Finder toont wel bij elk de volledige grootte. Een video van 4 GB en de kopie lijken dus 8 GB, maar gebruiken ongeveer 4 GB.
+
+In de praktijk betekent dit:
+
+- Kopieën die je **twee keer hebt gedownload**, twee keer hebt geïmporteerd of van een andere schijf komen, nemen echt ruimte in. Begin daarmee.
+- Kopieën die je met **Dupliceer** in de Finder hebt gemaakt, leveren soms weinig of niets op. Ze verwijderen is netter, maar verwacht geen gigabytes.
+- Daarom is het totaal in elke duplicatenzoeker een schatting. Het echte resultaat is de vrije ruimte in **Systeeminstellingen → Algemeen → Opslag** nadat je de prullenmand hebt geleegd.
+
+## Vijf veelgemaakte fouten
+
+1. **Op de bestandsnaam vertrouwen.** `contract.pdf` en `contract (1).pdf` kunnen twee verschillende versies zijn. Vergelijk de inhoud.
+2. **Beide kopieën verwijderen.** Dat gebeurt snel als je twee mappen na elkaar opruimt. Bepaal eerst welke map de ‘thuisbasis’ van een bestand is.
+3. **Beginnen in de map Bibliotheek.** Daar staan veel duplicaten, en ze horen bijna allemaal bij apps.
+4. **De prullenmand meteen legen.** Werk eerst een dag of twee gewoon door. Mis je iets, kies dan **Zet terug**.
+5. **Achter piepkleine bestanden aan gaan.** Duizend dubbele symbolen nemen minder ruimte in dan één video. Sorteer op grootte en stop als de getallen klein worden.
+
+## Zo voorkom je nieuwe duplicaten
+
+- **Leeg Downloads eens per maand.** De meeste ongewilde kopieën ontstaan daar. Onze [gids om Downloads op te ruimen](/blog/clean-up-downloads-folder-mac) kost ongeveer tien minuten.
+- **Verplaats bestanden in plaats van ze te kopiëren.** Als je naar een andere schijf sleept, maak je een kopie. Houd <Kbd>⌘</Kbd> ingedrukt tijdens het slepen om het bestand te verplaatsen.
+- **Importeer foto's één keer.** Laat Foto's overslaan wat er al is en wis de geheugenkaart van de camera na een back-up.
+- **Stuur links in plaats van bijlagen** voor bestanden die je team samen bewerkt.
+- **Gebruik Time Machine voor de geschiedenis,** niet mappen als ‘definitief’, ‘definitief 2’ en ‘echt definitief’.
+
+Is de schijf daarna nog steeds vol, dan waren duplicaten niet het grootste probleem. Zoek nu naar de [grootste bestanden op je Mac](/blog/find-delete-large-files-mac), want één vergeten video weegt vaak zwaarder dan honderden kopieën.

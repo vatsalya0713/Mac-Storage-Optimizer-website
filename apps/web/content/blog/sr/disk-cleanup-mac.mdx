@@ -1,0 +1,77 @@
+---
+title: "Čišćenje diska na Macu: zamena za Disk Cleanup iz Windowsa"
+description: "Mac nema aplikaciju Čišćenje diska kao Windows. Evo zamene, korak po korak: podešavanja Storage, Finder i aplikacija za čišćenje diska."
+date: "2026-10-09"
+keywords: ["čišćenje diska mac", "čišćenje diska imac", "disk cleanup mac", "kako očistiti disk na macu", "program za čišćenje diska mac", "najbolja aplikacija za čišćenje diska mac", "čišćenje maca", "čišćenje maca besplatno"]
+tldr: "Na Macu nema aplikacije „Čišćenje diska”. Ugrađena zamena je System Settings → General → Storage, s preporukama (čuvanje na iCloudu, optimizacija prostora, automatsko pražnjenje korpe) i pregledom velikih fajlova, preuzimanja i aplikacija. Za keš, duplikate i ostatke koje Storage ne prikazuje koristite Finder i Terminal ili aplikaciju poput MacDiskCleanera."
+related: ["how-to-clean-up-mac-hard-drive", "how-to-clean-junk-files-mac", "defragment-mac"]
+faq:
+  - q: "Da li Mac ima Čišćenje diska kao Windows?"
+    a: "Ne. Najbliži ugrađen alat je System Settings → General → Storage. Pokazuje šta zauzima prostor i nudi preporuke, ali ne čisti keš, duplikate ni ostatke aplikacija."
+  - q: "Kako da očistim disk na iMacu?"
+    a: "Isto kao na MacBooku: otvorite System Settings → General → Storage, pratite preporuke, pregledajte Documents i Applications i ispraznite korpu. Za temeljnije čišćenje potražite keš, duplikate i velike fajlove."
+  - q: "Da li je Disk Utility alat za čišćenje?"
+    a: "Ne baš. First Aid (prva pomoć) u aplikaciji Disk Utility proverava i popravlja greške diska; ne briše nepotrebne fajlove i ne oslobađa prostor."
+  - q: "Koliko često treba čistiti disk Maca?"
+    a: "Proverite Storage na svakih mesec ili dva ili kad slobodan prostor padne ispod otprilike 15–20% diska. Tako ostaje mesta za ažuriranja macOS-a i uobičajene privremene fajlove."
+---
+
+Ako dolazite s Windowsa, možda tražite **Čišćenje diska** (Disk Cleanup), alat koji s nekoliko kvačica briše privremene fajlove. macOS nema aplikaciju tog imena, ali ima zamene. Evo kako da temeljno očistite disk na svakom Macu, uključujući MacBook Air, MacBook Pro i iMac.
+
+## Čišćenje diska u Windowsu i šta ima Mac
+
+| Stavka Čišćenja diska u Windowsu | Zamena na Macu |
+|---|---|
+| Privremeni fajlovi | Brišu se sami pri ponovnom pokretanju; keš aplikacija u `~/Library/Caches` |
+| Korpa za otpatke | Trash (korpa); praznite je sa <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> |
+| Preuzeti programski fajlovi | Stare instalacije `.dmg` i `.pkg` u folderu Downloads |
+| Keš sličica | Keš Quick Look pregleda (sam se ponovo pravi) |
+| Fajlovi ispisa memorije | `~/Library/Logs/DiagnosticReports` |
+| Čišćenje ažuriranja Windowsa | Brine se macOS; lokalni snimci stanja Time Machinea uklanjaju se kad treba prostora |
+
+## 1. korak: ugrađeni prikaz Storage
+
+Otvorite **System Settings → General → Storage** (macOS Ventura i noviji; u starijim verzijama: Apple meni → About This Mac → Storage → Manage). Sačekajte da traka završi izračunavanje i prođite kroz **preporuke**:
+
+- **Store in iCloud** (čuvaj na iCloudu): radnu površinu, dokumente i fotografije čuva na iCloudu i preuzima samo po potrebi.
+- **Optimize Storage** (optimizuj prostor): uklanja već odgledane filmove i serije iz aplikacije Apple TV.
+- **Empty Trash Automatically** (automatski prazni korpu): briše stavke 30 dana pošto dospeju u korpu.
+
+Ispod preporuka kliknite na **ⓘ** pored svake kategorije (Applications, Documents, iOS Files, Mail…) da pregledate i obrišete stavke. Najbrži dobitak su veliki fajlovi pod **Documents**.
+
+## 2. korak: obrišite stara preuzimanja i instalacije
+
+Otvorite **Downloads** (preuzimanja) u Finderu, pređite na prikaz liste (<Kbd>⌘</Kbd> <Kbd>2</Kbd>) i poređajte po **veličini**. Instalacije (`.dmg`, `.pkg`, `.zip`) možete da obrišete kad je aplikacija instalirana.
+
+## 3. korak: uklonite keš i logove aplikacija
+
+Keš i logovi su „privremeni fajlovi” Maca. U Finderu izaberite **Go → Go to Folder…** i otvorite:
+
+- `~/Library/Caches`: premestite u korpu foldere aplikacija koje mnogo koristite (prvo ih zatvorite).
+- `~/Library/Logs`: stari logovi i izveštaji o padu.
+
+Aplikacije ponovo prave šta im treba. Šta je bezbedno, objašnjava naš [vodič o kešu](/blog/clear-cache-mac).
+
+## 4. korak: deinstalirajte aplikacije koje ne koristite
+
+U folderu **Applications** nekorišćene aplikacije prevucite u korpu. Mnoge ostavljaju podešavanja i keš u `~/Library/Application Support` i `~/Library/Containers`. Uklonite i te foldere ili koristite alat za deinstalaciju koji ih pronalazi.
+
+<DownloadCTA />
+
+## 5. korak: pronađite duplikate i velike fajlove
+
+Storage ne traži duplikate, a mnogi veliki fajlovi ostaju skriveni u folderima. Koristite pretragu Findera (<Kbd>⌘</Kbd> <Kbd>F</Kbd> → **File Size** → **is greater than** 1 GB) ili skener; pogledajte [kako pronaći velike fajlove](/blog/find-delete-large-files-mac).
+
+## 6. korak: ispraznite korpu i ponovo pokrenite Mac
+
+Prostor se oslobađa tek kad ispraznite korpu. Ponovno pokretanje zatim uklanja privremene i swap fajlove. Opet proverite Storage; ažuriranje može da potraje nekoliko minuta.
+
+## Sve u jednom prolazu
+
+MacDiskCleaner je aplikacija za čišćenje diska Maca koja spaja ove korake: jedno skeniranje prikazuje nepotrebne fajlove i keš, duplikate, velike i stare fajlove, stara preuzimanja i razvojne podatke s veličinama. Vi birate šta odlazi, a sve prvo ide u korpu. Skeniranje je besplatno, kao i čišćenje do 2 GB; [pogledajte šta je uključeno](/free-mac-cleaner).
+
+## Šta ne treba „čistiti”
+
+- Ništa u `/System` i `/Library/Apple`, koje macOS štiti.
+- Privezak ključeva i podešavanja u `~/Library`.
+- Prostor koji Storage prikazuje kao **onaj koji može da se ukloni** (purgeable): macOS ga oslobađa sam kad mu treba, pa ne morate ništa da radite.

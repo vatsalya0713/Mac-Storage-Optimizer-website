@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { FaqItem } from '@/components/site/FaqSection'
+import * as ja from '@/content/pages/i18n/ja/downloads'
+import * as it from '@/content/pages/i18n/it/downloads'
+import * as ptBr from '@/content/pages/i18n/pt-br/downloads'
+import * as ko from '@/content/pages/i18n/ko/downloads'
+import * as zhHant from '@/content/pages/i18n/zh-hant/downloads'
+import * as tr from '@/content/pages/i18n/tr/downloads'
+import * as nl from '@/content/pages/i18n/nl/downloads'
+import * as kaCopy from '@/content/pages/i18n/ka/downloads'
+import * as caCopy from '@/content/pages/i18n/ca/downloads'
+import * as msCopy from '@/content/pages/i18n/ms/downloads'
+import * as srCopy from '@/content/pages/i18n/sr/downloads'
+import * as hrCopy from '@/content/pages/i18n/hr/downloads'
+import * as ruCopy from '@/content/pages/i18n/ru/downloads'
+import * as roCopy from '@/content/pages/i18n/ro/downloads'
+import * as heCopy from '@/content/pages/i18n/he/downloads'
+import * as thCopy from '@/content/pages/i18n/th/downloads'
+import * as idCopy from '@/content/pages/i18n/id/downloads'
+import * as svCopy from '@/content/pages/i18n/sv/downloads'
+import * as plCopy from '@/content/pages/i18n/pl/downloads'
+import * as arCopy from '@/content/pages/i18n/ar/downloads'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/downloads'
 
 export type DownloadsCopy = {
   metaTitle: string
@@ -114,14 +135,14 @@ export const downloadsCopy: Localized<DownloadsCopy> = {
       { title: 'Limpia con seguridad', text: 'Lo que quitas va primero a la Papelera. ¿Cambiaste de opinión? Recupéralo desde Eliminados recientemente. La versión gratis limpia hasta 2 GB en total.' },
     ],
     faq: [
-      { q: '¿La descarga es gratis?', a: 'Sí. La descarga es gratuita y el plan gratuito no caduca: analiza todo y limpia hasta 2 GB en total sin pagar. Pro es una mejora opcional de pago único de 12,99 $.' },
+      { q: '¿La descarga es gratis?', a: 'Sí. La descarga es gratuita y el plan gratuito no caduca: analiza todo y limpia hasta 2 GB en total sin pagar. Pro es una mejora opcional de pago único de $12.99.' },
       { q: '¿Qué versión necesito para un Mac con chip M o Intel?', a: 'Solo hay una. La app es un binario universal con código nativo para Apple Silicon e Intel, así que la misma descarga funciona de forma nativa en ambos.' },
       { q: '¿macOS me mostrará un aviso al abrirla?', a: 'MacDiskCleaner está firmada con un Developer ID de Apple y notarizada por Apple, así que no verás los avisos de «desarrollador no identificado» ni «no se puede verificar». La primera vez, macOS te pide confirmar que quieres abrir una app descargada de internet, algo habitual en las apps que no vienen de la App Store: pulsa Abrir.' },
       { q: '¿Cómo actualizo MacDiskCleaner?', a: 'La app busca actualizaciones automáticamente y las instala con un clic desde dentro, así que no necesitas volver a descargarla desde la web.' },
       { q: '¿Cómo la desinstalo?', a: 'Cierra la app y arrastra MacDiskCleaner desde Aplicaciones a la Papelera. Sus ajustes están en ~/Library/Application Support/MacStorageOptimizer y se pueden eliminar igual.' },
       { q: '¿Es seguro descargar MacDiskCleaner?', a: 'Sí. Cada versión está firmada con un Apple Developer ID y notarizada por Apple, y su suma SHA-256 se publica en la página de Seguridad. La descarga contiene solo la app: sin anuncios, sin software adicional y sin cuenta.' },
       { q: '¿Necesita acceso total al disco?', a: 'No, es opcional. Sin él, la app analiza igualmente tus carpetas de usuario, pero macOS oculta algunas ubicaciones como los datos de Safari y Mail. Puedes concederlo más tarde desde el aviso de la app o en Ajustes del Sistema › Privacidad y seguridad › Acceso total al disco.' },
-      { q: '¿Puedo instalarlo en más de un Mac?', a: 'Sí. La versión gratis se puede instalar en todos los Mac que quieras. Una licencia Pro (12,99 $) se activa en un Mac, y el plan Familia (24,99 $) en hasta cinco.' },
+      { q: '¿Puedo instalarlo en más de un Mac?', a: 'Sí. La versión gratis se puede instalar en todos los Mac que quieras. Una licencia Pro ($12.99) se activa en un Mac, y el plan Familia ($24.99) en hasta cinco.' },
     ],
   },
   de: {
@@ -159,14 +180,14 @@ export const downloadsCopy: Localized<DownloadsCopy> = {
       { title: 'Sicher aufräumen', text: 'Entfernte Dateien landen zuerst im Papierkorb. Doch anders entschieden? Stelle sie unter „Zuletzt gelöscht“ wieder her. Die Gratisversion bereinigt insgesamt bis zu 2 GB.' },
     ],
     faq: [
-      { q: 'Ist der Download kostenlos?', a: 'Ja. Der Download ist kostenlos und die Gratis-Version läuft nie ab: alles scannen und insgesamt bis zu 2 GB gratis aufräumen. Pro ist ein optionales Upgrade für einmalig 12,99 $.' },
+      { q: 'Ist der Download kostenlos?', a: 'Ja. Der Download ist kostenlos und die Gratis-Version läuft nie ab: alles scannen und insgesamt bis zu 2 GB gratis aufräumen. Pro ist ein optionales Upgrade für einmalig $12.99.' },
       { q: 'Welche Version brauche ich für einen Mac mit M-Chip oder Intel?', a: 'Es gibt nur eine. Die App ist ein Universal Binary mit nativem Code für Apple Silicon und Intel – derselbe Download läuft auf beiden nativ.' },
       { q: 'Warnt macOS beim Öffnen?', a: 'MacDiskCleaner ist mit einer Apple Developer ID signiert und von Apple notarisiert, daher erscheinen keine Warnungen wie „nicht verifizierter Entwickler“ oder „kann nicht überprüft werden“. Beim ersten Start fragt macOS, ob du eine aus dem Internet geladene App öffnen willst – das ist bei Apps außerhalb des App Store üblich. Klicke auf Öffnen.' },
       { q: 'Wie aktualisiere ich MacDiskCleaner?', a: 'Die App sucht automatisch nach Updates und installiert sie mit einem Klick direkt in der App – ein erneuter Download von der Website ist nicht nötig.' },
       { q: 'Wie deinstalliere ich die App?', a: 'App beenden und MacDiskCleaner aus „Programme“ in den Papierkorb ziehen. Die Einstellungen liegen unter ~/Library/Application Support/MacStorageOptimizer und lassen sich genauso entfernen.' },
       { q: 'Ist der Download von MacDiskCleaner sicher?', a: 'Ja. Jede Version ist mit einer Apple Developer ID signiert und von Apple notarisiert, und ihre SHA-256-Prüfsumme steht auf der Sicherheitsseite. Der Download enthält nur die App: keine Werbung, keine Zusatzsoftware und kein Konto.' },
       { q: 'Braucht die App Festplattenvollzugriff?', a: 'Nein, das ist optional. Auch ohne scannt die App deine Benutzerordner, doch macOS verbirgt einige Orte wie Safari- und Mail-Daten. Du kannst den Zugriff später über den Hinweis in der App oder unter Systemeinstellungen › Datenschutz & Sicherheit › Festplattenvollzugriff erlauben.' },
-      { q: 'Kann ich die App auf mehreren Macs installieren?', a: 'Ja. Die Gratisversion lässt sich auf beliebig vielen Macs installieren. Eine Pro-Lizenz (12,99 $) wird auf einem Mac aktiviert, der Familienplan (24,99 $) auf bis zu fünf.' },
+      { q: 'Kann ich die App auf mehreren Macs installieren?', a: 'Ja. Die Gratisversion lässt sich auf beliebig vielen Macs installieren. Eine Pro-Lizenz ($12.99) wird auf einem Mac aktiviert, der Familienplan ($24.99) auf bis zu fünf.' },
     ],
   },
   fr: {
@@ -204,14 +225,35 @@ export const downloadsCopy: Localized<DownloadsCopy> = {
       { title: 'Nettoyer sans risque', text: 'Les fichiers retirés vont d’abord à la Corbeille. Vous changez d’avis ? Restaurez-les depuis Supprimés récemment. La version gratuite nettoie jusqu’à 2 Go au total.' },
     ],
     faq: [
-      { q: 'Le téléchargement est-il gratuit ?', a: 'Oui. Le téléchargement est gratuit et l’offre gratuite n’expire jamais : analysez tout et nettoyez jusqu’à 2 Go au total sans payer. Pro est une option à 12,99 $ en paiement unique.' },
+      { q: 'Le téléchargement est-il gratuit ?', a: 'Oui. Le téléchargement est gratuit et l’offre gratuite n’expire jamais : analysez tout et nettoyez jusqu’à 2 Go au total sans payer. Pro est une option à $12.99 en paiement unique.' },
       { q: 'Quelle version pour un Mac à puce M ou Intel ?', a: 'Il n’y en a qu’une. L’app est un binaire universel avec du code natif pour Apple Silicon et Intel : le même téléchargement fonctionne nativement sur les deux.' },
       { q: 'macOS va-t-il afficher un avertissement à l’ouverture ?', a: 'MacDiskCleaner est signée avec un Developer ID Apple et notariée par Apple : pas d’avertissement « développeur non identifié » ni « impossible de vérifier ». À la première ouverture, macOS demande de confirmer l’ouverture d’une app téléchargée sur Internet, comme pour toute app hors App Store : cliquez sur Ouvrir.' },
       { q: 'Comment mettre à jour MacDiskCleaner ?', a: 'L’app recherche les mises à jour automatiquement et les installe en un clic depuis l’app : inutile de la retélécharger sur le site.' },
       { q: 'Comment la désinstaller ?', a: 'Quittez l’app et faites glisser MacDiskCleaner depuis Applications vers la Corbeille. Ses réglages se trouvent dans ~/Library/Application Support/MacStorageOptimizer et se suppriment de la même façon.' },
       { q: 'Le téléchargement de MacDiskCleaner est-il sûr ?', a: 'Oui. Chaque version est signée avec un Apple Developer ID et notarisée par Apple, et sa somme SHA-256 est publiée sur la page Sécurité. Le téléchargement ne contient que l’app : pas de publicité, pas de logiciel ajouté, pas de compte.' },
       { q: 'A-t-elle besoin de l’accès complet au disque ?', a: 'Non, c’est facultatif. Sans lui, l’app analyse quand même vos dossiers utilisateur, mais macOS masque certains emplacements comme les données de Safari et de Mail. Vous pouvez l’autoriser plus tard depuis le bandeau de l’app ou dans Réglages Système › Confidentialité et sécurité › Accès complet au disque.' },
-      { q: 'Puis-je l’installer sur plusieurs Mac ?', a: 'Oui. La version gratuite s’installe sur autant de Mac que vous voulez. Une licence Pro (12,99 $) s’active sur un Mac, et l’offre Famille (24,99 $) sur cinq Mac maximum.' },
+      { q: 'Puis-je l’installer sur plusieurs Mac ?', a: 'Oui. La version gratuite s’installe sur autant de Mac que vous voulez. Une licence Pro ($12.99) s’active sur un Mac, et l’offre Famille ($24.99) sur cinq Mac maximum.' },
     ],
   },
+  ja: ja.downloadsCopy,
+  it: it.downloadsCopy,
+  'pt-br': ptBr.downloadsCopy,
+  ko: ko.downloadsCopy,
+  'zh-hant': zhHant.downloadsCopy,
+  tr: tr.downloadsCopy,
+  nl: nl.downloadsCopy,
+  ka: kaCopy.downloadsCopy,
+  ca: caCopy.downloadsCopy,
+  ms: msCopy.downloadsCopy,
+  sr: srCopy.downloadsCopy,
+  hr: hrCopy.downloadsCopy,
+  ru: ruCopy.downloadsCopy,
+  ro: roCopy.downloadsCopy,
+  he: heCopy.downloadsCopy,
+  th: thCopy.downloadsCopy,
+  id: idCopy.downloadsCopy,
+  sv: svCopy.downloadsCopy,
+  pl: plCopy.downloadsCopy,
+  ar: arCopy.downloadsCopy,
+  'zh-hans': zhHansCopy.downloadsCopy,
 }

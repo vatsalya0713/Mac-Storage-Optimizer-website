@@ -1,0 +1,99 @@
+---
+title: "Per què les dades del sistema ocupen tant al Mac? (100 GB o més)"
+description: "Dades del sistema de més de 100 GB? Causes habituals (instantànies, còpies de l'iPhone, Xcode, memòria cau, Docker) i com reduir-les amb seguretat."
+date: "2026-01-20"
+updated: "2026-10-09"
+keywords: ["dades del sistema mac", "dades del sistema mac molt grans", "com eliminar dades del sistema mac", "esborrar dades del sistema mac", "reduir dades del sistema mac", "què són les dades del sistema mac", "dades del sistema 100 gb", "macos ocupa molt espai"]
+tldr: "Quan les dades del sistema del Mac passen de 100 GB, la causa sol ser una d'aquestes cinc: instantànies locals del Time Machine, còpies antigues de l'iPhone i l'iPad, dades de l'Xcode i dels simuladors, una imatge de disc del Docker o d'una màquina virtual, o la memòria cau enorme d'una app. Comprova-les una per una amb les ordres de sota, elimina el que no necessites, buida la paperera i reinicia el Mac. No toquis /System ni els arxius protegits."
+related: ["apple-intelligence-storage-mac", "mac-running-out-of-storage-fix-guide", "clear-cache-mac"]
+faq:
+  - q: "És normal tenir 100 GB de dades del sistema?"
+    a: "Desenes de gigabytes són habituals. Més de 100 GB gairebé sempre indiquen una causa concreta (instantànies, còpies de dispositius, Xcode o una imatge de màquina virtual)."
+  - q: "Per què les dades del sistema han crescut de cop?"
+    a: "Causes típiques: una descàrrega o actualització gran, una còpia nova de l'iPhone, l'activació del Time Machine, la instal·lació de l'Xcode o de simuladors, o una màquina virtual o imatge del Docker que creix."
+  - q: "Puc eliminar les dades del sistema al Mac?"
+    a: "No com un sol ítem, però sí el que les forma: instantànies antigues, còpies, memòria cau, registres, dades de desenvolupament i restes d'apps eliminades."
+  - q: "Reinstal·lar el macOS redueix les dades del sistema?"
+    a: "Poques vegades val la pena. La reinstal·lació conserva les teves dades d'usuari, i els ítems grans gairebé sempre són a la teva carpeta Biblioteca, així que la xifra sol tornar."
+---
+
+Les dades del sistema (“Altres” en versions antigues del macOS) són una categoria calaix de sastre de la pantalla Emmagatzematge. Unes quantes desenes de gigabytes són normals. Quan arriben a **100 GB o més**, gairebé sempre hi ha un culpable concret. Aquesta guia t'ensenya a trobar-lo. Per al procés complet pas a pas, mira [com eliminar les dades del sistema](/clear-system-data-mac).
+
+## Primer, aconsegueix la xifra correcta
+
+Obre **Configuració del Sistema → General → Emmagatzematge** i espera que acabi el càlcul; la primera xifra sovint és massa alta. Després reinicia el Mac i torna-ho a mirar: en reiniciar, desapareixen els arxius d'intercanvi i temporals i el macOS té l'oportunitat d'eliminar instantànies que no calen.
+
+## Causa 1: instantànies locals del Time Machine
+
+Si el Time Machine està activat, el macOS desa cada hora **instantànies locals** al disc intern, sobretot quan el disc de còpies no està connectat. Compten com a dades del sistema.
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+Si en veus moltes, connecta el disc de còpies i deixa que acabi la còpia, o elimina les antigues per data:
+
+```bash
+sudo tmutil deletelocalsnapshots 2026-09-15-101500
+```
+
+El macOS elimina les instantànies automàticament quan necessita espai, però la barra de la pantalla Emmagatzematge no sempre ho mostra de seguida.
+
+## Causa 2: còpies antigues de l'iPhone i l'iPad
+
+Cada còpia local d'un dispositiu pot ocupar **desenes de gigabytes**, i les antigues no s'eliminen mai soles. Mira aquí:
+
+`~/Library/Application Support/MobileSync/Backup`
+
+O connecta el dispositiu, selecciona'l a la barra lateral del Finder i fes clic a l'opció de **gestionar les còpies de seguretat** per eliminar les antigues.
+
+## Causa 3: Xcode, simuladors i eines de desenvolupament
+
+Si has instal·lat mai l'Xcode, mira `~/Library/Developer`. DerivedData, els arxius iOS DeviceSupport i els simuladors antics arriben fàcilment a 50 GB o més.
+
+```bash
+du -sh ~/Library/Developer/* 2>/dev/null
+xcrun simctl delete unavailable
+```
+
+La nostra [pàgina de neteja per a desenvolupadors](/developers) explica quines carpetes es poden eliminar amb seguretat.
+
+## Causa 4: Docker, màquines virtuals i emuladors
+
+Docker Desktop desa els contenidors i les imatges en un sol arxiu d'imatge de disc que creix, però poques vegades s'encongeix; UTM, Parallels i VMware desen màquines virtuals senceres com a arxius. Mira'n la mida a la configuració de cada app i allibera l'espai del Docker amb:
+
+```bash
+docker system prune
+```
+
+(Llegeix què eliminarà abans de confirmar-ho: treu els contenidors aturats i les imatges sense usar.)
+
+## Causa 5: memòria cau i registres
+
+Els navegadors i les apps d'streaming, disseny i xat poden desar uns quants gigabytes cadascun a `~/Library/Caches`. Els registres i els informes d'error són a `~/Library/Logs`. Mira [com buidar la memòria cau amb seguretat](/blog/clear-cache-mac).
+
+<DownloadCTA />
+
+## Causa 6: restes d'apps eliminades
+
+Quan arrossegues una app a la paperera, els arxius de suport es queden a `~/Library/Application Support` i `~/Library/Containers`. Els jocs, els editors de vídeo i les màquines virtuals poden deixar carpetes molt grans.
+
+## Troba tu mateix les carpetes més grans
+
+Aquesta ordre llista les carpetes més grans de la teva carpeta Biblioteca, amb les més grans al final:
+
+```bash
+du -sh ~/Library/* 2>/dev/null | sort -h | tail -15
+```
+
+Ocupa't de les grans una per una, però no eliminis mai `Keychains`, `Preferences` ni els contenidors d'apps que encara fas servir.
+
+## Què no has de fer
+
+- **No desactivis la System Integrity Protection** ni eliminis res de `/System`. No reduirà gaire les dades del sistema i pot espatllar el macOS.
+- **No esborris tot el disc** per arreglar la xifra, si no tens una còpia de seguretat completa i un bon motiu.
+- **No et refiïs d'apps que prometen eliminar les dades del sistema amb un clic** sense mostrar què contenen.
+
+## La manera més ràpida
+
+L'anàlisi de MacDiskCleaner desglossa la memòria cau, els registres, les dades de desenvolupament i les restes d'apps de l'usuari, que formen la major part de les dades del sistema, amb les mides, i trasllada a la paperera el que triïs. L'anàlisi és gratuïta, així que veus on ha anat l'espai abans de decidir.

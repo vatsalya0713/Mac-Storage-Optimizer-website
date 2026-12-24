@@ -1,0 +1,65 @@
+---
+title: "Mac'te neler güvenle silinebilir? Net bir liste"
+description: "Mac'te yer açmak için güvenle silebileceğiniz dosya ve klasörlerin sade listesi (önbellekler, günlükler, yükleyiciler, eski yedekler) ve asla silmemeniz gerekenler."
+date: "2026-12-14"
+keywords: ["mac'te neleri silebilirim", "mac silinebilecek dosyalar", "mac hangi dosyalar silinir", "mac gereksiz dosyalar", "mac arşiv önbellek silinir mi", "mac'te silinmemesi gerekenler", "mac yer açma"]
+tldr: "Mac'te şunları silmek güvenlidir: ~/Library/Caches ve ~/Library/Logs içindekiler, İndirilenler'deki eski .dmg/.pkg yükleyiciler ve zip dosyaları, güncellemeden sonra kalan “macOS'i Yükle” uygulamaları, artık kullanmadığınız iPhone'ların yedekleri, Xcode DerivedData ve gerekmeyen simülatörler ve silinen uygulamaların kalıntıları. /System, /Library/Extensions, ~/Library/Keychains, kullandığınız uygulamaların Preferences dosyaları veya tanımadığınız herhangi bir şeyi asla silmeyin. Geri alabilmek için önce Çöp Sepeti'ne taşıyın."
+related: ["delete-log-files-mac", "is-it-safe-to-delete-library-caches", "how-to-clean-junk-files-mac"]
+faq:
+  - q: "Arşiv içindeki Caches klasörünü silmek güvenli mi?"
+    a: "~/Library/Caches içindeki dosyaları silmek güvenlidir; uygulamalar onları yeniden oluşturur. Caches klasörünün kendisini silmeyin ve önce uygulamalardan çıkın."
+  - q: "Eski iPhone yedeklerini silebilir miyim?"
+    a: "Evet, artık kullanmadığınız veya zaten iCloud'a yedeklediğiniz aygıtlar için. Finder ▸ aygıtınız ▸ Yedeklemeleri Yönet bölümünden silin."
+  - q: "Uygulamalar klasöründeki “macOS'i Yükle” silinebilir mi?"
+    a: "Evet, güncelleme yüklendikten sonra. App Store'dan veya Yazılım Güncelleme'den yeniden indirebilirsiniz."
+  - q: "Mac'te neyi asla silmemeliyim?"
+    a: "/System, /usr, /bin, /Library/Extensions, ~/Library/Keychains, Mail ve Mesajlar veritabanları ve hâlâ kullandığınız uygulamaların Preferences veya Application Support klasörleri."
+---
+
+Mac'te yanlış dosyayı silmek bir uygulamayı bozabilir veya veri kaybettirebilir. Doğru olanları silmek ise onlarca gigabayt açabilir. İşte net bir liste.
+
+## ✅ Silmesi güvenli
+
+| Ne | Nerede | Olağan boyut |
+|---|---|---|
+| Uygulama önbellekleri | ~/Library/Caches (içindeki dosyalar) | 2–20 GB |
+| Günlükler | ~/Library/Logs | 1 GB'dan az |
+| Eski yükleyiciler (.dmg, .pkg) ve zip dosyaları | ~/Downloads | 1–30 GB |
+| “macOS … Yükle” uygulamaları | /Applications | her biri ~13 GB |
+| Eski aygıtların iPhone/iPad yedekleri | Finder ▸ aygıt ▸ Yedeklemeleri Yönet | 5–100 GB |
+| Xcode DerivedData, eski simülatörler | ~/Library/Developer | 10–100 GB |
+| Eski projelerdeki node_modules | proje klasörleriniz | 1–20 GB |
+| Silinen uygulamaların kalıntıları | ~/Library/Application Support, Containers | 1–10 GB |
+| Yinelenen dosyalar | her yerde | değişir |
+| Başka yere kaydettiğiniz Mail ekleri | ~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads | 1–5 GB |
+
+Kılavuzlar: [Arşiv önbelleği](/blog/is-it-safe-to-delete-library-caches), [Xcode önbellekleri](/blog/clear-xcode-cache), [iPhone yedekleri](/blog/iphone-backups-location-mac), [uygulamaları tamamen kaldırma](/blog/uninstall-apps-completely-mac).
+
+## ⚠️ Dikkatle silin
+
+- **Yerel Time Machine anlık görüntüleri**: macOS bunları kendisi kaldırır, bkz. [yerel anlık görüntüler](/blog/time-machine-local-snapshots).
+- **Fotoğraflar ve videolar**: önce iCloud'da olduklarını veya yedeklendiklerini kontrol edin.
+- **Mesajlar ekleri**: yazışmalar tutarlı kalsın diye Mesajlar uygulamasından silin.
+- **Docker görüntüleri ve sanal makineler**: Docker'dan veya sanal makine uygulamasından kaldırın.
+
+## ❌ Asla silmeyin
+
+- **/System**, **/usr**, **/bin**, **/sbin**: bunlar macOS'in kendisidir.
+- **/Library/Extensions** ve sistemin başlatma servisleri.
+- **~/Library/Keychains**: parolalarınız.
+- Hâlâ kullandığınız uygulamaların **Preferences** ve **Application Support** klasörleri.
+- Arşiv içinde tanımadığınız herhangi bir şey.
+
+## Güvenli yöntem
+
+1. **Çöp Sepeti'ne taşıyın, doğrudan silmeyin.** Böylece dosyaları yerine koyabilirsiniz.
+2. Önbelleklerini temizlemeden önce **uygulamalardan çıkın**.
+3. İşiniz bitince **yeniden başlatın**; uygulamalar gerekenleri yeniden oluşturur.
+
+[MacDiskCleaner](/downloads) bunu sizin için yapar: **Cleanup** (temizlik) yalnızca güvenli listedeki öğeleri, neden güvenli olduklarını ve nerede durduklarını gösterir. Sistem klasörleri, Keychains ve Preferences gibi korunan konumlar engellenir ve her şey önce Çöp Sepeti'ne gider; geri almak için **Recently Deleted** (son silinenler) vardır.
+
+![MacDiskCleaner Cleanup ekranı, önbellekleri ve her birinin neden güvenli olduğunu listeliyor](/real-app-cleanup-v2.png)
+
+## Kısacası
+
+Önbellekler, günlükler, yükleyiciler, eski yedekler, geliştirici verileri ve uygulama kalıntıları güvenlidir. Sistem klasörleri, Keychains ve tanımadığınız her şey değildir. Mac'inizde nelerin güvenle silinebileceğini görmek için [MacDiskCleaner'ı ücretsiz indirin](/downloads).

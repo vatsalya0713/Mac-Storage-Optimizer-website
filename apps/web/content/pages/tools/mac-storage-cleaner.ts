@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { ToolCopy } from './types'
+import * as ja from '@/content/pages/i18n/ja/mac-storage-cleaner'
+import * as it from '@/content/pages/i18n/it/mac-storage-cleaner'
+import * as ptBr from '@/content/pages/i18n/pt-br/mac-storage-cleaner'
+import * as ko from '@/content/pages/i18n/ko/mac-storage-cleaner'
+import * as zhHant from '@/content/pages/i18n/zh-hant/mac-storage-cleaner'
+import * as tr from '@/content/pages/i18n/tr/mac-storage-cleaner'
+import * as nl from '@/content/pages/i18n/nl/mac-storage-cleaner'
+import * as kaCopy from '@/content/pages/i18n/ka/mac-storage-cleaner'
+import * as caCopy from '@/content/pages/i18n/ca/mac-storage-cleaner'
+import * as msCopy from '@/content/pages/i18n/ms/mac-storage-cleaner'
+import * as srCopy from '@/content/pages/i18n/sr/mac-storage-cleaner'
+import * as hrCopy from '@/content/pages/i18n/hr/mac-storage-cleaner'
+import * as ruCopy from '@/content/pages/i18n/ru/mac-storage-cleaner'
+import * as roCopy from '@/content/pages/i18n/ro/mac-storage-cleaner'
+import * as heCopy from '@/content/pages/i18n/he/mac-storage-cleaner'
+import * as thCopy from '@/content/pages/i18n/th/mac-storage-cleaner'
+import * as idCopy from '@/content/pages/i18n/id/mac-storage-cleaner'
+import * as svCopy from '@/content/pages/i18n/sv/mac-storage-cleaner'
+import * as plCopy from '@/content/pages/i18n/pl/mac-storage-cleaner'
+import * as arCopy from '@/content/pages/i18n/ar/mac-storage-cleaner'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/mac-storage-cleaner'
 
 // Targets "mac storage cleaner" and "macbook storage cleaner" (plus "free",
 // "app" and "download" variants). Facts match the app: scanning is free and
@@ -33,7 +54,7 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
       { value: '2 GB', label: 'free cleanup, no time limit' },
       { value: '$12.99', label: 'one-time Pro, no subscription' },
       { value: 'macOS 12+', label: 'Monterey to the latest macOS' },
-      { value: 'M1–M4 & Intel', label: 'one universal app' },
+      { value: 'M1+ & Intel', label: 'one universal app' },
     ],
     whatIsTitle: 'What is a Mac storage cleaner?',
     whatIsText:
@@ -43,7 +64,7 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
     features: [
       { title: 'Junk and cache cleanup', text: 'App caches, logs and temporary files that rebuild themselves when needed, grouped so you can see what each app keeps.' },
       { title: 'Duplicate file finder', text: 'Compares file contents, not just names, and always keeps one copy of every file.' },
-      { title: 'Large and old files', text: 'Files over 100 MB, 500 MB, 1 GB or 5 GB, and files you haven’t opened in months. Removing them is Pro.', pro: true },
+      { title: 'Large and old files', text: 'Files over 100 MB, 500 MB, 1 GB or 5 GB, and files you haven’t opened in months. Removing large files is Pro.', pro: true },
       { title: 'Space Lens map', text: 'A color map of your folders so you can see at a glance what takes the most room.' },
       { title: 'iPhone backups and Mail attachments', text: 'Finds old iPhone and iPad backups and attachments Mail saved, two of the biggest hidden space users on a MacBook.' },
       { title: 'Auto-Clean', text: 'Clears caches, logs and old temporary files every 7 days or every month, to the Trash. Free users stay within 2 GB.' },
@@ -140,7 +161,7 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
       { q: 'Is there a free storage cleaner for MacBook?', a: 'Yes. MacDiskCleaner is free to download: scanning is unlimited and you can clean up to 2 GB in total for free, with no account or trial. Pro, $12.99 once, makes cleanup unlimited and adds removing large files, developer cleanup and the App Uninstaller.' },
       { q: 'Is it safe to use a storage cleaner on a Mac?', a: 'It is when the app shows you each item and moves files to the Trash. MacDiskCleaner never touches macOS system folders, explains why each file was found, and everything you clean can be put back from the Trash.' },
       { q: 'How much space can I free up on my MacBook?', a: 'It depends on how you use the Mac. Many MacBooks free 10–30 GB from caches, downloads, duplicates and old iPhone backups, and Macs used for coding or video often free much more. The scan shows your exact numbers before you clean.' },
-      { q: 'Does it work on MacBook Air and MacBook Pro with M1, M2, M3 or M4?', a: 'Yes. MacDiskCleaner is one universal app with native code for Apple Silicon and Intel, and runs on macOS 12 Monterey or later, on MacBook Air, MacBook Pro, iMac, Mac mini and Mac Studio.' },
+      { q: 'Does it work on MacBook Air and MacBook Pro with M1 or later?', a: 'Yes. MacDiskCleaner is one universal app with native code for Apple Silicon and Intel, and runs on macOS 12 Monterey or later, on MacBook Air, MacBook Pro, iMac, Mac mini and Mac Studio.' },
       { q: 'What is the difference between a storage cleaner and a memory cleaner?', a: 'A storage cleaner frees space on the disk where files are saved. A memory cleaner deals with RAM, the memory open apps use. MacDiskCleaner has both: storage cleanup plus a free memory monitor in the menu bar.' },
       { q: 'Why is System Data so big on my Mac?', a: 'System Data includes caches, logs, Time Machine snapshots, iPhone backups and app data. A storage cleaner can clear the caches, logs and backups inside it; snapshots shrink on their own when macOS needs space. Our System Data guide explains each part.' },
       { q: 'Do I need a storage cleaner if I use iCloud?', a: 'Often yes. iCloud can keep files online only, but caches, downloads, duplicates, iPhone backups and app data still stay on the Mac. A cleaner finds those; iCloud does not.' },
@@ -181,9 +202,9 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
     imageAlt: 'Limpiador de almacenamiento MacDiskCleaner mostrando cachés, duplicados y archivos grandes que se pueden limpiar en un MacBook',
     stats: [
       { value: '2 GB', label: 'de limpieza gratis, sin plazo' },
-      { value: '12,99 $', label: 'Pro en un solo pago, sin suscripción' },
+      { value: '$12.99', label: 'Pro en un solo pago, sin suscripción' },
       { value: 'macOS 12+', label: 'de Monterey al macOS más reciente' },
-      { value: 'M1–M4 e Intel', label: 'una sola app universal' },
+      { value: 'M1+ e Intel', label: 'una sola app universal' },
     ],
     whatIsTitle: '¿Qué es un limpiador de almacenamiento para Mac?',
     whatIsText:
@@ -193,7 +214,7 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
     features: [
       { title: 'Limpieza de basura y cachés', text: 'Cachés de apps, registros y archivos temporales que se regeneran cuando hace falta, agrupados por app.' },
       { title: 'Buscador de duplicados', text: 'Compara el contenido de los archivos, no solo el nombre, y siempre conserva una copia.' },
-      { title: 'Archivos grandes y antiguos', text: 'Archivos de más de 100 MB, 500 MB, 1 GB o 5 GB y los que no abres desde hace meses. Quitarlos es Pro.', pro: true },
+      { title: 'Archivos grandes y antiguos', text: 'Archivos de más de 100 MB, 500 MB, 1 GB o 5 GB y los que no abres desde hace meses. Quitar los archivos grandes es Pro.', pro: true },
       { title: 'Mapa Space Lens', text: 'Un mapa de colores de tus carpetas para ver de un vistazo qué ocupa más.' },
       { title: 'Copias del iPhone y adjuntos de Mail', text: 'Encuentra copias antiguas de iPhone y iPad y los adjuntos que guardó Mail, dos grandes consumidores ocultos de espacio.' },
       { title: 'Limpieza automática', text: 'Vacía cachés, registros y temporales antiguos cada 7 días o cada mes, a la Papelera. En el plan gratis, dentro de los 2 GB.' },
@@ -278,7 +299,7 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner frente a otros limpiadores para Mac',
     compareLead: 'Cómo se comparan los limpiadores de almacenamiento más buscados.',
     rows: [
-      { label: 'Precio', values: ['Plan gratis + Pro por 12,99 $ (pago único)', 'Suscripción (desde unos 39,95 $/año)', 'Gratis', '9,99 $ (pago único)'] },
+      { label: 'Precio', values: ['Plan gratis + Pro por $12.99 (pago único)', 'Suscripción (desde unos $39.95/año)', 'Gratis', '$9.99 (pago único)'] },
       { label: 'Limpieza de basura y cachés', values: [true, true, true, false] },
       { label: 'Buscador de duplicados', values: [true, true, false, false] },
       { label: 'Archivos grandes y antiguos', values: [true, true, false, 'A mano, desde el mapa'] },
@@ -286,11 +307,11 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
       { label: 'Sin suscripción', values: [true, false, true, true] },
     ],
     faq: [
-      { q: '¿Cuál es el mejor limpiador de almacenamiento para Mac?', a: 'El que muestra cada archivo antes de quitarlo, lo mueve a la Papelera, respeta el sistema y tiene un precio claro. MacDiskCleaner cumple todo eso con un plan gratis y Pro por 12,99 $ en un solo pago. CleanMyMac es una suite de pago más amplia, DaisyDisk es un mapa visual del disco y OnyX es una herramienta gratuita de mantenimiento.' },
-      { q: '¿Hay un limpiador de almacenamiento gratis para MacBook?', a: 'Sí. MacDiskCleaner se descarga gratis: los análisis son ilimitados y puedes limpiar hasta 2 GB en total sin pagar, sin cuenta ni prueba. Pro, 12,99 $ una vez, hace la limpieza ilimitada y añade quitar archivos grandes, la limpieza para desarrolladores y el desinstalador.' },
+      { q: '¿Cuál es el mejor limpiador de almacenamiento para Mac?', a: 'El que muestra cada archivo antes de quitarlo, lo mueve a la Papelera, respeta el sistema y tiene un precio claro. MacDiskCleaner cumple todo eso con un plan gratis y Pro por $12.99 en un solo pago. CleanMyMac es una suite de pago más amplia, DaisyDisk es un mapa visual del disco y OnyX es una herramienta gratuita de mantenimiento.' },
+      { q: '¿Hay un limpiador de almacenamiento gratis para MacBook?', a: 'Sí. MacDiskCleaner se descarga gratis: los análisis son ilimitados y puedes limpiar hasta 2 GB en total sin pagar, sin cuenta ni prueba. Pro, $12.99 una vez, hace la limpieza ilimitada y añade quitar archivos grandes, la limpieza para desarrolladores y el desinstalador.' },
       { q: '¿Es seguro usar un limpiador de almacenamiento en Mac?', a: 'Sí, si la app te enseña cada elemento y mueve los archivos a la Papelera. MacDiskCleaner nunca toca las carpetas del sistema, explica por qué encontró cada archivo y todo lo que limpias se puede recuperar.' },
       { q: '¿Cuánto espacio puedo liberar en mi MacBook?', a: 'Depende del uso. Muchos MacBook liberan 10–30 GB entre cachés, descargas, duplicados y copias antiguas del iPhone, y los Mac usados para programar o editar vídeo suelen liberar mucho más. El análisis te da tus cifras exactas.' },
-      { q: '¿Funciona en MacBook Air y MacBook Pro con M1, M2, M3 o M4?', a: 'Sí. MacDiskCleaner es una app universal con código nativo para Apple Silicon e Intel y funciona en macOS 12 Monterey o posterior, en MacBook Air, MacBook Pro, iMac, Mac mini y Mac Studio.' },
+      { q: '¿Funciona en MacBook Air y MacBook Pro con M1 o posterior?', a: 'Sí. MacDiskCleaner es una app universal con código nativo para Apple Silicon e Intel y funciona en macOS 12 Monterey o posterior, en MacBook Air, MacBook Pro, iMac, Mac mini y Mac Studio.' },
       { q: '¿Qué diferencia hay entre un limpiador de almacenamiento y uno de memoria?', a: 'El de almacenamiento libera espacio en el disco donde se guardan los archivos. El de memoria trata la RAM que usan las apps abiertas. MacDiskCleaner incluye los dos: limpieza de almacenamiento y un monitor de memoria gratis en la barra de menús.' },
       { q: '¿Por qué Datos del sistema ocupa tanto en mi Mac?', a: 'Incluye cachés, registros, instantáneas de Time Machine, copias del iPhone y datos de apps. Un limpiador puede vaciar las cachés, registros y copias; las instantáneas se reducen solas cuando macOS necesita espacio.' },
       { q: '¿Necesito un limpiador si uso iCloud?', a: 'Normalmente sí. iCloud puede dejar archivos solo en la nube, pero las cachés, descargas, duplicados, copias del iPhone y datos de apps siguen en el Mac. Un limpiador los encuentra; iCloud no.' },
@@ -331,9 +352,9 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
     imageAlt: 'MacDiskCleaner Speicher-Cleaner zeigt Caches, Duplikate und große Dateien, die auf einem MacBook entfernt werden können',
     stats: [
       { value: '2 GB', label: 'gratis aufräumen, ohne Zeitlimit' },
-      { value: '12,99 $', label: 'Pro einmalig, kein Abo' },
+      { value: '$12.99', label: 'Pro einmalig, kein Abo' },
       { value: 'macOS 12+', label: 'von Monterey bis zum neuesten macOS' },
-      { value: 'M1–M4 & Intel', label: 'eine universelle App' },
+      { value: 'M1+ & Intel', label: 'eine universelle App' },
     ],
     whatIsTitle: 'Was ist ein Speicher-Cleaner für den Mac?',
     whatIsText:
@@ -343,7 +364,7 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
     features: [
       { title: 'Datenmüll und Caches', text: 'App-Caches, Protokolle und temporäre Dateien, die bei Bedarf neu entstehen, nach App gruppiert.' },
       { title: 'Duplikate finden', text: 'Vergleicht den Inhalt der Dateien, nicht nur den Namen, und behält immer eine Kopie.' },
-      { title: 'Große und alte Dateien', text: 'Dateien über 100 MB, 500 MB, 1 GB oder 5 GB und Dateien, die du seit Monaten nicht geöffnet hast. Entfernen ist Pro.', pro: true },
+      { title: 'Große und alte Dateien', text: 'Dateien über 100 MB, 500 MB, 1 GB oder 5 GB und Dateien, die du seit Monaten nicht geöffnet hast. Große Dateien entfernen ist Pro.', pro: true },
       { title: 'Space-Lens-Karte', text: 'Eine farbige Karte deiner Ordner, damit du auf einen Blick siehst, was am meisten Platz belegt.' },
       { title: 'iPhone-Backups und Mail-Anhänge', text: 'Findet alte iPhone- und iPad-Backups und von Mail gesicherte Anhänge, zwei große versteckte Platzfresser.' },
       { title: 'Auto-Clean', text: 'Leert Caches, Protokolle und alte temporäre Dateien alle 7 Tage oder monatlich in den Papierkorb. Gratis innerhalb von 2 GB.' },
@@ -428,7 +449,7 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner im Vergleich mit anderen Mac Cleanern',
     compareLead: 'So schneiden die am häufigsten verglichenen Speicher-Cleaner ab.',
     rows: [
-      { label: 'Preis', values: ['Gratis-Version + Pro einmalig 12,99 $', 'Abo (ab etwa 39,95 $/Jahr)', 'Kostenlos', '9,99 $ einmalig'] },
+      { label: 'Preis', values: ['Gratis-Version + Pro einmalig $12.99', 'Abo (ab etwa $39.95/Jahr)', 'Kostenlos', '$9.99 einmalig'] },
       { label: 'Datenmüll & Caches', values: [true, true, true, false] },
       { label: 'Duplikate finden', values: [true, true, false, false] },
       { label: 'Große & alte Dateien', values: [true, true, false, 'Manuell über die Karte'] },
@@ -436,11 +457,11 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
       { label: 'Kein Abo', values: [true, false, true, true] },
     ],
     faq: [
-      { q: 'Welcher Speicher-Cleaner ist der beste für den Mac?', a: 'Der beste zeigt jede Datei vor dem Entfernen, legt sie in den Papierkorb, lässt Systemdateien in Ruhe und hat einen klaren Preis. MacDiskCleaner erfüllt das mit einer Gratis-Version und Pro für einmalig 12,99 $. CleanMyMac ist eine breitere Bezahl-Suite, DaisyDisk eine visuelle Festplattenkarte und OnyX ein kostenloses Wartungstool.' },
-      { q: 'Gibt es einen kostenlosen Speicher-Cleaner für das MacBook?', a: 'Ja. MacDiskCleaner ist kostenlos: unbegrenzt scannen und insgesamt bis zu 2 GB gratis aufräumen, ohne Konto oder Testphase. Pro für einmalig 12,99 $ macht das Aufräumen unbegrenzt und ergänzt das Entfernen großer Dateien, das Aufräumen für Entwickler und die Deinstallation.' },
+      { q: 'Welcher Speicher-Cleaner ist der beste für den Mac?', a: 'Der beste zeigt jede Datei vor dem Entfernen, legt sie in den Papierkorb, lässt Systemdateien in Ruhe und hat einen klaren Preis. MacDiskCleaner erfüllt das mit einer Gratis-Version und Pro für einmalig $12.99. CleanMyMac ist eine breitere Bezahl-Suite, DaisyDisk eine visuelle Festplattenkarte und OnyX ein kostenloses Wartungstool.' },
+      { q: 'Gibt es einen kostenlosen Speicher-Cleaner für das MacBook?', a: 'Ja. MacDiskCleaner ist kostenlos: unbegrenzt scannen und insgesamt bis zu 2 GB gratis aufräumen, ohne Konto oder Testphase. Pro für einmalig $12.99 macht das Aufräumen unbegrenzt und ergänzt das Entfernen großer Dateien, das Aufräumen für Entwickler und die Deinstallation.' },
       { q: 'Ist ein Speicher-Cleaner auf dem Mac sicher?', a: 'Ja, wenn die App jedes Element zeigt und Dateien in den Papierkorb legt. MacDiskCleaner rührt keine Systemordner an, erklärt, warum jede Datei gefunden wurde, und alles lässt sich aus dem Papierkorb zurückholen.' },
       { q: 'Wie viel Platz kann ich auf meinem MacBook freigeben?', a: 'Das hängt von der Nutzung ab. Viele MacBooks gewinnen 10–30 GB aus Caches, Downloads, Duplikaten und alten iPhone-Backups, Macs zum Programmieren oder für Video oft deutlich mehr. Der Scan zeigt deine genauen Zahlen.' },
-      { q: 'Läuft er auf MacBook Air und MacBook Pro mit M1, M2, M3 oder M4?', a: 'Ja. MacDiskCleaner ist eine universelle App mit nativem Code für Apple Silicon und Intel und läuft ab macOS 12 Monterey auf MacBook Air, MacBook Pro, iMac, Mac mini und Mac Studio.' },
+      { q: 'Läuft er auf MacBook Air und MacBook Pro mit M1 oder neuer?', a: 'Ja. MacDiskCleaner ist eine universelle App mit nativem Code für Apple Silicon und Intel und läuft ab macOS 12 Monterey auf MacBook Air, MacBook Pro, iMac, Mac mini und Mac Studio.' },
       { q: 'Was ist der Unterschied zwischen Speicher-Cleaner und Memory Cleaner?', a: 'Ein Speicher-Cleaner schafft Platz auf der Festplatte, auf der Dateien liegen. Ein Memory Cleaner kümmert sich um den Arbeitsspeicher (RAM) geöffneter Apps. MacDiskCleaner hat beides: Speicher aufräumen und einen kostenlosen RAM-Monitor in der Menüleiste.' },
       { q: 'Warum sind die Systemdaten auf meinem Mac so groß?', a: 'Dazu gehören Caches, Protokolle, Time-Machine-Snapshots, iPhone-Backups und App-Daten. Ein Speicher-Cleaner kann Caches, Protokolle und Backups davon leeren; Snapshots schrumpfen von selbst, wenn macOS Platz braucht.' },
       { q: 'Brauche ich einen Speicher-Cleaner, wenn ich iCloud nutze?', a: 'Meistens ja. iCloud kann Dateien nur online halten, aber Caches, Downloads, Duplikate, iPhone-Backups und App-Daten bleiben auf dem Mac. Ein Cleaner findet sie, iCloud nicht.' },
@@ -481,9 +502,9 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
     imageAlt: 'Le nettoyeur de stockage MacDiskCleaner affichant caches, doublons et gros fichiers à nettoyer sur un MacBook',
     stats: [
       { value: '2 Go', label: 'de nettoyage gratuit, sans limite de durée' },
-      { value: '12,99 $', label: 'Pro en un seul paiement, sans abonnement' },
+      { value: '$12.99', label: 'Pro en un seul paiement, sans abonnement' },
       { value: 'macOS 12+', label: 'de Monterey au dernier macOS' },
-      { value: 'M1–M4 et Intel', label: 'une seule app universelle' },
+      { value: 'M1+ et Intel', label: 'une seule app universelle' },
     ],
     whatIsTitle: 'Qu’est-ce qu’un nettoyeur de stockage pour Mac ?',
     whatIsText:
@@ -493,7 +514,7 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
     features: [
       { title: 'Fichiers inutiles et caches', text: 'Caches d’apps, journaux et fichiers temporaires recréés au besoin, regroupés par app.' },
       { title: 'Recherche de doublons', text: 'Compare le contenu des fichiers, pas seulement leur nom, et garde toujours une copie.' },
-      { title: 'Gros fichiers et fichiers anciens', text: 'Fichiers de plus de 100 Mo, 500 Mo, 1 Go ou 5 Go, et ceux que vous n’ouvrez plus depuis des mois. Les retirer est Pro.', pro: true },
+      { title: 'Gros fichiers et fichiers anciens', text: 'Fichiers de plus de 100 Mo, 500 Mo, 1 Go ou 5 Go, et ceux que vous n’ouvrez plus depuis des mois. Retirer les gros fichiers est Pro.', pro: true },
       { title: 'Carte Space Lens', text: 'Une carte en couleurs de vos dossiers pour voir d’un coup d’œil ce qui prend le plus de place.' },
       { title: 'Sauvegardes d’iPhone et pièces jointes Mail', text: 'Trouve les anciennes sauvegardes d’iPhone et d’iPad et les pièces jointes enregistrées par Mail, deux gros consommateurs cachés.' },
       { title: 'Nettoyage auto', text: 'Vide caches, journaux et vieux fichiers temporaires tous les 7 jours ou chaque mois, vers la Corbeille. En gratuit, dans la limite de 2 Go.' },
@@ -578,7 +599,7 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
     compareTitle: 'MacDiskCleaner face aux autres nettoyeurs Mac',
     compareLead: 'Comment se situent les nettoyeurs de stockage les plus comparés.',
     rows: [
-      { label: 'Prix', values: ['Offre gratuite + Pro à 12,99 $ (paiement unique)', 'Abonnement (à partir d’environ 39,95 $/an)', 'Gratuit', '9,99 $ (paiement unique)'] },
+      { label: 'Prix', values: ['Offre gratuite + Pro à $12.99 (paiement unique)', 'Abonnement (à partir d’environ $39.95/an)', 'Gratuit', '$9.99 (paiement unique)'] },
       { label: 'Fichiers inutiles et caches', values: [true, true, true, false] },
       { label: 'Recherche de doublons', values: [true, true, false, false] },
       { label: 'Gros fichiers et fichiers anciens', values: [true, true, false, 'À la main, via la carte'] },
@@ -586,11 +607,11 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
       { label: 'Sans abonnement', values: [true, false, true, true] },
     ],
     faq: [
-      { q: 'Quel est le meilleur nettoyeur de stockage pour Mac ?', a: 'Celui qui montre chaque fichier avant de le retirer, le place dans la Corbeille, respecte le système et affiche un prix clair. MacDiskCleaner coche tout cela avec une offre gratuite et un Pro à 12,99 $ en un seul paiement. CleanMyMac est une suite payante plus large, DaisyDisk une carte visuelle du disque et OnyX un outil de maintenance gratuit.' },
-      { q: 'Existe-t-il un nettoyeur de stockage gratuit pour MacBook ?', a: 'Oui. MacDiskCleaner se télécharge gratuitement : analyses illimitées et jusqu’à 2 Go de nettoyage au total sans payer, sans compte ni essai. Le Pro, 12,99 $ une fois, rend le nettoyage illimité et ajoute le retrait des gros fichiers, le nettoyage pour développeurs et le désinstalleur.' },
+      { q: 'Quel est le meilleur nettoyeur de stockage pour Mac ?', a: 'Celui qui montre chaque fichier avant de le retirer, le place dans la Corbeille, respecte le système et affiche un prix clair. MacDiskCleaner coche tout cela avec une offre gratuite et un Pro à $12.99 en un seul paiement. CleanMyMac est une suite payante plus large, DaisyDisk une carte visuelle du disque et OnyX un outil de maintenance gratuit.' },
+      { q: 'Existe-t-il un nettoyeur de stockage gratuit pour MacBook ?', a: 'Oui. MacDiskCleaner se télécharge gratuitement : analyses illimitées et jusqu’à 2 Go de nettoyage au total sans payer, sans compte ni essai. Le Pro, $12.99 une fois, rend le nettoyage illimité et ajoute le retrait des gros fichiers, le nettoyage pour développeurs et le désinstalleur.' },
       { q: 'Est-il sûr d’utiliser un nettoyeur de stockage sur Mac ?', a: 'Oui, si l’app montre chaque élément et place les fichiers dans la Corbeille. MacDiskCleaner ne touche jamais aux dossiers système, explique pourquoi chaque fichier a été trouvé et tout ce que vous nettoyez peut être récupéré.' },
       { q: 'Combien d’espace puis-je libérer sur mon MacBook ?', a: 'Cela dépend de l’usage. Beaucoup de MacBook libèrent 10–30 Go entre caches, téléchargements, doublons et anciennes sauvegardes d’iPhone, et les Mac qui servent à coder ou à monter des vidéos libèrent souvent bien plus. L’analyse donne vos chiffres exacts.' },
-      { q: 'Fonctionne-t-il sur MacBook Air et MacBook Pro M1, M2, M3 ou M4 ?', a: 'Oui. MacDiskCleaner est une app universelle avec du code natif pour Apple Silicon et Intel, sous macOS 12 Monterey ou plus récent, sur MacBook Air, MacBook Pro, iMac, Mac mini et Mac Studio.' },
+      { q: 'Fonctionne-t-il sur MacBook Air et MacBook Pro M1 ou plus récents ?', a: 'Oui. MacDiskCleaner est une app universelle avec du code natif pour Apple Silicon et Intel, sous macOS 12 Monterey ou plus récent, sur MacBook Air, MacBook Pro, iMac, Mac mini et Mac Studio.' },
       { q: 'Quelle différence entre un nettoyeur de stockage et un nettoyeur de mémoire ?', a: 'Le nettoyeur de stockage libère de la place sur le disque où sont enregistrés les fichiers. Le nettoyeur de mémoire s’occupe de la RAM utilisée par les apps ouvertes. MacDiskCleaner fait les deux : nettoyage du stockage et moniteur de mémoire gratuit dans la barre des menus.' },
       { q: 'Pourquoi les Données système sont-elles si lourdes sur mon Mac ?', a: 'Elles comprennent caches, journaux, instantanés Time Machine, sauvegardes d’iPhone et données d’apps. Un nettoyeur peut vider les caches, journaux et sauvegardes ; les instantanés diminuent d’eux-mêmes quand macOS a besoin de place.' },
       { q: 'Ai-je besoin d’un nettoyeur si j’utilise iCloud ?', a: 'Souvent oui. iCloud peut garder des fichiers seulement en ligne, mais caches, téléchargements, doublons, sauvegardes d’iPhone et données d’apps restent sur le Mac. Un nettoyeur les trouve, pas iCloud.' },
@@ -608,4 +629,25 @@ export const macStorageCleanerCopy: Localized<ToolCopy> = {
     ctaTitle: 'Libérez de l’espace sur votre Mac aujourd’hui',
     ctaText: 'Téléchargez gratuitement le nettoyeur de stockage, analysez en quelques minutes et vérifiez chaque fichier avant tout retrait.',
   },
+  ja: ja.macStorageCleanerCopy,
+  it: it.macStorageCleanerCopy,
+  'pt-br': ptBr.macStorageCleanerCopy,
+  ko: ko.macStorageCleanerCopy,
+  'zh-hant': zhHant.macStorageCleanerCopy,
+  tr: tr.macStorageCleanerCopy,
+  nl: nl.macStorageCleanerCopy,
+  ka: kaCopy.macStorageCleanerCopy,
+  ca: caCopy.macStorageCleanerCopy,
+  ms: msCopy.macStorageCleanerCopy,
+  sr: srCopy.macStorageCleanerCopy,
+  hr: hrCopy.macStorageCleanerCopy,
+  ru: ruCopy.macStorageCleanerCopy,
+  ro: roCopy.macStorageCleanerCopy,
+  he: heCopy.macStorageCleanerCopy,
+  th: thCopy.macStorageCleanerCopy,
+  id: idCopy.macStorageCleanerCopy,
+  sv: svCopy.macStorageCleanerCopy,
+  pl: plCopy.macStorageCleanerCopy,
+  ar: arCopy.macStorageCleanerCopy,
+  'zh-hans': zhHansCopy.macStorageCleanerCopy,
 }

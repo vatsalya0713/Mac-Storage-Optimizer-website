@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "homeTitle": "MacDiskCleaner — aplikacija za čišćenje Mac računara",
+    "homeDescription": "Čišćenje diska za macOS: uklanja nepotrebne fajlove, pronalazi duplikate, deinstalira aplikacije i oslobađa gigabajte. Besplatno preuzimanje.",
+    "siteName": "MacDiskCleaner"
+  },
+  "nav": {
+    "product": "Proizvod",
+    "features": "Funkcije",
+    "howit": "Kako radi",
+    "pricing": "Cene",
+    "freeMacCleaner": "Šta je besplatno",
+    "compare": "vs. CleanMyMac",
+    "resources": "Resursi",
+    "support": "Česta pitanja",
+    "blog": "Blog",
+    "contact": "Kontakt",
+    "download": "Preuzmi besplatno"
+  },
+  "hero": {
+    "badge": "macOS 12+ · Izvorno za Apple Silicon i Intel",
+    "titleLine1": "Čist Mac.",
+    "titleAccent": "Bez nagađanja.",
+    "subtitle": "Oslobodite gigabajte prostora, uklonite skrivene nepotrebne fajlove i duplikate, pronađite bilo koji fajl opisom i pratite procesor, memoriju i bateriju pravo iz trake menija.",
+    "ctaPrimary": "Preuzmi besplatno",
+    "ctaSecondary": "Pogledajte kako radi",
+    "trust": [
+      "Bez pretplate",
+      "Jednokratna kupovina",
+      "Sve ide prvo u korpu",
+      "Povraćaj novca u roku od 30 dana"
+    ],
+    "scanLabel": "Skeniranje završeno",
+    "scanValue": "23,4 GB",
+    "scanSub": "prostora za oslobađanje",
+    "scanRows": [
+      [
+        "Nepotrebni fajlovi",
+        "2,1 GB"
+      ],
+      [
+        "Duplikati",
+        "1,3 GB"
+      ],
+      [
+        "Logovi",
+        "0,8 GB"
+      ]
+    ],
+    "scanCta": "Očisti sada"
+  },
+  "stats": {
+    "items": [
+      {
+        "num": "$12.99",
+        "label": "Pro uz jedno plaćanje, bez pretplate"
+      },
+      {
+        "num": "2 GB",
+        "label": "Besplatno čišćenje, nije probna verzija"
+      },
+      {
+        "num": "100%",
+        "label": "Skeniranje na vašem uređaju"
+      },
+      {
+        "num": "30 dana",
+        "label": "Garancija povraćaja novca"
+      }
+    ]
+  },
+  "features": {
+    "label": "Funkcije",
+    "title": "Svi alati koji vašem Macu trebaju.",
+    "subtitle": "Kompletan skup alata za macOS, napravljen s istom pažnjom s kojom Apple pravi svoje uređaje.",
+    "items": [
+      {
+        "title": "Čišćenje nepotrebnih fajlova",
+        "desc": "Automatski uklanja keš, logove i nepotrebne sistemske fajlove. Vratite gigabajte za nekoliko sekundi, bez truda."
+      },
+      {
+        "title": "Pronalaženje duplikata",
+        "desc": "Pronalazi tačne kopije poređenjem sadržaja, pa fajlovi koji samo liče nikad nisu označeni. Zadržite najbolju kopiju, a ostale pošaljite u korpu."
+      },
+      {
+        "title": "Analiza prostora i mapa diska",
+        "desc": "Pogledajte disk kao šarenu mapu na kojoj je svaki folder velik koliko prostora zauzima. Kliknite da uđete u folder, a desnim klikom ga prikažite ili uklonite."
+      },
+      {
+        "title": "Zaštita privatnosti",
+        "desc": "Bezbedno brišite istoriju pregledanja, kolačiće i tragove aplikacija. Vaša privatnost, potpuno pod vašom kontrolom."
+      },
+      {
+        "title": "Čišćenje za programere i AI",
+        "desc": "Očistite podatke iz Xcode izgradnje, node_modules, keš paketa i lokalne AI modele (Ollama, Hugging Face, LM Studio), uz napomenu šta se ponovo preuzima."
+      },
+      {
+        "title": "Skener velikih fajlova",
+        "desc": "Odmah pronađite i uklonite stara preuzimanja, arhive i zaboravljene fajlove koji godinama zauzimaju prostor."
+      },
+      {
+        "title": "Pametna pretraga",
+        "desc": "Opišite svojim rečima šta tražite, na primer „pdf datoteke sa gmail-a” ili „video snimci veći od 1 GB, stariji od 6 meseci”, na srpskom ili na bilo kom od 25 jezika aplikacije. Pretražuje nazive, tekst u fajlovima i izvor preuzimanja."
+      },
+      {
+        "title": "Traka menija i pametna upozorenja",
+        "desc": "Slobodan prostor, procesor, memorija, mreža ili baterija pored sata. Dobićete upozorenje kad aplikacija opterećuje procesor, memorije ponestaje, Mac se greje ili se disk puni."
+      },
+      {
+        "title": "Praćenje sistema uživo",
+        "desc": "Procesor, pritisak na memoriju, disk, mreža, stanje baterije i temperatura uživo, uz aplikacije koje najviše troše. Osvežava se svake 2 sekunde."
+      },
+      {
+        "title": "Opoziv i bezbedno brisanje",
+        "desc": "Sve prvo ide u korpu. Vratite jednim klikom ili trajno obrišite kad budete sigurni u izbor."
+      },
+      {
+        "title": "Deinstalacija aplikacija",
+        "desc": "Uklonite aplikaciju zajedno sa skrivenim pratećim fajlovima, kešom i podešavanjima, tako da ništa ne ostane."
+      },
+      {
+        "title": "Upravljanje pokretanjem",
+        "desc": "Pogledajte svaku aplikaciju i pomoćni proces koji se pokreće pri prijavi ili radi u pozadini i isključite ono što usporava Mac."
+      }
+    ]
+  },
+  "lifestyle": {
+    "label": "Prijatno za rad",
+    "title": "Kao deo sistema.",
+    "titleAccent": "Zato što to i jeste.",
+    "body": "MacDiskCleaner je od temelja napravljen za macOS. Koristi izvorne API-je, poštuje bezbednosni model sistema i izvorno radi na Mac računarima sa Apple Silicon i Intel čipovima.",
+    "points": [
+      "Dizajn u stilu macOS-a",
+      "Optimizovano za Apple Silicon i Intel",
+      "Lokalno skeniranje, privatnost na prvom mestu",
+      "Zakazana skeniranja koja tiho rade u pozadini"
+    ]
+  },
+  "howit": {
+    "label": "Kako radi",
+    "title": "Tri koraka. Pravi rezultati.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Preuzmite i instalirajte",
+        "desc": "Jedno malo preuzimanje (manje od 10 MB) koje izvorno radi na Apple Silicon i Intel računarima, uz macOS 12 ili noviji. Prevucite u Applications (aplikacije) i gotovo."
+      },
+      {
+        "num": "02",
+        "title": "Pokrenite pametno skeniranje",
+        "desc": "Jedan klik pokreće dubinsko skeniranje celog Maca: nepotrebni fajlovi, duplikati, veliki fajlovi i još mnogo toga."
+      },
+      {
+        "num": "03",
+        "title": "Čistite bez brige",
+        "desc": "Pregledajte šta je pronađeno, izaberite šta uklanjate i bezbedno oslobodite prostor. Bez iznenađenja."
+      }
+    ]
+  },
+  "screenshots": {
+    "label": "Pregled aplikacije",
+    "titleStart": "Pogledajte svaki ekran.",
+    "titleAccent": "Svideće vam se svaki detalj.",
+    "subtitle": "Istražite pravi izgled MacDiskCleanera: lepo, jasno i efikasno.",
+    "tabs": [
+      {
+        "id": "dashboard",
+        "label": "Kontrolna tabla",
+        "title": "Pametna kontrolna tabla",
+        "desc": "Kompletan pregled prostora na Macu: prsten zauzeća diska, prostor koji možete da oslobodite i lične preporuke za čišćenje, sve na jednom mestu."
+      },
+      {
+        "id": "duplicates",
+        "label": "Duplikati",
+        "title": "Pronalaženje duplikata",
+        "desc": "Pronađite i uklonite potpuno iste fajlove na celom Macu. Pametno grupisanje pomaže da zadržite originale i obrišete kopije."
+      },
+      {
+        "id": "largefiles",
+        "label": "Veliki fajlovi",
+        "title": "Skener velikih fajlova",
+        "desc": "Odmah pronađite ogromne fajlove koji tiho troše prostor. Poređajte po veličini i brzo oslobodite disk."
+      },
+      {
+        "id": "oldfiles",
+        "label": "Stari fajlovi",
+        "title": "Čišćenje starih fajlova",
+        "desc": "Pronađite fajlove koje niste otvorili mesecima ili godinama. Arhivirajte ih ili bezbedno obrišite i oslobodite izgubljene gigabajte."
+      },
+      {
+        "id": "cleanup",
+        "label": "Pametno čišćenje",
+        "title": "Čišćenje jednim klikom",
+        "desc": "Uklonite nepotrebno jednim klikom. Keš, razvojni keš, privremeni fajlovi, logovi, preuzimanja i duplikati prepoznaju se i bezbedno čiste u jednom prolazu."
+      },
+      {
+        "id": "uninstaller",
+        "label": "Deinstalacija",
+        "title": "Deinstalacija aplikacija",
+        "desc": "Pogledajte pravu veličinu svake aplikacije s podacima, pronađite one koje niste otvorili 90 dana i uklonite aplikaciju zajedno s kešom, podešavanjima i pratećim fajlovima."
+      },
+      {
+        "id": "privacy",
+        "label": "Čišćenje privatnosti",
+        "title": "Čišćenje privatnosti",
+        "desc": "Obrišite istoriju pregledanja, keš i kolačiće, kao i keš sličica Quick Look pregleda, sve s jednog mesta."
+      },
+      {
+        "id": "startup",
+        "label": "Upravljanje pokretanjem",
+        "title": "Upravljanje pokretanjem",
+        "desc": "Pogledajte sve što se automatski pokreće pri prijavi i isključite ono što vam ne treba, za brži i tiši Mac."
+      }
+    ]
+  },
+  "pricing": {
+    "label": "Cene",
+    "title": "Jednostavno. Pošteno. Jedna cena.",
+    "subtitle": "Bez pretplata. Bez skrivenih troškova. Vaše zauvek.",
+    "free": {
+      "name": "Besplatno",
+      "price": "$0",
+      "sub": "Besplatno zauvek.",
+      "features": [
+        "Skeniranje celog Maca, bez skrivenih ili zamućenih rezultata",
+        "Duplikati, veliki i stari fajlovi, preuzimanja i nepotrebni fajlovi, sve vidljivo",
+        "Besplatno čišćenje do ukupno 2 GB (doživotno ograničenje)",
+        "Neograničeno skeniranje",
+        "Auto-Clean (automatsko čišćenje), pametna upozorenja i vidžet u traci menija",
+        "Praćenje sistema uživo"
+      ],
+      "cta": "Preuzmi besplatno"
+    },
+    "pro": {
+      "badge": "NAJBOLJA PONUDA",
+      "name": "Pro",
+      "price": "$12.99",
+      "sub": "Jedno plaćanje. Nikad pretplata.",
+      "features": [
+        "Neograničeno čišćenje, bez granice od 2 GB",
+        "Uklanjanje velikih fajlova i razvojnog otpada (Xcode, node_modules)",
+        "Deinstalacija aplikacija, uključujući preostale prateće fajlove",
+        "Čišćenje privatnosti: istorija pregledanja, keš, kolačići, sličice",
+        "Neograničen Auto-Clean: na 7 dana ili mesečno",
+        "Upravljanje pokretanjem: uklanjanje stavki za prijavu i pozadinskih pomoćnika",
+        "Potpuno praćenje: istorija od 15 minuta, sve aplikacije, zatvaranje zahtevnih",
+        "Zakazana skeniranja: automatsko skeniranje u pozadini",
+        "Doživotna ažuriranja"
+      ],
+      "cta": "Kupi Pro — $12.99",
+      "macs": "Za 1 Mac"
+    },
+    "family": {
+      "badge": "5 MAC RAČUNARA",
+      "name": "Family",
+      "price": "$24.99",
+      "sub": "Jedno plaćanje. Do 5 Mac računara s jednim ključem.",
+      "features": [
+        "Sve iz paketa Pro",
+        "Na najviše 5 Mac računara",
+        "Jedan licencni ključ za celo domaćinstvo",
+        "Zamenite Mac kad god želite",
+        "Doživotna ažuriranja"
+      ],
+      "cta": "Kupi Family — $24.99"
+    }
+  },
+  "faq": {
+    "label": "Česta pitanja",
+    "title": "Česta pitanja.",
+    "items": [
+      {
+        "q": "Da li je bezbedno za korišćenje?",
+        "a": "Da. MacDiskCleaner briše samo fajlove koje izričito odobrite. Sve se premešta u korpu pre trajnog uklanjanja, pa možete da vratite bilo šta, a sistemske fajlove za koje nije provereno da je bezbedno ukloniti ih nikad ne dira."
+      },
+      {
+        "q": "Da li će raditi na mom Macu?",
+        "a": "Da. MacDiskCleaner podržava macOS 12 Monterey i novije, uključujući najnoviju verziju macOS-a, na Apple Silicon (M1 i noviji) i Intel računarima, bez Rosette."
+      },
+      {
+        "q": "Mogu li da vidim zauzeće procesora i RAM-a u traci menija?",
+        "a": "Da, besplatno. U Settings → Alerts & Menu Bar (podešavanja → upozorenja i traka menija) izaberite šta se prikazuje pored ikone: slobodan prostor, procesor, memorija, mreža ili baterija. Klik otvara procesor, memoriju, disk, mrežu, bateriju i tri aplikacije koje najviše troše."
+      },
+      {
+        "q": "Može li da pronađe PDF, ZIP ili Word fajlove?",
+        "a": "Da. Search (pretraga) pronalazi fajlove po nazivu, tekstu u njima, veličini, datumu i mestu s kog su preuzeti. Probajte „pdfs from gmail” (PDF-ovi iz Gmaila), „zips bigger than 500 MB” (zip arhive veće od 500 MB) ili „excel from last year” (Excel fajlovi od prošle godine). Pretraga je besplatna."
+      },
+      {
+        "q": "Da li je besplatna verzija stvarno besplatna?",
+        "a": "Da. Nema probnog perioda i ništa ne ističe: skeniranje i pregled svih rezultata besplatni su zauvek, a ukupno 2 GB možete da očistite bez plaćanja. Posle 2 GB aplikacija traži Pro ili licencni ključ pre nego što išta dalje obriše."
+      },
+      {
+        "q": "Šta tačno otključava Pro?",
+        "a": "Pro ukida granicu od 2 GB besplatnog čišćenja i otključava čišćenje velikih i razvojnih fajlova, deinstalaciju aplikacija, čišćenje privatnosti, upravljanje pokretanjem, zakazana skeniranja, neograničen Auto-Clean i potpuno praćenje (sve aplikacije, istorija od 15 minuta, zatvaranje zahtevnih aplikacija), uz doživotna ažuriranja i prioritetnu podršku. Jedno plaćanje: $12.99 za 1 Mac ili $24.99 za najviše 5 Mac računara."
+      },
+      {
+        "q": "Da li radi na starijim Mac računarima?",
+        "a": "MacDiskCleaner zahteva macOS 12 Monterey ili noviji, na Intel ili Apple Silicon čipu, a isto univerzalno preuzimanje radi na svakom podržanom Macu. Na macOS-u 11 Big Sur i starijim neće se otvoriti; naši vodiči pokazuju kako da proverite može li vaš Mac da se nadogradi i kako da ručno oslobodite prostor."
+      },
+      {
+        "q": "Da li je ovo pretplata?",
+        "a": "Ne. Pro je jednokratno plaćanje od $12.99, bez ponovljenih naplata. Licenca ostaje vaša."
+      },
+      {
+        "q": "Na koliko Mac računara mogu da koristim jednu licencu?",
+        "a": "Pro se aktivira na 1 Macu. Plan Family ($24.99, jednokratno) aktivira se na najviše 5 Mac računara s istim ključem. Imate nov Mac? Izaberite Deactivate License (deaktiviraj licencu) na starom i aktivirajte ključ na novom."
+      },
+      {
+        "q": "Mogu li da dobijem povraćaj novca?",
+        "a": "Da, pun povraćaj u roku od 30 dana, bez pitanja, za sve kupovine paketa Pro. Pošaljite nam poruku sa stranice za kontakt (macdiskcleaner.com/contact) i navedite licencni ključ."
+      },
+      {
+        "q": "Po čemu se razlikuje od CleanMyMaca ili OnyX-a?",
+        "a": "MacDiskCleaner se kupuje jednom, bez pretplate, za razliku od CleanMyMac planova koji se obnavljaju, i ima vođeno pronalaženje duplikata i skener velikih fajlova, kojih OnyX nema. Detalje potražite u kompletnom poređenju po funkcijama."
+      },
+      {
+        "q": "Da li prikuplja ili šalje moje podatke?",
+        "a": "Ne. Skeniranje, otkrivanje duplikata i čišćenje odvijaju se na vašem Macu; sadržaj fajlova, nazivi i putanje foldera ne šalju se nikuda. Aplikacija se povezuje na internet samo radi aktivacije licence, provere ažuriranja, brojanja besplatnih 2 GB i slanja anonimne dnevne statistike (verzija aplikacije, macOS, jezik, besplatno ili Pro), koju možete da isključite u Settings (podešavanja)."
+      },
+      {
+        "q": "Koliko košta Pro?",
+        "a": "Pro košta $12.99, jednokratno. Konačan iznos vidite pri kupovini, pre plaćanja."
+      },
+      {
+        "q": "Šta ako mi treba pomoć?",
+        "a": "Preko stranice za kontakt (macdiskcleaner.com/contact) obratite se direktno našem timu za podršku. Odgovaramo na svaku poruku, a Pro korisnici imaju prednost."
+      },
+      {
+        "q": "Da li mi treba internet za korišćenje?",
+        "a": "Samo nakratko, za prvu aktivaciju licence Pro i proveru ažuriranja. Skeniranje i čišćenje u potpunosti rade bez interneta."
+      }
+    ],
+    "moreTitle": "Imate još pitanja?",
+    "moreText": "Čitamo svaku poruku i odgovaramo u roku od 1–2 radna dana.",
+    "moreCta": "Kontaktirajte nas"
+  },
+  "footer": {
+    "privacy": "Politika privatnosti",
+    "terms": "Uslovi",
+    "tagline": "Napravljeno s <heart></heart> za korisnike Mac računara širom sveta.",
+    "copyright": "© 2026 MacDiskCleaner. All rights reserved."
+  },
+  "success": {
+    "title": "Sve je spremno.",
+    "subtitle": "Vaš licencni ključ za MacDiskCleaner Pro je spreman. Poslali smo ga i mejlom.",
+    "keyLabel": "Vaš licencni ključ",
+    "copy": "Kopiraj",
+    "copied": "Kopirano",
+    "instructionsTitle": "Sledeći koraci",
+    "step1": "Preuzmite i otvorite MacDiskCleaner na Macu.",
+    "step2": "U aplikaciji izaberite MacDiskCleaner › Enter License Key… (unesi licencni ključ) i nalepite ključ odozgo.",
+    "step3": "Kliknite na Activate (aktiviraj) i Pro odmah radi.",
+    "downloadCta": "Preuzmi MacDiskCleaner",
+    "supportNote": "Niste dobili mejl? Proverite neželjenu poštu ili nam pišite na macdiskcleaner.com/contact.",
+    "appNote": "Kupili ste iz aplikacije? Vratite se u MacDiskCleaner i Pro će se automatski otključati za nekoliko sekundi. Ne morate ništa da lepite."
+  },
+  "common": {
+    "home": "MacDiskCleaner",
+    "download": "Preuzmi besplatno",
+    "downloadForMac": "Preuzmi besplatno za Mac",
+    "ctaTitle": "Spremni da očistite Mac?",
+    "ctaSubtitle": "Besplatno preuzimanje. Za početak vam ne treba nalog.",
+    "versionLine": "Verzija {version} · {size} MB · macOS 12 ili noviji · Apple Silicon i Intel",
+    "faqTitle": "Česta pitanja",
+    "relatedTitle": "Povezani vodiči",
+    "updated": "Ažurirano {date}",
+    "readTime": "Vreme čitanja: {minutes} min",
+    "quickAnswer": "Kratak odgovor",
+    "inlineCtaTitle": "Završite sve jednim skeniranjem uz MacDiskCleaner",
+    "inlineCtaText": "Pronalazi nepotrebne fajlove, duplikate i velike fajlove na celom Macu, sve vam besplatno pokazuje i izabrano prvo premešta u korpu, pa ništa nećete slučajno izgubiti.",
+    "allGuides": "Svi vodiči",
+    "blogTitle": "Vodiči za čišćenje Maca i saveti o prostoru na disku",
+    "blogDescription": "Praktični i tačni vodiči za oslobađanje prostora na Macu: nepotrebni fajlovi, System Data, duplikati, veliki fajlovi, korpa i još mnogo toga.",
+    "blogH1": "Vodiči za čišćenje Maca",
+    "blogLead": "Praktični i tačni vodiči za oslobađanje prostora i brz Mac.",
+    "blogBreadcrumb": "Blog",
+    "moreInEnglish": "Još vodiča na engleskom"
+  },
+  "footerLinks": {
+    "developers": "Za programere",
+    "changelog": "Istorija verzija",
+    "safety": "Bezbednost",
+    "vsCleanMyMac": "vs. CleanMyMac",
+    "contact": "Kontakt",
+    "help": "Pomoć",
+    "download": "Preuzimanje",
+    "guides": "Vodiči",
+    "systemData": "System Data",
+    "macCleaner": "Čišćenje Maca",
+    "diskAnalyzer": "Analiza diska",
+    "macOptimizer": "Optimizacija Maca",
+    "macStorageCleaner": "Čišćenje prostora na Macu",
+    "macMemoryCleaner": "Čišćenje memorije Maca",
+    "systemMonitor": "Praćenje sistema na Macu",
+    "fileSearch": "Pretraga fajlova na Macu",
+    "uninstaller": "Deinstalacija",
+    "duplicates": "Pronalaženje duplikata",
+    "largeFiles": "Veliki fajlovi",
+    "noSubscription": "Bez pretplate"
+  },
+  "downloadStarter": {
+    "started": "Preuzimanje je počelo",
+    "notStarted": "Nije počelo? <link>Kliknite ovde za preuzimanje</link>.",
+    "firstTime": "Instalacija za manje od minuta:",
+    "step1": "Otvorite preuzeti <b>MacDiskCleaner.dmg</b> i prevucite <b>MacDiskCleaner</b> u folder <b>Applications</b> (aplikacije).",
+    "step2": "Otvorite MacDiskCleaner iz foldera Applications. Prvi put macOS traži da potvrdite otvaranje aplikacije preuzete s interneta. Kliknite na <b>Open</b> (otvori). Aplikaciju je Apple potpisao i overio (proverio).",
+    "step3": "To je sve. Kad izađe nova verzija, aplikacija će vas obavestiti i ažurirati se jednim klikom."
+  },
+  "contact": {
+    "metaTitle": "Kontakt za podršku za MacDiskCleaner",
+    "metaDescription": "Obratite se podršci za MacDiskCleaner oko licencnih ključeva, prenosa paketa Pro na nov Mac, povraćaja novca, grešaka ili ideja. Odgovor za 1–2 radna dana.",
+    "title": "Pišite nam",
+    "lead": "Pitanja, greške ili ideje za funkcije: čitamo sve i odgovaramo za 1–2 radna dana.",
+    "sentTitle": "Poruka je poslata",
+    "sentText": "Hvala, uskoro ćemo se javiti.",
+    "sendAnother": "Pošalji još jednu",
+    "name": "Ime",
+    "email": "Mejl",
+    "topic": "Tema",
+    "message": "Poruka",
+    "send": "Pošalji poruku",
+    "catGeneral": "Opšti upit",
+    "catSupport": "Podrška / tehnički problem",
+    "catBug": "Prijava greške",
+    "catSuggestion": "Predlog funkcije",
+    "errorGeneric": "Nešto je pošlo naopako. Pokušajte ponovo ili nam pišite direktno na adresu ispod.",
+    "errorNetwork": "Server nije dostupan. Proverite vezu i pokušajte ponovo ili nam pišite direktno na adresu ispod.",
+    "emailNote": "Pro korisnici: navedite licencni ključ u poruci za prioritetnu pomoć. Odgovaramo mejlom, obično za 1–2 radna dana.",
+    "helpTitle": "Brzi odgovori",
+    "helpLead": "Na mnoga pitanja možete da dobijete odgovor za minut. Ako vašeg nema ovde, pošaljite nam poruku iznad.",
+    "faq": [
+      {
+        "q": "Kupio/la sam Pro, ali ne mogu da pronađem licencni ključ",
+        "a": "Ako ste kupili iz aplikacije, Pro se sam otključava za nekoliko sekundi. Ključ šaljemo i na mejl adresu korišćenu pri plaćanju, sa adrese license@macdiskcleaner.com, pa proverite i neželjenu poštu. I dalje ga nema? Pošaljite nam poruku s tom adresom i poslaćemo ga ponovo."
+      },
+      {
+        "q": "Kako da prebacim licencu na nov Mac?",
+        "a": "Na starom Macu otvorite Settings → License → Manage… (podešavanja → licenca → upravljaj) i izaberite Deactivate on This Mac (deaktiviraj na ovom Macu), a zatim unesite isti ključ na novom Macu. Ako starog Maca više nema ili je obrisan, pošaljite nam ključ i mi ćemo ga osloboditi."
+      },
+      {
+        "q": "Piše da se moj ključ već koristi",
+        "a": "Svaki ključ Pro važi za jedan Mac (Family za pet). Ako ste zamenili ili resetovali Mac, stari možda još zauzima mesto. Pošaljite nam ključ i naziv Maca koji želite da koristite i oslobodićemo staro mesto."
+      },
+      {
+        "q": "Mogu li da dobijem povraćaj novca?",
+        "a": "Da. Svaka kupovina paketa Pro i Family ima povraćaj novca u roku od 30 dana. Izaberite „Podrška / tehnički problem” iznad i navedite mejl adresu s koje ste kupili."
+      },
+      {
+        "q": "Kako da prijavim grešku?",
+        "a": "Izaberite „Prijava greške” i navedite model Maca, verziju macOS-a, verziju MacDiskCleanera (MacDiskCleaner → About, odnosno o aplikaciji) i korake koji dovode do problema. Snimak ekrana mnogo pomaže."
+      }
+    ],
+    "linksTitle": "Još pomoći",
+    "linkHelp": "Centar za pomoć: prvi koraci, čišćenje, upozorenja i licence",
+    "linkPricing": "Planovi i cene: besplatno, Pro i Family",
+    "linkSecurity": "Bezbednost i privatnost: šta aplikacija čita i šalje",
+    "linkDownloads": "Preuzmite najnoviju verziju"
+  },
+  "notFound": {
+    "title": "Ta stranica nije ovde.",
+    "text": "Link je možda star ili pogrešno ukucan. Evo šta većina ljudi traži:",
+    "home": "Početna",
+    "pricing": "Cene",
+    "guides": "Vodiči",
+    "contact": "Kontaktirajte podršku"
+  },
+  "cookie": {
+    "text": "Uz vašu dozvolu, ovaj sajt koristi Google Analytics da bismo videli koje su stranice korisne. Bez reklama i bez prodaje podataka. Pogledajte <link>Politiku privatnosti</link>.",
+    "decline": "Odbij",
+    "accept": "Prihvati",
+    "label": "Podešavanja kolačića"
+  },
+  "macCheck": {
+    "supported": "Vaš Mac: {mac}. MacDiskCleaner radi na njemu.",
+    "tooOldTitle": "Na vašem Macu radi {mac}",
+    "tooOldText": "MacDiskCleaner zahteva macOS 12 Monterey ili noviji, pa se na ovom Macu neće otvoriti. Prostor ipak možete da oslobodite ručno uz ove besplatne vodiče:",
+    "guide1": "Može li vaš Mac na Monterey? Proverite model",
+    "guide2": "Ručno oslobodite prostor na Big Suru ili Catalini",
+    "downloadAnyway": "Ipak preuzmi",
+    "unknown": "Radi na macOS-u 12 Monterey i novijim, na Apple Silicon i Intel računarima. Provera: Apple meni → About This Mac (o ovom Macu).",
+    "otherTitle": "MacDiskCleaner je aplikacija za Mac",
+    "otherText": "Otvorite ovu stranicu na Macu za preuzimanje: macdiskcleaner.com/downloads"
+  },
+  "homeMore": {
+    "menubar": {
+      "label": "Praćenje u traci menija",
+      "title": "Stanje vašeg Maca,",
+      "titleAccent": "na jedan klik od vas.",
+      "body": "Vidite šta Mac radi bez otvaranja ijednog prozora. MacDiskCleaner stoji pored sata i upozorava vas pre nego što mali problemi postanu usporavanja.",
+      "points": [
+        "Procesor, memorija, slobodan prostor, mreža ili baterija pored ikone",
+        "Prve 3 aplikacije po procesoru, memoriji ili disku jednim klikom",
+        "Upozorenja za zahtevne aplikacije, malo memorije, grejanje i pun disk",
+        "Pokreće se pri prijavi i nastavlja da prati, čak i kad je prozor zatvoren"
+      ],
+      "cta": "Više o praćenju sistema",
+      "alt": "Praćenje u MacDiskCleaneru s procesorom, memorijom, diskom, mrežom i baterijom"
+    },
+    "search": {
+      "label": "Pametna pretraga",
+      "title": "Pronađite bilo koji fajl.",
+      "titleAccent": "Samo ga opišite.",
+      "body": "Prestanite da kopate po folderima. Ukucajte čega se sećate (vrstu fajla, veličinu, datum ili odakle je došao) i MacDiskCleaner ga odmah pronalazi, čak i po rečima unutar PDF-ova i dokumenata.",
+      "examples": [
+        "videos over 1 GB older than 6 months",
+        "zips bigger than 500 MB",
+        "dmgs older than a month",
+        "pdfs from gmail",
+        "screenshots from last year",
+        "screen recordings over 500 MB"
+      ],
+      "cta": "Pogledajte sve što Search može",
+      "alt": "Pretraga u MacDiskCleaneru s primerima upita i brzim pristupom"
+    },
+    "pros": {
+      "label": "Za svaku vrstu posla",
+      "title": "Za način na koji radite.",
+      "subtitle": "Praktični vodiči da Mac ostane brz i prostran, šta god na njemu radili.",
+      "items": [
+        {
+          "title": "Programeri",
+          "desc": "Pronađite odbegle izgradnje, watcher procese i Docker i očistite keš Xcodea i npm-a.",
+          "href": "/blog/mac-performance-for-developers"
+        },
+        {
+          "title": "Video montažeri",
+          "desc": "Pratite grejanje i slobodan prostor tokom izvoza i arhivirajte stare snimke.",
+          "href": "/blog/mac-performance-for-video-editors"
+        },
+        {
+          "title": "Muzički producenti",
+          "desc": "Uhvatite pozadinske aplikacije pre nego što izazovu pucketanje i prekide zvuka.",
+          "href": "/blog/mac-performance-for-music-producers"
+        },
+        {
+          "title": "Dizajneri",
+          "desc": "Neka memorija i radni prostor ostanu slobodni za Photoshop i Figmu.",
+          "href": "/blog/mac-performance-for-designers"
+        },
+        {
+          "title": "Rad na daljinu",
+          "desc": "Za nekoliko sekundi saznajte da li poziv koči Mac ili mreža.",
+          "href": "/blog/mac-performance-for-remote-workers"
+        },
+        {
+          "title": "Fotografi",
+          "desc": "Pronađite duplikate fotografija i ogromne RAW fajlove koji pune disk.",
+          "href": "/blog/mac-storage-for-photographers"
+        },
+        {
+          "title": "Studenti",
+          "desc": "Oslobodite mali SSD MacBooka bez gubitka materijala za fakultet.",
+          "href": "/blog/mac-storage-for-students"
+        },
+        {
+          "title": "Stariji Mac",
+          "desc": "Neka stariji Mac opet bude brz, korak po korak.",
+          "href": "/blog/speed-up-old-mac"
+        }
+      ]
+    },
+    "guides": {
+      "label": "Vodiči",
+      "title": "Popularni vodiči za Mac.",
+      "all": "Svi vodiči",
+      "compare": "Poredite aplikacije?",
+      "vs": "MacDiskCleaner vs"
+    }
+  },
+  "a11y": {
+    "toggleMenu": "Otvori ili zatvori meni",
+    "changeLanguage": "Promeni jezik",
+    "breadcrumb": "Putanja navigacije",
+    "yes": "Da",
+    "no": "Ne",
+    "love": "ljubavlju",
+    "laptopAlt": "MacDiskCleaner na MacBook Pro računaru",
+    "deskAlt": "MacBook Pro na stolu"
+  }
+}

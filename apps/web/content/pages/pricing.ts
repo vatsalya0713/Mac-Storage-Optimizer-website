@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { FaqItem } from '@/components/site/FaqSection'
+import * as ja from '@/content/pages/i18n/ja/pricing'
+import * as it from '@/content/pages/i18n/it/pricing'
+import * as ptBr from '@/content/pages/i18n/pt-br/pricing'
+import * as ko from '@/content/pages/i18n/ko/pricing'
+import * as zhHant from '@/content/pages/i18n/zh-hant/pricing'
+import * as tr from '@/content/pages/i18n/tr/pricing'
+import * as nl from '@/content/pages/i18n/nl/pricing'
+import * as kaCopy from '@/content/pages/i18n/ka/pricing'
+import * as caCopy from '@/content/pages/i18n/ca/pricing'
+import * as msCopy from '@/content/pages/i18n/ms/pricing'
+import * as srCopy from '@/content/pages/i18n/sr/pricing'
+import * as hrCopy from '@/content/pages/i18n/hr/pricing'
+import * as ruCopy from '@/content/pages/i18n/ru/pricing'
+import * as roCopy from '@/content/pages/i18n/ro/pricing'
+import * as heCopy from '@/content/pages/i18n/he/pricing'
+import * as thCopy from '@/content/pages/i18n/th/pricing'
+import * as idCopy from '@/content/pages/i18n/id/pricing'
+import * as svCopy from '@/content/pages/i18n/sv/pricing'
+import * as plCopy from '@/content/pages/i18n/pl/pricing'
+import * as arCopy from '@/content/pages/i18n/ar/pricing'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/pricing'
 
 export type PricingCopy = {
   metaTitle: string
@@ -54,7 +75,7 @@ export const pricingCopy: Localized<PricingCopy> = {
       'Unlimited cleanup — no 2 GB cap',
       'Remove large files & developer junk (Xcode, node_modules)',
       'App Uninstaller — removes leftover support files',
-      'Privacy Cleaner — browser history, cache, cookies, Recent Items',
+      'Privacy Cleaner — browser history, cache, cookies, thumbnails',
       'Unlimited Auto-Clean — every 7 days or every month',
       'Startup Manager — remove login items and background helpers',
       'Full Monitor — 15-minute history, every app, quit heavy apps',
@@ -88,15 +109,15 @@ export const pricingCopy: Localized<PricingCopy> = {
       { q: 'Is Pro a subscription?', a: "No. It's a single $12.99 payment — no recurring billing, ever. You own the license." },
       { q: 'How many Macs can one license activate?', a: 'Each Pro license activates on one Mac. Getting a new Mac? Choose Deactivate License in the old app (or contact support) and activate it on the new one.' },
       { q: 'Can I get a refund?', a: 'Yes — a full 30-day, no-questions-asked refund on all Pro purchases. Send us a message on the Contact page (macdiskcleaner.com/contact) with your license key.' },
-      { q: 'What payment methods are accepted?', a: 'Card, Apple Pay and Google Pay, charged in USD and processed securely at checkout. Your bank may show the amount converted to your local currency.' },
+      { q: 'How do I pay?', a: 'The available payment options and the final amount are shown at the secure checkout before you pay.' },
       { q: 'What happens when I reach the free 2 GB?', a: 'Scanning and browsing stay free forever — you can always see everything MacDiskCleaner finds. Once you have cleaned up 2 GB in total, the app asks for Pro (or a license key) before it deletes anything more. The 2 GB is a lifetime allowance, not a monthly one.' },
       { q: 'Do I need to copy a license key after buying in the app?', a: 'No. When you buy from inside the app, Pro unlocks automatically once the payment completes. The key is also emailed to you as a backup, and you can enter it any time with “Enter license key” in the app.' },
     ],
   },
   es: {
-    metaTitle: 'Precios de MacDiskCleaner: gratis y Pro por 12,99 $ sin suscripción',
+    metaTitle: 'Precios de MacDiskCleaner: gratis y Pro por $12.99 sin suscripción',
     metaDescription:
-      'Precios de MacDiskCleaner: analiza gratis y limpia hasta 2 GB; después, Pro por 12,99 $ una sola vez. Sin suscripción y con reembolso de 30 días.',
+      'Precios de MacDiskCleaner: analiza gratis y limpia hasta 2 GB; después, Pro por $12.99 una sola vez. Sin suscripción y con reembolso de 30 días.',
     breadcrumb: 'Precios',
     h1: 'Sencillo. Honesto.',
     h1Accent: 'Un solo precio.',
@@ -119,7 +140,7 @@ export const pricingCopy: Localized<PricingCopy> = {
       'Limpieza ilimitada, sin el límite de 2 GB',
       'Elimina archivos grandes y restos de desarrollo (Xcode, node_modules)',
       'Desinstalador: elimina también los archivos residuales',
-      'Limpiador de privacidad: historial, caché y cookies del navegador, ítems recientes',
+      'Limpiador de privacidad: historial, caché y cookies del navegador, miniaturas',
       'Limpieza automática ilimitada: cada 7 días o cada mes',
       'Gestor de inicio: quita ítems de inicio y asistentes en segundo plano',
       'Monitor completo: historial de 15 min, todas las apps, cerrar apps pesadas',
@@ -127,11 +148,11 @@ export const pricingCopy: Localized<PricingCopy> = {
       'Actualizaciones de por vida',
       'Soporte prioritario',
     ],
-    proCta: 'Obtener Pro — 12,99 $',
+    proCta: 'Obtener Pro — $12.99',
     macsLabel: 'Macs por licencia',
     macsPro: '1 Mac',
     macsFamily: 'Hasta 5 Macs',
-    familyFaq: { q: "¿Qué es el plan Familia?", a: "Familia es una licencia de pago único de 24,99 $ que se activa en hasta 5 Macs, con todo lo de Pro. Para cambiar un Mac, elige Desactivar licencia en el antiguo y actívala en el nuevo." },
+    familyFaq: { q: "¿Qué es el plan Familia?", a: "Familia es una licencia de pago único de $24.99 que se activa en hasta 5 Macs, con todo lo de Pro. Para cambiar un Mac, elige Desactivar licencia en el antiguo y actívala en el nuevo." },
     compareTitle: 'Gratis vs Pro de un vistazo',
     compareRows: [
       { label: 'Análisis y consulta de resultados', free: 'Ilimitado', pro: 'Ilimitado' },
@@ -146,22 +167,22 @@ export const pricingCopy: Localized<PricingCopy> = {
       { label: 'Alertas inteligentes y widget de la barra de menús', free: 'Incluido', pro: 'Incluido' },
       { label: 'Monitor del sistema', free: 'En vivo, 1 min, 3 apps', pro: '15 min, todas las apps, Salir' },
       { label: 'Análisis programados', free: '—', pro: 'Incluido' },
-      { label: 'Precio', free: '0 $', pro: '12,99 $ una vez' },
+      { label: 'Precio', free: '$0', pro: '$12.99 una vez' },
     ],
     faqTitle: 'Preguntas sobre precios',
     faq: [
-      { q: '¿Pro es una suscripción?', a: 'No. Es un único pago de 12,99 $, sin cobros recurrentes. La licencia es tuya.' },
+      { q: '¿Pro es una suscripción?', a: 'No. Es un único pago de $12.99, sin cobros recurrentes. La licencia es tuya.' },
       { q: '¿En cuántos Mac puedo activar una licencia?', a: 'Cada licencia Pro se activa en un Mac. ¿Cambias de Mac? Elige «Desactivar licencia» en la app del Mac antiguo (o escribe a soporte) y actívala en el nuevo.' },
       { q: '¿Puedo pedir un reembolso?', a: 'Sí: reembolso completo durante 30 días, sin preguntas, en todas las compras de Pro. Escríbenos desde la página de Contacto (macdiskcleaner.com/contact) con tu clave de licencia.' },
-      { q: '¿Qué métodos de pago se aceptan?', a: 'Tarjeta, Apple Pay y Google Pay. El cobro se hace en dólares (USD) de forma segura; tu banco puede mostrar el importe convertido a tu moneda.' },
+      { q: '¿Cómo se paga?', a: 'Las opciones de pago disponibles y el importe final se muestran en el checkout seguro antes de pagar.' },
       { q: '¿Qué pasa cuando llego a los 2 GB gratuitos?', a: 'Analizar y ver los resultados sigue siendo gratis para siempre. Cuando hayas limpiado 2 GB en total, la app te pedirá Pro (o una clave de licencia) antes de borrar más. Los 2 GB son una cuota de por vida, no mensual.' },
       { q: '¿Tengo que copiar una clave tras comprar en la app?', a: 'No. Si compras desde la propia app, Pro se activa automáticamente al completarse el pago. También recibes la clave por correo como respaldo, y puedes introducirla cuando quieras con el botón «Enter license key» de la app.' },
     ],
   },
   de: {
-    metaTitle: 'MacDiskCleaner Preise: Gratis & Pro für einmalig 12,99 $, kein Abo',
+    metaTitle: 'MacDiskCleaner Preise: Gratis & Pro für einmalig $12.99, kein Abo',
     metaDescription:
-      'MacDiskCleaner Preise: gratis scannen und bis zu 2 GB aufräumen, danach Pro für einmalig 12,99 $. Kein Abo, 30 Tage Geld-zurück-Garantie.',
+      'MacDiskCleaner Preise: gratis scannen und bis zu 2 GB aufräumen, danach Pro für einmalig $12.99. Kein Abo, 30 Tage Geld-zurück-Garantie.',
     breadcrumb: 'Preise',
     h1: 'Einfach. Ehrlich.',
     h1Accent: 'Ein Preis.',
@@ -184,7 +205,7 @@ export const pricingCopy: Localized<PricingCopy> = {
       'Unbegrenzt aufräumen – keine 2-GB-Grenze',
       'Große Dateien & Entwickler-Müll entfernen (Xcode, node_modules)',
       'App-Deinstallation – entfernt auch Restdateien',
-      'Datenschutz-Bereinigung – Browserverlauf, Cache, Cookies, zuletzt benutzte Objekte',
+      'Datenschutz-Bereinigung – Browserverlauf, Cache, Cookies, Miniaturen',
       'Unbegrenztes Auto-Clean – alle 7 Tage oder monatlich',
       'Startobjekte-Manager – Anmeldeobjekte und Hintergrund-Helfer entfernen',
       'Voller Monitor – 15 Min Verlauf, alle Apps, schwere Apps beenden',
@@ -192,11 +213,11 @@ export const pricingCopy: Localized<PricingCopy> = {
       'Lebenslange Updates',
       'Bevorzugter Support',
     ],
-    proCta: 'Pro holen – 12,99 $',
+    proCta: 'Pro holen – $12.99',
     macsLabel: 'Macs pro Lizenz',
     macsPro: '1 Mac',
     macsFamily: 'Bis zu 5 Macs',
-    familyFaq: { q: "Was ist der Familien-Plan?", a: "Familie ist eine einmalige Lizenz für 24,99 $, die sich auf bis zu 5 Macs aktivieren lässt – mit allem aus Pro. Zum Tauschen wähle auf dem alten Mac „Lizenz deaktivieren“ und aktiviere sie auf dem neuen." },
+    familyFaq: { q: "Was ist der Familien-Plan?", a: "Familie ist eine einmalige Lizenz für $24.99, die sich auf bis zu 5 Macs aktivieren lässt – mit allem aus Pro. Zum Tauschen wähle auf dem alten Mac „Lizenz deaktivieren“ und aktiviere sie auf dem neuen." },
     compareTitle: 'Gratis vs Pro im Überblick',
     compareRows: [
       { label: 'Scannen & Ergebnisse ansehen', free: 'Unbegrenzt', pro: 'Unbegrenzt' },
@@ -211,22 +232,22 @@ export const pricingCopy: Localized<PricingCopy> = {
       { label: 'Intelligente Hinweise & Menüleisten-Widget', free: 'Enthalten', pro: 'Enthalten' },
       { label: 'Systemmonitor', free: 'Live, 1 Min, Top 3 Apps', pro: '15 Min, alle Apps, Beenden' },
       { label: 'Geplante Scans', free: '—', pro: 'Enthalten' },
-      { label: 'Preis', free: '0 $', pro: '12,99 $ einmalig' },
+      { label: 'Preis', free: '$0', pro: '$12.99 einmalig' },
     ],
     faqTitle: 'Fragen zu den Preisen',
     faq: [
-      { q: 'Ist Pro ein Abo?', a: 'Nein. Es ist eine einmalige Zahlung von 12,99 $ – ohne wiederkehrende Abbuchung. Die Lizenz gehört dir.' },
+      { q: 'Ist Pro ein Abo?', a: 'Nein. Es ist eine einmalige Zahlung von $12.99 – ohne wiederkehrende Abbuchung. Die Lizenz gehört dir.' },
       { q: 'Auf wie vielen Macs kann ich eine Lizenz aktivieren?', a: 'Jede Pro-Lizenz wird auf einem Mac aktiviert. Neuer Mac? Wähle in der App auf dem alten Mac „Lizenz deaktivieren“ (oder schreib dem Support) und aktiviere sie auf dem neuen.' },
       { q: 'Kann ich mein Geld zurückbekommen?', a: 'Ja – 30 Tage volle Rückerstattung ohne Rückfragen für alle Pro-Käufe. Schreib uns über die Kontaktseite (macdiskcleaner.com/contact) und gib deinen Lizenzschlüssel an.' },
-      { q: 'Welche Zahlungsarten werden akzeptiert?', a: 'Karte, Apple Pay und Google Pay. Abgerechnet wird sicher in US-Dollar; deine Bank zeigt den Betrag ggf. in Euro umgerechnet an.' },
+      { q: 'Wie bezahle ich?', a: 'Die verfügbaren Zahlungsoptionen und der endgültige Betrag werden im sicheren Checkout angezeigt, bevor du bezahlst.' },
       { q: 'Was passiert, wenn die kostenlosen 2 GB erreicht sind?', a: 'Scannen und Ansehen bleiben für immer kostenlos. Sobald du insgesamt 2 GB aufgeräumt hast, fragt die App nach Pro (oder einem Lizenzschlüssel), bevor sie mehr löscht. Die 2 GB sind ein lebenslanges, kein monatliches Kontingent.' },
       { q: 'Muss ich nach dem Kauf in der App einen Schlüssel kopieren?', a: 'Nein. Wenn du direkt in der App kaufst, wird Pro nach Abschluss der Zahlung automatisch freigeschaltet. Den Schlüssel bekommst du zusätzlich per E-Mail und kannst ihn jederzeit über die Schaltfläche „Enter license key“ in der App eintragen.' },
     ],
   },
   fr: {
-    metaTitle: 'Tarifs MacDiskCleaner : gratuit et Pro à 12,99 $, sans abonnement',
+    metaTitle: 'Tarifs MacDiskCleaner : gratuit et Pro à $12.99, sans abonnement',
     metaDescription:
-      'Tarifs MacDiskCleaner : analyse gratuite et 2 Go nettoyés sans frais, puis Pro à 12,99 $ une seule fois. Sans abonnement, remboursé sous 30 jours.',
+      'Tarifs MacDiskCleaner : analyse gratuite et 2 Go nettoyés sans frais, puis Pro à $12.99 une seule fois. Sans abonnement, remboursé sous 30 jours.',
     breadcrumb: 'Tarifs',
     h1: 'Simple. Honnête.',
     h1Accent: 'Un seul prix.',
@@ -249,7 +270,7 @@ export const pricingCopy: Localized<PricingCopy> = {
       'Nettoyage illimité — plus de limite de 2 Go',
       'Supprimer gros fichiers et restes de dev (Xcode, node_modules)',
       'Désinstallateur — supprime aussi les fichiers résiduels',
-      'Nettoyage de la confidentialité — historique, cache et cookies des navigateurs, éléments récents',
+      'Nettoyage de la confidentialité — historique, cache et cookies des navigateurs, vignettes',
       'Nettoyage auto illimité — tous les 7 jours ou chaque mois',
       'Éléments au démarrage — retirer les éléments d’ouverture et assistants en arrière-plan',
       'Moniteur complet — historique 15 min, toutes les apps, quitter les apps lourdes',
@@ -257,11 +278,11 @@ export const pricingCopy: Localized<PricingCopy> = {
       'Mises à jour à vie',
       'Assistance prioritaire',
     ],
-    proCta: 'Passer à Pro — 12,99 $',
+    proCta: 'Passer à Pro — $12.99',
     macsLabel: 'Mac par licence',
     macsPro: '1 Mac',
     macsFamily: 'Jusqu’à 5 Mac',
-    familyFaq: { q: "Qu’est-ce que l’offre Famille ?", a: "Famille est une licence à 24,99 $ en paiement unique, activable sur 5 Mac, avec tout ce qu’offre Pro. Pour changer de Mac, choisissez Désactiver la licence sur l’ancien puis activez-la sur le nouveau." },
+    familyFaq: { q: "Qu’est-ce que l’offre Famille ?", a: "Famille est une licence à $24.99 en paiement unique, activable sur 5 Mac, avec tout ce qu’offre Pro. Pour changer de Mac, choisissez Désactiver la licence sur l’ancien puis activez-la sur le nouveau." },
     compareTitle: 'Gratuit vs Pro en un coup d’œil',
     compareRows: [
       { label: 'Analyse et consultation des résultats', free: 'Illimitées', pro: 'Illimitées' },
@@ -276,16 +297,37 @@ export const pricingCopy: Localized<PricingCopy> = {
       { label: 'Alertes intelligentes et widget de barre des menus', free: 'Inclus', pro: 'Inclus' },
       { label: 'Moniteur système', free: 'En direct, 1 min, 3 apps', pro: '15 min, toutes les apps, Quitter' },
       { label: 'Analyses programmées', free: '—', pro: 'Inclus' },
-      { label: 'Prix', free: '0 $', pro: '12,99 $ une fois' },
+      { label: 'Prix', free: '$0', pro: '$12.99 une fois' },
     ],
     faqTitle: 'Questions sur les tarifs',
     faq: [
-      { q: 'Pro est-il un abonnement ?', a: 'Non. C’est un paiement unique de 12,99 $, sans facturation récurrente. La licence vous appartient.' },
+      { q: 'Pro est-il un abonnement ?', a: 'Non. C’est un paiement unique de $12.99, sans facturation récurrente. La licence vous appartient.' },
       { q: 'Sur combien de Mac puis-je activer une licence ?', a: 'Chaque licence Pro s’active sur un Mac. Nouveau Mac ? Choisissez « Désactiver la licence » dans l’app de l’ancien Mac (ou contactez l’assistance), puis activez-la sur le nouveau.' },
       { q: 'Puis-je être remboursé ?', a: 'Oui — remboursement intégral pendant 30 jours, sans justification, sur tous les achats Pro. Écrivez-nous depuis la page Contact (macdiskcleaner.com/contact) en indiquant votre clé de licence.' },
-      { q: 'Quels moyens de paiement sont acceptés ?', a: 'Carte bancaire, Apple Pay et Google Pay. Le paiement est sécurisé et facturé en dollars US ; votre banque peut afficher le montant converti en euros.' },
+      { q: 'Comment payer ?', a: 'Les options de paiement disponibles et le montant final s’affichent sur la page de paiement sécurisée, avant que vous ne validiez.' },
       { q: 'Que se passe-t-il quand j’atteins les 2 Go gratuits ?', a: 'L’analyse et la consultation restent gratuites pour toujours. Une fois 2 Go nettoyés au total, l’app demande Pro (ou une clé de licence) avant de supprimer davantage. Les 2 Go sont un quota à vie, pas mensuel.' },
       { q: 'Dois-je copier une clé après un achat dans l’app ?', a: 'Non. Si vous achetez depuis l’app, Pro se débloque automatiquement dès que le paiement est validé. La clé vous est aussi envoyée par e-mail et peut être saisie à tout moment via le bouton « Enter license key » de l’app.' },
     ],
   },
+  ja: ja.pricingCopy,
+  it: it.pricingCopy,
+  'pt-br': ptBr.pricingCopy,
+  ko: ko.pricingCopy,
+  'zh-hant': zhHant.pricingCopy,
+  tr: tr.pricingCopy,
+  nl: nl.pricingCopy,
+  ka: kaCopy.pricingCopy,
+  ca: caCopy.pricingCopy,
+  ms: msCopy.pricingCopy,
+  sr: srCopy.pricingCopy,
+  hr: hrCopy.pricingCopy,
+  ru: ruCopy.pricingCopy,
+  ro: roCopy.pricingCopy,
+  he: heCopy.pricingCopy,
+  th: thCopy.pricingCopy,
+  id: idCopy.pricingCopy,
+  sv: svCopy.pricingCopy,
+  pl: plCopy.pricingCopy,
+  ar: arCopy.pricingCopy,
+  'zh-hans': zhHansCopy.pricingCopy,
 }

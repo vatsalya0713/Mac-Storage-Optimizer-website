@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "homeTitle": "MacDiskCleaner — czyszczenie Maca i zwalnianie miejsca na dysku",
+    "homeDescription": "Aplikacja do czyszczenia dysku stworzona dla macOS: usuń zbędne pliki, znajdź duplikaty, odinstaluj aplikacje do czysta i zwolnij gigabajty w kilka minut. Pobierz za darmo.",
+    "siteName": "MacDiskCleaner"
+  },
+  "nav": {
+    "product": "Produkt",
+    "features": "Funkcje",
+    "howit": "Jak to działa",
+    "pricing": "Cennik",
+    "freeMacCleaner": "Co jest za darmo",
+    "compare": "vs. CleanMyMac",
+    "resources": "Materiały",
+    "support": "Częste pytania",
+    "blog": "Blog",
+    "contact": "Kontakt",
+    "download": "Pobierz za darmo"
+  },
+  "hero": {
+    "badge": "macOS 12 lub nowszy · natywnie na Apple Silicon i Intel",
+    "titleLine1": "Mac cleaner",
+    "titleAccent": "stworzony dla Maca.",
+    "subtitle": "Zwolnij gigabajty miejsca, usuń ukryte śmieci i duplikaty, znajdź dowolny plik, po prostu go opisując, i miej procesor, pamięć oraz baterię pod ręką na pasku menu.",
+    "ctaPrimary": "Pobierz za darmo",
+    "ctaSecondary": "Zobacz, jak to działa",
+    "trust": [
+      "Bez subskrypcji",
+      "Jednorazowy zakup",
+      "Wszystko trafia najpierw do Kosza",
+      "30 dni na zwrot"
+    ],
+    "scanLabel": "Skanowanie zakończone",
+    "scanValue": "23.4 GB",
+    "scanSub": "do odzyskania",
+    "scanRows": [
+      [
+        "Zbędne pliki",
+        "2.1 GB"
+      ],
+      [
+        "Duplikaty",
+        "1.3 GB"
+      ],
+      [
+        "Logi",
+        "0.8 GB"
+      ]
+    ],
+    "scanCta": "Wyczyść teraz"
+  },
+  "stats": {
+    "items": [
+      {
+        "num": "$12.99",
+        "label": "Pro raz na zawsze, bez subskrypcji"
+      },
+      {
+        "num": "2 GB",
+        "label": "Darmowego czyszczenia, nie wersja próbna"
+      },
+      {
+        "num": "100%",
+        "label": "Skanowanie tylko na Twoim Macu"
+      },
+      {
+        "num": "30 dni",
+        "label": "Gwarancja zwrotu pieniędzy"
+      }
+    ]
+  },
+  "features": {
+    "label": "Funkcje",
+    "title": "Wszystkie narzędzia, których potrzebuje Twój Mac.",
+    "subtitle": "Kompletny zestaw narzędzi dla macOS, zaprojektowany z taką starannością, jaką Apple wkłada w swój sprzęt.",
+    "items": [
+      {
+        "title": "Usuwanie zbędnych plików",
+        "desc": "Automatycznie pozbądź się pamięci podręcznej, logów i śmieci systemowych. Odzyskaj gigabajty w kilka sekund, bez wysiłku."
+      },
+      {
+        "title": "Wyszukiwanie duplikatów",
+        "desc": "Znajduje identyczne kopie, porównując zawartość plików, więc pliki tylko podobne nigdy nie trafiają na listę. Zostaw najlepszą kopię, resztę wyślij do Kosza."
+      },
+      {
+        "title": "Analiza dysku i mapa miejsca",
+        "desc": "Zobacz dysk jako kolorową mapę, na której rozmiar folderu odpowiada zajmowanemu miejscu. Kliknij, by wejść głębiej; kliknij prawym przyciskiem, by pokazać lub usunąć."
+      },
+      {
+        "title": "Ochrona prywatności",
+        "desc": "Usuń historię przeglądarek, pliki cookie i ślady używania aplikacji. Twoja prywatność pod pełną kontrolą."
+      },
+      {
+        "title": "Czyszczenie danych deweloperskich i AI",
+        "desc": "Usuń dane kompilacji Xcode, node_modules, pamięć podręczną pakietów i lokalne modele AI (Ollama, Hugging Face, LM Studio), z informacją, co pobierze się ponownie."
+      },
+      {
+        "title": "Skaner dużych plików",
+        "desc": "Błyskawicznie znajdź i usuń stare pobrane pliki, archiwa i zapomniane rzeczy, które od lat zajmują miejsce."
+      },
+      {
+        "title": "Inteligentne wyszukiwanie",
+        "desc": "Opisz własnymi słowami, czego szukasz, np. „pliki pdf z gmail” albo „wideo powyżej 1 GB starsze niż 6 miesięcy”, po polsku lub w dowolnym z 25 języków aplikacji. Szuka w nazwach, w treści plików i po źródle."
+      },
+      {
+        "title": "Pasek menu i inteligentne alerty",
+        "desc": "Wolne miejsce, procesor, pamięć, sieć lub bateria obok zegara. Dostaniesz powiadomienie, gdy aplikacja obciąża procesor, kończy się pamięć, Mac się nagrzewa lub dysk się zapełnia."
+      },
+      {
+        "title": "Monitor systemu na żywo",
+        "desc": "Procesor, presja pamięci, dysk, sieć, kondycja baterii i temperatura w czasie rzeczywistym oraz najbardziej obciążające aplikacje. Odświeżane co 2 sekundy."
+      },
+      {
+        "title": "Cofanie i bezpieczne usuwanie",
+        "desc": "Wszystko trafia najpierw do Kosza. Przywróć jednym kliknięciem albo usuń na dobre, gdy masz pewność."
+      },
+      {
+        "title": "Deinstalator aplikacji",
+        "desc": "Usuń aplikację razem z ukrytymi plikami pomocniczymi, pamięcią podręczną i preferencjami, żeby nic po niej nie zostało."
+      },
+      {
+        "title": "Menedżer autostartu",
+        "desc": "Zobacz każdą aplikację i proces, które uruchamiają się przy logowaniu lub działają w tle, i wyłącz to, co spowalnia Maca."
+      }
+    ]
+  },
+  "lifestyle": {
+    "label": "Płynna obsługa",
+    "title": "Działa jak natywna aplikacja.",
+    "titleAccent": "Bo nią jest.",
+    "body": "MacDiskCleaner powstał od zera dla macOS. Korzysta z natywnych interfejsów API, respektuje model zabezpieczeń systemu i działa natywnie na Macach z Apple Silicon i Intel.",
+    "points": [
+      "Natywny wygląd macOS",
+      "Zoptymalizowany dla Apple Silicon i Intel",
+      "Lokalne skanowanie, które chroni prywatność",
+      "Zaplanowane skanowanie działa cicho w tle"
+    ]
+  },
+  "howit": {
+    "label": "Jak to działa",
+    "title": "Trzy kroki. Prawdziwe efekty.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Pobierz i zainstaluj",
+        "desc": "Jeden mały plik (poniżej 10 MB), który działa natywnie na Apple Silicon i Intel, z macOS 12 lub nowszym. Przeciągnij do Aplikacji i gotowe."
+      },
+      {
+        "num": "02",
+        "title": "Uruchom inteligentne skanowanie",
+        "desc": "Jedno kliknięcie uruchamia dokładne skanowanie całego Maca: zbędne pliki, duplikaty, duże pliki i nie tylko."
+      },
+      {
+        "num": "03",
+        "title": "Czyść bez obaw",
+        "desc": "Sprawdź, co znaleziono, zaznacz, co usunąć, i bezpiecznie odzyskaj miejsce. Bez niespodzianek."
+      }
+    ]
+  },
+  "screenshots": {
+    "label": "Podgląd aplikacji",
+    "titleStart": "Zobacz każdy ekran.",
+    "titleAccent": "Polub każdy szczegół.",
+    "subtitle": "Poznaj prawdziwy interfejs MacDiskCleaner: ładny, intuicyjny i skuteczny.",
+    "tabs": [
+      {
+        "id": "dashboard",
+        "label": "Panel główny",
+        "title": "Inteligentny panel",
+        "desc": "Pełny obraz stanu dysku Maca: pierścień zajętości, licznik miejsca do odzyskania i dopasowane zalecenia, wszystko w jednym miejscu."
+      },
+      {
+        "id": "duplicates",
+        "label": "Duplikaty",
+        "title": "Wyszukiwanie duplikatów",
+        "desc": "Znajdź i usuń identyczne duplikaty na całym Macu. Inteligentne grupowanie pozwala zachować oryginały i usunąć kopie."
+      },
+      {
+        "id": "largefiles",
+        "label": "Duże pliki",
+        "title": "Skaner dużych plików",
+        "desc": "Od razu znajdź ogromne pliki, które po cichu zajmują dysk. Posortuj według rozmiaru i szybko odzyskaj miejsce."
+      },
+      {
+        "id": "oldfiles",
+        "label": "Stare pliki",
+        "title": "Porządki w starych plikach",
+        "desc": "Znajdź pliki nieotwierane od miesięcy lub lat. Bezpiecznie je zarchiwizuj albo usuń i zwolnij gigabajty zmarnowanego miejsca."
+      },
+      {
+        "id": "cleanup",
+        "label": "Inteligentne czyszczenie",
+        "title": "Czyszczenie jednym kliknięciem",
+        "desc": "Usuń śmieci jednym kliknięciem. Pamięć podręczna, dane deweloperskie, pliki tymczasowe, logi, pobrane pliki i duplikaty rozpoznane i bezpiecznie wyczyszczone za jednym razem."
+      },
+      {
+        "id": "uninstaller",
+        "label": "Deinstalator",
+        "title": "Deinstalator aplikacji",
+        "desc": "Zobacz prawdziwy rozmiar każdej aplikacji z jej danymi, wyłap te nieotwierane od 90 dni i usuń aplikację razem z pamięcią podręczną, preferencjami i plikami pomocniczymi."
+      },
+      {
+        "id": "privacy",
+        "label": "Czyszczenie prywatności",
+        "title": "Czyszczenie prywatności",
+        "desc": "Usuń historię, pamięć podręczną i pliki cookie przeglądarek oraz miniatury Szybkiego przeglądu, wszystko w jednym miejscu."
+      },
+      {
+        "id": "startup",
+        "label": "Menedżer autostartu",
+        "title": "Menedżer autostartu",
+        "desc": "Zobacz wszystko, co uruchamia się automatycznie przy logowaniu, i wyłącz zbędne rzeczy, by Mac był szybszy i cichszy."
+      }
+    ]
+  },
+  "pricing": {
+    "label": "Cennik",
+    "title": "Prosto. Uczciwie. Jedna cena.",
+    "subtitle": "Bez subskrypcji. Bez ukrytych opłat. Twoje na zawsze.",
+    "free": {
+      "name": "Za darmo",
+      "price": "$0",
+      "sub": "Darmowe na zawsze.",
+      "features": [
+        "Skanuj całego Maca, nic nie jest ukryte ani zamazane",
+        "Duplikaty, duże i stare pliki, pobrane pliki i śmieci, wszystko widoczne",
+        "Darmowe czyszczenie do 2 GB łącznie (limit na zawsze)",
+        "Nieograniczone skanowanie",
+        "Auto-Clean (automatyczne czyszczenie), inteligentne alerty i widżet na pasku menu",
+        "Monitor systemu na żywo"
+      ],
+      "cta": "Pobierz za darmo"
+    },
+    "pro": {
+      "badge": "NAJLEPSZY WYBÓR",
+      "name": "Pro",
+      "price": "$12.99",
+      "sub": "Jednorazowo. Nigdy żadnej subskrypcji.",
+      "features": [
+        "Czyszczenie bez ograniczeń, bez limitu 2 GB",
+        "Usuwanie dużych plików i śmieci deweloperskich (Xcode, node_modules)",
+        "Deinstalator aplikacji: usuwa pozostałe pliki pomocnicze",
+        "Czyszczenie prywatności: historia, pamięć podręczna, cookie, miniatury",
+        "Nieograniczony Auto-Clean: co 7 dni lub co miesiąc",
+        "Menedżer autostartu: usuwanie rzeczy otwieranych przy logowaniu i procesów w tle",
+        "Pełny monitor: 15 minut historii, wszystkie aplikacje, zamykanie ciężkich aplikacji",
+        "Zaplanowane skanowanie: automatycznie w tle",
+        "Dożywotnie uaktualnienia"
+      ],
+      "cta": "Kup Pro — $12.99",
+      "macs": "Na 1 Maca"
+    },
+    "family": {
+      "badge": "5 MACÓW",
+      "name": "Rodzina",
+      "price": "$24.99",
+      "sub": "Jednorazowo. Do 5 Maców na jeden klucz.",
+      "features": [
+        "Wszystko z Pro",
+        "Do użytku na maks. 5 Macach",
+        "Jeden klucz licencyjny dla całego domu",
+        "Zmieniaj Maki, kiedy chcesz",
+        "Dożywotnie uaktualnienia"
+      ],
+      "cta": "Kup plan Rodzina — $24.99"
+    }
+  },
+  "faq": {
+    "label": "Częste pytania",
+    "title": "Częste pytania.",
+    "items": [
+      {
+        "q": "Czy to bezpieczne?",
+        "a": "Tak. MacDiskCleaner usuwa tylko pliki, które wyraźnie zatwierdzisz. Wszystko trafia do Kosza przed trwałym usunięciem, więc można to odzyskać, a pliki systemowe, których bezpieczeństwa nie potwierdzono, pozostają nietknięte."
+      },
+      {
+        "q": "Czy zadziała na moim Macu?",
+        "a": "Tak. MacDiskCleaner obsługuje macOS 12 Monterey i nowsze, w tym najnowszą wersję macOS, na Macach z Apple Silicon (M1 i nowsze) i Intel, bez Rosetty."
+      },
+      {
+        "q": "Czy mogę widzieć użycie procesora i RAM na pasku menu?",
+        "a": "Tak, za darmo. W Settings → Alerts & Menu Bar (Ustawienia → Alerty i pasek menu) wybierz, co pokazywać obok ikony: wolne miejsce, procesor, pamięć, sieć lub baterię. Jedno kliknięcie otwiera procesor, pamięć, dysk, sieć, baterię i trzy najbardziej obciążające aplikacje."
+      },
+      {
+        "q": "Czy znajdzie pliki PDF, ZIP lub Word?",
+        "a": "Tak. Wyszukiwanie znajduje pliki po nazwie, treści, rozmiarze, dacie i miejscu pobrania. Spróbuj „pdfs from gmail”, „zips bigger than 500 MB” (pliki zip większe niż 500 MB) albo „excel from last year” (pliki Excel z zeszłego roku). Wyszukiwanie jest darmowe."
+      },
+      {
+        "q": "Czy darmowa wersja jest naprawdę darmowa?",
+        "a": "Tak. Nie ma okresu próbnego i nic nie wygasa: skanowanie i przeglądanie wszystkich wyników jest darmowe na zawsze, a bezpłatnie wyczyścisz łącznie 2 GB. Po przekroczeniu 2 GB aplikacja poprosi o Pro lub klucz licencyjny, zanim usunie więcej."
+      },
+      {
+        "q": "Co dokładnie daje Pro?",
+        "a": "Pro znosi darmowy limit 2 GB i odblokowuje usuwanie dużych plików i danych deweloperskich, deinstalator, czyszczenie prywatności, menedżera autostartu, zaplanowane skanowanie, nieograniczony Auto-Clean i pełny monitor (wszystkie aplikacje, 15 minut historii, zamykanie ciężkich aplikacji), a do tego dożywotnie uaktualnienia i priorytetową pomoc. Jedna płatność: $12.99 za 1 Maca albo $24.99 za maks. 5 Maców."
+      },
+      {
+        "q": "Czy działa na starszych Macach?",
+        "a": "MacDiskCleaner wymaga macOS 12 Monterey lub nowszego, na Intel lub Apple Silicon, a jeden uniwersalny plik działa na każdym obsługiwanym Macu. Na macOS 11 Big Sur lub starszym się nie otworzy; nasze poradniki pokazują, jak sprawdzić, czy Maca da się uaktualnić, i jak zwolnić miejsce ręcznie."
+      },
+      {
+        "q": "Czy to subskrypcja?",
+        "a": "Nie. Pro to jednorazowa płatność $12.99, bez żadnych cyklicznych opłat. Licencja należy do Ciebie."
+      },
+      {
+        "q": "Na ilu Macach mogę użyć jednej licencji?",
+        "a": "Pro aktywujesz na 1 Macu. Plan Rodzina ($24.99, jednorazowo) działa na maks. 5 Macach z tym samym kluczem. Nowy Mac? Wybierz Deactivate License (dezaktywuj licencję) na starym i aktywuj klucz na nowym."
+      },
+      {
+        "q": "Czy mogę dostać zwrot pieniędzy?",
+        "a": "Tak, pełny zwrot w ciągu 30 dni, bez zadawania pytań, dla wszystkich zakupów Pro. Napisz do nas przez stronę kontaktu (macdiskcleaner.com/contact) i podaj klucz licencyjny."
+      },
+      {
+        "q": "Czym różni się od CleanMyMac lub OnyX?",
+        "a": "MacDiskCleaner kupujesz raz, bez subskrypcji, inaczej niż odnawialne plany CleanMyMac, i dostajesz przyjazne wyszukiwanie duplikatów oraz skaner dużych plików, których OnyX nie ma. Szczegóły znajdziesz w naszym pełnym porównaniu funkcji."
+      },
+      {
+        "q": "Czy zbiera lub wysyła moje dane?",
+        "a": "Nie. Skanowanie, wykrywanie duplikatów i czyszczenie odbywają się na Twoim Macu; zawartość plików, nazwy i ścieżki folderów nigdy nigdzie nie są wysyłane. Aplikacja łączy się z internetem tylko po to, by aktywować licencję, sprawdzić uaktualnienia, prowadzić licznik darmowych 2 GB i wysłać anonimową dzienną statystykę użycia (wersja aplikacji, macOS, język, wersja darmowa lub Pro), którą możesz wyłączyć w Settings (Ustawienia)."
+      },
+      {
+        "q": "Ile kosztuje Pro?",
+        "a": "Pro kosztuje $12.99, płacisz raz. Ostateczną kwotę zobaczysz przy kasie, zanim zapłacisz."
+      },
+      {
+        "q": "A jeśli potrzebuję pomocy?",
+        "a": "Napisz przez stronę kontaktu (macdiskcleaner.com/contact), a trafisz prosto do pomocy technicznej. Odpowiadamy na każdą wiadomość, a klienci Pro mają pierwszeństwo."
+      },
+      {
+        "q": "Czy potrzebuję internetu, żeby z niego korzystać?",
+        "a": "Tylko na chwilę: przy pierwszej aktywacji licencji Pro i do sprawdzania uaktualnień. Skanowanie i czyszczenie działają całkowicie offline."
+      }
+    ],
+    "moreTitle": "Masz jeszcze pytanie?",
+    "moreText": "Czytamy każdą wiadomość i odpowiadamy w ciągu 1–2 dni roboczych.",
+    "moreCta": "Skontaktuj się z nami"
+  },
+  "footer": {
+    "privacy": "Polityka prywatności",
+    "terms": "Warunki",
+    "tagline": "Stworzone z <heart></heart> dla użytkowników Maca na całym świecie.",
+    "copyright": "© 2026 MacDiskCleaner. All rights reserved."
+  },
+  "success": {
+    "title": "Wszystko gotowe.",
+    "subtitle": "Twój klucz licencyjny MacDiskCleaner Pro jest gotowy. Wysłaliśmy go też e-mailem.",
+    "keyLabel": "Twój klucz licencyjny",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "instructionsTitle": "Kolejne kroki",
+    "step1": "Pobierz i otwórz MacDiskCleaner na swoim Macu.",
+    "step2": "W aplikacji wybierz MacDiskCleaner › Enter License Key… (wpisz klucz licencyjny) i wklej powyższy klucz.",
+    "step3": "Kliknij Activate (aktywuj), a od razu przejdziesz na Pro.",
+    "downloadCta": "Pobierz MacDiskCleaner",
+    "supportNote": "Nie ma e-maila? Sprawdź folder ze spamem albo napisz do nas: macdiskcleaner.com/contact.",
+    "appNote": "Kupujesz z poziomu aplikacji? Wróć do MacDiskCleaner, a Pro odblokuje się samo w kilka sekund. Niczego nie trzeba wklejać."
+  },
+  "common": {
+    "home": "MacDiskCleaner",
+    "download": "Pobierz za darmo",
+    "downloadForMac": "Pobierz za darmo na Maca",
+    "ctaTitle": "Gotowy na porządki na Macu?",
+    "ctaSubtitle": "Pobranie jest darmowe. Nie musisz zakładać konta.",
+    "versionLine": "Wersja {version} · {size} MB · macOS 12 lub nowszy · Apple Silicon i Intel",
+    "faqTitle": "Najczęściej zadawane pytania",
+    "relatedTitle": "Powiązane poradniki",
+    "updated": "Aktualizacja: {date}",
+    "readTime": "{minutes} min czytania",
+    "quickAnswer": "Szybka odpowiedź",
+    "inlineCtaTitle": "Zrób to jednym skanowaniem z MacDiskCleaner",
+    "inlineCtaText": "Znajduje śmieci, duplikaty i duże pliki na całym Macu, pokazuje wszystko za darmo i najpierw przenosi wybrane rzeczy do Kosza, więc nic nie zginie przez pomyłkę.",
+    "allGuides": "Wszystkie poradniki",
+    "blogTitle": "Czyszczenie Maca: poradniki i wskazówki",
+    "blogDescription": "Praktyczne i rzetelne poradniki o zwalnianiu miejsca na Macu: zbędne pliki, dane systemowe, duplikaty, duże pliki, Kosz i nie tylko.",
+    "blogH1": "Poradniki o czyszczeniu Maca",
+    "blogLead": "Praktyczne i rzetelne poradniki, jak zwolnić miejsce i utrzymać Maca w dobrej formie.",
+    "blogBreadcrumb": "Blog",
+    "moreInEnglish": "Więcej poradników po angielsku"
+  },
+  "footerLinks": {
+    "developers": "Dla deweloperów",
+    "changelog": "Lista zmian",
+    "safety": "Bezpieczeństwo",
+    "vsCleanMyMac": "vs. CleanMyMac",
+    "contact": "Kontakt",
+    "help": "Pomoc",
+    "download": "Pobierz",
+    "guides": "Poradniki",
+    "systemData": "Dane systemowe",
+    "macCleaner": "Czyszczenie Maca",
+    "diskAnalyzer": "Analiza dysku",
+    "macOptimizer": "Optymalizacja Maca",
+    "macStorageCleaner": "Czyszczenie dysku Maca",
+    "macMemoryCleaner": "Czyszczenie pamięci Maca",
+    "systemMonitor": "Monitor systemu Maca",
+    "fileSearch": "Wyszukiwanie plików",
+    "uninstaller": "Deinstalator",
+    "duplicates": "Wyszukiwanie duplikatów",
+    "largeFiles": "Duże pliki",
+    "noSubscription": "Bez subskrypcji"
+  },
+  "downloadStarter": {
+    "started": "Pobieranie się rozpoczęło",
+    "notStarted": "Nie ruszyło? <link>Kliknij tutaj, aby pobrać</link>.",
+    "firstTime": "Zainstaluj w niecałą minutę:",
+    "step1": "Otwórz pobrany plik <b>MacDiskCleaner.dmg</b> i przeciągnij <b>MacDiskCleaner</b> do folderu <b>Aplikacje</b>.",
+    "step2": "Otwórz MacDiskCleaner z Aplikacji. Za pierwszym razem macOS poprosi o potwierdzenie otwarcia aplikacji pobranej z internetu: kliknij <b>Otwórz</b>. Aplikacja jest podpisana i poświadczona przez Apple.",
+    "step3": "To wszystko. Gdy pojawi się nowa wersja, aplikacja da znać i uaktualni się jednym kliknięciem."
+  },
+  "contact": {
+    "metaTitle": "Kontakt z pomocą MacDiskCleaner",
+    "metaDescription": "Napisz do pomocy MacDiskCleaner w sprawie klucza licencyjnego, przeniesienia Pro na nowego Maca, zwrotu, błędu lub pomysłu na funkcję. Odpowiadamy w 1–2 dni robocze.",
+    "title": "Napisz do nas",
+    "lead": "Pytania, zgłoszenia błędów, pomysły na funkcje: czytamy wszystko i odpowiadamy w ciągu 1–2 dni roboczych.",
+    "sentTitle": "Wiadomość wysłana",
+    "sentText": "Dziękujemy, wkrótce się odezwiemy.",
+    "sendAnother": "Wyślij kolejną wiadomość",
+    "name": "Imię i nazwisko",
+    "email": "E-mail",
+    "topic": "Temat",
+    "message": "Wiadomość",
+    "send": "Wyślij wiadomość",
+    "catGeneral": "Pytanie ogólne",
+    "catSupport": "Pomoc / problem techniczny",
+    "catBug": "Zgłoś błąd",
+    "catSuggestion": "Propozycja funkcji",
+    "errorGeneric": "Coś poszło nie tak. Spróbuj ponownie albo napisz bezpośrednio na adres poniżej.",
+    "errorNetwork": "Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie albo napisz bezpośrednio na adres poniżej.",
+    "emailNote": "Klienci Pro: podajcie w wiadomości klucz licencyjny, aby otrzymać priorytetową pomoc. Odpowiadamy e-mailem, zwykle w ciągu 1–2 dni roboczych.",
+    "helpTitle": "Szybkie odpowiedzi",
+    "helpLead": "Na wiele pytań odpowiedź znajdziesz w minutę. Jeśli nie ma tu Twojego, wyślij nam wiadomość powyżej.",
+    "faq": [
+      {
+        "q": "Mam kupione Pro, ale nie mogę znaleźć klucza licencyjnego",
+        "a": "Jeśli zakup był w aplikacji, Pro odblokuje się samo w kilka sekund. Klucz wysyłamy też na adres e-mail podany przy zakupie, z license@macdiskcleaner.com, więc sprawdź również spam. Nadal go nie ma? Napisz do nas z tym adresem, a wyślemy go ponownie."
+      },
+      {
+        "q": "Jak przenieść licencję na nowego Maca?",
+        "a": "Na starym Macu otwórz Settings → License → Manage… (Ustawienia → Licencja → Zarządzaj) i wybierz Deactivate on This Mac (dezaktywuj na tym Macu), a potem wpisz ten sam klucz na nowym. Jeśli starego Maca już nie masz albo został wymazany, wyślij nam klucz, a zwolnimy go."
+      },
+      {
+        "q": "Pojawia się komunikat, że klucz jest już używany",
+        "a": "Każdy klucz Pro obejmuje jednego Maca (Rodzina pięć). Jeśli wymieniłeś lub wyzerowałeś Maca, stary może nadal zajmować miejsce. Wyślij nam klucz i nazwę Maca, którego chcesz używać, a zwolnimy stare miejsce."
+      },
+      {
+        "q": "Czy mogę dostać zwrot pieniędzy?",
+        "a": "Tak. Każdy zakup Pro i Rodzina ma 30 dni na zwrot. Wybierz powyżej „Pomoc / problem techniczny” i podaj adres e-mail użyty przy zakupie."
+      },
+      {
+        "q": "Jak zgłosić błąd?",
+        "a": "Wybierz „Zgłoś błąd” i podaj model Maca, wersję macOS, wersję MacDiskCleaner (MacDiskCleaner → About, czyli „O programie”) oraz kroki, które wywołują problem. Zrzut ekranu bardzo pomaga."
+      }
+    ],
+    "linksTitle": "Więcej pomocy",
+    "linkHelp": "Centrum pomocy: pierwsze kroki, czyszczenie, alerty i licencje",
+    "linkPricing": "Plany i ceny: za darmo, Pro i Rodzina",
+    "linkSecurity": "Bezpieczeństwo i prywatność: co aplikacja odczytuje i wysyła",
+    "linkDownloads": "Pobierz najnowszą wersję"
+  },
+  "notFound": {
+    "title": "Nie ma takiej strony.",
+    "text": "Link może być stary lub błędnie wpisany. Oto miejsca, których najczęściej szukają odwiedzający:",
+    "home": "Strona główna",
+    "pricing": "Cennik",
+    "guides": "Poradniki",
+    "contact": "Kontakt z pomocą"
+  },
+  "cookie": {
+    "text": "Za Twoją zgodą ta strona używa Google Analytics, by sprawdzić, które podstrony są przydatne: bez reklam i bez sprzedaży danych. Zobacz <link>Politykę prywatności</link>.",
+    "decline": "Odrzuć",
+    "accept": "Akceptuj",
+    "label": "Ustawienia cookie"
+  },
+  "macCheck": {
+    "supported": "Twój Mac: {mac}. MacDiskCleaner na nim działa.",
+    "tooOldTitle": "Twój Mac działa na {mac}",
+    "tooOldText": "MacDiskCleaner wymaga macOS 12 Monterey lub nowszego, więc nie otworzy się na tym Macu. Nadal możesz zwolnić miejsce ręcznie dzięki tym darmowym poradnikom:",
+    "guide1": "Czy Twój Mac obsłuży Monterey? Sprawdź model",
+    "guide2": "Zwolnij miejsce ręcznie na Big Sur lub Catalina",
+    "downloadAnyway": "Pobierz mimo to",
+    "unknown": "Działa na macOS 12 Monterey lub nowszym, na Apple Silicon i Intel. Aby sprawdzić swoją wersję: menu Apple → Ten Mac.",
+    "otherTitle": "MacDiskCleaner to aplikacja na Maca",
+    "otherText": "Otwórz tę stronę na Macu, aby pobrać: macdiskcleaner.com/downloads"
+  },
+  "homeMore": {
+    "menubar": {
+      "label": "Monitor na pasku menu",
+      "title": "Stan Twojego Maca,",
+      "titleAccent": "jedno kliknięcie stąd.",
+      "body": "Sprawdź, co robi Mac, bez otwierania ani jednego okna. MacDiskCleaner siedzi obok zegara i daje znać, zanim drobne problemy zamienią się w spowolnienia.",
+      "points": [
+        "Procesor, pamięć, wolne miejsce, sieć lub bateria obok ikony",
+        "3 aplikacje najbardziej obciążające procesor, pamięć lub dysk po jednym kliknięciu",
+        "Alerty o zajętej aplikacji, małej ilości pamięci, temperaturze i pełnym dysku",
+        "Otwiera się przy logowaniu i czuwa nawet po zamknięciu okna"
+      ],
+      "cta": "Poznaj monitor systemu",
+      "alt": "Monitor MacDiskCleaner z procesorem, pamięcią, dyskiem, siecią i baterią"
+    },
+    "search": {
+      "label": "Inteligentne wyszukiwanie",
+      "title": "Znajdź dowolny plik.",
+      "titleAccent": "Wystarczy go opisać.",
+      "body": "Koniec z przekopywaniem folderów. Wpisz, co pamiętasz (rodzaj pliku, rozmiar, datę lub źródło), a MacDiskCleaner znajdzie go w chwilę, także po słowach w plikach PDF i dokumentach.",
+      "examples": [
+        "videos over 1 GB older than 6 months",
+        "zips bigger than 500 MB",
+        "dmgs older than a month",
+        "pdfs from gmail",
+        "screenshots from last year",
+        "screen recordings over 500 MB"
+      ],
+      "cta": "Zobacz wszystko, co potrafi wyszukiwanie",
+      "alt": "Wyszukiwanie w MacDiskCleaner z przykładowymi zapytaniami i szybkim dostępem"
+    },
+    "pros": {
+      "label": "Do każdej pracy",
+      "title": "Dopasowany do tego, jak pracujesz.",
+      "subtitle": "Praktyczne poradniki, dzięki którym Mac będzie szybki i nie zabraknie na nim miejsca, cokolwiek robisz.",
+      "items": [
+        {
+          "title": "Deweloperzy",
+          "desc": "Wyłap niekończące się kompilacje, procesy obserwujące pliki i Dockera oraz wyczyść pamięć podręczną Xcode i npm.",
+          "href": "/blog/mac-performance-for-developers"
+        },
+        {
+          "title": "Montażyści wideo",
+          "desc": "Pilnuj temperatury i wolnego miejsca podczas eksportu i archiwizuj stare nagrania.",
+          "href": "/blog/mac-performance-for-video-editors"
+        },
+        {
+          "title": "Producenci muzyczni",
+          "desc": "Wykryj aplikacje w tle, zanim spowodują trzaski i przerwy w dźwięku.",
+          "href": "/blog/mac-performance-for-music-producers"
+        },
+        {
+          "title": "Projektanci",
+          "desc": "Zadbaj o wolną pamięć i miejsce na dysku roboczym dla Photoshopa i Figmy.",
+          "href": "/blog/mac-performance-for-designers"
+        },
+        {
+          "title": "Pracujący zdalnie",
+          "desc": "W kilka sekund sprawdź, czy rwące się połączenie to wina Maca, czy sieci.",
+          "href": "/blog/mac-performance-for-remote-workers"
+        },
+        {
+          "title": "Fotografowie",
+          "desc": "Znajdź zduplikowane zdjęcia i ogromne pliki RAW pożerające dysk.",
+          "href": "/blog/mac-storage-for-photographers"
+        },
+        {
+          "title": "Studenci",
+          "desc": "Zwolnij miejsce na małym dysku MacBooka bez utraty materiałów na zajęcia.",
+          "href": "/blog/mac-storage-for-students"
+        },
+        {
+          "title": "Starsze Maki",
+          "desc": "Spraw, by starszy Mac znów działał szybciej, krok po kroku.",
+          "href": "/blog/speed-up-old-mac"
+        }
+      ]
+    },
+    "guides": {
+      "label": "Poradniki",
+      "title": "Popularne poradniki o Macu.",
+      "all": "Przeglądaj wszystkie poradniki",
+      "compare": "Porównujesz aplikacje?",
+      "vs": "MacDiskCleaner vs"
+    }
+  },
+  "a11y": {
+    "toggleMenu": "Otwórz lub zamknij menu",
+    "changeLanguage": "Zmień język",
+    "breadcrumb": "Ścieżka nawigacji",
+    "yes": "Tak",
+    "no": "Nie",
+    "love": "miłością",
+    "laptopAlt": "MacDiskCleaner na MacBooku Pro",
+    "deskAlt": "MacBook Pro na biurku"
+  }
+}

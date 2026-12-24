@@ -1,0 +1,193 @@
+---
+title: "Cara cari fail besar pada MacBook atau Mac (ikut saiz)"
+description: "Cari fail besar pada MacBook dengan Finder, Storan, Spotlight dan Terminal. Ketahui yang mana selamat dipadam dan cara mengosongkan ruang."
+date: "2026-02-11"
+updated: "2026-12-24"
+keywords: ["cara cari fail besar di mac", "fail besar macbook", "cari fail ikut saiz mac", "cari fail besar di macbook", "fail terbesar mac terminal", "padam fail besar mac", "cari fail besar finder mac"]
+tldr: "Dalam Finder, tekan Command-F, klik Mac Ini, tukar Jenis kepada Lain… → Saiz Fail dan tetapkan “lebih besar daripada” 1 GB. Atau buka Seting Sistem → Umum → Storan, klik ⓘ di sebelah Dokumen dan lihat fail besar di sana. Kedua-duanya percuma dan terbina dalam. Untuk folder yang dilangkau carian Finder, gunakan Terminal atau pengimbas cakera. Pindahkan fail ke Sampah dahulu dan kosongkan hanya setelah pasti tiada yang hilang."
+related: ["find-duplicate-files-mac", "how-to-clean-up-mac-hard-drive", "what-is-taking-up-space-on-mac"]
+faq:
+  - q: "Bagaimana melihat fail terbesar pada MacBook?"
+    a: "Buka Seting Sistem → Umum → Storan, klik ⓘ di sebelah Dokumen dan pilih paparan fail besar, atau isih pelayar fail mengikut saiz. Dalam Finder, cari pada “Mac Ini” dengan Saiz Fail “lebih besar daripada” 1 GB dan isih hasilnya mengikut saiz."
+  - q: "Bagaimana mencari fail mengikut saiz dalam Finder?"
+    a: "Tekan Command-F, klik Mac Ini, buka menu pertama, pilih Lain…, tandakan Saiz Fail dan klik OK. Kemudian pilih “lebih besar daripada”, taip nombor dan pilih MB atau GB."
+  - q: "Fail besar mana yang selamat dipadam pada Mac?"
+    a: "Pemasang lama (.dmg, .pkg), arkib zip yang sudah dinyahzip, video yang sudah ditonton, eksport yang sudah selesai dan pendua. Jangan padam apa-apa dalam /System, di dalam aplikasi atau di dalam pustaka foto mahupun video."
+  - q: "Mengapa Finder tidak menemui sesetengah fail besar?"
+    a: "Carian Finder menggunakan indeks Spotlight dan meninggalkan fail sistem serta sebahagian besar folder Pustaka. Tambah syarat yang menyertakan fail sistem, atau gunakan Terminal atau pengimbas cakera."
+  - q: "Bagaimana mencari fail besar yang tersembunyi pada Mac?"
+    a: "Dalam Terminal, jalankan find ~ -type f -size +1G. Ia merangkumi fail tersembunyi dan folder Pustaka. Dalam Finder, Shift-Command-titik menunjukkan fail tersembunyi dalam folder yang terbuka."
+  - q: "Mengapa Mac masih penuh selepas memadam fail besar?"
+    a: "Ruang hanya dikosongkan apabila anda mengosongkan Sampah. Jika masih tiada ruang, snapshot setempat Time Machine boleh menyimpan data sehingga sehari, atau ruang itu berada dalam Data Sistem dan bukan dalam fail tertentu."
+---
+
+Sepuluh fail yang terlupa pada MacBook boleh menggunakan lebih ruang daripada sepuluh ribu dokumen. Sebab itu mencari mengikut saiz ialah cara terpantas mendapatkan semula ruang, terutamanya pada model 256 GB. Inilah lima cara, daripada dua klik dalam seting hingga arahan Terminal yang melihat semuanya, berserta nasihat tentang apa yang selamat dipadam.
+
+## Cara mana patut dipilih?
+
+| Cara | Terbaik untuk | Melihat fail tersembunyi dan Pustaka? | Masa |
+|---|---|---|---|
+| Paparan Storan | Tinjauan pertama yang pantas | Tidak | 1 minit |
+| Carian Finder | Saiz, jenis atau tarikh yang tepat | Sebahagian | 2 minit |
+| Saiz folder dalam Finder | Mencari folder yang berat | Hanya dalam folder yang anda buka | 5 minit |
+| Terminal | Semuanya, termasuk fail tersembunyi | Ya | 5 minit |
+| MacDiskCleaner | Senarai berisih, peta dan pembuangan selamat | Pustaka ya, fail tersembunyi dalam Space Lens | Beberapa minit |
+
+## Cara 1: semak paparan Storan
+
+Paling mudah bermula di sini; ia berfungsi pada macOS Ventura dan semua yang lebih baharu.
+
+1. Buka **menu Apple → Seting Sistem → Umum → Storan**.
+2. Tunggu bar berwarna selesai mengira.
+3. Klik **ⓘ** di sebelah **Dokumen**.
+4. Buka paparan **fail besar**. Ada juga paparan untuk **muat turun**, dan **pelayar fail** menunjukkan seluruh folder dengan saiznya.
+5. Klik **Saiz** di atas senarai untuk mengisihnya. Lajur **terakhir dibuka** menunjukkan apa yang sudah lama tidak digunakan.
+
+Sebelum membuang apa-apa, klik **Tunjukkan dalam Finder** supaya anda tahu apakah fail itu dan milik siapa. Butang **Padam** di sini tidak mempunyai jeda biasa melalui Sampah, jadi anggaplah ia muktamad.
+
+**Pada macOS Monterey**, alat yang sama berada di **menu Apple → Perihal Mac Ini → Storan → Urus**.
+
+Jika paparan fail besar kosong walaupun cakera penuh, gunakan pelayar fail atau terus ke cara 2. Pengguna Mac lain turut melaporkan senarai kosong yang sama.
+
+## Cara 2: cari fail besar dalam Finder
+
+Carian Finder memberi kawalan paling banyak kerana anda boleh menggabungkan saiz dengan jenis fail dan tarikh.
+
+1. Buka **Finder** dan tekan <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Di sebelah **Cari**, klik **Mac Ini**.
+3. Klik menu pertama, yang tertulis **Jenis**, dan pilih **Lain…**.
+4. Tandakan **Saiz Fail** dan klik **OK**.
+5. Tetapkan menu seterusnya kepada **lebih besar daripada**, `1` dan **GB**.
+6. Pilih **Paparan → sebagai Senarai** dan klik lajur **Saiz** supaya fail terbesar di atas.
+
+Jika tiada hasil, cuba 500 MB, kemudian 100 MB.
+
+### Gabungkan saiz dengan jenis dan tarikh
+
+Klik **+** untuk menambah baris. Gabungan yang berguna:
+
+- **Saiz Fail** melebihi 500 MB dan **Jenis** ialah **Filem**: video dan rakaman skrin lama
+- **Saiz Fail** melebihi 200 MB dan **Nama** mengandungi `.dmg`: pemasang yang tertinggal
+- **Saiz Fail** melebihi 1 GB dan **Tarikh Terakhir Dibuka** sebelum tarikh setahun lalu: fail terlupa
+
+### Simpan carian sebagai Folder Pintar
+
+Klik **Simpan** di bawah medan carian, namakannya “Fail besar” dan biarkan **penambahan ke bar sisi** ditandakan. Selepas ini satu klik menunjukkan semua fail besar pada Mac, sentiasa terkini.
+
+### Sertakan fail sistem
+
+Finder meninggalkan fail sistem daripada hasil. Untuk melihatnya, klik **+**, pilih **Lain…**, tandakan **fail sistem** dan tetapkannya sebagai **disertakan**. Gunakannya untuk memahami ke mana ruang pergi, bukan sebagai senarai untuk dipadam.
+
+## Cara 3: biar Finder menunjukkan saiz folder
+
+Kadangkala tiada satu fail gergasi, tetapi folder dengan beribu-ribu fail sederhana. Finder biasanya hanya menunjukkan sengkang untuk folder.
+
+1. Buka folder peribadi dengan <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>H</Kbd>.
+2. Pilih **Paparan → sebagai Senarai**.
+3. Tekan <Kbd>⌘</Kbd> <Kbd>J</Kbd> dan tandakan **pengiraan semua saiz**.
+4. Isih mengikut **Saiz**, buka folder terbesar dan ulang.
+
+Angkanya kadangkala hanya mula muncul selepas beberapa minit. Cara ini sesuai dalam **Filem**, **Dokumen** dan **Muat Turun**.
+
+## Cara 4: cari fail besar dalam Terminal
+
+Terminal melihat fail tersembunyi dan folder Pustaka. Arahan di bawah **hanya memaparkan fail dan tidak memadam apa-apa**.
+
+30 fail terbesar bersaiz 1 GB ke atas dalam folder peribadi anda:
+
+```bash
+find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -hr | head -30
+```
+
+Folder terbesar dalam folder peribadi dan folder Pustaka:
+
+```bash
+du -sh ~/* ~/Library/* 2>/dev/null | sort -hr | head -20
+```
+
+Carian yang jauh lebih pantas melalui indeks Spotlight, tetapi dengan jurang yang sama seperti Finder:
+
+```bash
+mdfind -onlyin ~ 'kMDItemFSSize > 1000000000'
+```
+
+Tukar `+1G` kepada `+500M` untuk menyertakan fail lebih kecil. Jika Terminal meminta akses kepada Desktop, Dokumen atau Muat Turun, benarkan, jika tidak folder itu tidak disertakan.
+
+<Callout type="note">
+**Mengapa Terminal dan Finder kadangkala tidak sepakat.** Sesetengah fail kelihatan lebih besar daripada yang sebenar. Cakera mesin maya atau Docker boleh menunjukkan 60 GB dalam Finder tetapi hanya menggunakan 12 GB. Arahan pertama menggunakan `du`, yang melaporkan ruang sebenar pada cakera. Begitu juga fail iCloud dengan ikon awan mempunyai saiz tetapi tidak menggunakan ruang pada Mac.
+</Callout>
+
+## Cara 5: cari dan buang fail besar dengan MacDiskCleaner
+
+[Pencari fail besar MacDiskCleaner](/large-file-finder-mac) meletakkan semua ini dalam satu tetingkap. Anda boleh mencari fail besar dengan tiga cara.
+
+### Senarai Large Files (Fail besar)
+
+1. [Muat turun MacDiskCleaner](/downloads), bukanya dan benarkan **Akses Cakera Penuh** supaya Desktop, Dokumen dan Muat Turun disertakan.
+2. Mulakan imbasan. Untuk fail besar, **Quick scan** (Imbasan pantas) sudah cukup.
+3. Buka **Large Files** dalam bar sisi. Ia menyenaraikan fail 100 MB ke atas, yang terbesar dahulu.
+4. Tukar penapis kepada **> 500 MB**, **> 1 GB** atau **> 5 GB**.
+5. Klik **Last Opened** (Terakhir dibuka) untuk mencari fail yang tidak lagi digunakan. Dwiklik untuk membuka fail, atau klik kanan dan pilih **Reveal in Finder** (Tunjukkan dalam Finder).
+6. Pilih yang tidak diperlukan, klik **Move to Trash** (Pindah ke Sampah) dan sahkan.
+
+### Cari dengan perkataan biasa
+
+Buka **Search** (Carian) dan taip apa yang anda maksudkan, contohnya `video melebihi 1 GB yang lebih lama daripada 6 bulan`. Carian memahami bahasa Melayu dan kesemua 25 bahasa aplikasi. Ada pintasan siap untuk video besar, pemasang, arkib dan fail yang tidak disentuh selama setahun.
+
+![Carian MacDiskCleaner dengan contoh mengikut saiz dan umur serta pintasan untuk video, pemasang, arkib dan fail terlupa](/real-app-search.png)
+
+### Space Lens dan Storage
+
+**Space Lens** (peta cakera) melukis folder sebagai peta supaya yang paling berat menonjol, termasuk tempat yang dilangkau carian Finder. **Storage** (Storan) menunjukkan pembahagian cakera kepada dokumen, aplikasi, data aplikasi, fail pembangun dan cache.
+
+![Skrin Storage MacDiskCleaner dengan cakera dibahagikan kepada dokumen, data aplikasi, fail pembangun, cache dan aplikasi](/real-app-storage.png)
+
+**Apa yang percuma dan apa yang Pro?** Mengimbas dan melihat setiap hasil adalah percuma. Membuang fail terus dari senarai Large Files memerlukan Pro, sekali bayar $12.99. Dalam pelan percuma, anda masih boleh membuang fail dari skrin Search, Space Lens dan Old Files (Fail lama), sehingga 2 GB keseluruhan, atau gunakan **Reveal in Finder** dan padam sendiri.
+
+Tiada apa yang memintas Sampah tanpa bertanya. Jika anda berubah fikiran, buka **Recently Deleted** (Terbaru Dipadam) dalam aplikasi dan klik **Put Back** (Letak Balik), selagi Sampah belum dikosongkan. Senarai Large Files meninggalkan kandungan aplikasi dan pustaka foto, serta folder pembangun dan cache, kerana fail tunggal di sana tidak patut dibuang secara manual.
+
+<DownloadCTA />
+
+## Di mana fail besar bersembunyi pada MacBook
+
+<Figure src="/infographics/large-files-where-it.svg" width="640" height="994" alt="Tempat biasa fail besar pada Mac: Muat Turun, Filem, sandaran iPhone dalam MobileSync, mesin maya dan Docker, fail pembangun" caption="Semak tempat ini dahulu. Ia menjelaskan kebanyakan MacBook yang penuh." />
+
+- **Muat Turun**: pemasang, fail zip dan video yang anda perlukan sekali sahaja
+- **Filem**: rakaman skrin, eksport dan pustaka iMovie atau Final Cut
+- **Sandaran iPhone dan iPad:** dalam `~/Library/Application Support/MobileSync/Backup`. Buangnya melalui Finder: sambungkan peranti, buka **Umum → pilihan mengurus sandaran** dan padam yang lama di situ. Lihat [tempat sandaran iPhone disimpan](/blog/iphone-backups-location-mac).
+- **Mesin maya dan Docker:** satu imej cakera boleh mencecah berpuluh-puluh gigabait. Padam dalam aplikasi yang menciptanya.
+- **Fail pembangun:** simulator dan data binaan Xcode dalam `~/Library/Developer`
+- **Mail dan Mesej:** lampiran bertahun-tahun, berselerak dalam banyak fail
+
+Untuk membuka folder Pustaka, tekan <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> dalam Finder dan tampal laluannya.
+
+## Fail besar mana yang selamat dipadam?
+
+<Figure src="/infographics/large-files-safe-it.svg" width="640" height="722" alt="Lampu isyarat fail besar: padam pemasang lama dan arkib yang sudah dinyahzip, pindahkan atau semak video, sandaran dan mesin maya, jangan padam fail sistem serta kandungan aplikasi dan pustaka" caption="Hijau boleh dibuang, kuning perlu dilihat, merah kekal." />
+
+| Fail | Apa perlu dibuat | Sebab |
+|---|---|---|
+| Pemasang `.dmg` dan `.pkg` | Padam | Aplikasi sudah dipasang dan boleh dimuat turun semula |
+| Arkib `.zip` yang sudah dinyahzip | Padam | Anda sudah mempunyai kandungannya |
+| Filem dan rancangan yang sudah ditonton | Padam | Pembelian biasanya boleh dimuat turun semula |
+| Video dan eksport anda sendiri | Pindah ke cakera luaran | Tidak dapat diganti |
+| Sandaran iPhone | Semak tarikh, kemudian buang melalui Finder | Yang lama mungkin satu-satunya salinan telefon yang hilang |
+| Cakera mesin maya | Padam dalam aplikasi mesin maya | Semua di dalamnya turut hilang |
+| `.photoslibrary`, `.fcpbundle` | Simpan, bersihkan dalam aplikasi | Itu seluruh pustaka anda dalam satu fail |
+| `/System`, imej tidur, fail swap | Jangan sentuh | macOS mengurusnya sendiri |
+
+## Cara memadam fail besar dengan selamat
+
+1. **Ketahui apakah ia.** Tekan <Kbd>Space</Kbd> untuk pratonton, atau cari nama tepatnya di internet.
+2. **Semak bila ia terakhir dibuka** dengan <Kbd>⌘</Kbd> <Kbd>I</Kbd>.
+3. **Pindahkan yang tidak dapat diganti** ke cakera luaran atau awan. Buka salinannya sekali sebelum memadam yang asal. Panduan [memindahkan fail ke cakera luaran](/blog/move-files-external-drive-mac) menunjukkan caranya.
+4. **Pindahkan yang lain ke Sampah** dengan <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>.
+5. **Gunakan Mac selama sehari**, kemudian kosongkan Sampah. Barulah ruang dikosongkan.
+
+## Kesilapan biasa
+
+- **Memadam fail kerana namanya pelik.** Nama rawak yang panjang biasanya milik aplikasi. Lihat foldernya.
+- **Memadam dari iCloud Drive untuk mendapatkan ruang.** Fail hilang dari semua peranti. Sebaliknya, klik kanan dan pilih **Keluarkan Muat Turun**: ia kekal dalam iCloud tetapi hilang dari Mac.
+- **Membuka pustaka dengan “Tunjukkan Kandungan Pakej”** dan membuang fail terbesar. Ini merosakkan pustaka.
+- **Mencari fail besar sahaja.** Cache, mel dan pendua terdiri daripada fail kecil. Jika anda menemui sedikit sahaja di sini, cari [fail pendua](/blog/find-duplicate-files-mac) dan semak [Data Sistem](/clear-system-data-mac).
+- **Tidak pernah mengulanginya.** Lihat Folder Pintar “Fail besar” sebulan sekali, dan cakera tidak akan penuh tanpa disedari.

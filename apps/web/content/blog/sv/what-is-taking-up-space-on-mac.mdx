@@ -1,0 +1,67 @@
+---
+title: "Vad tar plats på min Mac? Ta reda på det på 2 minuter"
+description: "Se exakt vad som fyller din Macs lagring (appar, dokument, Systemdata, cache, hämtningar, säkerhetskopior) och vilka mappar du säkert rensar först."
+date: "2026-12-14"
+keywords: ["vad tar plats på min mac", "vad använder lagring på mac", "lagring full mac varför", "fördelning av lagring mac", "lagringsanalys mac", "diskanalys mac", "se vad som tar plats mac", "lagringskarta mac"]
+tldr: "För att se vad som tar plats på en Mac öppnar du Systeminställningar → Allmänt → Lagring för en grov fördelning per kategori. Det verkliga svaret ger en diskanalys: skärmen Storage (lagring) i MacDiskCleaner visar utrymmet per kategori, och Space Lens (utrymmeskarta) ritar varje mapp som ett block lika stort som utrymmet den använder, så att de största bovarna syns direkt. Vanliga misstänkta: gamla hämtningar och installationsfiler, säkerhetskopior av iPhone, Xcode och utvecklardata, appcache, bilagor i Mail och Meddelanden samt lokala ögonblicksbilder från Time Machine."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Hur ser jag vad som tar plats på min Mac?"
+    a: "Öppna Systeminställningar → Allmänt → Lagring för kategorier. För detaljer på mappnivå använder du en diskanalys som Space Lens i MacDiskCleaner, där varje mapp är lika stor som utrymmet den tar."
+  - q: "Varför är Systemdata så stort på min Mac?"
+    a: "Systemdata omfattar cache, loggar, lokala ögonblicksbilder från Time Machine, säkerhetskopior av iPhone, virtuella maskiner och utvecklarfiler. Se vår guide om att rensa Systemdata för vad som är säkert att ta bort."
+  - q: "Vilken är den bästa gratis lagringsanalysen för Mac?"
+    a: "Leta efter en som visar riktiga mappar och låter dig agera säkert. Skärmen Storage och Space Lens i MacDiskCleaner är gratis. DaisyDisk är en välkänd betald karta."
+  - q: "Är det säkert att radera det en lagringsanalys hittar?"
+    a: "Radera bara det du känner igen. MacDiskCleaner märker det som är säkert (cache, gamla installationsfiler), flyttar allt till papperskorgen först och låter dig lägga tillbaka från Recently Deleted (Senast raderade)."
+---
+
+”Disken är nästan full.” Du öppnar Systeminställningar, ser en stor stapel med *Systemdata* eller *Dokument* och vet fortfarande inte vad du ska radera. Så här tar du reda på exakt vad som tar plats på din Mac, och vad som är säkert att rensa.
+
+## Steg 1: snabb överblick i macOS
+
+Öppna **Systeminställningar → Allmänt → Lagring**. Du ser en färgad stapel per kategori (Appar, Dokument, Bilder, Meddelanden, Systemdata…) och under den rekommendationer. Det är en början, men kategorierna säger inte *vilken mapp* som är problemet, och ”Systemdata” är en svart låda.
+
+## Steg 2: se varje mapp med en lagringsanalys
+
+![Skärmen Storage i MacDiskCleaner visar utrymme per kategori](/real-app-storage.png)
+
+
+En lagringsanalys (eller diskanalys) läser disken och visar vart utrymmet faktiskt tar vägen.
+
+I [MacDiskCleaner](/disk-space-analyzer-mac):
+
+- **Storage** visar disken per kategori (Appar, Dokument, Hämtningar, Utvecklare, Mail, Bilder med mera) med storleken på var och en, och du kan klicka på en kategori för att se vad som finns i den.
+- **Space Lens** ritar hemmappen eller hela disken som färgade block, lika stora som utrymmet de använder. Det största blocket är ditt största problem. Klicka på ett block för att gå in, se när det skapades och senast öppnades och öppna det i Finder.
+
+Båda är gratis och ändrar inget förrän du väljer att ta bort något.
+
+## Steg 3: kontrollera de vanliga misstänkta
+
+På de flesta Mac-datorer försvinner utrymmet på samma få ställen:
+
+| Vad | Var | Vanlig storlek |
+|---|---|---|
+| Gamla hämtningar, installationsfiler (.dmg, .zip) | ~/Downloads | 2–30 GB |
+| Säkerhetskopior av iPhone och iPad | ~/Library/Application Support/MobileSync | 5–100 GB |
+| Utvecklardata (Xcode, node_modules, cache) | ~/Library/Developer, projekt | 10–100 GB |
+| Appcache | ~/Library/Caches | 2–20 GB |
+| Bilagor i Mail och Meddelanden | ~/Library/Mail, ~/Library/Messages | 1–50 GB |
+| Lokala ögonblicksbilder från Time Machine | Systemdata | 5–100 GB |
+| Dubbla foton och filer | överallt | varierar |
+
+Guider för var och en: [säkerhetskopior av iPhone](/blog/iphone-backups-location-mac), [Xcode-cache](/blog/clear-xcode-cache), [bilagor i Mail](/blog/mail-attachments-storage-mac), [lokala ögonblicksbilder](/blog/time-machine-local-snapshots), [dubbla foton](/blog/duplicate-photos-mac).
+
+## Steg 4: rensa det säkra först
+
+Börja med utrymme du aldrig kommer att sakna: cache, loggar, gamla installationsfiler och rester från raderade appar. Skärmen **Cleanup** (rensning) i MacDiskCleaner listar dem med ett skäl för varje, och allt hamnar i papperskorgen först. Titta sedan på [stora filer](/blog/find-delete-large-files-mac) och dubbletter, där du bestämmer fil för fil.
+
+## Steg 5: hindra att det fylls igen
+
+- Slå på **Auto-Clean** (automatisk rensning) för att rensa cache och loggar var 7:e dag eller varje månad, se [så rensar du din Mac automatiskt](/blog/auto-clean-mac-automatically).
+- Slå på notisen om **nästan full startskiva** så att du får veta det före macOS.
+- Försvinner utrymmet hela tiden läser du [varför lagringen på Mac fylls hela tiden](/blog/mac-storage-keeps-filling-up).
+
+## Kortversionen
+
+macOS berättar kategorin, en lagringsanalys berättar mappen. [Hämta MacDiskCleaner gratis](/downloads), öppna **Space Lens** och börja med det största blocket.

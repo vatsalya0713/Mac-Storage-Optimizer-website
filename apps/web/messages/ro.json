@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "homeTitle": "MacDiskCleaner — aplicație de curățare pentru Mac",
+    "homeDescription": "Aplicație de curățare pentru macOS: elimină fișierele inutile, găsește duplicate, dezinstalează aplicații și eliberează gigaocteți. Descărcare gratuită.",
+    "siteName": "MacDiskCleaner"
+  },
+  "nav": {
+    "product": "Produs",
+    "features": "Funcții",
+    "howit": "Cum funcționează",
+    "pricing": "Prețuri",
+    "freeMacCleaner": "Ce include versiunea gratuită",
+    "compare": "vs. CleanMyMac",
+    "resources": "Resurse",
+    "support": "Întrebări frecvente",
+    "blog": "Blog",
+    "contact": "Contact",
+    "download": "Descarcă gratuit"
+  },
+  "hero": {
+    "badge": "macOS 12+ · Nativ pe Apple Silicon și Intel",
+    "titleLine1": "Curățare pentru Mac,",
+    "titleAccent": "creată pentru Mac.",
+    "subtitle": "Eliberează gigaocteți de stocare, elimină fișierele inutile ascunse și duplicatele, găsește orice fișier descriindu-l și vezi procesorul, memoria și bateria direct în bara de meniu.",
+    "ctaPrimary": "Descarcă gratuit",
+    "ctaSecondary": "Vezi cum funcționează",
+    "trust": [
+      "Fără abonament",
+      "Achiziție unică",
+      "Totul merge întâi la Coș",
+      "Rambursare în 30 de zile"
+    ],
+    "scanLabel": "Scanare finalizată",
+    "scanValue": "23,4 GB",
+    "scanSub": "de spațiu recuperabil",
+    "scanRows": [
+      [
+        "Fișiere inutile",
+        "2,1 GB"
+      ],
+      [
+        "Duplicate",
+        "1,3 GB"
+      ],
+      [
+        "Jurnale",
+        "0,8 GB"
+      ]
+    ],
+    "scanCta": "Curăță acum"
+  },
+  "stats": {
+    "items": [
+      {
+        "num": "$12.99",
+        "label": "Pro cu plată unică, fără abonament"
+      },
+      {
+        "num": "2 GB",
+        "label": "Curățare gratuită, nu probă"
+      },
+      {
+        "num": "100%",
+        "label": "Scanare pe dispozitivul tău"
+      },
+      {
+        "num": "30 de zile",
+        "label": "Garanție de returnare a banilor"
+      }
+    ]
+  },
+  "features": {
+    "label": "Funcții",
+    "title": "Toate instrumentele de care are nevoie Mac-ul tău.",
+    "subtitle": "Un set complet de instrumente pentru macOS, proiectat cu aceeași grijă pe care Apple o pune în hardware-ul său.",
+    "items": [
+      {
+        "title": "Curățarea fișierelor inutile",
+        "desc": "Elimină automat cache-ul, jurnalele și fișierele inutile de sistem. Recuperează gigaocteți în câteva secunde, fără efort."
+      },
+      {
+        "title": "Căutare de duplicate",
+        "desc": "Găsește copii exacte comparând conținutul fișierelor, așa că fișierele care doar seamănă nu sunt marcate niciodată. Păstrează cea mai bună copie și trimite restul la Coș."
+      },
+      {
+        "title": "Analiză de stocare și hartă a spațiului",
+        "desc": "Vezi discul ca o hartă colorată în care fiecare dosar are mărimea spațiului pe care îl ocupă. Dă clic ca să intri în el; dă clic dreapta ca să îl afișezi sau să îl elimini."
+      },
+      {
+        "title": "Protecția confidențialității",
+        "desc": "Șterge în siguranță istoricul de navigare, cookie-urile și urmele aplicațiilor. Confidențialitatea ta, complet sub controlul tău."
+      },
+      {
+        "title": "Curățare pentru dezvoltatori și AI",
+        "desc": "Curăță datele de build Xcode, node_modules, cache-ul pachetelor și modelele AI locale (Ollama, Hugging Face, LM Studio), cu o notă despre ce se descarcă din nou."
+      },
+      {
+        "title": "Scanare de fișiere mari",
+        "desc": "Găsește și elimină imediat descărcările vechi, arhivele și fișierele uitate care ocupă spațiu de ani de zile."
+      },
+      {
+        "title": "Căutare inteligentă",
+        "desc": "Descrie cu cuvintele tale ce cauți, de exemplu „pdf-uri din gmail” sau „clipuri video de peste 1 GB mai vechi de 6 luni”, în română sau în oricare dintre cele 25 de limbi ale aplicației. Caută în nume, în textul din fișiere și în sursa de unde provin."
+      },
+      {
+        "title": "Bara de meniu și alerte inteligente",
+        "desc": "Spațiu liber, procesor, memorie, rețea sau baterie lângă ceas. Primești o alertă când o aplicație solicită procesorul, memoria e pe terminate, Mac-ul se încinge sau discul se umple."
+      },
+      {
+        "title": "Monitor de sistem în timp real",
+        "desc": "Procesor, presiunea memoriei, disc, rețea, starea bateriei și temperatură în timp real, plus aplicațiile care consumă cel mai mult. Actualizare la fiecare 2 secunde."
+      },
+      {
+        "title": "Anulare și ștergere sigură",
+        "desc": "Totul ajunge mai întâi la Coș. Pune la loc cu un clic sau șterge definitiv când ești sigur de alegere."
+      },
+      {
+        "title": "Dezinstalare de aplicații",
+        "desc": "Elimină o aplicație împreună cu fișierele ei de suport ascunse, cache-ul și preferințele, astfel încât să nu rămână nimic în urmă."
+      },
+      {
+        "title": "Manager de pornire",
+        "desc": "Vezi fiecare aplicație și proces ajutător care pornește la login sau rulează în fundal și oprește ce îți încetinește Mac-ul."
+      }
+    ]
+  },
+  "lifestyle": {
+    "label": "O experiență fluidă",
+    "title": "Se simte nativ.",
+    "titleAccent": "Pentru că este.",
+    "body": "MacDiskCleaner este construit de la zero pentru macOS. Folosește API-uri native, respectă modelul de securitate al sistemului și rulează nativ atât pe Mac-uri cu Apple Silicon, cât și pe cele cu Intel.",
+    "points": [
+      "Limbaj de design nativ macOS",
+      "Optimizat pentru Apple Silicon și Intel",
+      "Scanare locală, cu confidențialitatea pe primul loc",
+      "Scanări programate care rulează discret în fundal"
+    ]
+  },
+  "howit": {
+    "label": "Cum funcționează",
+    "title": "Trei pași. Rezultate reale.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Descarcă și instalează",
+        "desc": "O singură descărcare mică (sub 10 MB), care rulează nativ pe Apple Silicon și Intel, cu macOS 12 sau mai nou. O tragi în Aplicații și e gata."
+      },
+      {
+        "num": "02",
+        "title": "Pornește o scanare inteligentă",
+        "desc": "Un clic lansează o scanare amănunțită a întregului Mac: fișiere inutile, duplicate, fișiere mari și altele."
+      },
+      {
+        "num": "03",
+        "title": "Curăță fără griji",
+        "desc": "Verifică ce s-a găsit, alege ce elimini și recuperează spațiul în siguranță. Fără surprize."
+      }
+    ]
+  },
+  "screenshots": {
+    "label": "Previzualizarea aplicației",
+    "titleStart": "Vezi fiecare ecran.",
+    "titleAccent": "O să îți placă fiecare detaliu.",
+    "subtitle": "Explorează interfața reală MacDiskCleaner: frumoasă, intuitivă și eficientă.",
+    "tabs": [
+      {
+        "id": "dashboard",
+        "label": "Panou principal",
+        "title": "Panou inteligent",
+        "desc": "O privire completă asupra stocării Mac-ului: inelul de utilizare a discului, spațiul recuperabil și recomandări de curățare personalizate, toate într-un singur loc."
+      },
+      {
+        "id": "duplicates",
+        "label": "Duplicate",
+        "title": "Căutare de duplicate",
+        "desc": "Găsește și elimină fișiere duplicate exacte de pe tot Mac-ul. Gruparea inteligentă îți permite să păstrezi originalele și să ștergi copiile."
+      },
+      {
+        "id": "largefiles",
+        "label": "Fișiere mari",
+        "title": "Scanare de fișiere mari",
+        "desc": "Localizează imediat fișierele uriașe care îți ocupă pe tăcute stocarea. Sortează după dimensiune și recuperează spațiu rapid."
+      },
+      {
+        "id": "oldfiles",
+        "label": "Fișiere vechi",
+        "title": "Curățarea fișierelor vechi",
+        "desc": "Identifică fișierele pe care nu le-ai deschis de luni sau ani. Arhivează-le sau șterge-le în siguranță și eliberează gigaocteți irosiți."
+      },
+      {
+        "id": "cleanup",
+        "label": "Curățare inteligentă",
+        "title": "Curățare cu un clic",
+        "desc": "Elimină fișierele inutile cu un singur clic. Cache, cache de dezvoltare, fișiere temporare, jurnale, descărcări și duplicate, toate identificate și curățate în siguranță dintr-o mișcare."
+      },
+      {
+        "id": "uninstaller",
+        "label": "Dezinstalare",
+        "title": "Dezinstalare de aplicații",
+        "desc": "Vezi dimensiunea reală a fiecărei aplicații cu tot cu date, descoperă-le pe cele nedeschise de 90 de zile și elimină o aplicație împreună cu cache-ul, preferințele și fișierele ei de suport."
+      },
+      {
+        "id": "privacy",
+        "label": "Curățarea confidențialității",
+        "title": "Curățarea confidențialității",
+        "desc": "Șterge istoricul de navigare, cache-ul și cookie-urile, plus cache-ul de miniaturi Privire rapidă, dintr-un singur loc."
+      },
+      {
+        "id": "startup",
+        "label": "Manager de pornire",
+        "title": "Manager de pornire",
+        "desc": "Vezi tot ce e setat să pornească automat la login și dezactivează ce nu îți trebuie, pentru un Mac mai rapid și mai silențios."
+      }
+    ]
+  },
+  "pricing": {
+    "label": "Prețuri",
+    "title": "Simplu. Corect. Un singur preț.",
+    "subtitle": "Fără abonamente. Fără costuri ascunse. Al tău pentru totdeauna.",
+    "free": {
+      "name": "Gratuit",
+      "price": "$0",
+      "sub": "Gratuit pentru totdeauna.",
+      "features": [
+        "Scanezi tot Mac-ul, fără nimic ascuns sau estompat",
+        "Duplicate, fișiere mari și vechi, descărcări și fișiere inutile, toate vizibile",
+        "Curățare gratuită de până la 2 GB în total (limită pe viață)",
+        "Scanări nelimitate",
+        "Auto-Clean (curățare automată), alerte inteligente și widget în bara de meniu",
+        "Monitor de sistem în timp real"
+      ],
+      "cta": "Descarcă gratuit"
+    },
+    "pro": {
+      "badge": "CEA MAI BUNĂ OFERTĂ",
+      "name": "Pro",
+      "price": "$12.99",
+      "sub": "O singură plată. Niciodată abonament.",
+      "features": [
+        "Curățare nelimitată, fără plafonul de 2 GB",
+        "Eliminarea fișierelor mari și a celor inutile de dezvoltare (Xcode, node_modules)",
+        "Dezinstalarea aplicațiilor, inclusiv a fișierelor de suport rămase",
+        "Curățarea confidențialității: istoric de navigare, cache, cookie-uri, miniaturi",
+        "Auto-Clean nelimitat: la fiecare 7 zile sau lunar",
+        "Manager de pornire: elimină articole de login și procese ajutătoare din fundal",
+        "Monitor complet: istoric de 15 minute, toate aplicațiile, închiderea celor solicitante",
+        "Scanări programate: scanare automată în fundal",
+        "Actualizări pe viață"
+      ],
+      "cta": "Cumpără Pro — $12.99",
+      "macs": "Pentru 1 Mac"
+    },
+    "family": {
+      "badge": "5 MAC-URI",
+      "name": "Family",
+      "price": "$24.99",
+      "sub": "O singură plată. Până la 5 Mac-uri cu o singură cheie.",
+      "features": [
+        "Tot ce include Pro",
+        "Folosire pe până la 5 Mac-uri",
+        "O singură cheie de licență pentru toată familia",
+        "Schimbi Mac-urile oricând",
+        "Actualizări pe viață"
+      ],
+      "cta": "Cumpără Family — $24.99"
+    }
+  },
+  "faq": {
+    "label": "Întrebări frecvente",
+    "title": "Întrebări frecvente.",
+    "items": [
+      {
+        "q": "Este sigur de folosit?",
+        "a": "Da. MacDiskCleaner șterge doar fișierele pe care le aprobi explicit. Totul este mutat la Coș înainte de eliminarea definitivă, deci poți recupera orice, și nu atinge niciodată fișiere de sistem despre care nu a verificat că pot fi eliminate în siguranță."
+      },
+      {
+        "q": "Va funcționa pe Mac-ul meu?",
+        "a": "Da. MacDiskCleaner este compatibil cu macOS 12 Monterey sau mai nou, inclusiv cu cea mai recentă versiune macOS, atât pe Apple Silicon (M1 și mai noi), cât și pe Mac-uri Intel, fără Rosetta."
+      },
+      {
+        "q": "Pot vedea utilizarea procesorului și a memoriei RAM în bara de meniu?",
+        "a": "Da, gratuit. În Settings → Alerts & Menu Bar (Configurări → Alerte și bara de meniu) alegi ce apare lângă pictogramă: spațiu liber, procesor, memorie, rețea sau baterie. Un clic deschide procesorul, memoria, discul, rețeaua, bateria și cele trei aplicații care consumă cel mai mult."
+      },
+      {
+        "q": "Poate găsi fișiere PDF, ZIP sau Word?",
+        "a": "Da. Search (Căutare) găsește fișiere după nume, după textul din ele, după dimensiune, după dată și după locul de unde au fost descărcate. Încearcă „pdfs from gmail” (PDF-uri din Gmail), „zips bigger than 500 MB” (arhive zip mai mari de 500 MB) sau „excel from last year” (fișiere Excel de anul trecut). Căutarea este gratuită."
+      },
+      {
+        "q": "Versiunea gratuită chiar este gratuită?",
+        "a": "Da. Nu există perioadă de probă și nimic nu expiră: scanarea și vizualizarea tuturor rezultatelor sunt gratuite pentru totdeauna, iar în total poți curăța 2 GB fără să plătești. După 2 GB, aplicația cere Pro sau o cheie de licență înainte să mai șteargă ceva."
+      },
+      {
+        "q": "Ce deblochează exact Pro?",
+        "a": "Pro elimină plafonul de 2 GB al curățării gratuite și deblochează curățarea fișierelor mari și de dezvoltare, dezinstalarea aplicațiilor, curățarea confidențialității, managerul de pornire, scanările programate, Auto-Clean nelimitat și monitorul complet (toate aplicațiile, istoric de 15 minute, închiderea aplicațiilor solicitante), plus actualizări pe viață și asistență prioritară. O singură plată: $12.99 pentru 1 Mac sau $24.99 pentru până la 5 Mac-uri."
+      },
+      {
+        "q": "Funcționează pe Mac-uri mai vechi?",
+        "a": "MacDiskCleaner are nevoie de macOS 12 Monterey sau mai nou, pe Intel sau Apple Silicon, iar aceeași descărcare universală merge pe orice Mac compatibil. Pe macOS 11 Big Sur sau mai vechi nu se deschide; ghidurile noastre îți arată cum verifici dacă Mac-ul poate fi actualizat și cum eliberezi spațiu manual."
+      },
+      {
+        "q": "Este un abonament?",
+        "a": "Nu. Pro este o plată unică de $12.99, fără facturare recurentă. Licența este a ta."
+      },
+      {
+        "q": "Pe câte Mac-uri pot folosi o licență?",
+        "a": "Pro se activează pe 1 Mac. Planul Family ($24.99, plată unică) se activează pe până la 5 Mac-uri cu aceeași cheie. Ai un Mac nou? Alege Deactivate License (Dezactivează licența) pe cel vechi și activează cheia pe cel nou."
+      },
+      {
+        "q": "Pot primi banii înapoi?",
+        "a": "Da, rambursare integrală în 30 de zile, fără întrebări, pentru toate achizițiile Pro. Trimite-ne un mesaj de pe pagina de contact (macdiskcleaner.com/contact) cu cheia ta de licență."
+      },
+      {
+        "q": "Prin ce diferă de CleanMyMac sau OnyX?",
+        "a": "MacDiskCleaner se cumpără o singură dată, fără abonament, spre deosebire de planurile recurente CleanMyMac, și include un căutător ghidat de duplicate și un scaner de fișiere mari, pe care OnyX nu le are. Vezi comparația completă, funcție cu funcție, pentru detalii."
+      },
+      {
+        "q": "Colectează sau încarcă datele mele?",
+        "a": "Nu. Scanarea, detectarea duplicatelor și curățarea au loc pe Mac-ul tău; conținutul fișierelor, numele și căile dosarelor nu sunt trimise nicăieri. Aplicația se conectează la internet doar ca să îți activeze licența, să verifice actualizările, să țină contorul celor 2 GB gratuiți și să trimită o statistică anonimă zilnică (versiunea aplicației, macOS, limba, Gratuit sau Pro), pe care o poți dezactiva în Settings (Configurări)."
+      },
+      {
+        "q": "Cât costă Pro?",
+        "a": "Pro costă $12.99, o singură dată. Suma finală apare la finalizarea comenzii, înainte să plătești."
+      },
+      {
+        "q": "Ce fac dacă am nevoie de ajutor?",
+        "a": "Folosește pagina de contact (macdiskcleaner.com/contact) ca să ajungi direct la echipa de asistență. Răspundem la fiecare mesaj, iar clienții Pro au prioritate."
+      },
+      {
+        "q": "Am nevoie de internet ca să îl folosesc?",
+        "a": "Doar puțin, ca să activezi licența Pro prima dată și ca să verifici actualizările. Scanarea și curățarea funcționează complet offline."
+      }
+    ],
+    "moreTitle": "Mai ai o întrebare?",
+    "moreText": "Citim fiecare mesaj și răspundem în 1–2 zile lucrătoare.",
+    "moreCta": "Contactează-ne"
+  },
+  "footer": {
+    "privacy": "Politica de confidențialitate",
+    "terms": "Termeni",
+    "tagline": "Creat cu <heart></heart> pentru utilizatorii de Mac din toată lumea.",
+    "copyright": "© 2026 MacDiskCleaner. All rights reserved."
+  },
+  "success": {
+    "title": "Totul e gata.",
+    "subtitle": "Cheia ta de licență MacDiskCleaner Pro este gata. Ți-am trimis-o și pe e-mail.",
+    "keyLabel": "Cheia ta de licență",
+    "copy": "Copiază",
+    "copied": "Copiat",
+    "instructionsTitle": "Pașii următori",
+    "step1": "Descarcă și deschide MacDiskCleaner pe Mac.",
+    "step2": "În aplicație, alege MacDiskCleaner › Enter License Key… (Introdu cheia de licență) și lipește cheia de mai sus.",
+    "step3": "Dă clic pe Activate (Activează) și treci imediat la Pro.",
+    "downloadCta": "Descarcă MacDiskCleaner",
+    "supportNote": "Nu ai primit e-mailul? Verifică dosarul spam sau scrie-ne la macdiskcleaner.com/contact.",
+    "appNote": "Ai cumpărat din aplicație? Revino la MacDiskCleaner, iar Pro se deblochează automat în câteva secunde. Nu trebuie să lipești nimic."
+  },
+  "common": {
+    "home": "MacDiskCleaner",
+    "download": "Descarcă gratuit",
+    "downloadForMac": "Descarcă gratuit pentru Mac",
+    "ctaTitle": "Gata să îți cureți Mac-ul?",
+    "ctaSubtitle": "Descărcare gratuită. Nu ai nevoie de cont ca să începi.",
+    "versionLine": "Versiunea {version} · {size} MB · macOS 12 sau mai nou · Apple Silicon și Intel",
+    "faqTitle": "Întrebări frecvente",
+    "relatedTitle": "Ghiduri similare",
+    "updated": "Actualizat: {date}",
+    "readTime": "Timp de citire: {minutes} min",
+    "quickAnswer": "Răspuns scurt",
+    "inlineCtaTitle": "Rezolvă totul dintr-o scanare cu MacDiskCleaner",
+    "inlineCtaText": "Găsește fișiere inutile, duplicate și fișiere mari pe tot Mac-ul, îți arată totul gratuit și mută mai întâi la Coș ce alegi, ca să nu pierzi nimic din greșeală.",
+    "allGuides": "Toate ghidurile",
+    "blogTitle": "Ghiduri de curățare Mac și sfaturi de stocare",
+    "blogDescription": "Ghiduri practice și precise pentru eliberarea spațiului pe Mac: fișiere inutile, Date de sistem, duplicate, fișiere mari, Coșul și altele.",
+    "blogH1": "Ghiduri de curățare Mac",
+    "blogLead": "Ghiduri practice și precise ca să eliberezi spațiu și să îți păstrezi Mac-ul rapid.",
+    "blogBreadcrumb": "Blog",
+    "moreInEnglish": "Mai multe ghiduri în engleză"
+  },
+  "footerLinks": {
+    "developers": "Pentru dezvoltatori",
+    "changelog": "Istoricul versiunilor",
+    "safety": "Siguranță",
+    "vsCleanMyMac": "vs. CleanMyMac",
+    "contact": "Contact",
+    "help": "Ajutor",
+    "download": "Descărcare",
+    "guides": "Ghiduri",
+    "systemData": "Date de sistem",
+    "macCleaner": "Curățare Mac",
+    "diskAnalyzer": "Analiză disc",
+    "macOptimizer": "Optimizare Mac",
+    "macStorageCleaner": "Curățare stocare Mac",
+    "macMemoryCleaner": "Curățare memorie Mac",
+    "systemMonitor": "Monitor de sistem Mac",
+    "fileSearch": "Căutare fișiere pe Mac",
+    "uninstaller": "Dezinstalare",
+    "duplicates": "Căutare de duplicate",
+    "largeFiles": "Fișiere mari",
+    "noSubscription": "Fără abonament"
+  },
+  "downloadStarter": {
+    "started": "Descărcarea a început",
+    "notStarted": "Nu a început? <link>Dă clic aici ca să descarci</link>.",
+    "firstTime": "Instalează în mai puțin de un minut:",
+    "step1": "Deschide fișierul descărcat <b>MacDiskCleaner.dmg</b> și trage <b>MacDiskCleaner</b> în dosarul <b>Aplicații</b>.",
+    "step2": "Deschide MacDiskCleaner din Aplicații. Prima dată, macOS îți cere să confirmi deschiderea unei aplicații descărcate de pe internet. Dă clic pe <b>Deschide</b>. Aplicația este semnată și notarizată (verificată) de Apple.",
+    "step3": "Asta e tot. Când apare o versiune nouă, aplicația te anunță și se actualizează cu un clic."
+  },
+  "contact": {
+    "metaTitle": "Contact asistență MacDiskCleaner",
+    "metaDescription": "Contactează asistența MacDiskCleaner pentru chei de licență, mutarea Pro pe un Mac nou, rambursări, erori sau idei. Răspundem în 1–2 zile lucrătoare.",
+    "title": "Scrie-ne",
+    "lead": "Întrebări, erori sau idei de funcții: citim tot și răspundem în 1–2 zile lucrătoare.",
+    "sentTitle": "Mesaj trimis",
+    "sentText": "Mulțumim, revenim în curând.",
+    "sendAnother": "Trimite alt mesaj",
+    "name": "Nume",
+    "email": "E-mail",
+    "topic": "Subiect",
+    "message": "Mesaj",
+    "send": "Trimite mesajul",
+    "catGeneral": "Întrebare generală",
+    "catSupport": "Asistență / problemă tehnică",
+    "catBug": "Raportează o eroare",
+    "catSuggestion": "Sugestie de funcție",
+    "errorGeneric": "Ceva nu a mers. Încearcă din nou sau scrie-ne direct pe e-mail, mai jos.",
+    "errorNetwork": "Serverul nu răspunde. Verifică conexiunea și încearcă din nou sau scrie-ne direct pe e-mail, mai jos.",
+    "emailNote": "Clienți Pro: includeți cheia de licență în mesaj pentru ajutor prioritar. Răspundem pe e-mail, de obicei în 1–2 zile lucrătoare.",
+    "helpTitle": "Răspunsuri rapide",
+    "helpLead": "Multe întrebări au răspuns într-un minut. Dacă a ta nu e aici, trimite-ne un mesaj mai sus.",
+    "faq": [
+      {
+        "q": "Am cumpărat Pro, dar nu îmi găsesc cheia de licență",
+        "a": "Dacă ai cumpărat din aplicație, Pro se deblochează singur în câteva secunde. Cheia este trimisă și la adresa de e-mail folosită la plată, de la license@macdiskcleaner.com, așa că verifică și dosarul spam. Tot nu o găsești? Trimite-ne un mesaj cu acea adresă de e-mail și ți-o retrimitem."
+      },
+      {
+        "q": "Cum îmi mut licența pe un Mac nou?",
+        "a": "Pe Mac-ul vechi, deschide Settings → License → Manage… (Configurări → Licență → Gestionează) și alege Deactivate on This Mac (Dezactivează pe acest Mac), apoi introdu aceeași cheie pe Mac-ul nou. Dacă nu mai ai Mac-ul vechi sau a fost șters, trimite-ne cheia și o eliberăm noi."
+      },
+      {
+        "q": "Scrie că cheia mea este deja folosită",
+        "a": "Fiecare cheie Pro acoperă un Mac (Family acoperă cinci). Dacă ai înlocuit sau resetat un Mac, cel vechi poate ocupa încă locul. Trimite-ne cheia și numele Mac-ului pe care vrei să o folosești, iar noi eliberăm locul vechi."
+      },
+      {
+        "q": "Pot primi banii înapoi?",
+        "a": "Da. Fiecare achiziție Pro și Family are rambursare în 30 de zile. Alege „Asistență / problemă tehnică” mai sus și scrie adresa de e-mail folosită la cumpărare."
+      },
+      {
+        "q": "Cum raportez o eroare?",
+        "a": "Alege „Raportează o eroare” și spune-ne modelul de Mac, versiunea macOS, versiunea MacDiskCleaner (MacDiskCleaner → About, adică Despre) și pașii care duc la problemă. O captură de ecran ajută mult."
+      }
+    ],
+    "linksTitle": "Mai mult ajutor",
+    "linkHelp": "Centru de ajutor: primii pași, curățare, alerte și licențe",
+    "linkPricing": "Planuri și prețuri: Gratuit, Pro și Family",
+    "linkSecurity": "Securitate și confidențialitate: ce citește și ce trimite aplicația",
+    "linkDownloads": "Descarcă cea mai recentă versiune"
+  },
+  "notFound": {
+    "title": "Pagina nu este aici.",
+    "text": "Linkul poate fi vechi sau scris greșit. Iată ce caută cei mai mulți:",
+    "home": "Acasă",
+    "pricing": "Prețuri",
+    "guides": "Ghiduri",
+    "contact": "Contactează asistența"
+  },
+  "cookie": {
+    "text": "Cu permisiunea ta, site-ul folosește Google Analytics ca să vedem ce pagini sunt utile. Fără reclame, fără date vândute. Vezi <link>Politica de confidențialitate</link>.",
+    "decline": "Refuz",
+    "accept": "Accept",
+    "label": "Preferințe cookie"
+  },
+  "macCheck": {
+    "supported": "Mac-ul tău: {mac}. MacDiskCleaner funcționează pe el.",
+    "tooOldTitle": "Mac-ul tău rulează {mac}",
+    "tooOldText": "MacDiskCleaner are nevoie de macOS 12 Monterey sau mai nou, deci nu se va deschide pe acest Mac. Poți totuși să eliberezi spațiu manual cu aceste ghiduri gratuite:",
+    "guide1": "Mac-ul tău poate trece la Monterey? Verifică modelul",
+    "guide2": "Eliberează spațiu manual pe Big Sur sau Catalina",
+    "downloadAnyway": "Descarcă oricum",
+    "unknown": "Funcționează pe macOS 12 Monterey sau mai nou, pe Apple Silicon și Intel. Verificare: meniul Apple → Despre acest Mac.",
+    "otherTitle": "MacDiskCleaner este o aplicație pentru Mac",
+    "otherText": "Deschide această pagină pe Mac ca să o descarci: macdiskcleaner.com/downloads"
+  },
+  "homeMore": {
+    "menubar": {
+      "label": "Monitor în bara de meniu",
+      "title": "Starea Mac-ului tău,",
+      "titleAccent": "la un clic distanță.",
+      "body": "Vezi ce face Mac-ul fără să deschizi nicio fereastră. MacDiskCleaner stă lângă ceas și te anunță înainte ca problemele mici să devină încetiniri.",
+      "points": [
+        "Procesor, memorie, spațiu liber, rețea sau baterie lângă pictogramă",
+        "Primele 3 aplicații după procesor, memorie sau disc, cu un clic",
+        "Alerte pentru aplicații solicitante, memorie puțină, căldură și disc plin",
+        "Pornește la login și continuă să urmărească, chiar cu fereastra închisă"
+      ],
+      "cta": "Descoperă monitorul de sistem",
+      "alt": "Monitorul MacDiskCleaner cu procesor, memorie, disc, rețea și baterie"
+    },
+    "search": {
+      "label": "Căutare inteligentă",
+      "title": "Găsește orice fișier.",
+      "titleAccent": "Doar descrie-l.",
+      "body": "Nu mai căuta prin dosare. Scrie ce îți amintești (un tip de fișier, o dimensiune, o dată sau de unde a venit), iar MacDiskCleaner îl găsește într-o clipă, inclusiv cuvinte din PDF-uri și documente.",
+      "examples": [
+        "videos over 1 GB older than 6 months",
+        "zips bigger than 500 MB",
+        "dmgs older than a month",
+        "pdfs from gmail",
+        "screenshots from last year",
+        "screen recordings over 500 MB"
+      ],
+      "cta": "Vezi tot ce poate face Search",
+      "alt": "Căutarea MacDiskCleaner cu exemple de interogări și acces rapid"
+    },
+    "pros": {
+      "label": "Pentru orice fel de muncă",
+      "title": "Pentru felul în care lucrezi tu.",
+      "subtitle": "Ghiduri practice ca Mac-ul să rămână rapid și cu spațiu, indiferent ce faci pe el.",
+      "items": [
+        {
+          "title": "Dezvoltatori",
+          "desc": "Descoperă build-uri scăpate de sub control, procese de tip watcher și Docker și curăță cache-ul Xcode și npm.",
+          "href": "/blog/mac-performance-for-developers"
+        },
+        {
+          "title": "Editori video",
+          "desc": "Urmărește temperatura și spațiul liber în timpul exporturilor și arhivează filmările vechi.",
+          "href": "/blog/mac-performance-for-video-editors"
+        },
+        {
+          "title": "Producători muzicali",
+          "desc": "Prinde aplicațiile din fundal înainte să provoace pocnituri și întreruperi.",
+          "href": "/blog/mac-performance-for-music-producers"
+        },
+        {
+          "title": "Designeri",
+          "desc": "Păstrează memorie și spațiu de lucru liber pentru Photoshop și Figma.",
+          "href": "/blog/mac-performance-for-designers"
+        },
+        {
+          "title": "Lucru la distanță",
+          "desc": "Află în câteva secunde dacă apelul sacadat vine de la Mac sau de la rețea.",
+          "href": "/blog/mac-performance-for-remote-workers"
+        },
+        {
+          "title": "Fotografi",
+          "desc": "Găsește poze duplicate și fișiere RAW uriașe care îți umplu discul.",
+          "href": "/blog/mac-storage-for-photographers"
+        },
+        {
+          "title": "Studenți",
+          "desc": "Eliberează SSD-ul mic al unui MacBook fără să pierzi cursurile.",
+          "href": "/blog/mac-storage-for-students"
+        },
+        {
+          "title": "Mac-uri mai vechi",
+          "desc": "Fă un Mac mai vechi să pară din nou rapid, pas cu pas.",
+          "href": "/blog/speed-up-old-mac"
+        }
+      ]
+    },
+    "guides": {
+      "label": "Ghiduri",
+      "title": "Ghiduri Mac populare.",
+      "all": "Vezi toate ghidurile",
+      "compare": "Compari aplicații?",
+      "vs": "MacDiskCleaner vs"
+    }
+  },
+  "a11y": {
+    "toggleMenu": "Deschide sau închide meniul",
+    "changeLanguage": "Schimbă limba",
+    "breadcrumb": "Cale de navigare",
+    "yes": "Da",
+    "no": "Nu",
+    "love": "drag",
+    "laptopAlt": "MacDiskCleaner pe un MacBook Pro",
+    "deskAlt": "MacBook Pro pe un birou"
+  }
+}

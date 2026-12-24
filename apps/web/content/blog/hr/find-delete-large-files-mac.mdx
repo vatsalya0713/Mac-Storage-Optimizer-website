@@ -1,0 +1,193 @@
+---
+title: "Kako pronaći velike datoteke na MacBooku ili Macu (po veličini)"
+description: "Pronađite velike datoteke na MacBooku uz Finder, Pohranu, Spotlight i Terminal. Saznajte koje možete sigurno izbrisati i kako osloboditi prostor."
+date: "2026-02-11"
+updated: "2026-12-24"
+keywords: ["kako pronaći velike datoteke na macu", "velike datoteke macbook", "pretraživanje velikih datoteka mac", "pretraživanje po veličini datoteke mac", "pronaći velike datoteke na macbooku", "najveće datoteke mac terminal", "brisanje velikih datoteka mac"]
+tldr: "U Finderu pritisnite Command-F, kliknite Ovaj Mac, promijenite Vrsta u Ostalo… → Veličina datoteke i postavite „je veće od” 1 GB. Ili otvorite Postavke sustava → Općenito → Pohrana, kliknite ⓘ pokraj Dokumenata i ondje pogledajte velike datoteke. Oboje je besplatno i ugrađeno. Za mape koje pretraživanje Findera preskače koristite Terminal ili skener diska. Datoteke najprije premjestite u Smeće i ispraznite ga tek kad ništa ne nedostaje."
+related: ["find-duplicate-files-mac", "how-to-clean-up-mac-hard-drive", "what-is-taking-up-space-on-mac"]
+faq:
+  - q: "Kako vidjeti najveće datoteke na MacBooku?"
+    a: "Otvorite Postavke sustava → Općenito → Pohrana, kliknite ⓘ pokraj Dokumenata i odaberite prikaz velikih datoteka ili pregled datoteka poredajte po veličini. U Finderu tražite na „Ovaj Mac” uz Veličina datoteke „je veće od” 1 GB i rezultate poredajte po veličini."
+  - q: "Kako u Finderu tražiti datoteke po veličini?"
+    a: "Pritisnite Command-F, kliknite Ovaj Mac, otvorite prvi izbornik, odaberite Ostalo…, označite Veličina datoteke i kliknite OK. Zatim odaberite „je veće od”, upišite broj i odaberite MB ili GB."
+  - q: "Koje velike datoteke mogu sigurno izbrisati na Macu?"
+    a: "Stare instalacije (.dmg, .pkg), već raspakirane zip arhive, odgledane videozapise, dovršene izvoze i duplikate. Ništa ne brišite u /System, unutar aplikacije ni unutar medijateke fotografija ili videozapisa."
+  - q: "Zašto Finder ne pronalazi neke velike datoteke?"
+    a: "Pretraživanje Findera koristi Spotlightov indeks i izostavlja sistemske datoteke i velik dio mape Biblioteka. Dodajte uvjet koji uključuje sistemske datoteke ili koristite Terminal odnosno skener diska."
+  - q: "Kako pronaći skrivene velike datoteke na Macu?"
+    a: "U Terminalu pokrenite find ~ -type f -size +1G. Uključuje skrivene datoteke i mapu Biblioteka. U Finderu Shift-Command-točka prikazuje skrivene datoteke u otvorenoj mapi."
+  - q: "Zašto je Mac i dalje pun nakon brisanja velikih datoteka?"
+    a: "Prostor se oslobađa tek kad ispraznite Smeće. Ako ga i tada nema, lokalne snimke stanja Time Machinea mogu podatke držati do jednog dana ili je prostor u Podacima sustava, a ne u pojedinačnim datotekama."
+---
+
+Deset zaboravljenih datoteka na MacBooku može zauzimati više od deset tisuća dokumenata. Zato je pretraživanje po veličini najbrži način vraćanja pohrane, osobito na modelu od 256 GB. Evo pet načina, od dva klika u postavkama do naredbe u Terminalu koja vidi sve, uz savjete što smijete izbrisati.
+
+## Koji način odabrati?
+
+| Način | Najbolji za | Vidi skrivene datoteke i Biblioteku? | Vrijeme |
+|---|---|---|---|
+| Postavke Pohrane | Brzi prvi pogled | Ne | 1 minuta |
+| Pretraživanje Findera | Točna veličina, vrsta ili datum | Djelomično | 2 minute |
+| Veličine mapa u Finderu | Pronalaženje teške mape | Samo u mapama koje otvorite | 5 minuta |
+| Terminal | Sve, uključujući skrivene datoteke | Da | 5 minuta |
+| MacDiskCleaner | Poredan popis, karta i sigurno uklanjanje | Biblioteku da, skrivene datoteke u Space Lensu | Nekoliko minuta |
+
+## 1. način: provjerite postavke Pohrane
+
+Najlakše je početi ovdje; radi na macOS Venturi i svim novijima.
+
+1. Otvorite **Apple izbornik → Postavke sustava → Općenito → Pohrana**.
+2. Pričekajte da šarena traka završi izračun.
+3. Kliknite **ⓘ** pokraj stavke **Dokumenti**.
+4. Otvorite prikaz **velikih datoteka**. Postoji i prikaz za **Preuzimanja**, a **pregled datoteka** pokazuje cijele mape s veličinama.
+5. Na vrhu popisa kliknite **Veličina** da ga poredate. Stupac **zadnjeg otvaranja** pokazuje što dugo niste koristili.
+
+Prije uklanjanja kliknite **Prikaži u Finderu** da znate što je datoteka i čemu pripada. Gumb **Obriši** ovdje nema uobičajenu stanku u Smeću, pa ga smatrajte konačnim.
+
+**Na macOS Montereyju** isti je alat u **Apple izbornik → O ovom Mac računalu → Pohrana → Upravljaj**.
+
+Ako je prikaz velikih datoteka prazan iako je disk pun, koristite pregled datoteka ili prijeđite na 2. način. I drugi korisnici Maca prijavili su isti prazan popis.
+
+## 2. način: tražite velike datoteke u Finderu
+
+Pretraživanje Findera daje najviše nadzora jer veličinu možete spojiti s vrstom datoteke i datumom.
+
+1. Otvorite **Finder** i pritisnite <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Pokraj **Traži** kliknite **Ovaj Mac**.
+3. Kliknite prvi izbornik, na kojem piše **Vrsta**, i odaberite **Ostalo…**.
+4. Označite **Veličina datoteke** i kliknite **OK**.
+5. Sljedeće izbornike postavite na **je veće od**, `1` i **GB**.
+6. Odaberite **Prikaz → kao popis** i kliknite stupac **Veličina** da najveće datoteke budu prve.
+
+Ako nema rezultata, pokušajte s 500 MB, zatim sa 100 MB.
+
+### Spojite veličinu s vrstom i datumom
+
+Kliknite **+** da dodate redak. Korisne kombinacije:
+
+- **Veličina datoteke** iznad 500 MB i **Vrsta** je **Film**: stari videozapisi i snimke zaslona
+- **Veličina datoteke** iznad 200 MB i **Naziv** sadrži `.dmg`: preostale instalacije
+- **Veličina datoteke** iznad 1 GB i **Datum zadnjeg otvaranja** prije datuma od prije godinu dana: zaboravljene datoteke
+
+### Spremite pretraživanje kao Pametnu mapu
+
+Ispod polja za pretraživanje kliknite **Spremi**, nazovite je „Velike datoteke” i ostavite označeno **dodavanje u rubni stupac**. Odsad jedan klik prikazuje sve velike datoteke na Macu, uvijek ažurno.
+
+### Uključite sistemske datoteke
+
+Finder sistemske datoteke izostavlja iz rezultata. Da ih vidite, kliknite **+**, odaberite **Ostalo…**, označite **sistemske datoteke** i postavite da su **uključene**. Koristite to da shvatite kamo je prostor otišao, a ne kao popis za brisanje.
+
+## 3. način: neka Finder pokaže veličine mapa
+
+Ponekad nema jedne goleme datoteke, nego mapa s tisućama srednjih. Finder uz mape obično prikazuje samo crtice.
+
+1. Otvorite osobnu mapu s <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>H</Kbd>.
+2. Odaberite **Prikaz → kao popis**.
+3. Pritisnite <Kbd>⌘</Kbd> <Kbd>J</Kbd> i označite **izračun svih veličina**.
+4. Poredajte po **Veličini**, otvorite najveću mapu i ponovite.
+
+Brojke se mogu pojaviti tek nakon nekoliko minuta. Dobro radi u mapama **Filmovi**, **Dokumenti** i **Preuzimanja**.
+
+## 4. način: pronađite velike datoteke u Terminalu
+
+Terminal vidi skrivene datoteke i mapu Biblioteka. Naredbe u nastavku **samo ispisuju datoteke i ništa ne brišu**.
+
+30 najvećih datoteka od 1 GB naviše u vašoj osobnoj mapi:
+
+```bash
+find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -hr | head -30
+```
+
+Najveće mape u osobnoj mapi i Biblioteci:
+
+```bash
+du -sh ~/* ~/Library/* 2>/dev/null | sort -hr | head -20
+```
+
+Puno brže pretraživanje preko Spotlightova indeksa, ali s istim prazninama kao Finder:
+
+```bash
+mdfind -onlyin ~ 'kMDItemFSSize > 1000000000'
+```
+
+Promijenite `+1G` u `+500M` da uključite manje datoteke. Ako Terminal traži pristup Radnoj površini, Dokumentima ili Preuzimanjima, dopustite ga, inače te mape izostaju.
+
+<Callout type="note">
+**Zašto se Terminal i Finder ponekad ne slažu.** Neke datoteke izgledaju veće nego što jesu. Disk virtualnog računala ili Dockera u Finderu može prikazivati 60 GB, a koristiti samo 12 GB. Prva naredba koristi `du`, koji prijavljuje stvarno zauzet prostor na disku. Tako i iCloud datoteka s ikonom oblaka ima veličinu, ali na Macu ne zauzima prostor.
+</Callout>
+
+## 5. način: pronađite i uklonite velike datoteke MacDiskCleanerom
+
+[Pronalazač velikih datoteka MacDiskCleanera](/large-file-finder-mac) sve to stavlja u jedan prozor. Velike datoteke možete tražiti na tri načina.
+
+### Popis Large Files (Velike datoteke)
+
+1. [Preuzmite MacDiskCleaner](/downloads), otvorite ga i dopustite **Puni pristup disku** da budu uključeni Radna površina, Dokumenti i Preuzimanja.
+2. Pokrenite skeniranje. Za velike datoteke dovoljan je **Quick scan** (Brzo skeniranje).
+3. U rubnom stupcu otvorite **Large Files**. Navodi datoteke od 100 MB naviše, najveće prve.
+4. Filtar prebacite na **> 500 MB**, **> 1 GB** ili **> 5 GB**.
+5. Kliknite **Last Opened** (Zadnje otvaranje) da pronađete datoteke koje više ne koristite. Dvostrukim klikom otvorite datoteku ili desnim klikom odaberite **Reveal in Finder** (Prikaži u Finderu).
+6. Odaberite nepotrebno, kliknite **Move to Trash** (Premjesti u Smeće) i potvrdite.
+
+### Pretražujte običnim riječima
+
+Otvorite **Search** (Pretraživanje) i upišite što mislite, na primjer `videozapisi veći od 1 GB, stariji od 6 mjeseci`. Pretraživanje razumije hrvatski i svih 25 jezika aplikacije. Postoje gotovi prečaci za velike videozapise, instalacije, arhive i datoteke koje godinu dana niste dirali.
+
+![Pretraživanje MacDiskCleanera s primjerima po veličini i starosti i prečacima za videozapise, instalacije, arhive i zaboravljene datoteke](/real-app-search.png)
+
+### Space Lens i Storage
+
+**Space Lens** (karta diska) crta mape kao kartu, pa se najteža ističe, uključujući mjesta koja pretraživanje Findera preskače. **Storage** (Pohrana) pokazuje kako se disk dijeli na dokumente, aplikacije, podatke aplikacija, razvojne datoteke i predmemorije.
+
+![Zaslon Storage MacDiskCleanera s diskom podijeljenim na dokumente, podatke aplikacija, razvojne datoteke, predmemorije i aplikacije](/real-app-storage.png)
+
+**Što je besplatno, a što Pro?** Skeniranje i pregled svakog rezultata su besplatni. Za uklanjanje datoteka izravno s popisa Large Files treba Pro, jednokratno plaćanje od $12.99. U besplatnom planu datoteke i dalje možete ukloniti iz Searcha, Space Lensa i Old Files (Stare datoteke), do ukupno 2 GB, ili pomoću **Reveal in Finder** sami izbrisati.
+
+Ništa ne zaobilazi Smeće bez pitanja. Predomislite li se, u aplikaciji otvorite **Recently Deleted** (Nedavno obrisano) i kliknite **Put Back** (Vrati), dok niste ispraznili Smeće. Popis Large Files izostavlja sadržaj aplikacija i medijateka fotografija te razvojne mape i mape predmemorije, jer se pojedinačne datoteke ondje ne bi smjele ručno uklanjati.
+
+<DownloadCTA />
+
+## Gdje se na MacBooku skrivaju velike datoteke
+
+<Figure src="/infographics/large-files-where-it.svg" width="640" height="994" alt="Uobičajena mjesta velikih datoteka na Macu: Preuzimanja, Filmovi, kopije iPhonea u MobileSyncu, virtualna računala i Docker, razvojne datoteke" caption="Najprije provjerite ova mjesta. Objašnjavaju većinu punih MacBookova." />
+
+- **Preuzimanja:** instalacije, zip arhive i videozapisi koji su vam trebali jednom
+- **Filmovi:** snimke zaslona, izvozi i medijateke iMovieja ili Final Cuta
+- **Sigurnosne kopije iPhonea i iPada:** u `~/Library/Application Support/MobileSync/Backup`. Uklonite ih kroz Finder: spojite uređaj, otvorite **Općenito → Upravljanje sigurnosnim kopijama** i ondje izbrišite stare. Pogledajte [gdje se čuvaju kopije iPhonea](/blog/iphone-backups-location-mac).
+- **Virtualna računala i Docker:** jedna slika diska može imati desetke gigabajta. Izbrišite je u aplikaciji koja ju je stvorila.
+- **Razvojne datoteke:** simulatori i podaci izgradnje Xcodea u `~/Library/Developer`
+- **Mail i Poruke:** godine privitaka, raspršene u mnogo datoteka
+
+Za otvaranje mape u Biblioteci pritisnite <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> u Finderu i zalijepite putanju.
+
+## Koje velike datoteke smijete izbrisati?
+
+<Figure src="/infographics/large-files-safe-it.svg" width="640" height="722" alt="Semafor za velike datoteke: izbrišite stare instalacije i raspakirane arhive, premjestite ili provjerite videozapise, kopije i virtualna računala, nikad ne brišite sistemske datoteke ni sadržaj aplikacija i medijateka" caption="Zeleno može otići, žuto treba pogledati, crveno ostaje." />
+
+| Datoteka | Što učiniti | Zašto |
+|---|---|---|
+| Instalacije `.dmg` i `.pkg` | Izbrisati | Aplikacija je već instalirana i može se ponovno preuzeti |
+| Raspakirane `.zip` arhive | Izbrisati | Sadržaj već imate |
+| Odgledani filmovi i serije | Izbrisati | Kupljeno se obično može ponovno preuzeti |
+| Vlastiti videozapisi i izvozi | Premjestiti na vanjski disk | Ne mogu se zamijeniti |
+| Sigurnosne kopije iPhonea | Provjeriti datum pa ukloniti kroz Finder | Stara može biti jedina kopija izgubljenog telefona |
+| Diskovi virtualnih računala | Izbrisati u aplikaciji za virtualna računala | Nestaje sve što je unutra |
+| `.photoslibrary`, `.fcpbundle` | Zadržati, čistiti u aplikaciji | To je cijela vaša medijateka u jednoj datoteci |
+| `/System`, slika mirovanja, swap datoteke | Ne dirati | Njima upravlja sam macOS |
+
+## Kako sigurno izbrisati velike datoteke
+
+1. **Saznajte što je.** Pritisnite <Kbd>Space</Kbd> za pregled ili točan naziv potražite na internetu.
+2. **Provjerite kad je zadnji put otvorena** pomoću <Kbd>⌘</Kbd> <Kbd>I</Kbd>.
+3. **Nezamjenjivo premjestite** na vanjski disk ili u oblak. Kopiju jednom otvorite prije brisanja izvornika. Kako to napraviti, pokazuje vodič o [premještanju datoteka na vanjski disk](/blog/move-files-external-drive-mac).
+4. **Ostalo premjestite u Smeće** pomoću <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>.
+5. **Koristite Mac jedan dan**, a zatim ispraznite Smeće. Tek se tada prostor oslobađa.
+
+## Česte pogreške
+
+- **Izbrisati datoteku jer joj je naziv čudan.** Dugi nasumični nazivi obično pripadaju aplikaciji. Pogledajte u kojoj je mapi.
+- **Brisati iz iCloud Drivea radi prostora.** Datoteka nestaje sa svih uređaja. Radije je kliknite desnom tipkom i odaberite **Ukloni preuzimanje**: ostaje na iCloudu, a nestaje s Maca.
+- **Otvoriti medijateku s „Prikaži sadržaj paketa”** i ukloniti najveće datoteke. To kvari medijateku.
+- **Tražiti samo velike datoteke.** Predmemorije, pošta i duplikati sastoje se od malih. Ako ovdje nađete malo, potražite [duplikate datoteka](/blog/find-duplicate-files-mac) i provjerite [Podatke sustava](/clear-system-data-mac).
+- **Nikad ne ponoviti.** Jednom mjesečno pogledajte Pametnu mapu „Velike datoteke” i disk se neće neprimjetno napuniti.

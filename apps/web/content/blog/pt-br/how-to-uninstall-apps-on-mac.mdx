@@ -1,0 +1,136 @@
+---
+title: "Como desinstalar apps no Mac e no MacBook (5 formas que funcionam)"
+description: "Desinstale ou apague apps em qualquer Mac ou MacBook: Finder, Launchpad, ajustes de Armazenamento, desinstalador do próprio app, Homebrew e o que fazer quando um app não sai."
+date: "2026-12-19"
+keywords: ["desinstalar app mac", "como desinstalar programas no mac", "apagar aplicativo mac", "excluir app macbook", "remover aplicativos mac", "desinstalar programas macbook"]
+tldr: "Encerre o app, abra Finder → Aplicativos e arraste-o para o Lixo (ou pressione Command-Delete), depois esvazie o Lixo. Apps da App Store também podem ser removidos pelo Launchpad e, no macOS Ventura ou posterior, em Ajustes do Sistema → Geral → Armazenamento → Aplicativos. Se o app tiver o próprio desinstalador, use-o. Arrastar um app para o Lixo deixa ajustes e caches para trás; remova-os também se não for usar o app de novo."
+related: ["uninstall-apps-completely-mac", "how-to-delete-files-mac-wont-delete", "mac-startup-items"]
+faq:
+  - q: "Como desinstalo um app no Mac?"
+    a: "Encerre o app, abra o Finder, clique em Aplicativos na barra lateral, arraste o app para o Lixo (ou selecione-o e pressione Command-Delete) e esvazie o Lixo. Funciona igual em todos os Macs, incluindo MacBook Air e MacBook Pro."
+  - q: "Apagar um app no Mac é o mesmo que desinstalar?"
+    a: "Sim. A maioria dos apps do Mac não tem uma etapa separada de desinstalação: ao mover o app para o Lixo e esvaziá-lo, ele está desinstalado. A diferença são os restos: ajustes, caches e arquivos de suporte ficam na pasta Biblioteca até você removê-los."
+  - q: "Como apago um app do MacBook que não vai para o Lixo?"
+    a: "Encerre-o primeiro, inclusive o ícone na barra de menus. Se o macOS disser que ele está aberto, use Forçar Encerrar (Option-Command-Esc) ou o Monitor de Atividade e tente de novo. Se disser que o app é necessário para o macOS, ele é um app integrado da Apple e não pode ser removido."
+  - q: "Por que o Launchpad não mostra um X no app?"
+    a: "O Launchpad só mostra o X em apps instalados da App Store. Apps baixados de um site precisam ser removidos na pasta Aplicativos do Finder."
+  - q: "Apagar um app cancela a assinatura?"
+    a: "Não. A assinatura continua depois que você apaga o app. Cancele na App Store (clique no seu nome e em Ajustes da Conta → Assinaturas) ou com a empresa que cobra você."
+  - q: "Como removo um app do Dock?"
+    a: "Arraste o ícone para fora do Dock até aparecer Remover, ou clique nele com o botão direito e escolha Opções → Remover do Dock. Isso remove só o atalho, não o app."
+  - q: "Posso reinstalar um app depois de apagá-lo?"
+    a: "Sim. Os apps da App Store ficam na lista de compras da sua conta, e os outros podem ser baixados de novo no site do desenvolvedor. Os ajustes só voltam se você tiver mantido os arquivos do app na Biblioteca."
+---
+
+Desinstalar um app no Mac é, na maioria das vezes, só arrastar. Quase nenhum app tem painel de controle nem assistente de desinstalação: você move o app para o Lixo, esvazia e pronto. O que atrapalha é todo o resto: apps que não deixam ser apagados, apps com desinstalador próprio e os arquivos que um app deixa na pasta Biblioteca.
+
+Este guia mostra todas as formas de desinstalar ou apagar um app no Mac ou MacBook, qual usar e o que fazer quando um app não quer sair.
+
+## Antes de desinstalar: encerre o app
+
+O macOS não move um app para o Lixo enquanto ele está em execução. Encerre-o antes:
+
+- Escolha **Nome do app → Encerrar** na barra de menus ou pressione <Kbd>⌘</Kbd> <Kbd>Q</Kbd>.
+- Olhe o lado direito da barra de menus. Muitos apps continuam rodando ali depois que você fecha a janela.
+- Se ele não encerrar, pressione <Kbd>⌥</Kbd> <Kbd>⌘</Kbd> <Kbd>Esc</Kbd>, selecione o app e clique em **Forçar Encerrar**.
+
+## Método 1: arraste o app para o Lixo no Finder (funciona com qualquer app)
+
+É a forma padrão de apagar um app no Mac e serve tanto para apps da App Store quanto para apps baixados da web.
+
+1. Abra o **Finder** e clique em **Aplicativos** na barra lateral (ou pressione <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>A</Kbd>).
+2. Encontre o app. Alguns ficam em uma pasta com o próprio nome; abra-a e, se houver um desinstalador, use o Método 4.
+3. Arraste o app para o Lixo no Dock, ou selecione-o e pressione <Kbd>⌘</Kbd> <Kbd>Delete</Kbd>.
+4. Se for solicitado, digite a senha do Mac. Apps instalados para todos os usuários só podem ser removidos por um administrador.
+5. Quando tiver certeza, clique no Lixo com o botão direito e escolha **Esvaziar Lixo**.
+
+Até esvaziar o Lixo, dá para desfazer: abra o Lixo, clique no app com o botão direito e escolha **Colocar de Volta**.
+
+## Método 2: apague apps da App Store pelo Launchpad
+
+No macOS Sequoia e anteriores, o Launchpad é a forma mais rápida de apagar um app que veio da App Store:
+
+1. Abra o **Launchpad** pelo Dock ou juntando o polegar e três dedos no trackpad.
+2. Segure a tecla <Kbd>⌥</Kbd> Option, ou mantenha qualquer ícone pressionado até os ícones começarem a tremer.
+3. Clique no **✕** do app e confirme com **Apagar**.
+
+O app é removido na hora, sem passar pelo Lixo. Se não aparecer um ✕, o app não veio da App Store: use o Finder. No macOS Tahoe, o Launchpad foi substituído pela visualização de Apps, então use o Finder ou os ajustes de Armazenamento.
+
+## Método 3: remova apps em Ajustes do Sistema → Armazenamento
+
+Este método mostra quanto espaço cada app usa, o que é útil quando você apaga apps para liberar espaço. Requer o macOS Ventura ou posterior.
+
+1. Abra o **menu Apple → Ajustes do Sistema → Geral → Armazenamento**.
+2. Clique em **ⓘ** ao lado de **Aplicativos**.
+3. Ordene por **Tamanho** ou **Último Acesso** para ver os apps maiores e menos usados.
+4. Selecione um app e clique em **Apagar**.
+
+No macOS Monterey e anteriores, a mesma lista fica em **menu Apple → Sobre Este Mac → Armazenamento → Gerenciar → Aplicativos**.
+
+## Método 4: use o desinstalador do próprio app
+
+Alguns apps instalam mais do que o app em si: drivers, extensões do sistema, serviços em segundo plano ou um auxiliar na barra de menus. Eles costumam ter o próprio desinstalador, e você deve usá-lo, porque arrastar o app para o Lixo deixa essas partes rodando. Procure:
+
+- Um app **Uninstall [App]** na pasta do app em Aplicativos.
+- Uma opção de desinstalar no menu ou nos ajustes do próprio app.
+- O instalador original (.dmg ou .pkg): alguns incluem um script de desinstalação.
+- O site de suporte do desenvolvedor, que costuma ter os passos de remoção.
+
+Isso é comum em programas de segurança, VPNs, drivers de áudio e vídeo, software de impressoras e grandes pacotes de criação.
+
+## Método 5: desinstale apps instalados com o Homebrew
+
+Se você instalou um app com o Homebrew, remova-o pelo Homebrew também, para ele parar de controlar o app:
+
+```bash
+brew uninstall --cask app-name
+```
+
+Adicione `--zap` para remover também os ajustes e caches que o Homebrew conhece. Para ferramentas de linha de comando instaladas com o Homebrew, tire o `--cask`. Você pode listar o que o Homebrew gerencia com `brew list --cask`.
+
+## Qual método usar?
+
+| Situação | Melhor método |
+|---|---|
+| Qualquer app, qualquer Mac | Finder → Aplicativos → Lixo |
+| App da App Store, macOS Sequoia ou anterior | Launchpad, segure até os ícones tremerem, ✕ |
+| Liberar espaço e ver o tamanho dos apps | Ajustes do Sistema → Geral → Armazenamento → Aplicativos |
+| App com drivers, extensões ou VPN | O desinstalador do próprio app |
+| Instalado com o Homebrew | `brew uninstall --cask` |
+| Você também quer os restos fora | Desinstale e depois limpe os arquivos da Biblioteca (abaixo) |
+
+<DownloadCTA />
+
+## Quando um app não pode ser apagado
+
+**Ele diz que o item não pode ser movido para o Lixo porque está aberto.** O app, ou um auxiliar dele, ainda está em execução. Encerre-o pela barra de menus e procure no **Monitor de Atividade** (em Aplicativos → Utilitários) processos com o nome do app, selecione-os e clique no botão ✕ para encerrar. Se ele continuar voltando, desative-o também em **Ajustes do Sistema → Geral → Itens de Início de Sessão e Extensões** e reinicie.
+
+**Ele diz que o app não pode ser modificado ou apagado porque é necessário para o macOS.** É um app da Apple que faz parte do sistema, como Safari, Mail ou Fotos. Eles são protegidos e não podem ser removidos, e isso é normal. Apps da Apple que você mesmo instalou pela App Store, como Pages ou iMovie, podem ser apagados.
+
+**Ele pede uma senha que você não tem.** O app foi instalado para todos os usuários, e só uma conta de administrador pode removê-lo. Em um Mac do trabalho ou da escola, apps instalados pela organização podem estar bloqueados; fale com o setor de TI.
+
+**O app sempre volta.** Algo o está reinstalando, em geral um auxiliar que ficou nos itens de início ou um perfil de gerenciamento em um Mac do trabalho. Remova o item de início, desinstale o auxiliar com o desinstalador do app e apague o app de novo. Nosso guia de [itens de início no Mac](/blog/mac-startup-items) mostra onde eles se escondem.
+
+**O app está no Lixo, mas o Lixo não esvazia.** Veja [o que fazer quando arquivos não podem ser apagados no Mac](/blog/how-to-delete-files-mac-wont-delete).
+
+## O que fica depois de arrastar um app para o Lixo
+
+Apagar o app remove o pacote que está em Aplicativos. Os arquivos criados enquanto você o usava continuam na sua Biblioteca de usuário:
+
+- **Application Support**: dados e ajustes do app
+- **Caches**: arquivos temporários, às vezes vários gigabytes
+- **Preferences**: pequenos arquivos de ajustes `.plist`
+- **Containers** e **Group Containers**: dados de apps em sandbox e da App Store
+- **Logs**, **Saved Application State** e **LaunchAgents** (auxiliares que abrem ao iniciar a sessão)
+
+Se você não for usar o app de novo, esses arquivos podem ser apagados com segurança e, em apps grandes, podem ocupar mais espaço que o próprio app. Se talvez for reinstalar e quiser os ajustes de volta, mantenha-os. O guia passo a passo para [remover restos de apps no Mac](/blog/uninstall-apps-completely-mac) mostra cada pasta e o que é seguro remover.
+
+## Desinstalar em um MacBook
+
+Tudo acima funciona igual no MacBook Air, MacBook Pro, iMac ou Mac mini, com Apple Silicon e com Intel. No MacBook é mais provável que você apague apps para liberar espaço, porque o disco interno costuma ser menor. Nesse caso, comece pelo Método 3 para ver quais apps são os maiores e leia [como liberar espaço no MacBook](/blog/macbook-storage-cleaner) para saber o que mais ocupa lugar.
+
+## Apague um app e os restos de uma vez
+
+O [desinstalador do MacDiskCleaner](/mac-uninstaller) lista cada app com o tamanho completo, incluindo os restos, encontra os arquivos de suporte, caches, preferências e contêineres, e deixa você desmarcar o que quiser manter antes de remover. Tudo vai primeiro para o Lixo, então dá para colocar de volta. Os apps integrados da Apple são protegidos e não podem ser removidos. O desinstalador faz parte do Pro ($12.99 uma vez); a versão grátis mostra quais apps ocupam mais espaço.
+
+<DownloadCTA />

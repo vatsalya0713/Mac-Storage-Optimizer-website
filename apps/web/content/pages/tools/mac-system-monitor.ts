@@ -1,5 +1,26 @@
 import type { Localized } from '@/lib/localized'
 import type { ToolCopy } from './types'
+import * as ja from '@/content/pages/i18n/ja/mac-system-monitor'
+import * as it from '@/content/pages/i18n/it/mac-system-monitor'
+import * as ptBr from '@/content/pages/i18n/pt-br/mac-system-monitor'
+import * as ko from '@/content/pages/i18n/ko/mac-system-monitor'
+import * as zhHant from '@/content/pages/i18n/zh-hant/mac-system-monitor'
+import * as tr from '@/content/pages/i18n/tr/mac-system-monitor'
+import * as nl from '@/content/pages/i18n/nl/mac-system-monitor'
+import * as kaCopy from '@/content/pages/i18n/ka/mac-system-monitor'
+import * as caCopy from '@/content/pages/i18n/ca/mac-system-monitor'
+import * as msCopy from '@/content/pages/i18n/ms/mac-system-monitor'
+import * as srCopy from '@/content/pages/i18n/sr/mac-system-monitor'
+import * as hrCopy from '@/content/pages/i18n/hr/mac-system-monitor'
+import * as ruCopy from '@/content/pages/i18n/ru/mac-system-monitor'
+import * as roCopy from '@/content/pages/i18n/ro/mac-system-monitor'
+import * as heCopy from '@/content/pages/i18n/he/mac-system-monitor'
+import * as thCopy from '@/content/pages/i18n/th/mac-system-monitor'
+import * as idCopy from '@/content/pages/i18n/id/mac-system-monitor'
+import * as svCopy from '@/content/pages/i18n/sv/mac-system-monitor'
+import * as plCopy from '@/content/pages/i18n/pl/mac-system-monitor'
+import * as arCopy from '@/content/pages/i18n/ar/mac-system-monitor'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/mac-system-monitor'
 
 // Targets "mac system monitor", "mac cpu monitor", "mac menu bar monitor",
 // "check mac temperature", "mac battery health" and "activity monitor
@@ -112,14 +133,14 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
     compareTitle: 'Monitorización: MacDiskCleaner frente a otras apps',
     compareLead: 'Una comparación honesta.',
     rows: [
-      { label: 'Precio', values: ['Plan gratis + Pro por 12,99 $ (pago único)', 'Suscripción (desde unos 39,95 $/año)', 'Gratis', '9,99 $ pago único'] },
+      { label: 'Precio', values: ['Plan gratis + Pro por $12.99 (pago único)', 'Suscripción (desde unos $39.95/año)', 'Gratis', '$9.99 pago único'] },
       { label: 'Presión de memoria en vivo', values: [true, true, false, false] },
       { label: 'Apps que más memoria usan', values: [true, true, false, false] },
       { label: 'Avisos de poca memoria', values: [true, true, false, false] },
       { label: 'Sin suscripción', values: [true, false, true, true] },
     ],
     faq: [
-      { q: '¿Hay un monitor del sistema gratis para Mac?', a: 'Sí. El Monitor, el widget de la barra de menús y las alertas de MacDiskCleaner son gratis. Pro (12,99 $ una vez) añade 15 minutos de historial, todas las apps y cerrarlas desde el Monitor.' },
+      { q: '¿Hay un monitor del sistema gratis para Mac?', a: 'Sí. El Monitor, el widget de la barra de menús y las alertas de MacDiskCleaner son gratis. Pro ($12.99 una vez) añade 15 minutos de historial, todas las apps y cerrarlas desde el Monitor.' },
       { q: '¿Cómo veo la salud de la batería del Mac?', a: 'Abre Ajustes del Sistema ▸ Batería y pulsa el botón de información junto a Salud de la batería, o abre el Monitor de MacDiskCleaner para ver carga, ciclos y salud juntos.' },
       { q: '¿Cómo veo CPU y memoria en la barra de menús?', a: 'Activa el widget en Ajustes ▸ Alertas y barra de menús de MacDiskCleaner y elige espacio libre, CPU, memoria o batería.' },
       { q: '¿Por qué se calienta mi Mac?', a: 'Normalmente una app mantiene la CPU ocupada: una pestaña, una exportación de vídeo o un proceso atascado. El Monitor muestra la app principal; cerrarla suele enfriar el Mac.' },
@@ -172,14 +193,14 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
     compareTitle: 'Systemüberwachung: MacDiskCleaner und andere Mac-Apps',
     compareLead: 'Ein ehrlicher Vergleich.',
     rows: [
-      { label: 'Preis', values: ['Gratis-Version + Pro für 12,99 $ (einmalig)', 'Abo (ab ca. 39,95 $/Jahr)', 'Kostenlos', '9,99 $ einmalig'] },
+      { label: 'Preis', values: ['Gratis-Version + Pro für $12.99 (einmalig)', 'Abo (ab ca. $39.95/Jahr)', 'Kostenlos', '$9.99 einmalig'] },
       { label: 'Speicherdruck live', values: [true, true, false, false] },
       { label: 'Apps mit dem meisten Speicher', values: [true, true, false, false] },
       { label: 'Hinweise bei wenig Speicher', values: [true, true, false, false] },
       { label: 'Kein Abo', values: [true, false, true, true] },
     ],
     faq: [
-      { q: 'Gibt es einen kostenlosen Systemmonitor für den Mac?', a: 'Ja. Monitor, Menüleisten-Widget und Hinweise von MacDiskCleaner sind kostenlos. Pro (einmalig 12,99 $) bringt 15 Minuten Verlauf, alle Apps und Beenden direkt im Monitor.' },
+      { q: 'Gibt es einen kostenlosen Systemmonitor für den Mac?', a: 'Ja. Monitor, Menüleisten-Widget und Hinweise von MacDiskCleaner sind kostenlos. Pro (einmalig $12.99) bringt 15 Minuten Verlauf, alle Apps und Beenden direkt im Monitor.' },
       { q: 'Wie prüfe ich den Batteriezustand?', a: 'Systemeinstellungen ▸ Batterie, dann die Info-Taste neben Batteriezustand – oder im Monitor von MacDiskCleaner Ladung, Zyklen und Zustand zusammen sehen.' },
       { q: 'Wie zeige ich CPU und Speicher in der Menüleiste?', a: 'Das Widget in MacDiskCleaner unter Einstellungen ▸ Hinweise & Menüleiste einschalten und freien Speicher, CPU, Arbeitsspeicher oder Batterie wählen.' },
       { q: 'Warum wird mein Mac heiß?', a: 'Meist hält eine App die CPU beschäftigt – ein Browser-Tab, ein Video-Export oder ein hängender Prozess. Der Monitor zeigt die Top-App; Beenden kühlt den Mac meist ab.' },
@@ -232,14 +253,14 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
     compareTitle: 'Surveillance système : MacDiskCleaner et les autres apps Mac',
     compareLead: 'Une comparaison honnête.',
     rows: [
-      { label: 'Prix', values: ['Version gratuite + Pro à 12,99 $ (une fois)', 'Abonnement (dès environ 39,95 $/an)', 'Gratuit', '9,99 $ une fois'] },
+      { label: 'Prix', values: ['Version gratuite + Pro à $12.99 (une fois)', 'Abonnement (dès environ $39.95/an)', 'Gratuit', '$9.99 une fois'] },
       { label: 'Pression mémoire en direct', values: [true, true, false, false] },
       { label: 'Apps les plus gourmandes en mémoire', values: [true, true, false, false] },
       { label: 'Alertes mémoire faible', values: [true, true, false, false] },
       { label: 'Sans abonnement', values: [true, false, true, true] },
     ],
     faq: [
-      { q: 'Existe-t-il un moniteur système gratuit pour Mac ?', a: 'Oui. Le Moniteur, le widget de barre des menus et les alertes de MacDiskCleaner sont gratuits. Pro (12,99 $ une fois) ajoute 15 minutes d’historique, toutes les apps et Quitter depuis le Moniteur.' },
+      { q: 'Existe-t-il un moniteur système gratuit pour Mac ?', a: 'Oui. Le Moniteur, le widget de barre des menus et les alertes de MacDiskCleaner sont gratuits. Pro ($12.99 une fois) ajoute 15 minutes d’historique, toutes les apps et Quitter depuis le Moniteur.' },
       { q: 'Comment vérifier la santé de la batterie ?', a: 'Réglages Système ▸ Batterie, puis le bouton d’info près de Santé de la batterie — ou le Moniteur de MacDiskCleaner, qui affiche charge, cycles et santé ensemble.' },
       { q: 'Comment afficher processeur et mémoire dans la barre des menus ?', a: 'Activez le widget dans Réglages ▸ Alertes et barre des menus de MacDiskCleaner et choisissez espace libre, processeur, mémoire ou batterie.' },
       { q: 'Pourquoi mon Mac chauffe-t-il ?', a: 'Le plus souvent, une app occupe le processeur : un onglet, un export vidéo ou un processus bloqué. Le Moniteur indique l’app principale ; la quitter refroidit généralement le Mac.' },
@@ -258,4 +279,25 @@ export const macSystemMonitorCopy: Localized<ToolCopy> = {
     ctaTitle: 'Comprenez pourquoi votre Mac ralentit',
     ctaText: 'Téléchargez gratuitement et activez le widget de barre des menus. Sans compte.',
   },
+  ja: ja.macSystemMonitorCopy,
+  it: it.macSystemMonitorCopy,
+  'pt-br': ptBr.macSystemMonitorCopy,
+  ko: ko.macSystemMonitorCopy,
+  'zh-hant': zhHant.macSystemMonitorCopy,
+  tr: tr.macSystemMonitorCopy,
+  nl: nl.macSystemMonitorCopy,
+  ka: kaCopy.macSystemMonitorCopy,
+  ca: caCopy.macSystemMonitorCopy,
+  ms: msCopy.macSystemMonitorCopy,
+  sr: srCopy.macSystemMonitorCopy,
+  hr: hrCopy.macSystemMonitorCopy,
+  ru: ruCopy.macSystemMonitorCopy,
+  ro: roCopy.macSystemMonitorCopy,
+  he: heCopy.macSystemMonitorCopy,
+  th: thCopy.macSystemMonitorCopy,
+  id: idCopy.macSystemMonitorCopy,
+  sv: svCopy.macSystemMonitorCopy,
+  pl: plCopy.macSystemMonitorCopy,
+  ar: arCopy.macSystemMonitorCopy,
+  'zh-hans': zhHansCopy.macSystemMonitorCopy,
 }

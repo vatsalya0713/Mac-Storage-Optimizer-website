@@ -1,0 +1,189 @@
+---
+title: "Kako pronaći duplikate fajlova na MacBooku (besplatno i bezbedno)"
+description: "Pronađite duplikate na svakom Macu uz Finder, Photos, Music i Terminal, proverite da li su stvarno isti i bezbedno obrišite suvišne kopije."
+date: "2026-12-24"
+keywords: ["kako pronaći duplikate na macbooku", "duplikati fajlova mac", "pronalaženje istih fajlova mac", "brisanje duplikata fajlova mac", "duplikati terminal mac", "smart folder duplikati mac", "program za duplikate macbook"]
+tldr: "macOS nema jedno dugme koje pronalazi duplikate fajlova. Za slike koristite Photos → Utilities → Duplicates, a za pesme Music → File → Library → prikaz duplikata. Za sve ostalo poređajte Smart Folder (pametni folder) u Finderu po veličini da vidite verovatne kopije ili uporedite sadržaj kontrolnim zbirom u Terminalu odnosno aplikacijom poput MacDiskCleanera. Kopiju obrišite samo kad se sadržaj poklapa i uvek zadržite jednu."
+related: ["duplicate-photos-mac", "find-delete-large-files-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Da li MacBook ima ugrađeno pronalaženje duplikata?"
+    a: "Samo za dve vrste fajlova. Photos ima zbirku Duplicates (macOS Ventura i noviji), a Music može da prikaže iste pesme. Finder ne može da poredi sadržaj običnih fajlova, pa vam za dokumente, snimke i preuzimanja treba Smart Folder i ručna provera, komanda u Terminalu ili aplikacija za duplikate."
+  - q: "Kako besplatno da pronađem duplikate na Macu?"
+    a: "Poređajte Smart Folder u Finderu po veličini i potražite susede iste veličine ili u Terminalu pokrenite komandu s kontrolnim zbirom. I MacDiskCleaner besplatno pronalazi duplikate, a u besplatnom planu možete da uklonite do ukupno 2 GB."
+  - q: "Da li je bezbedno brisati duplikate na Macu?"
+    a: "Da, ako im je sadržaj isti, zadržite jednu kopiju i reč je o vašim dokumentima, preuzimanjima ili medijskim fajlovima. Ne dirajte duplikate unutar aplikacija, sistemskih foldera, ~/Library ni biblioteka fotografija i muzike."
+  - q: "Zašto posle brisanja duplikata nisam dobio/la prostor?"
+    a: "Ili još niste ispraznili korpu ili su kopije napravljene u Finderu na istom disku. Na APFS disku macOS takvim kopijama daje isti prostor, pa brisanje jedne oslobađa malo ili ništa."
+  - q: "Mogu li fajlovi različitih naziva da budu duplikati?"
+    a: "Da. Naziv nije deo sadržaja fajla, pa invoice.pdf i scan-0042.pdf mogu da budu isti fajl. Zato je poređenje sadržaja bolje od pretrage po nazivu."
+  - q: "Kako da pronađem duplikate na eksternom disku?"
+    a: "Usmerite alat na disk umesto na lični folder. U Terminalu zamenite ~/Downloads putanjom diska pod /Volumes. U MacDiskCleaneru u prozoru za skeniranje izaberite Choose folder… (izaberi folder) i zatim disk."
+---
+
+Isti PDF preuzmete dvaput, folder projekta kopirate „za svaki slučaj” i sačuvate snimak koji je već u drugom folderu. Posle godinu dana MacBook je pun fajlova koje imate dva ili tri puta. Ovaj vodič pokazuje kako da ih pronađete alatima koje Mac već ima, kako da se uverite da su dva fajla stvarno ista i koje kopije nikad ne treba dirati.
+
+## Šta se smatra duplikatom?
+
+Duplikat je fajl čiji je **sadržaj** bajt po bajt isti kao u drugog fajla. Naziv, folder i datum mogu da budu različiti. Iz toga slede tri jednostavna pravila:
+
+- **Isti naziv** ne dokazuje ništa. Svaki projekat ima `notes.txt`.
+- **Ista veličina** je naznaka. Dva velika fajla s potpuno istim brojem bajtova često su kopije, ali ne uvek.
+- **Isti sadržaj** je dokaz. Proverava se kontrolnim zbirom, kratkim otiskom izračunatim iz svega u fajlu.
+
+<Figure src="/infographics/duplicate-check-it.svg" width="640" height="688" alt="Tri provere duplikata: isti naziv ne dokazuje ništa, ista veličina je naznaka, isti kontrolni zbir je dokaz" caption="Samo treća provera kaže da fajl možete da smatrate kopijom." />
+
+Dve obrađene verzije fotografije ili Word fajl i njegov PDF izvoz su *slični*, a ne duplikati. Nijedan alat ne može umesto vas da odluči koji zadržati.
+
+## Koji način izabrati?
+
+| Gde su kopije | Najbolji alat | Poredi sadržaj? | Cena |
+|---|---|---|---|
+| Biblioteka Photos | Photos → Duplicates | Da, to radi Photos | Ugrađeno |
+| Biblioteka Music | Music → prikaz duplikata | Ne, po podacima o pesmi | Ugrađeno |
+| Jedan folder, npr. Downloads | Finder poređan po veličini | Ne, proveravate sami | Ugrađeno |
+| Nekoliko foldera | Kontrolni zbir u Terminalu | Da | Ugrađeno |
+| Ceo lični folder ili eksterni disk | Aplikacija za duplikate | Da | Besplatno skeniranje uz MacDiskCleaner |
+
+## 1. način: verovatne kopije u Finderu
+
+Finder ne može da poredi sadržaj, ali može sumnjive fajlove da stavi jedan pored drugog.
+
+### Potražite nazive kopija
+
+Kad duplirate fajl, macOS mu doda reč „copy”, a pregledači dodaju broj kad nešto preuzmete dvaput.
+
+1. Otvorite **Finder** i pritisnite <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Kliknite na **This Mac** (ovaj Mac) ili naziv trenutnog foldera da tražite samo tamo.
+3. Prvi meni promenite iz **Kind** (vrsta) u **Name** (naziv), izaberite **contains** (sadrži) i ukucajte `copy`.
+4. Ponovite pretragu sa `(1)` i `-1`.
+
+Brzo je, ali propušta svaku preimenovanu kopiju.
+
+### Napravite Smart Folder poređan po veličini
+
+Smart Folder (pametni folder) je sačuvana pretraga koja se sama ažurira. Dobar je za duplikate jer isti fajlovi uvek imaju istu veličinu.
+
+1. U Finderu izaberite **File → New Smart Folder**.
+2. Kliknite na dugme **+** ispod polja za pretragu.
+3. **Kind** podesite na **Document**, **Movie**, **Image** ili ono što želite da proverite.
+4. Izaberite **View → as List** i pritisnite <Kbd>⌘</Kbd> <Kbd>J</Kbd>. Proverite da li je označen **Size** (veličina).
+5. Kliknite na zaglavlje kolone **Size**. Fajlovi iste veličine su sada jedan uz drugi.
+6. Kliknite na **Save** (sačuvaj) da Smart Folder ostane u bočnoj traci.
+
+Kad dva suseda imaju istu veličinu, izaberite oba i pritisnite <Kbd>Space</Kbd> da ih pogledate u Quick Look pregledu. Finder zaokružuje veličine, pa na svakom fajlu pritisnite <Kbd>⌘</Kbd> <Kbd>I</Kbd> i uporedite tačan broj bajtova.
+
+## 2. način: duplikati u aplikaciji Photos
+
+Photos je jedino mesto na kom macOS sve radi umesto vas. Treba vam macOS Ventura ili noviji.
+
+1. Otvorite **Photos** (fotografije).
+2. U bočnoj traci otvorite **Utilities** i kliknite na **Duplicates** (duplikati).
+3. Izaberite kopije u jednom ili više redova.
+4. Kliknite na **Merge** (spoji) i potvrdite.
+
+Jedna stavka ostaje u biblioteci, a ostale idu u **Recently Deleted** (nedavno obrisano), odakle možete da ih vratite 30 dana. Ako albuma Duplicates nema ili je prazan, sačekajte: aplikacija biblioteku proverava u pozadini, a velikoj treba vremena.
+
+Photos gleda samo svoju biblioteku. Slika koja je i u folderu Downloads ili na radnoj površini ovde se ne pojavljuje. Više o bibliotekama piše u vodiču o [duplim fotografijama na Macu](/blog/duplicate-photos-mac).
+
+## 3. način: iste pesme u aplikaciji Music
+
+1. Otvorite **Music** (muzika) i kliknite na **Songs** (pesme) u bočnoj traci.
+2. Izaberite **File → Library** i prikaz duplikata (Show Duplicate Items) za pesme istog naslova i izvođača.
+3. Uz otvoren meni držite <Kbd>⌥</Kbd> Option i izaberite prikaz tačnih duplikata (Show Exact Duplicate Items), da se poklapaju i album i verzija.
+
+Pre brisanja koristite drugu mogućnost. Prva prikazuje i koncertnu i studijsku verziju iste pesme, a verovatno želite da zadržite obe.
+
+## 4. način: uporedite sadržaj u Terminalu
+
+Ovo je najtačniji besplatan način za obične fajlove. Komanda u nastavku čita svaki fajl veći od 1 MB u folderima Downloads i Documents, računa mu kontrolni zbir SHA-256 i ispisuje samo grupe koje se poklapaju:
+
+```bash
+find ~/Downloads ~/Documents -type f -size +1M -exec shasum -a 256 {} + 2>/dev/null | awk '{a[$1]=a[$1] $0 "\n"; n[$1]++} END {for (h in n) if (n[h]>1) print a[h]}'
+```
+
+Svaki blok redova je jedan skup istih fajlova. Dug kod na početku je kontrolni zbir, a iza njega putanja. Komanda **samo ispisuje fajlove i ništa ne briše**. Ako Terminal traži pristup folderima, dozvolite ga, inače se ti folderi preskaču.
+
+Za proveru samo dva fajla koristite `cmp`. Ako ništa ne ispiše, isti su:
+
+```bash
+cmp ~/Downloads/video.mov ~/Movies/video.mov
+```
+
+<Callout type="note">
+**Koristite iCloud Drive uz optimizaciju prostora na Macu?** Fajlovi s ikonom oblaka nisu na Macu. Da bi im uporedio sadržaj, macOS prvo mora da ih preuzme, pa lokalne foldere proverite pre sinhronizovanih.
+</Callout>
+
+## 5. način: pronađite duplikate MacDiskCleanerom
+
+Terminal je tačan, ali i dalje morate da čitate duge putanje i odlučujete šta odlazi. [Pronalaženje duplikata u MacDiskCleaneru](/duplicate-file-finder-mac) isto poređenje radi u prozoru i uvek ostavlja jednu kopiju na mestu. Radi na macOS-u 12 Monterey i novijim, na Apple silicon i Intel računarima.
+
+![Kontrolna tabla MacDiskCleanera s karticom duplikata koja se popuni posle dubinskog skeniranja](/real-app-dashboard-v2.png)
+
+1. [Preuzmite MacDiskCleaner](/downloads) i otvorite ga. Dozvolite **Full Disk Access** (pun pristup disku) ako želite da obuhvatite Desktop, Documents i Downloads.
+2. Pokrenite skeniranje i izaberite **Deep scan** (dubinsko skeniranje). Quick scan (brzo skeniranje) preskače duplikate jer je poređenje sadržaja najsporiji korak.
+3. Pod **Where** (gde) izaberite lični folder, Downloads, Desktop i Documents ili **Choose folder…** (izaberi folder) za jedan folder ili eksterni disk.
+4. U bočnoj traci otvorite **Duplicates** (duplikati). Na vrhu su grupe koje oslobađaju najviše prostora.
+5. Proverite kopiju s oznakom **Keep** (zadrži). Aplikacija je predlaže prema mestu, datumu i nazivima poput „copy”. Ako želite drugu, u njenom redu kliknite na **Keep This** (zadrži ovu).
+6. U grupi kliknite na **Select Duplicates** (izaberi duplikate), zatim **Move to Trash** (premesti u korpu) i potvrdite.
+7. Pregledajte korpu, a zatim je ispraznite da vratite prostor.
+
+Kopija s oznakom Keep ne može da se izabere, pa ne možete slučajno da uklonite celu grupu. **Smart Clean All** (pametno očisti sve) odjednom skuplja suvišne kopije iz svih grupa. Prati predloge aplikacije, pa ako ste sa Keep This izabrali drugu kopiju, tu grupu čistite njenim dugmetom.
+
+**Šta je besplatno, a šta Pro?** Pronalaženje duplikata je besplatno. Besplatni plan može u korpu da premesti do ukupno 2 GB, u celoj aplikaciji. Pro je jednokratno plaćanje od $12.99 i ukida to ograničenje.
+
+**Šta skeniranje izostavlja.** Fajlovi manji od 100 KB, skriveni fajlovi, keš folderi i sadržaj aplikacija i biblioteka fotografija namerno se preskaču. Fajlovi veći od 500 MB porede se po tačnoj veličini i uzorcima s početka, sredine i kraja, jer bi čitanje celih trajalo veoma dugo. Pre brisanja velikog nezamenljivog snimka kao poslednju proveru pokrenite gornju komandu `cmp`.
+
+<DownloadCTA />
+
+## Koje duplikate smete bezbedno da obrišete?
+
+<Figure src="/infographics/duplicate-where-it.svg" width="640" height="846" alt="Gde smeju da se brišu duplikati: Downloads, Desktop i Documents da, sinhronizovani folderi oprezno, biblioteke fotografija i muzike samo u njihovoj aplikaciji, sistemski folderi i folderi aplikacija nikad" caption="O riziku više govori mesto nego vrsta fajla." />
+
+**Obično bezbedno**, kad se sadržaj poklapa:
+
+- Instalacije i arhive preuzete dvaput (`.dmg`, `.pkg`, `.zip`)
+- Isti prilog sačuvan iz više mejlova
+- Snimci i slike koji su i u folderu Downloads i u svom folderu
+- Stare kopije „za svaki slučaj” već završenog projekta
+
+**Prvo proverite:**
+
+- **Sinhronizovane foldere.** Ako fajl obrišete iz iCloud Drivea, Dropboxa ili Google Drivea, nestaje i s drugih uređaja.
+- **Foldere projekata.** Dizajnerskim, video i programskim projektima često treba fajl baš na tom mestu. Uklanjanje „kopije” kvari projekat.
+- **Rezervne kopije.** Druga kopija na eksternom disku nije suvišna. Zbog nje i dalje imate fajlove kad Mac zakaže.
+
+**Ne dirajte:**
+
+- Ništa u `/System` i `/Library` i većinu foldera `~/Library`
+- Fajlove unutar aplikacije. Mnoge sadrže iste fajlove, a bez jednog se aplikacija možda neće otvoriti.
+- Fajlove unutar biblioteke aplikacija Photos, Music, iMovie ili Final Cut. Koristite aplikaciju kojoj biblioteka pripada.
+
+Naš spisak [šta smete da obrišete na Macu](/blog/what-is-safe-to-delete-on-mac) prolazi još foldera.
+
+## Zašto brisanje duplikata ponekad ne oslobađa prostor
+
+To mnoge iznenadi. Današnji Mac računari koriste sistem fajlova APFS. Kad fajl duplirate u Finderu na istom disku, macOS ne zapisuje podatke drugi put. Oba fajla pokazuju na isti prostor dok jedan ne promenite. Finder ipak za svaki prikazuje punu veličinu, pa snimak od 4 GB i njegova kopija izgledaju kao 8 GB, a koriste oko 4 GB.
+
+Šta to znači u praksi:
+
+- Kopije koje su **preuzete dvaput**, uvezene dvaput ili došle s drugog diska zauzimaju stvaran prostor. Počnite s njima.
+- Kopije napravljene komandom **Duplicate** u Finderu mogu da vrate malo ili ništa. Uklanjanje je dobro radi reda, ali ne očekujte gigabajte.
+- Zato je ukupna brojka u svakom programu za duplikate procena. Stvaran rezultat je slobodan prostor u **System Settings → General → Storage** posle pražnjenja korpe.
+
+## Pet čestih grešaka
+
+1. **Verovati nazivu fajla.** `contract.pdf` i `contract (1).pdf` mogu da budu dve različite verzije. Uporedite sadržaj.
+2. **Obrisati obe kopije.** Lako se desi kad čistite dva foldera jedan za drugim. Prvo odlučite koji je folder „kuća” fajla.
+3. **Početi od foldera Library.** Tamo je mnogo duplikata i skoro svi pripadaju aplikacijama.
+4. **Odmah isprazniti korpu.** Prvo dan-dva radite normalno. Ako nešto nedostaje, izaberite **Put Back** (vrati).
+5. **Juriti sitne fajlove.** Hiljadu istih ikona zauzima manje od jednog snimka. Poređajte po veličini i stanite kad brojke postanu male.
+
+## Kako sprečiti povratak duplikata
+
+- **Jednom mesečno ispraznite Downloads.** Tamo nastaje najviše slučajnih kopija. [Vodič za čišćenje preuzimanja](/blog/clean-up-downloads-folder-mac) traje desetak minuta.
+- **Premeštajte fajlove umesto kopiranja.** Prevlačenje na drugi disk pravi kopiju. Držite <Kbd>⌘</Kbd> dok prevlačite da ga premestite.
+- **Fotografije uvezite jednom.** Neka aplikacija Photos preskoči ono što već ima, a karticu fotoaparata ispraznite kad imate rezervnu kopiju.
+- **Šaljite linkove umesto priloga** za fajlove koje tim zajedno uređuje.
+- **Za istoriju koristite Time Machine,** a ne foldere „konačno”, „konačno 2” i „stvarno konačno”.
+
+Ako je disk i posle toga pun, duplikati nisu bili glavni problem. Potražite [najveće fajlove na Macu](/blog/find-delete-large-files-mac), jer jedan zaboravljen snimak često teži više od stotina kopija.

@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import { ChevronRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { absoluteUrl } from '@/lib/seo'
@@ -18,6 +19,7 @@ export function Breadcrumbs({
   pathname: string
   align?: 'center' | 'left'
 }) {
+  const t = useTranslations('a11y')
   return (
     <>
       <JsonLd
@@ -33,7 +35,7 @@ export function Breadcrumbs({
         }}
       />
       <nav
-        aria-label="Breadcrumb"
+        aria-label={t('breadcrumb')}
         className={`flex flex-wrap items-center gap-1.5 text-[13px] text-[#6E6E73] mb-8 ${align === 'center' ? 'justify-center' : ''}`}
       >
         {items.map((c, i) => (

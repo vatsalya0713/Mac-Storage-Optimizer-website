@@ -55,7 +55,7 @@ export function DownloadStarter() {
               </a>
             </TooOldNote>
           ) : (
-            <div className="rounded-2xl bg-[#F5F5F7] p-5 text-left max-w-[560px] mx-auto">
+            <div className="rounded-2xl bg-[#F5F5F7] p-5 text-start max-w-[560px] mx-auto">
               <p className="text-[15px] font-bold text-[#1D1D1F] mb-1">{tc("otherTitle")}</p>
               <p className="text-[13px] text-[#6E6E73] mb-2">{tc("otherText")}</p>
               <a href="/api/download?src=dmg-not-mac" className="inline-block text-[13px] text-[#6E6E73] underline">
@@ -94,7 +94,7 @@ export function DownloadStarter() {
         </p>
 
         <p className="text-[15px] font-bold text-[#1D1D1F] mb-3">{t("firstTime")}</p>
-        <ol className="space-y-3 text-[14px] text-[#1D1D1F] list-decimal pl-5">
+        <ol className="space-y-3 text-[14px] text-[#1D1D1F] list-decimal ps-5">
           <li>{t.rich("step1", rich)}</li>
           <li>{t.rich("step2", rich)}</li>
           <li>{t("step3")}</li>

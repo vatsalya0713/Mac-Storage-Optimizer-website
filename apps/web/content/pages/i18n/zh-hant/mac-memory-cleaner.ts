@@ -1,0 +1,161 @@
+import type { ToolCopy } from '@/content/pages/tools/types'
+
+export const macMemoryCleanerCopy: ToolCopy = {
+  metaTitle: 'Mac 記憶體清理工具（免費）：找出 MacBook 上誰在用 RAM',
+  metaDescription: '適用 MacBook Air 和 MacBook Pro 的免費記憶體清理工具：查看記憶體壓力、找出最耗 RAM 的 App，並在記憶體不足時收到通知。無需訂閱。',
+  keywords: [
+    'macbook 記憶體清理',
+    'macbook 記憶體清理 免費',
+    'macbook 釋放記憶體',
+    'macbook air 記憶體清理',
+    'macbook pro 記憶體清理',
+    'mac 記憶體清理',
+    'mac 記憶體清理 免費',
+    'mac 記憶體清理 下載',
+    'mac 釋放記憶體',
+    'mac ram 清理',
+    'mac 記憶體清理 app',
+    'mac 清理軟體',
+    'mac 清理軟體 免費 推薦',
+  ],
+  breadcrumb: 'Mac 記憶體清理',
+  h1: '告訴你誰真正在用 RAM 的',
+  h1Accent: 'Mac 記憶體清理工具。',
+  lead: 'MacDiskCleaner 用 macOS 的方式顯示記憶體壓力，排出最耗記憶體的 App，並在 Mac 變慢之前提醒你。從選單列一鍵結束該結束的 App，也替 macOS 保留足夠的磁碟空間來交換記憶體。',
+  heroPoints: ['免費下載', '即時記憶體壓力', '記憶體不足通知', '無需訂閱'],
+  imageAlt: 'MacDiskCleaner 顯示 Mac 的記憶體用量、記憶體壓力和最耗 RAM 的 App',
+  whatIsTitle: 'Mac 記憶體清理工具有什麼作用？',
+  whatIsText: 'macOS 會刻意使用閒置的 RAM 來快取檔案、讓 App 保持快速，所以「可用」記憶體很少是正常的。真正讓 Mac 變慢的是記憶體壓力：當 App 需要的 RAM 超過現有容量，macOS 會壓縮記憶體並交換到磁碟。好的記憶體清理工具會顯示這個壓力、指出造成它的 App，並讓你結束它。「清空」RAM 的工具只是丟掉 macOS 稍後又會重新載入的快取。',
+  featuresTitle: '掌握記憶體所需的一切',
+  featuresLead: '即時數字、背後的 App，以及變慢之前的提醒。',
+  features: [
+    { title: '即時記憶體壓力', text: '顯示已使用、已壓縮和已交換的記憶體，並採用與「活動監視器」相同的綠、黃、紅壓力等級。' },
+    { title: '最耗 RAM 的 App', text: '依序顯示目前佔用最多記憶體的 App 和輔助程式。' },
+    { title: '記憶體不足通知', text: '記憶體偏低時會出現簡短通知，讓你在 Mac 卡住前關閉一些東西。' },
+    { title: '選單列小工具', text: '按一下就能看到記憶體、CPU、電池和網路，也可以在圖像旁顯示記憶體百分比。' },
+    { title: '一鍵結束耗資源的 App', text: '直接從選單列面板結束佔用最多記憶體的 App。', pro: true },
+    { title: '保留交換用的磁碟空間', text: 'macOS 需要可用磁碟空間來交換記憶體。清理垃圾、重複檔案和大型檔案，讓它永遠有餘裕。' },
+  ],
+  stepsTitle: '三個步驟釋放 Mac 的記憶體',
+  steps: [
+    { title: '查看', text: '打開監視器或按一下選單列圖像，查看記憶體壓力和用量最高的 App。' },
+    { title: '結束', text: '關閉佔用最多記憶體的 App 或瀏覽器分頁。有未儲存的內容時會先詢問你。' },
+    { title: '騰出空間', text: '如果交換用量很高、磁碟又快滿，請清出空間，讓 macOS 交換時不會變慢。' },
+  ],
+  compareTitle: '記憶體管理：MacDiskCleaner 與其他 Mac 清理工具',
+  compareLead: '誠實看看大家最常比較的 App。',
+  rows: [
+    { label: '價格', values: ['免費版 + Pro 一次買斷 $12.99', '訂閱（每年約 $39.95 起）', '免費版', '$9.99 一次買斷'] },
+    { label: '即時記憶體壓力', values: [true, true, false, false] },
+    { label: '最耗記憶體的 App', values: [true, true, false, false] },
+    { label: '記憶體不足通知', values: [true, true, false, false] },
+    { label: '釋出磁碟空間供交換', values: [true, true, '部分支援', true] },
+    { label: '無需訂閱', values: [true, false, true, true] },
+  ],
+  faq: [
+    {
+      q: '有免費的 Mac 記憶體清理工具嗎？',
+      a: '有。MacDiskCleaner 可免費下載，即時記憶體監視器、選單列小工具和記憶體不足通知全部免費。一次買斷 $12.99 的 Pro 可從選單列結束耗資源的 App，並加入完整的監視器歷史記錄和無限清理。',
+    },
+    {
+      q: '如何釋放 Mac 的 RAM？',
+      a: '結束最耗記憶體的 App（通常是開了很多分頁的瀏覽器）、重新啟動開了好幾天的 App，並移除不需要的登入項目。如果記憶體壓力每天都很高，可能是你的工作需要更多 RAM。',
+    },
+    {
+      q: 'Mac 的 RAM 清理工具真的有效嗎？',
+      a: '不像它們宣稱的那樣。「清空」RAM 只會清掉 macOS 幾分鐘內又會填滿的快取，還可能讓 Mac 暫時變慢。真正有用的是找出造成記憶體壓力的 App 並結束它。',
+    },
+    {
+      q: '為什麼我的 Mac 顯示可用記憶體很少？',
+      a: '因為閒置的記憶體等於浪費，macOS 會刻意讓 RAM 裝滿快取檔案。請改看記憶體壓力：綠色正常，黃色代表負荷較重，紅色代表 App 需要的超過現有容量。',
+    },
+    { q: '磁碟空間不足會讓 Mac 變慢嗎？', a: '會。記憶體不足時，macOS 會交換到啟動磁碟。可用空間很少時，交換會拖慢一切。請至少保留 10–15% 的磁碟空間。' },
+    { q: '下載 MacDiskCleaner 安全嗎？', a: '是的。它由 Apple Developer ID 簽署並經 Apple 公證，只在你的 Mac 上運作，清理的內容都會移到垃圾桶，可以還原。' },
+    {
+      q: '最好的 MacBook 記憶體清理工具是哪一個？',
+      a: '能顯示記憶體壓力和最耗記憶體的 App，而不是清空 RAM 的那一個。MacDiskCleaner 在選單列小工具中免費做到，並在記憶體不足時提醒你。一次買斷 $12.99 的 Pro 可從選單列結束耗資源的 App，並提供更長的歷史記錄。',
+    },
+    {
+      q: '8 GB 的 MacBook Air 需要記憶體清理工具嗎？',
+      a: '記憶體監視器會有幫助。只有 8 GB 時，瀏覽器加上幾個聊天 App 就可能填滿記憶體；看到記憶體壓力和最耗資源的 App，就能在 Mac 變慢前決定要關閉什麼。',
+    },
+  ],
+  related: [
+    { href: '/blog/macbook-memory-cleaner', label: 'MacBook 記憶體清理：逐步指南' },
+    { href: '/mac-storage-cleaner', label: 'Mac 儲存空間清理工具' },
+    { href: '/mac-system-monitor', label: 'Mac 系統監視器' },
+    { href: '/blog/how-to-free-up-memory-on-mac', label: '如何釋放 Mac 的記憶體' },
+    { href: '/blog/mac-memory-pressure-explained', label: 'Mac 記憶體壓力說明' },
+    { href: '/blog/best-mac-memory-cleaner-free', label: '最佳免費 Mac 記憶體清理工具' },
+    { href: '/blog/run-out-of-application-memory-mac', label: '「你的系統已用盡應用程式記憶體」' },
+    { href: '/blog/speed-up-mac', label: '如何讓變慢的 Mac 變快' },
+  ],
+  ctaTitle: '看看誰真正在使用 Mac 的記憶體',
+  ctaText: '免費下載，按一下選單列圖像，找出拖慢 Mac 的 App，不需要帳號。',
+  stats: [
+    { value: '免費版', label: '記憶體監視與通知' },
+    { value: '即時', label: '與「活動監視器」相同的記憶體壓力' },
+    { value: '$12.99', label: '一次買斷的 Pro，無需訂閱' },
+    { value: 'M1+ 與 Intel', label: 'macOS 12 或以上版本' },
+  ],
+  highlights: {
+    title: 'MacBook 上誰在用記憶體',
+    lead: '這是我們常見的用量。監視器會即時顯示你 Mac 的實際數字。',
+    items: [
+      { title: '瀏覽器分頁', size: '通常 2–8 GB', text: '每個分頁都像一個小 App。影片、網頁 App 和數十個分頁很快就會累積。' },
+      { title: '聊天與會議 App', size: '通常每個 0.5–2 GB', text: 'Slack、Teams、Discord 和 Zoom 整天開著，用量會隨時間增加。' },
+      { title: '照片、影片與設計 App', size: '通常 4–16 GB', text: 'Photoshop、Lightroom、Final Cut 和 Premiere 有多少記憶體就用多少。' },
+      { title: '開發工具', size: '通常 4–20 GB', text: 'Xcode、模擬器、Docker 和本機 AI 模型都是最耗記憶體的項目。' },
+      { title: '背景輔助程式', size: '通常 0.5–3 GB', text: '隨 Mac 啟動卻從不結束的更新程式、同步工具和登入項目。' },
+      { title: '用量持續增加的 App', size: '不一定', text: '開了好幾天、記憶體越用越多的 App。重新啟動通常就能解決。' },
+    ],
+  },
+  guide: {
+    title: 'MacBook 記憶體清理指南：正確釋放 RAM 的方法',
+    lead: '清理 MacBook 的記憶體，不是把「可用 RAM」的數字推高，而是找出造成記憶體壓力的 App，讓 macOS 有運作的空間。',
+    sections: [
+      {
+        h: 'MacBook 為什麼會記憶體不足',
+        p: [
+          '搭載 Apple Silicon 的 MacBook 使用統一記憶體：App 和繪圖共用同一份 RAM。許多 MacBook Air 和 MacBook Pro 機型只有 8 GB，較新的從 16 GB 起。光是瀏覽器、聊天 App 和創作工具就可能用掉大半。',
+          '這些 MacBook 之後無法加裝 RAM，所以留意誰在使用它，是保持速度的實際做法。',
+        ],
+      },
+      {
+        h: '看記憶體壓力，不要看可用記憶體',
+        p: [
+          'macOS 會刻意用快取填滿多餘的 RAM，所以「幾乎沒有可用記憶體」是正常的。記憶體壓力才反映真實狀況：綠色正常，黃色代表 macOS 正在壓縮記憶體，紅色代表 App 需要的超過現有容量，Mac 正在交換到磁碟。',
+        ],
+      },
+      {
+        h: '好的 MacBook 記憶體清理工具該做什麼',
+        p: ['它應該說明記憶體，而不是隱藏它：'],
+        list: ['即時顯示記憶體壓力、交換和已壓縮的記憶體', '列出目前最耗記憶體的 App', '記憶體不足時提醒你', '讓你安全結束耗資源的 App，並先詢問是否儲存工作', '絕不宣稱清空 RAM 就能「加速」'],
+        after: ['清空 RAM 的 App 只是丟掉 macOS 稍後又會重新載入的快取。MacDiskCleaner 會顯示原因，由你決定要結束什麼。'],
+      },
+      {
+        h: '不用任何 App 釋放 MacBook 的 RAM',
+        p: ['這些步驟適用於所有 Mac：'],
+        list: [
+          '結束沒在用的 App，從「活動監視器」中用量最大的開始',
+          '關閉不需要的瀏覽器分頁，尤其是影片和網頁 App',
+          '重新啟動開了好幾天的 App',
+          '到「系統設定」→「一般」→「登入項目」移除不需要的項目',
+          '偶爾重新開機，讓一切重新開始',
+        ],
+      },
+      {
+        h: '記憶體與儲存空間互相影響',
+        p: [
+          '記憶體不足時，macOS 會交換到啟動磁碟。如果磁碟快滿，交換會變慢，整部 Mac 都會卡住。請至少保留 10–15% 的空間；MacDiskCleaner 的儲存空間清理會找出快取、重複檔案和大型檔案，騰出空間。',
+        ],
+      },
+      {
+        h: '當 MacBook 真的需要更多記憶體',
+        p: ['如果只開平常的 App，記憶體壓力卻每天都是黃色或紅色，代表 RAM 不足以應付你的工作。關閉 App 能暫時改善，但對繁重的影片、設計或開發工作，16 GB 以上的 MacBook 才是長久之計。'],
+      },
+    ],
+    ctaTitle: '看看哪個 App 拖慢了你的 MacBook',
+    ctaText: '免費下載。記憶體監視器、選單列小工具和記憶體不足通知都免費。',
+  },
+}

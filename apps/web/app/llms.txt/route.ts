@@ -1,4 +1,6 @@
 import { getAllPosts } from '@/lib/blog'
+import { routing } from '@/i18n/routing'
+import { LOCALES, otherLanguages } from '@/i18n/locales'
 import { familyPlanEnabled } from '@/lib/plans'
 
 const SITE_URL = 'https://www.macdiskcleaner.com'
@@ -14,7 +16,7 @@ export async function GET() {
     '> MacDiskCleaner is a Mac storage cleaner app for macOS that removes junk files, finds duplicate files, and locates large files to free up disk space. Scanning is always free and shows every result; the free tier includes 2 GB of total (lifetime) cleanup, and after that the app asks for Pro. Pro is a single $12.99 one-time purchase (not a subscription) that removes the cap, unlocks removing large files and developer data, and adds an App Uninstaller, Privacy Cleaner, Startup Manager, and Scheduled Scans.',
     '',
     '## Key facts',
-    '- Platform: macOS 12 Monterey and later, including the latest macOS release. Ships as a single universal binary with native Apple Silicon (M1–M4) and Intel code — one download runs natively on both.',
+    '- Platform: macOS 12 Monterey and later, including the latest macOS release. Ships as a single universal binary with native Apple Silicon (M1 and later) and Intel code — one download runs natively on both.',
     '- Pricing: Free tier ($0, forever) and Pro ($12.99 USD, one-time payment, no subscription).',
     '- One Pro license activates on one Mac; it can be moved to a new Mac by deactivating it on the old one.',
     ...(familyPlanEnabled() ? ['- Family plan: $24.99 USD one-time, one license key that activates on up to 5 Macs, with everything in Pro.'] : []),
@@ -31,7 +33,7 @@ export async function GET() {
     '| Remove large files (Large Files list) | No (find only) | Yes |',
     '| Developer cleanup (Xcode, node_modules, package caches) | No (find only) | Yes |',
     '| App Uninstaller (removes leftover files) | No | Yes |',
-    '| Privacy Cleaner (browser history/cache/cookies, Recent Items, Quick Look cache, clipboard) | No | Yes |',
+    '| Privacy Cleaner (browser history/cache/cookies, Quick Look cache, clipboard) | No | Yes |',
     '| Startup Manager (login items and background helpers) | No | Yes |',
     '| Auto-Clean (caches, logs, old temp files every 7 days or monthly, to the Trash) | Yes, within the 2 GB | Yes, unlimited |',
     '| AI Data (models, datasets and caches from Hugging Face, Ollama, LM Studio, Whisper and other AI apps, to the Trash) | Yes, within the 2 GB | Yes, unlimited |',
@@ -89,7 +91,7 @@ export async function GET() {
     ...posts.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description}`),
     '',
     '## Other languages',
-    `Every product page and guide above is also available in Spanish, German and French: add /es, /de or /fr before the path (for example ${SITE_URL}/fr/free-mac-cleaner or ${SITE_URL}/de/blog/disk-cleanup-mac). Each language version has its own canonical URL and hreflang alternates. Release notes (changelog), the Privacy Policy and the Terms are English-only.`,
+    `Every product page above is also available in other languages: add the language prefix before the path (for example ${SITE_URL}/fr/free-mac-cleaner). Languages: ${otherLanguages(routing.locales)}. Every guide is translated into ${otherLanguages(LOCALES.filter((l) => l.core).map((l) => l.code))} (for example ${SITE_URL}/de/blog/disk-cleanup-mac); the other languages have the main guides, and the rest are in English. The app itself is in all of these languages too, and follows the language of the Mac. Each language version has its own canonical URL and hreflang alternates. Release notes (changelog), the Privacy Policy and the Terms are English-only.`,
     '',
     '## Full content',
     `- [llms-full.txt](${SITE_URL}/llms-full.txt): every guide in full, with quick answers and FAQs, in one file.`,

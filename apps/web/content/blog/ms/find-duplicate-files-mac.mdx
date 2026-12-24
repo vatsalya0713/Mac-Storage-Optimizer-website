@@ -1,0 +1,189 @@
+---
+title: "Cara cari fail pendua pada MacBook (percuma dan selamat)"
+description: "Cari fail pendua pada mana-mana Mac dengan Finder, Foto, Muzik dan Terminal, pastikan ia benar-benar sama dan padam salinan lebihan dengan selamat."
+date: "2026-12-24"
+keywords: ["cara cari fail pendua di macbook", "fail pendua mac", "cari fail sama di mac", "padam fail pendua mac", "cari duplicate file mac terminal", "folder pintar pendua mac", "aplikasi cari fail pendua macbook"]
+tldr: "macOS tiada satu butang yang mencari fail pendua. Untuk gambar, gunakan Foto → Utiliti → Duplikasi, dan untuk lagu Muzik → Fail → Pustaka → tunjukkan item pendua. Untuk yang lain, isih Folder Pintar dalam Finder mengikut saiz untuk melihat kemungkinan salinan, atau bandingkan kandungan dengan checksum dalam Terminal atau aplikasi seperti MacDiskCleaner. Padam salinan hanya apabila kandungannya sepadan, dan sentiasa simpan satu."
+related: ["duplicate-photos-mac", "find-delete-large-files-mac", "what-is-safe-to-delete-on-mac"]
+faq:
+  - q: "Adakah MacBook mempunyai pencari pendua terbina dalam?"
+    a: "Hanya untuk dua jenis fail. Foto mempunyai koleksi Duplikasi (macOS Ventura dan lebih baharu), dan Muzik boleh menunjukkan lagu yang sama. Finder tidak dapat membandingkan kandungan fail biasa, jadi untuk dokumen, video dan muat turun anda memerlukan Folder Pintar dan semakan manual, arahan Terminal atau aplikasi pencari pendua."
+  - q: "Bagaimana mencari pendua pada Mac secara percuma?"
+    a: "Isih Folder Pintar dalam Finder mengikut saiz dan cari jiran dengan saiz yang sama, atau jalankan arahan checksum dalam Terminal. MacDiskCleaner juga mencari pendua secara percuma, dan pelan percuma membolehkan anda membuang sehingga 2 GB keseluruhan."
+  - q: "Selamatkah memadam fail pendua pada Mac?"
+    a: "Ya, jika kandungannya sama, anda menyimpan satu salinan, dan ia dokumen, muat turun atau fail media anda sendiri. Jangan sentuh pendua di dalam aplikasi, folder sistem, ~/Library atau pustaka foto dan muzik."
+  - q: "Mengapa ruang tidak bertambah selepas saya memadam pendua?"
+    a: "Sama ada anda belum mengosongkan Sampah, atau salinan itu dibuat dalam Finder pada cakera yang sama. Pada cakera APFS, macOS membiarkan salinan begitu berkongsi ruang yang sama, jadi memadam satu mengosongkan sedikit atau tiada langsung."
+  - q: "Bolehkah fail dengan nama berbeza menjadi pendua?"
+    a: "Ya. Nama bukan sebahagian daripada kandungan fail, jadi invoice.pdf dan scan-0042.pdf boleh jadi fail yang sama. Sebab itu membandingkan kandungan lebih baik daripada mencari nama."
+  - q: "Bagaimana mencari pendua pada cakera luaran?"
+    a: "Halakan alat ke cakera itu, bukan folder peribadi. Dalam Terminal, gantikan ~/Downloads dengan laluan cakera di bawah /Volumes. Dalam MacDiskCleaner, pilih Choose folder… (Pilih folder) dalam tetingkap imbasan dan kemudian cakera itu."
+---
+
+Anda memuat turun PDF yang sama dua kali, menyalin folder projek “untuk berjaga-jaga”, dan menyimpan video yang sudah ada dalam folder lain. Setahun kemudian, MacBook penuh dengan fail yang anda miliki dua atau tiga kali. Panduan ini menunjukkan cara mencarinya dengan alat yang sudah ada pada Mac, cara memastikan dua fail benar-benar sama, dan salinan mana yang tidak patut disentuh.
+
+## Apa yang dikira sebagai pendua?
+
+Pendua ialah fail yang **kandungannya** sama bait demi bait dengan fail lain. Nama, folder dan tarikhnya boleh berbeza. Daripada itu ada tiga peraturan mudah:
+
+- **Nama sama** tidak membuktikan apa-apa. Setiap projek mempunyai `notes.txt`.
+- **Saiz sama** ialah petunjuk. Dua fail besar dengan bilangan bait yang sama tepat selalunya salinan, tetapi tidak semestinya.
+- **Kandungan sama** ialah bukti. Ia disemak dengan checksum, cap jari pendek yang dikira daripada semua isi fail.
+
+<Figure src="/infographics/duplicate-check-it.svg" width="640" height="688" alt="Tiga semakan pendua: nama sama tidak membuktikan apa-apa, saiz sama ialah petunjuk, checksum sama ialah bukti" caption="Hanya semakan ketiga memberitahu bahawa fail boleh dianggap salinan." />
+
+Dua versi suntingan foto, atau fail Word dan eksport PDF-nya, adalah *serupa*, bukan pendua. Tiada alat yang boleh memutuskan untuk anda yang mana hendak disimpan.
+
+## Cara mana patut dipilih?
+
+| Di mana salinannya | Alat terbaik | Membandingkan kandungan? | Harga |
+|---|---|---|---|
+| Pustaka Foto | Foto → Duplikasi | Ya, dilakukan oleh Foto | Terbina dalam |
+| Pustaka Muzik | Muzik → item pendua | Tidak, mengikut data lagu | Terbina dalam |
+| Satu folder, cth. Muat Turun | Finder diisih mengikut saiz | Tidak, anda semak sendiri | Terbina dalam |
+| Beberapa folder | Checksum dalam Terminal | Ya | Terbina dalam |
+| Seluruh folder peribadi atau cakera luaran | Aplikasi pencari pendua | Ya | Imbasan percuma dengan MacDiskCleaner |
+
+## Cara 1: cari kemungkinan salinan dalam Finder
+
+Finder tidak dapat membandingkan kandungan, tetapi boleh meletakkan fail yang meragukan sebelah-menyebelah.
+
+### Cari nama salinan
+
+Apabila anda menduplikasi fail, macOS menambah perkataan seperti “copy” pada namanya, dan pelayar menambah nombor apabila anda memuat turun sesuatu dua kali.
+
+1. Buka **Finder** dan tekan <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Klik **Mac Ini** atau nama folder semasa untuk mencari di situ sahaja.
+3. Tukar menu pertama daripada **Jenis** kepada **Nama**, pilih **mengandungi** dan taip `copy` (atau perkataan yang digunakan Mac anda untuk salinan).
+4. Ulang carian dengan `(1)` dan `-1`.
+
+Ini pantas, tetapi terlepas setiap salinan yang telah dinamakan semula.
+
+### Cipta Folder Pintar yang diisih mengikut saiz
+
+Folder Pintar ialah carian tersimpan yang mengemas kini dirinya sendiri. Ia sesuai untuk pendua kerana fail yang sama sentiasa mempunyai saiz yang sama.
+
+1. Dalam Finder, pilih **Fail → Folder Pintar Baharu**.
+2. Klik butang **+** di bawah medan carian.
+3. Tetapkan **Jenis** kepada **Dokumen**, **Filem**, **Imej** atau apa yang hendak diperiksa.
+4. Pilih **Paparan → sebagai Senarai** dan tekan <Kbd>⌘</Kbd> <Kbd>J</Kbd>. Pastikan **Saiz** ditandakan.
+5. Klik pengepala lajur **Saiz**. Fail dengan saiz yang sama kini bersebelahan.
+6. Klik **Simpan** untuk mengekalkan Folder Pintar dalam bar sisi.
+
+Apabila dua jiran mempunyai saiz yang sama, pilih kedua-duanya dan tekan <Kbd>Space</Kbd> untuk melihatnya dalam Lihat Cepat. Finder membundarkan saiz, jadi tekan <Kbd>⌘</Kbd> <Kbd>I</Kbd> pada setiap fail dan bandingkan bilangan bait yang tepat.
+
+## Cara 2: pendua dalam aplikasi Foto
+
+Foto ialah satu-satunya tempat macOS melakukan semuanya untuk anda. Anda memerlukan macOS Ventura atau lebih baharu.
+
+1. Buka **Foto**.
+2. Dalam bar sisi, buka **Utiliti** dan klik **Duplikasi**.
+3. Pilih salinan dalam satu atau beberapa baris.
+4. Klik **Gabungkan** dan sahkan.
+
+Satu item kekal dalam pustaka, dan yang lain ke **Terbaru Dipadam**, dari mana anda boleh memulihkannya selama 30 hari. Jika album Duplikasi tiada atau kosong, tunggu: aplikasi memeriksa pustaka di latar belakang, dan pustaka besar memerlukan masa.
+
+Foto hanya melihat pustakanya sendiri. Gambar yang turut berada dalam Muat Turun atau Desktop tidak muncul di sini. Panduan [foto pendua pada Mac](/blog/duplicate-photos-mac) menerangkan pustaka dengan lebih lanjut.
+
+## Cara 3: lagu yang sama dalam Muzik
+
+1. Buka **Muzik** dan klik **Lagu** dalam bar sisi.
+2. Pilih **Fail → Pustaka** dan paparan item pendua untuk lagu dengan tajuk dan artis yang sama.
+3. Tahan <Kbd>⌥</Kbd> Option semasa menu terbuka dan pilih paparan item pendua yang tepat, supaya album dan versinya turut sepadan.
+
+Gunakan pilihan kedua sebelum memadam. Yang pertama turut menunjukkan versi konsert dan studio bagi lagu yang sama, dan anda mungkin mahu menyimpan kedua-duanya.
+
+## Cara 4: bandingkan kandungan dalam Terminal
+
+Ini cara percuma paling tepat untuk fail biasa. Arahan di bawah membaca setiap fail melebihi 1 MB dalam Muat Turun dan Dokumen, mengira checksum SHA-256 dan hanya memaparkan kumpulan yang sepadan:
+
+```bash
+find ~/Downloads ~/Documents -type f -size +1M -exec shasum -a 256 {} + 2>/dev/null | awk '{a[$1]=a[$1] $0 "\n"; n[$1]++} END {for (h in n) if (n[h]>1) print a[h]}'
+```
+
+Setiap blok baris ialah satu set fail yang sama. Kod panjang di hadapan ialah checksum, diikuti laluan fail. Arahan ini **hanya memaparkan fail dan tidak memadam apa-apa**. Jika Terminal meminta akses kepada folder anda, benarkan, jika tidak folder itu dilangkau.
+
+Untuk memeriksa dua fail sahaja, gunakan `cmp`. Jika tiada apa yang dipaparkan, kedua-duanya sama:
+
+```bash
+cmp ~/Downloads/video.mov ~/Movies/video.mov
+```
+
+<Callout type="note">
+**Menggunakan iCloud Drive dengan storan Mac yang dioptimumkan?** Fail dengan ikon awan tidak berada pada Mac. Untuk membandingkan kandungannya, macOS perlu memuat turunnya dahulu, jadi periksa folder setempat sebelum yang disegerakkan.
+</Callout>
+
+## Cara 5: cari pendua dengan MacDiskCleaner
+
+Terminal tepat, tetapi anda masih perlu membaca laluan panjang dan memutuskan apa yang dibuang. [Pencari pendua MacDiskCleaner](/duplicate-file-finder-mac) melakukan perbandingan yang sama dalam tetingkap dan sentiasa membiarkan satu salinan di tempatnya. Ia berfungsi pada macOS 12 Monterey dan lebih baharu, pada Apple silicon dan Intel.
+
+![Papan pemuka MacDiskCleaner dengan kad pendua yang terisi selepas imbasan mendalam](/real-app-dashboard-v2.png)
+
+1. [Muat turun MacDiskCleaner](/downloads) dan bukanya. Benarkan **Akses Cakera Penuh** jika anda mahu Desktop, Dokumen dan Muat Turun disertakan.
+2. Mulakan imbasan dan pilih **Deep scan** (Imbasan mendalam). Quick scan (Imbasan pantas) melangkau pendua kerana membandingkan kandungan ialah langkah paling perlahan.
+3. Di bawah **Where** (Di mana), pilih folder peribadi, Muat Turun, Desktop dan Dokumen, atau **Choose folder…** (Pilih folder) untuk satu folder atau cakera luaran.
+4. Buka **Duplicates** (Pendua) dalam bar sisi. Kumpulan yang mengosongkan paling banyak ruang berada di atas.
+5. Semak salinan berlabel **Keep** (Simpan). Aplikasi mencadangkannya berdasarkan lokasi, tarikh dan nama seperti “copy”. Jika anda mahu yang lain, klik **Keep This** (Simpan Ini) pada barisnya.
+6. Dalam kumpulan, klik **Select Duplicates** (Pilih Pendua), kemudian **Move to Trash** (Pindah ke Sampah) dan sahkan.
+7. Semak Sampah, kemudian kosongkannya untuk mendapatkan semula ruang.
+
+Salinan berlabel Keep tidak boleh dipilih, jadi anda tidak boleh membuang seluruh kumpulan secara tidak sengaja. **Smart Clean All** (Bersih Pintar Semua) mengumpulkan salinan lebihan daripada semua kumpulan serentak. Ia mengikut cadangan aplikasi, jadi jika anda memilih salinan lain dengan Keep This, bersihkan kumpulan itu dengan butangnya sendiri.
+
+**Apa yang percuma dan apa yang Pro?** Mencari pendua adalah percuma. Pelan percuma boleh memindahkan sehingga 2 GB keseluruhan ke Sampah, di seluruh aplikasi. Pro ialah sekali bayar $12.99 dan membuang had itu.
+
+**Apa yang tidak diimbas.** Fail bawah 100 KB, fail tersembunyi, folder cache dan kandungan aplikasi serta pustaka foto sengaja dilangkau. Fail melebihi 500 MB dibandingkan mengikut saiz tepat dan sampel dari awal, tengah dan akhir, kerana membacanya sepenuhnya mengambil masa sangat lama. Sebelum memadam video besar yang tidak dapat diganti, jalankan arahan `cmp` di atas sebagai semakan terakhir.
+
+<DownloadCTA />
+
+## Pendua mana yang selamat dipadam?
+
+<Figure src="/infographics/duplicate-where-it.svg" width="640" height="846" alt="Di mana selamat memadam pendua: Muat Turun, Desktop dan Dokumen ya, folder disegerakkan berhati-hati, pustaka foto dan muzik hanya dalam aplikasinya, folder sistem dan aplikasi jangan sekali-kali" caption="Lokasi lebih banyak memberitahu tentang risiko berbanding jenis fail." />
+
+**Biasanya selamat**, apabila kandungannya sepadan:
+
+- Pemasang dan arkib yang dimuat turun dua kali (`.dmg`, `.pkg`, `.zip`)
+- Lampiran yang sama disimpan daripada beberapa e-mel
+- Video dan gambar yang berada dalam Muat Turun dan juga dalam foldernya sendiri
+- Salinan lama “untuk berjaga-jaga” bagi projek yang sudah siap
+
+**Semak dahulu:**
+
+- **Folder disegerakkan.** Jika anda memadam fail dari iCloud Drive, Dropbox atau Google Drive, ia turut hilang dari peranti lain.
+- **Folder projek.** Projek reka bentuk, video dan perisian selalunya memerlukan fail di tempat itu. Membuang “salinan” merosakkan projek.
+- **Sandaran.** Salinan kedua pada cakera luaran bukan lebihan. Kerananya fail anda masih ada apabila Mac rosak.
+
+**Jangan sentuh:**
+
+- Apa-apa dalam `/System` dan `/Library`, serta kebanyakan `~/Library`
+- Fail di dalam aplikasi. Banyak aplikasi mengandungi fail yang sama, dan tanpa satu daripadanya aplikasi mungkin tidak dapat dibuka.
+- Fail di dalam pustaka Foto, Muzik, iMovie atau Final Cut. Gunakan aplikasi pemilik pustaka itu.
+
+Senarai [apa yang selamat dipadam pada Mac](/blog/what-is-safe-to-delete-on-mac) kami meliputi lebih banyak folder.
+
+## Mengapa memadam pendua kadangkala tidak mengosongkan ruang
+
+Ini mengejutkan ramai orang. Mac hari ini menggunakan sistem fail APFS. Apabila anda menduplikasi fail dalam Finder pada cakera yang sama, macOS tidak menulis data itu kali kedua. Kedua-dua fail menunjuk kepada ruang yang sama sehingga anda mengubah satu. Finder tetap menunjukkan saiz penuh bagi setiap satu, jadi video 4 GB dan salinannya kelihatan seperti 8 GB tetapi menggunakan kira-kira 4 GB.
+
+Maksudnya dalam amalan:
+
+- Salinan yang **dimuat turun dua kali**, diimport dua kali atau datang dari cakera lain menggunakan ruang sebenar. Mulakan dengannya.
+- Salinan yang dibuat dengan arahan **Duplikasi** dalam Finder mungkin mengembalikan sedikit atau tiada ruang. Membuangnya baik untuk kekemasan, tetapi jangan jangkakan bergigabait.
+- Sebab itu jumlah dalam mana-mana pencari pendua ialah anggaran. Hasil sebenar ialah ruang kosong di **Seting Sistem → Umum → Storan** selepas mengosongkan Sampah.
+
+## Lima kesilapan biasa
+
+1. **Mempercayai nama fail.** `contract.pdf` dan `contract (1).pdf` boleh jadi dua versi berbeza. Bandingkan kandungannya.
+2. **Memadam kedua-dua salinan.** Mudah berlaku apabila anda membersihkan dua folder berturut-turut. Tentukan dahulu folder mana yang menjadi “rumah” fail itu.
+3. **Bermula dengan folder Pustaka.** Ada banyak pendua di sana, dan hampir semuanya milik aplikasi.
+4. **Terus mengosongkan Sampah.** Bekerja seperti biasa sehari dua dahulu. Jika ada yang hilang, pilih **Letak Balik**.
+5. **Mengejar fail kecil.** Seribu ikon yang sama lebih kecil daripada satu video. Isih mengikut saiz dan berhenti apabila angkanya menjadi kecil.
+
+## Cara mengelakkan pendua kembali
+
+- **Kosongkan Muat Turun sebulan sekali.** Di situlah kebanyakan salinan tidak sengaja bermula. [Panduan membersihkan muat turun](/blog/clean-up-downloads-folder-mac) mengambil masa kira-kira sepuluh minit.
+- **Pindahkan fail, jangan salin.** Menyeret ke cakera lain mencipta salinan. Tahan <Kbd>⌘</Kbd> semasa menyeret untuk memindahkannya.
+- **Import foto sekali sahaja.** Biar aplikasi Foto melangkau yang sudah ada, dan kosongkan kad kamera selepas anda mempunyai sandaran.
+- **Hantar pautan, bukan lampiran** untuk fail yang disunting bersama oleh pasukan.
+- **Gunakan Time Machine untuk sejarah,** bukan folder “akhir”, “akhir 2” dan “betul-betul akhir”.
+
+Jika cakera masih penuh selepas ini, pendua bukan masalah utama. Cari [fail terbesar pada Mac](/blog/find-delete-large-files-mac), kerana satu video yang terlupa selalunya lebih besar daripada beratus-ratus salinan.

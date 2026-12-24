@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next'
 import { getPost, getPostLocales, getPostSlugs } from '@/lib/blog'
 import { routing } from '@/i18n/routing'
+import { languageTag } from '@/i18n/locales'
 import { SITE_URL, absoluteUrl } from '@/lib/seo'
 import latest from '@/public/downloads/latest.json'
 
 function languageAlternates(pathname: string, available: readonly string[] = routing.locales) {
-  const languages: Record<string, string> = Object.fromEntries(available.map((l) => [l, absoluteUrl(l, pathname)]))
+  const languages: Record<string, string> = Object.fromEntries(available.map((l) => [languageTag(l), absoluteUrl(l, pathname)]))
   if (available.includes(routing.defaultLocale)) languages['x-default'] = absoluteUrl(routing.defaultLocale, pathname)
   return languages
 }

@@ -1,0 +1,99 @@
+---
+title: "Varför är Systemdata så stort på Mac? (100 GB+ förklarat och löst)"
+description: "Systemdata över 100 GB? De vanliga orsakerna (ögonblicksbilder från Time Machine, iPhone-kopior, Xcode, cache, Docker) och hur du krymper var och en säkert."
+date: "2026-01-20"
+updated: "2026-10-09"
+keywords: ["systemdata mac", "rensa systemdata mac", "ta bort systemdata mac", "systemdata mac 100 gb", "systemdata tar mycket plats mac", "vad är systemdata på mac", "macos tar mycket plats", "minska systemdata mac", "systemdata macbook"]
+tldr: "När Systemdata på en Mac växer förbi 100 GB beror det oftast på en av fem saker: lokala ögonblicksbilder från Time Machine, gamla säkerhetskopior av iPhone eller iPad, data från Xcode och simulatorer, en skivavbild från Docker eller en virtuell maskin, eller för stor appcache. Kontrollera var och en med kommandona nedan, ta bort det du inte behöver, töm papperskorgen och starta om. Låt /System och skyddade filer vara."
+related: ["apple-intelligence-storage-mac", "mac-running-out-of-storage-fix-guide", "clear-cache-mac"]
+faq:
+  - q: "Är det normalt att Systemdata är 100 GB?"
+    a: "Tiotals gigabyte är vanligt. Över 100 GB finns nästan alltid en bestämd bov (ögonblicksbilder, säkerhetskopior av enheter, Xcode, en virtuell maskin)."
+  - q: "Varför ökade mitt Systemdata plötsligt?"
+    a: "Vanliga orsaker är en stor hämtning eller uppdatering, en ny säkerhetskopia av iPhone, att Time Machine slagits på, att Xcode eller en simulator installerats eller att en virtuell maskin eller Docker-avbild vuxit."
+  - q: "Kan jag radera Systemdata på Mac?"
+    a: "Inte som en enda sak, men du kan radera det som det består av: gamla ögonblicksbilder, säkerhetskopior, cache, loggar, utvecklardata och rester från raderade appar."
+  - q: "Minskar Systemdata om jag installerar om macOS?"
+    a: "Sällan värt det. En ominstallation behåller dina användardata, och de stora objekten ligger nästan alltid i ditt eget Bibliotek, så siffran kommer oftast tillbaka."
+---
+
+”Systemdata” (kallades ”Annat” i äldre versioner av macOS) är samlingskategorin i din Macs lagringsvy. Några tiotal gigabyte är normalt. När det når **100 GB eller mer** är det nästan alltid något bestämt som ligger bakom. Den här guiden visar hur du hittar det. En fullständig guide steg för steg finns i [så rensar du Systemdata](/clear-system-data-mac).
+
+## Först: få fram rätt siffra
+
+Öppna **Systeminställningar → Allmänt → Lagring** och låt den räkna klart, för den första siffran är ofta för hög. Starta sedan om datorn och kontrollera igen: en omstart rensar växlingsfiler och tillfälliga filer och ger macOS chansen att ta bort ögonblicksbilder som inte behövs.
+
+## Orsak 1: lokala ögonblicksbilder från Time Machine
+
+Om Time Machine är på sparar macOS **lokala ögonblicksbilder** varje timme på den inbyggda disken, särskilt när säkerhetskopieringsdisken inte är ansluten. De räknas som Systemdata.
+
+```bash
+tmutil listlocalsnapshots /
+```
+
+Ser du många poster ansluter du säkerhetskopieringsdisken och låter en kopiering bli klar, eller raderar gamla efter datum:
+
+```bash
+sudo tmutil deletelocalsnapshots 2026-09-15-101500
+```
+
+macOS tar bort ögonblicksbilder automatiskt när utrymme behövs, men stapeln i Lagring visar inte alltid det direkt.
+
+## Orsak 2: gamla säkerhetskopior av iPhone och iPad
+
+Varje lokal säkerhetskopia kan vara **tiotals gigabyte**, och gamla tas aldrig bort automatiskt. Titta i:
+
+`~/Library/Application Support/MobileSync/Backup`
+
+Eller anslut enheten, välj den i Finders sidofält och klicka på **Hantera säkerhetskopior** för att radera gamla.
+
+## Orsak 3: Xcode, simulatorer och utvecklarverktyg
+
+Har du någon gång installerat Xcode kontrollerar du `~/Library/Developer`. DerivedData, filer i iOS DeviceSupport och gamla simulatormiljöer når lätt 50 GB eller mer.
+
+```bash
+du -sh ~/Library/Developer/* 2>/dev/null
+xcrun simctl delete unavailable
+```
+
+Vår [sida om rensning för utvecklare](/developers) förklarar vilka mappar som är säkra att ta bort.
+
+## Orsak 4: Docker, virtuella maskiner och emulatorer
+
+Docker Desktop lagrar containrar och avbilder i en enda skivavbildsfil som växer men sällan krymper. UTM, Parallels och VMware lagrar hela virtuella maskiner som filer. Kontrollera storleken i varje apps inställningar och frigör Docker-utrymme med:
+
+```bash
+docker system prune
+```
+
+(Läs vad som raderas innan du bekräftar. Stoppade containrar och oanvända avbilder tas bort.)
+
+## Orsak 5: cache och loggar
+
+Webbläsare, strömningsappar, designverktyg och chattappar kan var och en ha flera gigabyte i `~/Library/Caches`. Loggar och kraschrapporter finns i `~/Library/Logs`. Se [hur du rensar cache säkert](/blog/clear-cache-mac).
+
+<DownloadCTA />
+
+## Orsak 6: rester från raderade appar
+
+När du drar en app till papperskorgen blir stödfilerna kvar i `~/Library/Application Support` och `~/Library/Containers`. Spel, videoredigerare och virtuella instrument kan lämna mycket stora mappar.
+
+## Hitta de största mapparna själv
+
+Det här listar de största mapparna i ditt Bibliotek, störst sist:
+
+```bash
+du -sh ~/Library/* 2>/dev/null | sort -h | tail -15
+```
+
+Börja med de största, men radera aldrig `Keychains`, `Preferences` eller containrar för appar du fortfarande använder.
+
+## Det här ska du inte göra
+
+- **Stäng inte av systemintegritetsskyddet (SIP)** och radera inget i `/System`. Det minskar inte Systemdata på ett vettigt sätt och kan förstöra macOS.
+- **Radera inte disken** för att rätta siffran om du inte har en fullständig säkerhetskopia och ett verkligt skäl.
+- **Lita inte på ”rensare” som lovar att radera Systemdata med ett klick** utan att visa vad som finns där.
+
+## Det snabbare sättet
+
+En skanning med MacDiskCleaner delar upp cache, loggar, utvecklardata och apprester på användarnivå, alltså det mesta av Systemdata, med storlekar, och flyttar det du väljer till papperskorgen. Skanningen är gratis, så du ser vart utrymmet tog vägen innan du bestämmer något.

@@ -1,6 +1,27 @@
 import type { Localized } from '@/lib/localized'
 import type { FaqItem } from '@/components/site/FaqSection'
 import type { Cell } from '@/content/pages/vs'
+import * as ja from '@/content/pages/i18n/ja/mac-cleaner'
+import * as it from '@/content/pages/i18n/it/mac-cleaner'
+import * as ptBr from '@/content/pages/i18n/pt-br/mac-cleaner'
+import * as ko from '@/content/pages/i18n/ko/mac-cleaner'
+import * as zhHant from '@/content/pages/i18n/zh-hant/mac-cleaner'
+import * as tr from '@/content/pages/i18n/tr/mac-cleaner'
+import * as nl from '@/content/pages/i18n/nl/mac-cleaner'
+import * as kaCopy from '@/content/pages/i18n/ka/mac-cleaner'
+import * as caCopy from '@/content/pages/i18n/ca/mac-cleaner'
+import * as msCopy from '@/content/pages/i18n/ms/mac-cleaner'
+import * as srCopy from '@/content/pages/i18n/sr/mac-cleaner'
+import * as hrCopy from '@/content/pages/i18n/hr/mac-cleaner'
+import * as ruCopy from '@/content/pages/i18n/ru/mac-cleaner'
+import * as roCopy from '@/content/pages/i18n/ro/mac-cleaner'
+import * as heCopy from '@/content/pages/i18n/he/mac-cleaner'
+import * as thCopy from '@/content/pages/i18n/th/mac-cleaner'
+import * as idCopy from '@/content/pages/i18n/id/mac-cleaner'
+import * as svCopy from '@/content/pages/i18n/sv/mac-cleaner'
+import * as plCopy from '@/content/pages/i18n/pl/mac-cleaner'
+import * as arCopy from '@/content/pages/i18n/ar/mac-cleaner'
+import * as zhHansCopy from '@/content/pages/i18n/zh-hans/mac-cleaner'
 
 // Landing page for the generic "Mac cleaner" / "best Mac cleaner" intent.
 // "Free Mac cleaner" has its own page (/free-mac-cleaner) and the ranked
@@ -90,7 +111,7 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
       { title: 'Downloads clutter', text: 'Old installers (.dmg, .pkg), archives and forgotten downloads that are safe to review and remove.' },
       { title: 'Developer files', text: 'Xcode DerivedData, simulator caches, node_modules, Cargo, Gradle and package caches — labelled safe or review first.' },
       { title: 'App leftovers', text: 'Uninstall apps together with the support files, caches and preferences they leave behind.', pro: true },
-      { title: 'Privacy traces', text: 'Browser history, cache and cookies, Recent Items and the Quick Look thumbnail cache.', pro: true },
+      { title: 'Privacy traces', text: 'Browser history, cache and cookies, and the Quick Look thumbnail cache.', pro: true },
       { title: 'Startup items', text: 'See and remove the apps that launch every time you log in.', pro: true },
       { title: 'Space Lens', text: 'Browse folders by size to see exactly where your storage is going.' },
     ],
@@ -175,7 +196,7 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
   es: {
     metaTitle: 'Limpiador de Mac: libera espacio de forma segura | MacDiskCleaner',
     metaDescription:
-      'Un limpiador de Mac que te muestra lo que borra: basura, cachés, duplicados y archivos grandes. Análisis gratis, 12,99 $ una vez, sin suscripción.',
+      'Un limpiador de Mac que te muestra lo que borra: basura, cachés, duplicados y archivos grandes. Análisis gratis, $12.99 una vez, sin suscripción.',
     keywords: [
       'limpiador de mac',
       'limpiador para mac',
@@ -204,7 +225,7 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
       { title: 'Descargas acumuladas', text: 'Instaladores antiguos (.dmg, .pkg), archivos comprimidos y descargas olvidadas para revisar y eliminar.' },
       { title: 'Archivos de desarrollo', text: 'DerivedData de Xcode, cachés del simulador, node_modules, Cargo, Gradle y cachés de paquetes, marcados como seguros o para revisar.' },
       { title: 'Restos de apps', text: 'Desinstala apps junto con los archivos de soporte, cachés y preferencias que dejan atrás.', pro: true },
-      { title: 'Rastros de privacidad', text: 'Historial, caché y cookies del navegador, ítems recientes y la caché de miniaturas de Vista Rápida.', pro: true },
+      { title: 'Rastros de privacidad', text: 'Historial, caché y cookies del navegador y la caché de miniaturas de Vista Rápida.', pro: true },
       { title: 'Ítems de inicio', text: 'Ve y quita las apps que se abren cada vez que inicias sesión.', pro: true },
       { title: 'Space Lens', text: 'Explora las carpetas por tamaño para ver exactamente dónde se va tu almacenamiento.' },
     ],
@@ -221,7 +242,7 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
     compareLead: 'Una comparación honesta con los limpiadores que más se comparan.',
     columns: COLUMNS,
     rows: [
-      { label: 'Precio', values: ['Plan gratis + Pro por 12,99 $ (pago único)', 'Suscripción (desde unos 39,95 $/año)', 'Gratis', '9,99 $ (pago único)'] },
+      { label: 'Precio', values: ['Plan gratis + Pro por $12.99 (pago único)', 'Suscripción (desde unos $39.95/año)', 'Gratis', '$9.99 (pago único)'] },
       { label: 'Opción gratuita', values: ['Análisis completo + 2 GB de limpieza, sin límite de tiempo', 'Prueba de 7 días', 'Totalmente gratis', 'La prueba analiza pero no borra'] },
       { label: 'Limpieza de basura y cachés', values: [true, true, true, false] },
       { label: 'Buscador de duplicados', values: [true, true, false, false] },
@@ -245,7 +266,7 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
       'Sin cuenta, sin prueba y sin tarjeta',
     ],
     freeLink: 'Limpiador de Mac gratis: qué incluye',
-    proTitle: 'Pro: 12,99 $ una sola vez',
+    proTitle: 'Pro: $12.99 una sola vez',
     proFeatures: [
       'Limpieza ilimitada',
       'Desinstalador que elimina los restos',
@@ -266,14 +287,14 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
       'Toda limpieza pasa primero por la Papelera. Las carpetas del sistema, los llaveros y las preferencias están en una lista de bloqueo que se comprueba antes de cada borrado. El análisis se hace por completo en tu Mac: nunca se suben nombres, rutas ni contenidos.',
     safetyLink: 'Cómo protege MacDiskCleaner tus archivos',
     faq: [
-      { q: '¿Cuál es el mejor limpiador para Mac?', a: 'Depende de lo que necesites. Para liberar espacio sin suscripción, MacDiskCleaner encuentra basura, duplicados, archivos grandes y archivos de desarrollo por un pago único de 12,99 $, con un plan gratis. CleanMyMac es la suite más completa, con análisis de malware, pero se vende sobre todo como suscripción anual. OnyX es gratis pero pensado para usuarios técnicos, y DaisyDisk (9,99 $) es ideal para ver el uso del disco de forma visual.' },
+      { q: '¿Cuál es el mejor limpiador para Mac?', a: 'Depende de lo que necesites. Para liberar espacio sin suscripción, MacDiskCleaner encuentra basura, duplicados, archivos grandes y archivos de desarrollo por un pago único de $12.99, con un plan gratis. CleanMyMac es la suite más completa, con análisis de malware, pero se vende sobre todo como suscripción anual. OnyX es gratis pero pensado para usuarios técnicos, y DaisyDisk ($9.99) es ideal para ver el uso del disco de forma visual.' },
       { q: '¿Necesito un limpiador de Mac?', a: 'No para el uso diario: macOS gestiona solo la mayoría de los archivos temporales. Un limpiador de Mac es útil cuando te queda poco almacenamiento o quieres encontrar rápido duplicados, archivos grandes olvidados, descargas antiguas y restos de apps eliminadas, que son difíciles de localizar a mano.' },
       { q: '¿Es seguro usar un limpiador de Mac?', a: 'Sí, si te muestra lo que va a eliminar, mueve los archivos a la Papelera en lugar de borrarlos y bloquea los archivos del sistema. MacDiskCleaner hace las tres cosas: apruebas cada borrado, todo va primero a la Papelera y las carpetas del sistema, los llaveros y las preferencias nunca se pueden eliminar.' },
       { q: '¿Hay algún limpiador de Mac gratis?', a: 'Sí. MacDiskCleaner se descarga y analiza gratis sin límite de tiempo, y puedes limpiar hasta 2 GB en total gratis. OnyX también es gratis, aunque es una caja de herramientas de mantenimiento más que un limpiador guiado.' },
       { q: '¿macOS tiene un limpiador integrado?', a: 'En parte. Ajustes del Sistema → General → Almacenamiento ofrece recomendaciones como Guardar en iCloud, Optimizar almacenamiento y Vaciar la Papelera automáticamente, y permite revisar archivos grandes en Documentos. No encuentra archivos duplicados en todo el Mac ni limpia cachés de apps o archivos de desarrollo.' },
       { q: '¿Un limpiador hará que mi Mac vaya más rápido?', a: 'Ayuda sobre todo cuando el disco de arranque está casi lleno, porque macOS necesita espacio libre para la memoria virtual, las actualizaciones y las cachés. Si ya tienes espacio de sobra, limpiar archivos no acelerará el Mac de forma notable; quitar ítems de inicio innecesarios suele ayudar más.' },
       { q: '¿Con qué Mac es compatible MacDiskCleaner?', a: 'Con cualquier Mac con macOS 12 Monterey o posterior, con Apple Silicon (M1 y posteriores) o Intel: MacBook Air, MacBook Pro, iMac, Mac mini, Mac Studio y Mac Pro.' },
-      { q: '¿MacDiskCleaner es una suscripción?', a: 'No. Pro es un único pago de 12,99 $ con actualizaciones de por vida y reembolso en 30 días. Una licencia activa un Mac y puedes pasarla a otro Mac nuevo.' },
+      { q: '¿MacDiskCleaner es una suscripción?', a: 'No. Pro es un único pago de $12.99 con actualizaciones de por vida y reembolso en 30 días. Una licencia activa un Mac y puedes pasarla a otro Mac nuevo.' },
       { q: '¿MacDiskCleaner elimina virus o malware?', a: 'No. Es un limpiador de almacenamiento y no incluye antimalware. macOS tiene su propia protección integrada contra malware (XProtect).' },
     ],
     guides: [
@@ -289,7 +310,7 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
   de: {
     metaTitle: 'Mac Cleaner – Mac bereinigen & Speicher freigeben | MacDiskCleaner',
     metaDescription:
-      'Ein Mac Cleaner, der zeigt, was er löscht: Datenmüll, Caches, Duplikate, große Dateien. Gratis scannen, einmalig 12,99 $, kein Abo.',
+      'Ein Mac Cleaner, der zeigt, was er löscht: Datenmüll, Caches, Duplikate, große Dateien. Gratis scannen, einmalig $12.99, kein Abo.',
     keywords: [
       'mac cleaner',
       'bester mac cleaner',
@@ -318,7 +339,7 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
       { title: 'Downloads-Ballast', text: 'Alte Installer (.dmg, .pkg), Archive und vergessene Downloads zum Prüfen und Entfernen.' },
       { title: 'Entwickler-Dateien', text: 'Xcode DerivedData, Simulator-Caches, node_modules, Cargo, Gradle und Paket-Caches – markiert als sicher oder zuerst prüfen.' },
       { title: 'App-Reste', text: 'Apps samt Support-Dateien, Caches und Einstellungen deinstallieren, die sie zurücklassen.', pro: true },
-      { title: 'Datenschutz-Spuren', text: 'Browserverlauf, Cache und Cookies, „Benutzte Objekte“ und den Vorschaubild-Cache von Quick Look.', pro: true },
+      { title: 'Datenschutz-Spuren', text: 'Browserverlauf, Cache und Cookies sowie der Vorschaubild-Cache von Quick Look.', pro: true },
       { title: 'Anmeldeobjekte', text: 'Sieh und entferne die Apps, die bei jeder Anmeldung starten.', pro: true },
       { title: 'Space Lens', text: 'Ordner nach Größe durchsuchen und genau sehen, wohin dein Speicher geht.' },
     ],
@@ -335,7 +356,7 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
     compareLead: 'Ein ehrlicher Vergleich mit den Cleanern, die am häufigsten verglichen werden.',
     columns: COLUMNS,
     rows: [
-      { label: 'Preis', values: ['Gratis-Version + Pro für einmalig 12,99 $', 'Abo (ab ca. 39,95 $/Jahr)', 'Kostenlos', 'Einmalig 9,99 $'] },
+      { label: 'Preis', values: ['Gratis-Version + Pro für einmalig $12.99', 'Abo (ab ca. $39.95/Jahr)', 'Kostenlos', 'Einmalig $9.99'] },
       { label: 'Kostenlose Option', values: ['Kompletter Scan + 2 GB Aufräumen, ohne Zeitlimit', '7 Tage Test', 'Komplett kostenlos', 'Testversion scannt, löscht aber nicht'] },
       { label: 'Datenmüll & Caches entfernen', values: [true, true, true, false] },
       { label: 'Duplikat-Finder', values: [true, true, false, false] },
@@ -359,7 +380,7 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
       'Kein Konto, keine Testphase, keine Kreditkarte',
     ],
     freeLink: 'Kostenloser Mac Cleaner: Was enthalten ist',
-    proTitle: 'Pro – einmalig 12,99 $',
+    proTitle: 'Pro – einmalig $12.99',
     proFeatures: [
       'Unbegrenztes Aufräumen',
       'App-Deinstallation inklusive Reste',
@@ -380,14 +401,14 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
       'Jede Bereinigung geht zuerst in den Papierkorb. Systemordner, Schlüsselbunde und Einstellungen stehen auf einer Sperrliste, die vor jedem Löschen geprüft wird. Der Scan läuft komplett auf deinem Mac – Dateinamen, Pfade und Inhalte werden nie hochgeladen.',
     safetyLink: 'So schützt MacDiskCleaner deine Dateien',
     faq: [
-      { q: 'Welcher Mac Cleaner ist der beste?', a: 'Das hängt davon ab, was du brauchst. Um ohne Abo Speicher freizugeben, findet MacDiskCleaner Datenmüll, Duplikate, große Dateien und Entwickler-Ballast für einmalig 12,99 $, mit einer Gratis-Version. CleanMyMac ist das umfangreichste Komplettpaket mit Malware-Scan, wird aber hauptsächlich im Jahresabo verkauft. OnyX ist kostenlos, richtet sich aber an technisch versierte Nutzer, und DaisyDisk (9,99 $) eignet sich am besten, um die Speichernutzung visuell zu erkunden.' },
+      { q: 'Welcher Mac Cleaner ist der beste?', a: 'Das hängt davon ab, was du brauchst. Um ohne Abo Speicher freizugeben, findet MacDiskCleaner Datenmüll, Duplikate, große Dateien und Entwickler-Ballast für einmalig $12.99, mit einer Gratis-Version. CleanMyMac ist das umfangreichste Komplettpaket mit Malware-Scan, wird aber hauptsächlich im Jahresabo verkauft. OnyX ist kostenlos, richtet sich aber an technisch versierte Nutzer, und DaisyDisk ($9.99) eignet sich am besten, um die Speichernutzung visuell zu erkunden.' },
       { q: 'Brauche ich einen Mac Cleaner?', a: 'Für den Alltag nicht – macOS verwaltet die meisten temporären Dateien selbst. Ein Mac Cleaner ist nützlich, wenn der Speicher knapp wird oder du schnell Duplikate, vergessene große Dateien, alte Downloads und Reste gelöschter Apps finden willst, die von Hand schwer aufzuspüren sind.' },
       { q: 'Ist ein Mac Cleaner sicher?', a: 'Ja, wenn er dir zeigt, was er entfernt, Dateien in den Papierkorb legt statt sie endgültig zu löschen, und Systemdateien sperrt. MacDiskCleaner macht alle drei Dinge: Du bestätigst jede Löschung, alles geht zuerst in den Papierkorb, und Systemordner, Schlüsselbunde und Einstellungen können nie entfernt werden.' },
       { q: 'Gibt es einen kostenlosen Mac Cleaner?', a: 'Ja. MacDiskCleaner lässt sich kostenlos und ohne Zeitlimit herunterladen und scannen, und du kannst insgesamt bis zu 2 GB gratis aufräumen. OnyX ist ebenfalls kostenlos, ist aber eher ein Wartungswerkzeug als ein geführter Cleaner.' },
       { q: 'Hat macOS einen eingebauten Mac Cleaner?', a: 'Teilweise. Systemeinstellungen → Allgemein → Speicher bietet Empfehlungen wie „In iCloud speichern“, „Speicher optimieren“ und „Papierkorb automatisch leeren“ und zeigt große Dateien in deinen Dokumenten. Doppelte Dateien auf dem ganzen Mac findet es nicht, und App-Caches oder Entwickler-Dateien räumt es nicht auf.' },
       { q: 'Wird mein Mac durch einen Mac Cleaner schneller?', a: 'Am meisten hilft es, wenn das Startvolume fast voll ist, denn macOS braucht freien Platz für virtuellen Speicher, Updates und Caches. Hast du bereits reichlich Platz, macht das Löschen von Dateien den Mac nicht spürbar schneller – unnötige Anmeldeobjekte zu entfernen bringt meist mehr.' },
       { q: 'Welche Macs unterstützt MacDiskCleaner?', a: 'Jeden Mac mit macOS 12 Monterey oder neuer, mit Apple Silicon (M1 und neuer) oder Intel – MacBook Air, MacBook Pro, iMac, Mac mini, Mac Studio und Mac Pro.' },
-      { q: 'Ist MacDiskCleaner ein Abo?', a: 'Nein. Pro ist eine einmalige Zahlung von 12,99 $ mit lebenslangen Updates und 30 Tagen Rückerstattung. Eine Lizenz aktiviert einen Mac, und du kannst sie auf einen neuen Mac übertragen.' },
+      { q: 'Ist MacDiskCleaner ein Abo?', a: 'Nein. Pro ist eine einmalige Zahlung von $12.99 mit lebenslangen Updates und 30 Tagen Rückerstattung. Eine Lizenz aktiviert einen Mac, und du kannst sie auf einen neuen Mac übertragen.' },
       { q: 'Entfernt MacDiskCleaner Viren oder Malware?', a: 'Nein. Es ist ein Speicher-Cleaner und hat keinen Malware-Scanner. macOS bringt einen eigenen eingebauten Malware-Schutz mit (XProtect).' },
     ],
     guides: [
@@ -403,7 +424,7 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
   fr: {
     metaTitle: 'Nettoyeur Mac : libérez de l’espace sans risque | MacDiskCleaner',
     metaDescription:
-      'Un nettoyeur Mac qui montre ce qu’il supprime : fichiers inutiles, caches, doublons, gros fichiers. Analyse gratuite, 12,99 $ une fois, sans abonnement.',
+      'Un nettoyeur Mac qui montre ce qu’il supprime : fichiers inutiles, caches, doublons, gros fichiers. Analyse gratuite, $12.99 une fois, sans abonnement.',
     keywords: [
       'nettoyeur mac',
       'meilleur nettoyeur mac',
@@ -432,7 +453,7 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
       { title: 'Téléchargements encombrants', text: 'Anciens installeurs (.dmg, .pkg), archives et téléchargements oubliés à vérifier puis supprimer.' },
       { title: 'Fichiers de développement', text: 'DerivedData de Xcode, caches du simulateur, node_modules, Cargo, Gradle et caches de paquets, marqués sûrs ou à vérifier.' },
       { title: 'Restes d’applications', text: 'Désinstallez les apps avec les fichiers de support, caches et préférences qu’elles laissent derrière elles.', pro: true },
-      { title: 'Traces de navigation', text: 'Historique, cache et cookies du navigateur, éléments récents et cache des vignettes Coup d’œil.', pro: true },
+      { title: 'Traces de navigation', text: 'Historique, cache et cookies du navigateur, et cache des vignettes Coup d’œil.', pro: true },
       { title: 'Éléments de connexion', text: 'Voyez et retirez les apps qui se lancent à chaque ouverture de session.', pro: true },
       { title: 'Space Lens', text: 'Parcourez les dossiers par taille pour voir exactement où part votre stockage.' },
     ],
@@ -449,7 +470,7 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
     compareLead: 'Une comparaison honnête avec les nettoyeurs les plus souvent comparés.',
     columns: COLUMNS,
     rows: [
-      { label: 'Prix', values: ['Offre gratuite + Pro à 12,99 $ (paiement unique)', 'Abonnement (à partir d’environ 39,95 $/an)', 'Gratuit', '9,99 $ (paiement unique)'] },
+      { label: 'Prix', values: ['Offre gratuite + Pro à $12.99 (paiement unique)', 'Abonnement (à partir d’environ $39.95/an)', 'Gratuit', '$9.99 (paiement unique)'] },
       { label: 'Option gratuite', values: ['Analyse complète + 2 Go de nettoyage, sans limite de durée', 'Essai de 7 jours', 'Entièrement gratuit', 'L’essai analyse mais ne supprime pas'] },
       { label: 'Nettoyage des fichiers inutiles et caches', values: [true, true, true, false] },
       { label: 'Recherche de doublons', values: [true, true, false, false] },
@@ -473,7 +494,7 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
       'Sans compte, sans essai, sans carte bancaire',
     ],
     freeLink: 'Nettoyeur Mac gratuit : ce qui est inclus',
-    proTitle: 'Pro : 12,99 $ une seule fois',
+    proTitle: 'Pro : $12.99 une seule fois',
     proFeatures: [
       'Nettoyage illimité',
       'Désinstallateur qui supprime les restes',
@@ -494,14 +515,14 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
       'Chaque nettoyage passe d’abord par la Corbeille. Les dossiers système, les trousseaux et les préférences figurent sur une liste de blocage vérifiée avant chaque suppression. L’analyse se fait entièrement sur votre Mac : les noms, chemins et contenus de fichiers ne sont jamais envoyés.',
     safetyLink: 'Comment MacDiskCleaner protège vos fichiers',
     faq: [
-      { q: 'Quel est le meilleur nettoyeur Mac ?', a: 'Tout dépend de vos besoins. Pour libérer de l’espace sans abonnement, MacDiskCleaner trouve les fichiers inutiles, doublons, gros fichiers et fichiers de développement pour un paiement unique de 12,99 $, avec une version gratuite. CleanMyMac est la suite la plus complète, avec analyse antimalware, mais se vend surtout en abonnement annuel. OnyX est gratuit mais destiné aux utilisateurs avertis, et DaisyDisk (9,99 $) est idéal pour explorer visuellement l’occupation du disque.' },
+      { q: 'Quel est le meilleur nettoyeur Mac ?', a: 'Tout dépend de vos besoins. Pour libérer de l’espace sans abonnement, MacDiskCleaner trouve les fichiers inutiles, doublons, gros fichiers et fichiers de développement pour un paiement unique de $12.99, avec une version gratuite. CleanMyMac est la suite la plus complète, avec analyse antimalware, mais se vend surtout en abonnement annuel. OnyX est gratuit mais destiné aux utilisateurs avertis, et DaisyDisk ($9.99) est idéal pour explorer visuellement l’occupation du disque.' },
       { q: 'Ai-je besoin d’un nettoyeur Mac ?', a: 'Pas au quotidien : macOS gère lui-même la plupart des fichiers temporaires. Un nettoyeur Mac est utile quand le stockage devient insuffisant ou que vous voulez trouver vite les doublons, gros fichiers oubliés, anciens téléchargements et restes d’apps supprimées, difficiles à repérer à la main.' },
       { q: 'Un nettoyeur Mac est-il sans risque ?', a: 'Oui, s’il vous montre ce qu’il va supprimer, place les fichiers dans la Corbeille au lieu de les effacer et bloque les fichiers système. MacDiskCleaner fait les trois : vous validez chaque suppression, tout passe d’abord par la Corbeille, et les dossiers système, trousseaux et préférences ne peuvent jamais être supprimés.' },
       { q: 'Existe-t-il un nettoyeur Mac gratuit ?', a: 'Oui. MacDiskCleaner se télécharge et analyse gratuitement, sans limite de durée, et vous pouvez nettoyer jusqu’à 2 Go au total gratuitement. OnyX est également gratuit, mais c’est une boîte à outils de maintenance plutôt qu’un nettoyeur guidé.' },
       { q: 'macOS a-t-il un nettoyeur intégré ?', a: 'En partie. Réglages Système → Général → Stockage propose des recommandations comme Stocker dans iCloud, Optimiser le stockage et Vider la Corbeille automatiquement, et permet de passer en revue les gros fichiers de vos Documents. Il ne trouve pas les doublons sur tout le Mac et ne nettoie ni les caches d’apps ni les fichiers de développement.' },
       { q: 'Un nettoyeur va-t-il accélérer mon Mac ?', a: 'Il aide surtout quand le disque de démarrage est presque plein, car macOS a besoin d’espace libre pour la mémoire virtuelle, les mises à jour et les caches. Si vous avez déjà beaucoup d’espace, supprimer des fichiers n’accélérera pas sensiblement le Mac ; retirer les éléments de connexion inutiles aide souvent davantage.' },
       { q: 'Quels Mac sont compatibles avec MacDiskCleaner ?', a: 'Tous les Mac sous macOS 12 Monterey ou version ultérieure, avec Apple Silicon (M1 et suivants) ou Intel : MacBook Air, MacBook Pro, iMac, Mac mini, Mac Studio et Mac Pro.' },
-      { q: 'MacDiskCleaner est-il un abonnement ?', a: 'Non. Pro est un paiement unique de 12,99 $ avec mises à jour à vie et remboursement sous 30 jours. Une licence active un Mac, et vous pouvez la transférer sur un nouveau Mac.' },
+      { q: 'MacDiskCleaner est-il un abonnement ?', a: 'Non. Pro est un paiement unique de $12.99 avec mises à jour à vie et remboursement sous 30 jours. Une licence active un Mac, et vous pouvez la transférer sur un nouveau Mac.' },
       { q: 'MacDiskCleaner supprime-t-il les virus ou malwares ?', a: 'Non. C’est un nettoyeur de stockage, sans module antimalware. macOS intègre sa propre protection contre les malwares (XProtect).' },
     ],
     guides: [
@@ -513,4 +534,25 @@ export const macCleanerCopy: Localized<MacCleanerCopy> = {
     ctaTitle: 'Essayez le nettoyeur Mac gratuitement',
     ctaText: 'Téléchargez, analysez et voyez exactement ce qui peut être nettoyé, sans créer de compte.',
   },
+  ja: ja.macCleanerCopy,
+  it: it.macCleanerCopy,
+  'pt-br': ptBr.macCleanerCopy,
+  ko: ko.macCleanerCopy,
+  'zh-hant': zhHant.macCleanerCopy,
+  tr: tr.macCleanerCopy,
+  nl: nl.macCleanerCopy,
+  ka: kaCopy.macCleanerCopy,
+  ca: caCopy.macCleanerCopy,
+  ms: msCopy.macCleanerCopy,
+  sr: srCopy.macCleanerCopy,
+  hr: hrCopy.macCleanerCopy,
+  ru: ruCopy.macCleanerCopy,
+  ro: roCopy.macCleanerCopy,
+  he: heCopy.macCleanerCopy,
+  th: thCopy.macCleanerCopy,
+  id: idCopy.macCleanerCopy,
+  sv: svCopy.macCleanerCopy,
+  pl: plCopy.macCleanerCopy,
+  ar: arCopy.macCleanerCopy,
+  'zh-hans': zhHansCopy.macCleanerCopy,
 }

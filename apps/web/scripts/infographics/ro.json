@@ -1,0 +1,82 @@
+{
+  "duplicate-check": [
+    "Este chiar un duplicat?",
+    [
+      [
+        "Același nume?",
+        "Nu dovedește nimic. Două fișiere diferite pot avea același nume."
+      ],
+      [
+        "Același număr de octeți?",
+        "Un indiciu bun. Acum compară conținutul."
+      ],
+      [
+        "Aceeași sumă de control?",
+        "Dovada. Conținutul e identic: păstrează unul, elimină restul."
+      ]
+    ]
+  ],
+  "duplicate-where": [
+    "Unde poți șterge duplicatele?",
+    [
+      [
+        "Descărcări, Desktop, Documente",
+        "Da, după ce conținutul coincide."
+      ],
+      [
+        "iCloud Drive, Dropbox, proiecte",
+        "Cu grijă. Fișierul dispare și de pe alte dispozitive, iar proiectele se pot strica."
+      ],
+      [
+        "Bibliotecile Poze și Muzică",
+        "Doar din aplicația Poze sau Muzică."
+      ],
+      [
+        "System, Library, conținut de aplicații",
+        "Niciodată. macOS și aplicațiile au nevoie de ele."
+      ]
+    ]
+  ],
+  "large-files-where": [
+    "Unde se ascund fișierele mari pe Mac",
+    [
+      [
+        "Descărcări",
+        "Programe de instalare, arhive zip, videoclipuri vechi"
+      ],
+      [
+        "Filme",
+        "Înregistrări de ecran, exporturi, biblioteci video"
+      ],
+      [
+        "Backupuri de iPhone",
+        "Library → Application Support → MobileSync"
+      ],
+      [
+        "Mașini virtuale și Docker",
+        "O imagine de disc poate avea zeci de GB"
+      ],
+      [
+        "Fișiere de dezvoltare",
+        "Library → Developer: simulatoare, build-uri"
+      ]
+    ]
+  ],
+  "large-files-safe": [
+    "Poți șterge acest fișier mare?",
+    [
+      [
+        "Șterge",
+        "Programe de instalare vechi, zip-uri extrase, videoclipuri văzute, copii în plus"
+      ],
+      [
+        "Verifică întâi",
+        "Videoclipurile tale, backupuri de iPhone, mașini virtuale. Mută ce îți trebuie pe o unitate externă."
+      ],
+      [
+        "Păstrează",
+        "Fișiere de sistem, tot ce e în aplicații, biblioteci foto și video"
+      ]
+    ]
+  ]
+}

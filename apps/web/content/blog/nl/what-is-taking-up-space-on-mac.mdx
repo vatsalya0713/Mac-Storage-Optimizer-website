@@ -1,0 +1,67 @@
+---
+title: "Wat neemt ruimte in op je Mac? Ontdek het in 2 minuten"
+description: "Zie precies wat de opslag van je Mac vult (apps, documenten, Systeemgegevens, caches, downloads, back-ups) en welke mappen je het eerst veilig opschoont."
+date: "2026-12-14"
+keywords: ["wat neemt ruimte in op mac", "mac opslag bekijken", "mac opslag vol", "mac schijfruimte analyseren", "schijfanalyse mac", "mac opslag controleren", "mapgrootte mac bekijken"]
+tldr: "Om te zien wat ruimte inneemt op je Mac, open je Systeeminstellingen ▸ Algemeen ▸ Opslag voor een grove verdeling per categorie. Voor het echte antwoord gebruik je een schijfanalyse: het scherm Storage (opslag) van MacDiskCleaner toont de ruimte per categorie, en Space Lens tekent elke map als een blok ter grootte van de ruimte die hij inneemt, zodat de grootste boosdoeners meteen opvallen. De bekende verdachten zijn oude downloads en installatiebestanden, iPhone-back-ups, Xcode en developerdata, app-caches, bijlagen van Mail en Berichten en lokale Time Machine-snapshots."
+related: ["mac-storage-keeps-filling-up", "how-to-clear-system-data-mac", "find-delete-large-files-mac"]
+faq:
+  - q: "Hoe zie ik wat ruimte inneemt op mijn Mac?"
+    a: "Open Systeeminstellingen ▸ Algemeen ▸ Opslag voor de categorieën. Voor details per map gebruik je een schijfanalyse zoals Space Lens van MacDiskCleaner, die elke map toont naar de ruimte die hij gebruikt."
+  - q: "Waarom is Systeemgegevens zo groot op mijn Mac?"
+    a: "Systeemgegevens bevat caches, logs, lokale Time Machine-snapshots, iPhone-back-ups, virtuele machines en developerbestanden. In onze gids over Systeemgegevens lees je wat je veilig kunt verwijderen."
+  - q: "Wat is de beste gratis opslaganalyse voor de Mac?"
+    a: "Zoek er een die echte mappen toont en je veilig laat ingrijpen. Het Storage-scherm en Space Lens van MacDiskCleaner zijn gratis; DaisyDisk is een bekende betaalde schijfkaart."
+  - q: "Kan ik veilig verwijderen wat een opslaganalyse vindt?"
+    a: "Verwijder alleen wat je herkent. MacDiskCleaner markeert de veilige onderdelen (caches, oude installatiebestanden), verplaatst alles eerst naar de prullenmand en laat je het terugzetten via Recently Deleted (recent verwijderd)."
+---
+
+‘Je schijf is bijna vol.’ Je opent Systeeminstellingen, ziet een grote balk met *Systeemgegevens* of *Documenten* en weet nog steeds niet wat je kunt verwijderen. Zo ontdek je precies wat ruimte inneemt op je Mac en wat je veilig kunt opschonen.
+
+## Stap 1: snel kijken in macOS
+
+Open **Systeeminstellingen ▸ Algemeen ▸ Opslag**. Je ziet een gekleurde balk per categorie (Apps, Documenten, Foto's, Berichten, Systeemgegevens…) met aanbevelingen eronder. Dat is een begin, maar de categorieën vertellen niet *welke map* het probleem is, en ‘Systeemgegevens’ is een zwarte doos.
+
+## Stap 2: bekijk elke map met een opslaganalyse
+
+![Storage-scherm van MacDiskCleaner met de ruimte per categorie](/real-app-storage.png)
+
+
+Een opslaganalyse (of schijfanalyse) leest de schijf en laat zien waar de ruimte echt naartoe gaat.
+
+In [MacDiskCleaner](/disk-space-analyzer-mac):
+
+- **Storage** (opslag) toont je schijf per categorie (Apps, Documenten, Downloads, Developer, Mail, Foto's en meer), elk met de grootte. Klik op een categorie om te zien wat erin zit.
+- **Space Lens** tekent je thuismap of de hele schijf als gekleurde blokken, zo groot als de ruimte die ze innemen. Het grootste blok is het grootste probleem. Klik op een blok om erin te gaan, te zien wanneer het is gemaakt en voor het laatst geopend, en het in de Finder te openen.
+
+Beide zijn gratis en lezen alleen, tot je zelf kiest om iets te verwijderen.
+
+## Stap 3: controleer de bekende verdachten
+
+Op de meeste Macs gaat de ruimte naar dezelfde paar plekken:
+
+| Wat | Waar | Gebruikelijke grootte |
+|---|---|---|
+| Oude downloads, installatiebestanden (.dmg, .zip) | ~/Downloads | 2–30 GB |
+| iPhone- en iPad-back-ups | ~/Library/Application Support/MobileSync | 5–100 GB |
+| Developerdata (Xcode, node_modules, caches) | ~/Library/Developer, projecten | 10–100 GB |
+| App-caches | ~/Library/Caches | 2–20 GB |
+| Bijlagen van Mail en Berichten | ~/Library/Mail, ~/Library/Messages | 1–50 GB |
+| Lokale Time Machine-snapshots | Systeemgegevens | 5–100 GB |
+| Dubbele foto's en bestanden | overal | wisselt |
+
+Gidsen per onderdeel: [iPhone-back-ups](/blog/iphone-backups-location-mac), [Xcode-caches](/blog/clear-xcode-cache), [Mail-bijlagen](/blog/mail-attachments-storage-mac), [lokale snapshots](/blog/time-machine-local-snapshots), [dubbele foto's](/blog/duplicate-photos-mac).
+
+## Stap 4: schoon eerst op wat veilig is
+
+Begin met wat je niet zult missen: caches, logs, oude installatiebestanden en resten van verwijderde apps. Het scherm **Cleanup** (opschonen) van MacDiskCleaner toont die met de reden erbij, en alles gaat eerst naar de prullenmand. Bekijk daarna [grote bestanden](/blog/find-delete-large-files-mac) en duplicaten, waar je per bestand beslist.
+
+## Stap 5: voorkom dat de schijf weer volloopt
+
+- Zet **Auto-Clean** (automatisch opschonen) aan om caches en logs elke 7 dagen of elke maand op te ruimen. Zie [je Mac automatisch opschonen](/blog/auto-clean-mac-automatically).
+- Zet de melding **opstartschijf bijna vol** aan, zodat je het weet voordat macOS het zegt.
+- Verdwijnt er steeds ruimte, lees dan [waarom de opslag van je Mac steeds volloopt](/blog/mac-storage-keeps-filling-up).
+
+## Kort samengevat
+
+macOS noemt de categorie, een opslaganalyse noemt de map. [Download MacDiskCleaner gratis](/downloads), open **Space Lens** en begin bij het grootste blok.

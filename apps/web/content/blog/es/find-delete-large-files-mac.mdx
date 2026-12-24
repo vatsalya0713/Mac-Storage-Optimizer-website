@@ -1,79 +1,193 @@
 ---
-title: "Cómo encontrar archivos grandes en Mac: Finder, Terminal y apps"
-description: "Encuentra los archivos más grandes de tu Mac con Almacenamiento, la búsqueda del Finder, Terminal o apps gratis, y bórralos con seguridad."
+title: "Cómo buscar archivos grandes en un MacBook (por tamaño)"
+description: "Busca archivos grandes en tu MacBook con el Finder, Almacenamiento y Terminal. Descubre qué archivos pesados puedes borrar sin riesgo para liberar espacio."
 date: "2026-02-11"
-updated: "2026-10-09"
-keywords: ["encontrar archivos grandes mac", "buscar archivos grandes mac", "archivos que más ocupan mac", "buscar archivos por tamaño mac", "liberar espacio mac"]
-tldr: "La forma integrada más rápida de encontrar archivos grandes en Mac es Ajustes del Sistema → General → Almacenamiento → Documentos (ⓘ) → Archivos grandes. En el Finder, pulsa ⌘F, elige «Este Mac», añade el atributo Tamaño del archivo y selecciona «es mayor que 1 GB». En Terminal, find ~ -type f -size +1G lista todos los archivos de más de 1 GB de tu carpeta de inicio."
-related: ["how-to-clean-up-mac-hard-drive", "duplicate-photos-mac", "mac-running-out-of-storage-fix-guide"]
+updated: "2026-12-24"
+keywords: ["buscar archivos grandes mac", "encontrar archivos grandes macbook", "archivos pesados mac", "buscar archivos por tamaño mac", "qué ocupa espacio en mi mac", "archivos más grandes mac terminal", "borrar archivos grandes mac"]
+tldr: "En el Finder pulsa Comando-F, haz clic en Este Mac, cambia Clase por Otra… → Tamaño del archivo y pon «es superior a» 1 GB. O abre Ajustes del Sistema → General → Almacenamiento, haz clic en la ⓘ junto a Documentos y mira ahí los archivos grandes. Las dos opciones son gratis y vienen con macOS. Para incluir carpetas que el Finder omite, usa Terminal o un analizador de disco. Pasa los archivos por la papelera y vacíala cuando compruebes que no falta nada."
+related: ["find-duplicate-files-mac", "how-to-clean-up-mac-hard-drive", "what-is-taking-up-space-on-mac"]
 faq:
-  - q: "¿Cómo veo los archivos más grandes de mi Mac?"
-    a: "Abre Ajustes del Sistema → General → Almacenamiento, haz clic en la ⓘ junto a Documentos y elige Archivos grandes. Lista los archivos de más de unos cientos de megas, de mayor a menor."
+  - q: "¿Cómo veo los archivos más grandes de mi MacBook?"
+    a: "Abre Ajustes del Sistema → General → Almacenamiento, haz clic en la ⓘ junto a Documentos y elige la vista de archivos grandes, o bien ordena el explorador de archivos por tamaño. En el Finder, busca en Este Mac con «Tamaño del archivo es superior a 1 GB» y ordena los resultados por tamaño."
   - q: "¿Cómo busco archivos por tamaño en el Finder?"
-    a: "Pulsa Comando-F, elige Este Mac, haz clic en el primer menú de atributos, elige Otro… y marca Tamaño del archivo. Después elige «es mayor que» y un tamaño como 500 MB."
-  - q: "¿Qué archivos grandes se pueden borrar en Mac?"
-    a: "Instaladores antiguos (.dmg, .pkg), vídeos descargados, proyectos exportados, archivos zip ya descomprimidos, copias antiguas de dispositivos y copias duplicadas. No borres archivos de /System ni contenedores de apps que sigues usando."
-  - q: "¿Por qué el Finder no encuentra archivos que el Almacenamiento dice que existen?"
-    a: "La búsqueda del Finder omite ubicaciones del sistema y ocultas, como ~/Library. Los grandes elementos ocultos —cachés, copias, datos de desarrollo— se encuentran mejor con Terminal o un analizador de disco."
+    a: "Pulsa Comando-F, haz clic en Este Mac, abre el primer menú, elige Otra…, marca Tamaño del archivo y haz clic en OK. Después elige «es superior a», escribe un número y selecciona MB o GB."
+  - q: "¿Qué archivos grandes se pueden borrar en un Mac?"
+    a: "Instaladores antiguos (.dmg, .pkg), archivos zip ya descomprimidos, vídeos que ya has visto, exportaciones terminadas y copias duplicadas. No borres nada de /System, del interior de una app ni de una biblioteca de fotos o vídeo."
+  - q: "¿Por qué el Finder no encuentra algunos archivos grandes?"
+    a: "La búsqueda del Finder usa el índice de Spotlight y deja fuera los archivos del sistema y buena parte de la carpeta Library. Añade el criterio «Archivos de sistema están incluidos», o usa Terminal o un analizador de disco."
+  - q: "¿Cómo encuentro archivos grandes ocultos en el Mac?"
+    a: "Ejecuta find ~ -type f -size +1G en Terminal. Incluye los archivos ocultos y la carpeta Library. En el Finder, Mayúsculas-Comando-Punto muestra los archivos ocultos de la carpeta abierta."
+  - q: "¿Por qué mi Mac sigue lleno después de borrar archivos grandes?"
+    a: "El espacio no se libera hasta que vacías la papelera. Si después sigue sin aparecer, puede que las instantáneas locales de Time Machine retengan los datos hasta un día, o que el espacio esté en Datos del sistema y no en archivos sueltos."
 ---
 
-Unos pocos archivos grandes suelen ocupar más que miles de archivos pequeños. Estos cuatro métodos los encuentran, del más fácil al más completo.
+Diez archivos olvidados pueden ocupar más en un MacBook que diez mil documentos. Por eso buscar por tamaño es la forma más rápida de recuperar espacio, sobre todo en un modelo de 256 GB. Aquí tienes cinco métodos, desde dos clics en Ajustes hasta un comando de Terminal que lo ve todo, y después una guía de lo que puedes borrar.
 
-## Método 1: Ajustes de Almacenamiento (el más fácil)
+## ¿Qué método te conviene?
 
-1. Abre **Ajustes del Sistema → General → Almacenamiento**.
-2. Haz clic en la **ⓘ** junto a **Documentos**.
-3. Elige **Archivos grandes** para ver todo lo que supera unos cientos de megas, de mayor a menor. **Descargas** también aparece ahí.
+| Método | Ideal para | ¿Ve archivos ocultos y de Library? | Tiempo |
+|---|---|---|---|
+| Ajustes de Almacenamiento | Un primer vistazo | No | 1 minuto |
+| Búsqueda del Finder | Un tamaño, tipo o fecha concretos | En parte | 2 minutos |
+| Tamaño de carpetas en el Finder | Encontrar la carpeta que pesa | Solo en las carpetas que abras | 5 minutos |
+| Terminal | Todo, incluido lo oculto | Sí | 5 minutos |
+| MacDiskCleaner | Lista ordenada, mapa y borrado seguro | Library sí, archivos ocultos en Space Lens | Unos minutos |
 
-Selecciona archivos y haz clic en **Eliminar…**; ten en cuenta que esto borra al instante en lugar de usar la Papelera.
+## Método 1: Mira los ajustes de Almacenamiento
 
-## Método 2: Búsqueda por tamaño en el Finder
+Es el punto de partida más fácil y funciona en macOS Ventura y todas las versiones posteriores.
 
-1. En el Finder pulsa <Kbd>⌘</Kbd> <Kbd>F</Kbd> y elige **Este Mac**.
-2. Haz clic en el primer menú (dice «Clase») y elige **Otro…**.
-3. Marca **Tamaño del archivo** y haz clic en **OK**.
-4. Elige **es mayor que** e indica un tamaño, por ejemplo **1 GB**.
-5. Haz clic derecho en los encabezados de columna, añade **Tamaño** y ordena por él.
+1. Abre **menú Apple → Ajustes del Sistema → General → Almacenamiento**.
+2. Espera a que termine de calcularse la barra de colores.
+3. Haz clic en la **ⓘ** junto a **Documentos**.
+4. Abre la vista de **archivos grandes**. También hay una para **Descargas**, y el explorador de archivos muestra carpetas enteras con su tamaño.
+5. Haz clic en **Tamaño** en la parte superior para ordenar la lista. La columna del último acceso indica lo que llevas tiempo sin usar.
 
-Haz clic en **Guardar** para tener la búsqueda en la barra lateral del Finder.
+Antes de borrar, haz clic en **Mostrar en el Finder** para saber qué es el archivo y a qué pertenece. El botón de eliminar de esta ventana no hace la parada habitual en la papelera: considéralo definitivo.
 
-## Método 3: Terminal (el más completo)
+**En macOS Monterey**, la misma herramienta está en **menú Apple → Acerca de este Mac → Almacenamiento → Gestionar**.
 
-Terminal ve lugares que la búsqueda del Finder omite. Todos los archivos de más de 1 GB de tu carpeta de inicio:
+Si la lista de archivos grandes sale vacía aunque el disco esté lleno, usa el explorador de archivos o pasa al método 2. A otros usuarios de Mac también les ha pasado.
+
+## Método 2: Busca archivos grandes con el Finder
+
+La búsqueda del Finder es la que más control te da, porque puedes combinar tamaño, tipo y fecha.
+
+1. Abre el **Finder** y pulsa <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Junto a **Buscar**, haz clic en **Este Mac**.
+3. Haz clic en el primer menú, donde pone **Clase**, y elige **Otra…**.
+4. Marca **Tamaño del archivo** y haz clic en **OK**.
+5. Pon los campos siguientes en **es superior a**, `1` y **GB**.
+6. Elige **Visualización → como lista** y haz clic en la columna **Tamaño** para ver primero los más grandes.
+
+Si no hay resultados, prueba con 500 MB y luego con 100 MB.
+
+### Combina tamaño, tipo y fecha
+
+Haz clic en **+** para añadir otra línea. Combinaciones útiles:
+
+- **Tamaño del archivo** de más de 500 MB y **Clase** es **Vídeo**: vídeos antiguos y grabaciones de pantalla
+- **Tamaño del archivo** de más de 200 MB y **Nombre** contiene `.dmg`: instaladores que ya no necesitas
+- **Tamaño del archivo** de más de 1 GB y **Fecha de última apertura** anterior a hace un año: archivos olvidados
+
+### Guarda la búsqueda como carpeta inteligente
+
+Haz clic en **Guardar** debajo del campo de búsqueda, llámala «Archivos grandes» y deja marcada la opción de añadirla a la barra lateral. A partir de ahora verás todos los archivos grandes con un clic, siempre al día.
+
+### Incluye los archivos del sistema
+
+El Finder no muestra los archivos del sistema. Para verlos, haz clic en **+**, elige **Otra…**, marca **Archivos de sistema** y selecciona **están incluidos**. Úsalo para entender en qué se va el espacio, no como lista de cosas que borrar.
+
+## Método 3: Muestra el tamaño de las carpetas en el Finder
+
+A veces no hay un archivo gigante, sino una carpeta con miles de archivos medianos. El Finder suele mostrar solo guiones en lugar del tamaño de las carpetas.
+
+1. Abre tu carpeta de inicio con <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>H</Kbd>.
+2. Elige **Visualización → como lista**.
+3. Pulsa <Kbd>⌘</Kbd> <Kbd>J</Kbd> y marca **Calcular todos los tamaños**.
+4. Ordena por **Tamaño**, abre la carpeta más grande y repite.
+
+Las cifras pueden tardar unos minutos en aparecer. Funciona bien en **Vídeos**, **Documentos** y **Descargas**.
+
+## Método 4: Encuentra archivos grandes con Terminal
+
+Terminal ve los archivos ocultos y la carpeta Library. Los comandos siguientes **solo muestran archivos, no borran nada**.
+
+Los 30 archivos más grandes de más de 1 GB en tu carpeta de inicio:
 
 ```bash
-find ~ -type f -size +1G -exec ls -lh {} + 2>/dev/null | awk '{print $5, $9}'
+find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -hr | head -30
 ```
 
-Las carpetas más grandes de tu carpeta de inicio, con la mayor al final:
+Las carpetas más grandes de tu carpeta de inicio y de Library:
 
 ```bash
-du -sh ~/* ~/Library/* 2>/dev/null | sort -h | tail -20
+du -sh ~/* ~/Library/* 2>/dev/null | sort -hr | head -20
 ```
 
-Estos comandos solo **listan** archivos: no borran nada.
+Una búsqueda mucho más rápida con el índice de Spotlight, aunque con las mismas lagunas que el Finder:
 
-## Método 4: Apps de espacio en disco
+```bash
+mdfind -onlyin ~ 'kMDItemFSSize > 1000000000'
+```
 
-- **DaisyDisk** (9,99 $): un mapa circular interactivo; la prueba analiza pero no borra.
-- **MacDiskCleaner** (análisis gratis): lista de archivos grandes, además de archivos antiguos, descargas y duplicados, con el tamaño y la ubicación de cada uno. Space Lens te deja explorar carpetas por tamaño.
+Cambia `+1G` por `+500M` para incluir archivos más pequeños. Si Terminal pide acceso a Escritorio, Documentos o Descargas, permítelo; si no, esas carpetas se quedan fuera.
+
+<Callout type="note">
+**Por qué Terminal y el Finder a veces no coinciden.** Algunos archivos dicen ser más grandes de lo que son. El disco de Docker o de una máquina virtual puede mostrar 60 GB en el Finder y ocupar solo 12 GB. El primer comando usa `du`, que indica el espacio realmente ocupado. Con los archivos de iCloud que llevan una nube pasa algo parecido: tienen un tamaño, pero no ocupan espacio en tu Mac.
+</Callout>
+
+## Método 5: Encuentra y quita archivos grandes con MacDiskCleaner
+
+El [buscador de archivos grandes de MacDiskCleaner](/large-file-finder-mac) reúne todo esto en una ventana. Tienes tres formas de localizar lo que más pesa.
+
+### La lista Archivos grandes
+
+1. [Descarga MacDiskCleaner](/downloads), ábrelo y permite el **acceso total al disco** para incluir Escritorio, Documentos y Descargas.
+2. Inicia un análisis. Para los archivos grandes basta con el **Análisis rápido**.
+3. Abre **Archivos grandes** en la barra lateral. Verás los archivos a partir de 100 MB, de mayor a menor.
+4. Cambia el filtro a **> 500 MB**, **> 1 GB** o **> 5 GB**.
+5. Haz clic en **Última apertura** para encontrar lo que ya no usas. Un doble clic abre el archivo; con el botón derecho puedes elegir **Mostrar en el Finder**.
+6. Selecciona lo que no necesitas, haz clic en **Mover a la Papelera** y confirma.
+
+### Búsqueda con palabras normales
+
+Abre **Buscar** y escribe lo que quieres, por ejemplo `vídeos de más de 1 GB más antiguos que 6 meses`. Hay accesos directos para vídeos grandes, instaladores, archivos comprimidos y archivos que nadie ha tocado en un año.
+
+![Pantalla Buscar de MacDiskCleaner con ejemplos por tamaño y antigüedad y accesos a vídeos, instaladores, comprimidos y archivos olvidados](/real-app-search.png)
+
+### Space Lens y Almacenamiento
+
+**Space Lens** dibuja tus carpetas como un mapa para que la más pesada destaque, también en lugares que el Finder omite. **Almacenamiento** muestra cómo se reparte el disco entre documentos, apps, datos de apps, archivos de desarrollo y cachés.
+
+![Pantalla Almacenamiento de MacDiskCleaner con el disco repartido en documentos, datos de apps, desarrollo, cachés y aplicaciones](/real-app-storage.png)
+
+**¿Qué es gratis y qué es Pro?** Analizar y ver todos los resultados es gratis. Para quitar archivos directamente desde la lista Archivos grandes necesitas Pro, un pago único de $12.99. Con el plan gratuito puedes quitar archivos desde Buscar, Space Lens y Archivos antiguos, hasta 2 GB en total, o usar **Mostrar en el Finder** y borrarlos tú.
+
+Nada se salta la papelera sin preguntarte. Si cambias de idea, abre **Eliminados recientemente** en la app y haz clic en **Devolver**, siempre que no hayas vaciado la papelera. La lista Archivos grandes deja fuera el interior de las apps y las fototecas, además de las carpetas de desarrollo y de caché, porque ahí no conviene borrar archivos sueltos a mano.
 
 <DownloadCTA />
 
-## Dónde suelen esconderse los archivos grandes
+## Dónde se esconden los archivos grandes en un MacBook
 
-- **Descargas**: instaladores, vídeos y zips olvidados.
-- **Películas**: grabaciones de pantalla, exportaciones y bibliotecas de iMovie o Final Cut.
-- **`~/Library/Application Support/MobileSync/Backup`**: copias del iPhone y el iPad.
-- **`~/Library/Developer`**: datos de Xcode y simuladores.
-- **Máquinas virtuales e imágenes de Docker.**
-- **Adjuntos de Mail y Mensajes** dentro de tu Library.
+<Figure src="/infographics/large-files-where-es.svg" width="640" height="926" alt="Lugares habituales de los archivos grandes en un Mac: Descargas, Vídeos, copias del iPhone en MobileSync, máquinas virtuales y Docker, archivos de desarrollo" caption="Mira primero en estos cinco sitios. Explican la mayoría de los MacBook llenos." />
 
-## Antes de borrar
+- **Descargas:** instaladores, archivos zip y vídeos que necesitaste una vez
+- **Vídeos:** grabaciones de pantalla, exportaciones y bibliotecas de iMovie o Final Cut
+- **Copias del iPhone y el iPad:** en `~/Library/Application Support/MobileSync/Backup`. Bórralas desde el Finder: conecta el dispositivo, abre **General → Gestionar copias de seguridad** y elimina las antiguas. Más información en [dónde se guardan las copias del iPhone](/blog/iphone-backups-location-mac).
+- **Máquinas virtuales y Docker:** una sola imagen puede ocupar decenas de gigas. Bórrala desde la app que la creó.
+- **Archivos de desarrollo:** simuladores de Xcode y datos de compilación en `~/Library/Developer`
+- **Mail y Mensajes:** años de adjuntos repartidos en muchos archivos
 
-1. **Mira la fecha de última apertura** (Obtener información, <Kbd>⌘</Kbd> <Kbd>I</Kbd>). Sin abrir en un año suele significar que se puede archivar.
-2. **Archiva en lugar de borrar** lo que quizá necesites: un disco externo es barato.
-3. **Usa la Papelera**, no el borrado inmediato, para poder deshacer errores.
-4. **Vacía la Papelera** para liberar de verdad el espacio.
+Para abrir una carpeta de Library, pulsa <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> en el Finder y pega la ruta.
 
-Si el espacio no está en archivos grandes, revisa los [duplicados](/blog/duplicate-photos-mac) y los [Datos del sistema](/clear-system-data-mac).
+## ¿Qué archivos grandes se pueden borrar sin riesgo?
+
+<Figure src="/infographics/large-files-safe-es.svg" width="640" height="766" alt="Semáforo de archivos grandes: borrar instaladores antiguos y zip descomprimidos, revisar vídeos, copias y máquinas virtuales, no borrar nunca archivos del sistema, contenido de apps ni bibliotecas" caption="El verde se puede ir, el amarillo se revisa y el rojo se queda." />
+
+| Archivo | Qué hacer | Por qué |
+|---|---|---|
+| Instaladores `.dmg` y `.pkg` | Borrar | La app ya está instalada y se puede volver a descargar |
+| Archivos `.zip` descomprimidos | Borrar | Ya tienes el contenido |
+| Películas y series vistas | Borrar | Las compras normalmente se pueden descargar otra vez |
+| Tus vídeos y exportaciones | Pasar a un disco externo | No se pueden recuperar |
+| Copias del iPhone | Mirar la fecha y borrar en el Finder | Una antigua puede ser la única copia de un móvil perdido |
+| Discos de máquinas virtuales | Borrar desde su app | Se pierde todo lo que hay dentro |
+| `.photoslibrary`, `.fcpbundle` | Conservar y limpiar en la app | Es toda tu biblioteca en un solo archivo |
+| `/System`, imagen de reposo, archivos de intercambio | No tocar | macOS los gestiona solo |
+
+## Cómo borrar archivos grandes con seguridad
+
+1. **Averigua qué es.** Pulsa la <Kbd>barra espaciadora</Kbd> para una vista previa o busca el nombre exacto en internet.
+2. **Comprueba cuándo se abrió por última vez** con <Kbd>⌘</Kbd> <Kbd>I</Kbd>.
+3. **Pon a salvo lo que no puedas reemplazar**, en un disco externo o en la nube. Abre la copia una vez antes de borrar el original. Te lo explicamos en [mover archivos a un disco externo](/blog/move-files-external-drive-mac).
+4. **Pasa lo demás a la papelera** con <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>.
+5. **Usa el Mac un día** y después vacía la papelera. Solo entonces queda libre el espacio.
+
+## Errores habituales
+
+- **Borrar un archivo porque su nombre es raro.** Los nombres largos y aleatorios suelen pertenecer a una app. Mira en qué carpeta está.
+- **Borrar de iCloud Drive para ahorrar espacio.** El archivo desaparece de todos tus dispositivos. Haz clic derecho y elige **Eliminar descarga**: se queda en iCloud y solo sale del Mac.
+- **Abrir una biblioteca con «Mostrar contenido del paquete»** y borrar los archivos más grandes. Eso daña la biblioteca.
+- **Buscar solo archivos grandes.** Las cachés, el correo y los duplicados son archivos pequeños. Si encuentras poco, busca [archivos duplicados](/blog/find-duplicate-files-mac) y revisa los [Datos del sistema](/clear-system-data-mac).
+- **Hacerlo una sola vez.** Mira tu carpeta inteligente «Archivos grandes» una vez al mes y el disco no volverá a llenarse sin que te des cuenta.

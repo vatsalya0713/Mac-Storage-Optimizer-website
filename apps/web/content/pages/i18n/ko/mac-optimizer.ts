@@ -1,0 +1,82 @@
+import type { ToolCopy } from '@/content/pages/tools/types'
+
+export const macOptimizerCopy: ToolCopy = {
+  metaTitle: 'Mac 저장 공간 최적화 — Mac 최적화 및 공간 확보 | MacDiskCleaner',
+  metaDescription: '불필요한 파일, 중복, 대용량 파일을 정리하고 로그인 항목을 줄이며 CPU와 메모리를 실시간으로 보여 주는 Mac 최적화 앱. 스캔 무료, 구독 없음.',
+  keywords: [
+    '맥 최적화',
+    '맥 저장공간 최적화',
+    '맥 최적화 무료',
+    '맥북 저장공간 최적화',
+    '맥 최적화 프로그램',
+    '맥 용량 정리 프로그램',
+    '맥 클리너 최적화',
+    '맥북 최적화',
+    '맥 용량 확보',
+  ],
+  breadcrumb: 'Mac 최적화',
+  h1: 'Mac 저장 공간을',
+  h1Accent: '짐작 없이 최적화하세요.',
+  lead: 'MacDiskCleaner는 디스크를 채우는 파일을 정리하고, Mac과 함께 시작하는 앱을 줄이고, CPU·메모리·디스크 사용량을 실시간으로 보여 줍니다. 모두 한곳에 있고, 모든 변경은 실행 전에 보여 줍니다.',
+  heroPoints: ['무료 스캔', '구독 없음', '휴지통 먼저 정리', '실시간 시스템 모니터'],
+  imageAlt: '저장 공간 사용량과 확보할 수 있는 공간을 보여 주는 MacDiskCleaner 대시보드',
+  whatIsTitle: 'Mac 최적화 앱은 무엇을 하나요?',
+  whatIsText: '저장 공간을 확보하고 백그라운드 부담을 줄입니다. 캐시, 중복, 쓰지 않는 대용량 파일, 앱의 남은 파일을 정리하고 로그인할 때 실행되는 앱을 없앨 수 있습니다. macOS는 메모리 스왑, 업데이트, 캐시에 여유 공간이 필요하므로 시동 디스크가 가득 차면 Mac이 느려집니다. 그래서 공간 확보가 대개 가장 효과가 큽니다.',
+  featuresTitle: 'Mac을 가볍게 유지하는 하나의 앱',
+  featuresLead: '저장 공간, 시작 항목, 시스템 상태를 나란히.',
+  features: [
+    { title: '불필요한 파일 및 캐시 정리', text: '몇 달 동안 쌓이는 앱 캐시, 로그, 임시 파일을 삭제해도 안전한 정도와 함께 표시합니다.' },
+    { title: '중복 및 대용량 파일', text: '파일 내용으로 찾은 똑같은 복사본과, 크기순으로 정렬한 잊은 대용량 파일.' },
+    { title: '개발 및 AI 데이터 정리', text: 'Xcode 데이터, node_modules, 패키지 캐시, 로컬 AI 모델을 정리하며 무엇이 다시 다운로드되는지 알려 줍니다.' },
+    { title: '시작 항목 관리', text: '로그인할 때 열리는 앱을 보고 필요 없는 것을 제거하세요.', pro: true },
+    { title: '실시간 시스템 모니터', text: 'CPU, 메모리, 디스크, 네트워크, 배터리 상태를 실시간으로 보고 가장 많이 쓰는 앱도 확인하세요.' },
+    { title: '예약 스캔', text: 'MacDiskCleaner가 일정에 맞춰 조용히 Mac을 확인하고, 확보할 공간이 있으면 알려 줍니다.', pro: true },
+  ],
+  stepsTitle: '3단계로 Mac 최적화',
+  steps: [
+    { title: '스캔', text: '빠른 스캔이나 정밀 스캔을 실행하세요. 살펴보는 동안에는 아무것도 바뀌지 않습니다.' },
+    { title: '확인', text: '찾은 항목을 종류와 크기별로 보고 삭제할 것을 고르세요.' },
+    { title: '최적화', text: '파일은 휴지통으로 가므로 되돌려 놓을 수 있고, 제거한 로그인 항목은 시스템 설정에서 다시 추가할 수 있습니다.' },
+  ],
+  compareTitle: 'MacDiskCleaner와 다른 Mac 최적화 앱',
+  compareLead: '사람들이 가장 많이 비교하는 앱을 솔직하게 살펴봅니다.',
+  rows: [
+    { label: '가격', values: ['무료 버전 + Pro $12.99 한 번 결제', '구독(연 약 $39.95부터)', '무료', '$9.99 한 번 결제'] },
+    { label: '불필요한 파일 및 캐시 정리', values: [true, true, true, false] },
+    { label: '중복 파일 찾기', values: [true, true, false, false] },
+    { label: '개발 데이터 정리(Xcode, node_modules 등)', values: [true, '일부', false, false] },
+    { label: '실시간 CPU 및 메모리 모니터', values: [true, true, false, false] },
+    { label: '악성 코드 검사', values: [false, true, false, false] },
+  ],
+  faq: [
+    {
+      q: 'Mac에 가장 좋은 클리너 겸 최적화 앱은?',
+      a: '대부분의 사람에게는 실제로 공간을 확보하고, 삭제 전에 모든 파일을 보여 주고, 구독에 묶이지 않는 앱입니다. MacDiskCleaner는 무료 버전과 $12.99 한 번 결제로 이를 제공합니다. CleanMyMac은 악성 코드 검사가 있는 폭넓은 연간 플랜이고, OnyX는 숙련자용 무료 유지 관리 도구입니다.',
+    },
+    {
+      q: '최적화하면 Mac이 빨라지나요?',
+      a: '시동 디스크가 거의 찼거나 로그인할 때 많은 앱이 실행될 때 가장 효과가 있습니다. 이미 공간이 넉넉하다면 파일을 삭제해도 속도는 거의 그대로입니다. 필요 없는 로그인 항목을 끄는 편이 대개 더 도움이 됩니다.',
+    },
+    {
+      q: '무료로 Mac 저장 공간을 최적화하려면?',
+      a: '시스템 설정 → 일반 → 저장 공간의 추천을 켜고, 휴지통을 비우고, 오래된 다운로드를 삭제하세요. MacDiskCleaner 무료 버전은 Mac 전체를 스캔하고 총 2 GB까지 정리할 수 있어 ‘디스크가 거의 꽉 참’ 경고를 넘기기에 충분한 경우가 많습니다.',
+    },
+    {
+      q: 'Mac 최적화 앱은 안전한가요?',
+      a: '네. 무엇을 바꾸는지 보여 주고 되돌릴 수 있다면 안전합니다. MacDiskCleaner는 파일을 지우는 대신 휴지통으로 옮기고, 시스템 폴더, 키체인, 환경설정을 차단하며, 사용자가 고른 로그인 항목만 제거합니다.',
+    },
+    {
+      q: 'MacDiskCleaner가 ‘RAM을 청소’하나요?',
+      a: '아니요. 메모리 ‘클리너’는 대부분 macOS가 다시 불러올 데이터를 밀어낼 뿐입니다. MacDiskCleaner는 메모리 압력과 메모리를 가장 많이 쓰는 앱을 보여 주므로 알맞은 앱을 종료할 수 있습니다.',
+    },
+    { q: '구독인가요?', a: '아니요. Pro는 $12.99를 한 번만 결제하며 평생 업데이트와 30일 환불이 포함됩니다.' },
+  ],
+  related: [
+    { href: '/disk-space-analyzer-mac', label: 'Mac 디스크 공간 분석' },
+    { href: '/mac-cleaner', label: 'Mac 클리너 앱' },
+    { href: '/blog/how-to-clean-up-mac-hard-drive', label: 'Mac 하드 드라이브 정리하는 방법' },
+    { href: '/blog/clear-cache-mac', label: 'Mac 캐시 지우는 방법' },
+  ],
+  ctaTitle: 'Mac에 숨 쉴 공간을 주세요',
+  ctaText: '무료로 다운로드하고 Mac을 스캔해 무엇을 정리할 수 있는지 확인하세요. 계정이 필요 없습니다.',
+}

@@ -1,0 +1,193 @@
+---
+title: "Jak znaleźć duże pliki na MacBooku lub Macu (szukanie według wielkości)"
+description: "Szukaj dużych plików na MacBooku w Finderze, ustawieniach Miejsce, Spotlight i Terminalu. Sprawdź, które duże pliki można bezpiecznie usunąć i jak zwolnić miejsce."
+date: "2026-02-11"
+updated: "2026-12-24"
+keywords: ["jak znaleźć duże pliki na macbooku", "duże pliki mac", "wyszukiwanie dużych plików mac", "szukanie plików według rozmiaru mac", "duże pliki macbook", "największe pliki mac terminal", "usuwanie dużych plików mac"]
+tldr: "W Finderze naciśnij Command-F, kliknij Ten Mac, zmień Rodzaj na Inne… → Wielkość pliku i ustaw „jest większa niż” 1 GB. Albo otwórz Ustawienia systemowe → Ogólne → Miejsce, kliknij ⓘ obok Dokumentów i zobacz tam duże pliki. Oba sposoby są darmowe i wbudowane. Do folderów pomijanych przez Findera użyj Terminala lub skanera dysku. Przenoś pliki najpierw do Kosza i opróżnij go dopiero, gdy niczego nie brakuje."
+related: ["find-duplicate-files-mac", "how-to-clean-up-mac-hard-drive", "what-is-taking-up-space-on-mac"]
+faq:
+  - q: "Jak zobaczyć największe pliki na MacBooku?"
+    a: "Otwórz Ustawienia systemowe → Ogólne → Miejsce, kliknij ⓘ obok Dokumentów i wybierz widok dużych plików albo posortuj przeglądarkę plików według wielkości. W Finderze przeszukaj Ten Mac z kryterium Wielkość pliku „jest większa niż” 1 GB i posortuj wyniki."
+  - q: "Jak szukać plików według wielkości w Finderze?"
+    a: "Naciśnij Command-F, kliknij Ten Mac, otwórz pierwsze menu, wybierz Inne…, zaznacz Wielkość pliku i kliknij OK. Potem wybierz „jest większa niż”, wpisz liczbę i wybierz MB lub GB."
+  - q: "Które duże pliki można bezpiecznie usunąć z Maca?"
+    a: "Stare instalatory (.dmg, .pkg), rozpakowane archiwa zip, obejrzane filmy, zakończone eksporty i zduplikowane kopie. Nie usuwaj niczego w /System, wewnątrz aplikacji ani w bibliotece zdjęć lub filmów."
+  - q: "Dlaczego Finder nie znajduje niektórych dużych plików?"
+    a: "Wyszukiwanie Findera korzysta z indeksu Spotlight i pomija pliki systemowe oraz większość folderu Biblioteka. Dodaj kryterium „Pliki systemowe: uwzględnione” albo użyj Terminala lub skanera dysku."
+  - q: "Jak znaleźć duże ukryte pliki na Macu?"
+    a: "Uruchom w Terminalu find ~ -type f -size +1G. Uwzględnia ukryte pliki i folder Biblioteka. W Finderze Shift-Command-Period pokazuje ukryte pliki w otwartym folderze."
+  - q: "Dlaczego Mac nadal jest pełny po usunięciu dużych plików?"
+    a: "Miejsce zwalnia się dopiero po opróżnieniu Kosza. Jeśli nadal go brakuje, lokalne migawki Time Machine mogą trzymać dane nawet do doby albo miejsce zajmują Dane systemowe, a nie pojedyncze pliki."
+---
+
+Dziesięć zapomnianych plików może zajmować na MacBooku więcej niż dziesięć tysięcy dokumentów. Dlatego szukanie według wielkości to najszybszy sposób na odzyskanie miejsca, zwłaszcza na modelu z 256 GB. Oto pięć sposobów, od dwóch kliknięć w Ustawieniach po polecenie w Terminalu, które widzi wszystko, a na końcu rady, co można usunąć.
+
+## Który sposób wybrać?
+
+| Sposób | Najlepszy do | Widzi pliki ukryte i Bibliotekę? | Czas |
+|---|---|---|---|
+| Ustawienia Miejsce | Szybkie pierwsze spojrzenie | Nie | 1 minuta |
+| Wyszukiwanie w Finderze | Dokładna wielkość, typ lub data | Częściowo | 2 minuty |
+| Wielkości folderów w Finderze | Znalezienie ciężkiego folderu | Tylko w otwieranych folderach | 5 minut |
+| Terminal | Wszystko, także ukryte pliki | Tak | 5 minut |
+| MacDiskCleaner | Posortowana lista, mapa i bezpieczne usuwanie | Biblioteka tak, ukryte pliki w Space Lens | Kilka minut |
+
+## Sposób 1: sprawdź ustawienia Miejsce
+
+Najłatwiejszy punkt startu; działa w macOS Ventura i każdym nowszym.
+
+1. Otwórz **menu Apple → Ustawienia systemowe → Ogólne → Miejsce**.
+2. Poczekaj, aż kolorowy pasek skończy obliczenia.
+3. Kliknij **ⓘ** obok **Dokumenty**.
+4. Otwórz widok **dużych plików**. Jest też widok **Pobrane**, a **przeglądarka plików** pokazuje całe foldery z wielkością.
+5. Kliknij **Wielkość** nad listą, by ją posortować. **Ostatnio używane** pokazuje, czego dawno nie otwierano.
+
+Kliknij **Pokaż w Finderze**, zanim cokolwiek usuniesz, by wiedzieć, czym jest plik i do czego należy. Przycisk **Usuń** nie daje tu zwykłego przystanku w Koszu, więc traktuj go jako ostateczny.
+
+**W macOS Monterey** to samo narzędzie jest w **menu Apple → Ten Mac → Pamięć masowa → Zarządzaj**.
+
+Jeśli widok dużych plików jest pusty mimo pełnego dysku, użyj przeglądarki plików lub przejdź do sposobu 2. Tę samą pustą listę zgłaszali też inni użytkownicy.
+
+## Sposób 2: szukaj dużych plików w Finderze
+
+Wyszukiwanie w Finderze daje największą kontrolę, bo łączy wielkość z typem pliku i datą.
+
+1. Otwórz **Finder** i naciśnij <Kbd>⌘</Kbd> <Kbd>F</Kbd>.
+2. Obok **Szukaj** kliknij **Ten Mac**.
+3. Kliknij pierwsze menu, w którym jest **Rodzaj**, i wybierz **Inne…**.
+4. Zaznacz **Wielkość pliku** i kliknij **OK**.
+5. Ustaw kolejne menu na **jest większa niż**, `1` i **GB**.
+6. Wybierz **Widok → Lista** i kliknij kolumnę **Wielkość**, by największe pliki były na górze.
+
+Jeśli nie ma wyników, spróbuj 500 MB, a potem 100 MB.
+
+### Połącz wielkość z typem i datą
+
+Kliknij **+**, by dodać kolejną linię. Przydatne zestawy:
+
+- **Wielkość pliku** powyżej 500 MB i **Rodzaj** to **Film**: stare filmy i nagrania ekranu
+- **Wielkość pliku** powyżej 200 MB i **Nazwa** zawiera `.dmg`: pozostałe instalatory
+- **Wielkość pliku** powyżej 1 GB i **Data ostatniego otwarcia** sprzed ponad roku: zapomniane pliki
+
+### Zapisz wyszukiwanie jako folder inteligentny
+
+Kliknij **Zachowaj** pod polem wyszukiwania, nazwij je „Duże pliki” i zostaw zaznaczone **Dodaj do paska bocznego**. Odtąd jedno kliknięcie pokaże wszystkie duże pliki na Macu, zawsze aktualne.
+
+### Uwzględnij pliki systemowe
+
+Finder pomija w wynikach pliki systemowe. By je zobaczyć, kliknij **+**, wybierz **Inne…**, zaznacz **Pliki systemowe** i ustaw **są uwzględnione**. Używaj tego, by zrozumieć, gdzie zniknęło miejsce, a nie jako listy rzeczy do usunięcia.
+
+## Sposób 3: niech Finder pokaże wielkość folderów
+
+Czasem nie ma jednego olbrzyma, tylko folder z tysiącami średnich plików. Finder zwykle pokazuje przy folderach same kreski.
+
+1. Otwórz folder domowy skrótem <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>H</Kbd>.
+2. Wybierz **Widok → Lista**.
+3. Naciśnij <Kbd>⌘</Kbd> <Kbd>J</Kbd> i zaznacz **Oblicz wszystkie wielkości**.
+4. Posortuj według **Wielkość**, otwórz największy folder i powtórz.
+
+Liczby mogą pojawić się dopiero po kilku minutach. Dobrze działa w folderach **Filmy**, **Dokumenty** i **Pobrane**.
+
+## Sposób 4: znajdź duże pliki w Terminalu
+
+Terminal widzi ukryte pliki i folder Biblioteka. Poniższe polecenia **tylko wypisują pliki i niczego nie usuwają**.
+
+30 największych plików powyżej 1 GB w folderze domowym:
+
+```bash
+find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -hr | head -30
+```
+
+Największe foldery w folderze domowym i Bibliotece:
+
+```bash
+du -sh ~/* ~/Library/* 2>/dev/null | sort -hr | head -20
+```
+
+Znacznie szybsze wyszukiwanie z indeksem Spotlight, ale z tymi samymi brakami co Finder:
+
+```bash
+mdfind -onlyin ~ 'kMDItemFSSize > 1000000000'
+```
+
+Zmień `+1G` na `+500M`, by uwzględnić mniejsze pliki. Jeśli Terminal prosi o dostęp do Biurka, Dokumentów lub Pobranych, zezwól, inaczej te foldery zostaną pominięte.
+
+<Callout type="note">
+**Dlaczego Terminal i Finder czasem się różnią.** Niektóre pliki podają większy rozmiar, niż mają. Dysk Dockera lub maszyny wirtualnej może w Finderze pokazywać 60 GB, a zajmować tylko 12 GB. Pierwsze polecenie używa `du`, które podaje miejsce naprawdę zajęte na dysku. Podobnie plik iCloud z ikoną chmury ma wielkość, ale nie zajmuje miejsca na Macu.
+</Callout>
+
+## Sposób 5: znajdź i usuń duże pliki z MacDiskCleaner
+
+[Wyszukiwanie dużych plików w MacDiskCleaner](/large-file-finder-mac) zbiera to wszystko w jednym oknie i daje trzy sposoby szukania.
+
+### Lista Large Files (Duże pliki)
+
+1. [Pobierz MacDiskCleaner](/downloads), otwórz i zezwól na **pełny dostęp do dysku**, by uwzględnić Biurko, Dokumenty i Pobrane.
+2. Rozpocznij skanowanie. **Quick scan** (szybkie skanowanie) wystarczy dla dużych plików.
+3. Otwórz **Large Files** na pasku bocznym. Pokazuje pliki od 100 MB, od największego.
+4. Przełącz filtr na **> 500 MB**, **> 1 GB** lub **> 5 GB**.
+5. Kliknij **Last Opened** (ostatnio otwarte), by znaleźć nieużywane pliki. Kliknij plik dwukrotnie, by go otworzyć, albo prawym przyciskiem i wybierz **Reveal in Finder** (pokaż w Finderze).
+6. Zaznacz zbędne, kliknij **Move to Trash** (przenieś do Kosza) i potwierdź.
+
+### Szukaj zwykłymi słowami
+
+Otwórz **Search** (Szukaj) i wpisz, o co chodzi, np. `wideo powyżej 1 GB starsze niż 6 miesięcy`. Wyszukiwanie rozumie polski i wszystkie 25 języków aplikacji. Są też gotowe skróty do dużych filmów, instalatorów, archiwów i plików nieruszanych od roku.
+
+![Search w MacDiskCleaner z przykładami wyszukiwania według wielkości i wieku oraz skrótami do filmów, instalatorów, archiwów i zapomnianych plików](/real-app-search.png)
+
+### Space Lens (mapa miejsca) i Storage (Miejsce)
+
+**Space Lens** rysuje foldery jako mapę, więc najcięższy od razu się wyróżnia, także w miejscach pomijanych przez Findera. **Storage** pokazuje podział dysku na dokumenty, aplikacje, dane aplikacji, pliki deweloperskie i pamięć podręczną.
+
+![Ekran Storage w MacDiskCleaner z podziałem dysku na dokumenty, dane aplikacji, pliki deweloperskie, pamięć podręczną i aplikacje](/real-app-storage.png)
+
+**Co jest darmowe, a co w Pro?** Skanowanie i podgląd wszystkich wyników są darmowe. Usuwanie plików prosto z listy Large Files wymaga Pro, jednorazowej płatności $12.99. W darmowym planie nadal usuniesz pliki z Search, Space Lens i Old Files (Stare pliki), łącznie do 2 GB, albo użyj **Reveal in Finder** i usuń je samodzielnie.
+
+Nic nie omija Kosza bez pytania. Jeśli zmienisz zdanie, otwórz w aplikacji **Recently Deleted** (Ostatnio usunięte) i kliknij **Put Back** (Przywróć), o ile Kosz nie został opróżniony. Lista Large Files pomija zawartość aplikacji i bibliotek zdjęć oraz foldery deweloperskie i pamięci podręcznej, bo pojedynczych plików nie należy tam usuwać ręcznie.
+
+<DownloadCTA />
+
+## Gdzie na MacBooku chowają się duże pliki
+
+<Figure src="/infographics/large-files-where-it.svg" width="640" height="994" alt="Typowe miejsca dużych plików na Macu: Pobrane, Filmy, backupy iPhone’a w MobileSync, maszyny wirtualne i Docker oraz pliki deweloperskie" caption="Najpierw sprawdź te pięć miejsc. Tłumaczą większość pełnych MacBooków." />
+
+- **Pobrane:** instalatory, archiwa zip i filmy potrzebne tylko raz
+- **Filmy:** nagrania ekranu, eksporty i biblioteki iMovie lub Final Cut
+- **Backupy iPhone’a i iPada:** w `~/Library/Application Support/MobileSync/Backup`. Usuń je w Finderze: podłącz urządzenie, otwórz **Ogólne → Zarządzaj backupami** i usuń tam stare. Zobacz, [gdzie są przechowywane backupy iPhone’a](/blog/iphone-backups-location-mac).
+- **Maszyny wirtualne i Docker:** jeden obraz dysku może mieć dziesiątki gigabajtów. Usuń go w aplikacji, która go utworzyła.
+- **Pliki deweloperskie:** symulatory i dane kompilacji Xcode w `~/Library/Developer`
+- **Poczta i Wiadomości:** lata załączników rozrzucone po wielu plikach
+
+Aby otworzyć folder w Bibliotece, naciśnij w Finderze <Kbd>⇧</Kbd> <Kbd>⌘</Kbd> <Kbd>G</Kbd> i wklej ścieżkę.
+
+## Które duże pliki można bezpiecznie usunąć?
+
+<Figure src="/infographics/large-files-safe-it.svg" width="640" height="722" alt="Sygnalizacja dla dużych plików: usuń stare instalatory i rozpakowane archiwa, przenieś lub sprawdź filmy, backupy i maszyny wirtualne, nigdy nie usuwaj plików systemowych, zawartości aplikacji ani bibliotek" caption="Zielone może zniknąć, żółte trzeba sprawdzić, czerwone zostaje." />
+
+| Plik | Co zrobić | Dlaczego |
+|---|---|---|
+| Instalatory `.dmg` i `.pkg` | Usuń | Aplikacja jest już zainstalowana i można ją pobrać ponownie |
+| Rozpakowane archiwa `.zip` | Usuń | Masz ich zawartość |
+| Obejrzane filmy i seriale | Usuń | Zakupy zwykle można pobrać ponownie |
+| Własne filmy i eksporty | Przenieś na dysk zewnętrzny | Nie da się ich zastąpić |
+| Backupy iPhone’a | Sprawdź datę, potem usuń w Finderze | Stary może być jedyną kopią zgubionego telefonu |
+| Dyski maszyn wirtualnych | Usuń w aplikacji maszyny | Tracisz wszystko w środku |
+| `.photoslibrary`, `.fcpbundle` | Zachowaj, porządkuj w aplikacji | To cała biblioteka w jednym pliku |
+| `/System`, obraz uśpienia, pliki wymiany | Nie ruszaj | Zarządza nimi macOS |
+
+## Jak bezpiecznie usuwać duże pliki
+
+1. **Sprawdź, co to jest.** Naciśnij <Kbd>Space</Kbd>, by zobaczyć podgląd, albo poszukaj w sieci dokładnej nazwy.
+2. **Sprawdź, kiedy ostatnio go otwarto**, skrótem <Kbd>⌘</Kbd> <Kbd>I</Kbd>.
+3. **Przenieś to, czego nie da się zastąpić**, na dysk zewnętrzny lub do chmury. Otwórz kopię raz, zanim usuniesz oryginał. Jak to zrobić, pokazuje nasz poradnik o [przenoszeniu plików na dysk zewnętrzny](/blog/move-files-external-drive-mac).
+4. **Resztę przenieś do Kosza** skrótem <Kbd>⌘</Kbd> <Kbd>⌫</Kbd>.
+5. **Używaj Maca przez dzień**, a potem opróżnij Kosz. Dopiero teraz miejsce jest wolne.
+
+## Częste błędy
+
+- **Usuwanie pliku, bo ma dziwną nazwę.** Długie losowe nazwy zwykle należą do aplikacji. Sprawdź, w jakim jest folderze.
+- **Usuwanie z iCloud Drive dla oszczędności miejsca.** Plik znika ze wszystkich urządzeń. Kliknij go prawym przyciskiem i wybierz **Usuń pobraną rzecz**: zostaje w iCloud, a znika z Maca.
+- **Otwieranie biblioteki przez „Pokaż zawartość pakietu”** i usuwanie największych plików. To uszkadza bibliotekę.
+- **Szukanie tylko dużych plików.** Pamięć podręczna, poczta i duplikaty to małe pliki. Jeśli wyszukiwanie znajdzie niewiele, poszukaj [duplikatów](/blog/find-duplicate-files-mac) i sprawdź [Dane systemowe](/clear-system-data-mac).
+- **Robienie tego tylko raz.** Zaglądaj do folderu inteligentnego „Duże pliki” raz w miesiącu, a dysk nie zapełni się niepostrzeżenie.
