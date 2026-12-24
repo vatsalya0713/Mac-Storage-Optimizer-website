@@ -53,6 +53,7 @@ export async function generateMetadata({
     },
     verification: {
       google: 'K-3hGrI5bp9mqpqdkG1kn986ZE7B_rFpdolftpeZJo8',
+      yandex: 'dc0c73b2ca5a65b7',
     },
     openGraph: {
       title: t('homeTitle'),
