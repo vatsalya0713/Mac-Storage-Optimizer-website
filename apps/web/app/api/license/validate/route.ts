@@ -3,6 +3,7 @@ import { supabaseAdmin } from '@/lib/supabase'
 import { rateLimit, clientIp } from '@/lib/rateLimit'
 import { boundedString, LIMITS } from '@/lib/validate'
 import { issueLicenseToken } from '@/lib/licenseToken'
+import { adoptLegacyActivation, canonicalMachineId } from '@/lib/machineId'
 
 // Periodic check-in from the desktop app to confirm a key/machine pair is
 // still valid (e.g. hasn't been revoked or deactivated from the admin panel).
@@ -40,11 +41,18 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ valid: false, reason: 'License expired' })
   }
 
+  const storedId = canonicalMachineId(machineId)
+  const adoptError = await adoptLegacyActivation(supabaseAdmin, key, storedId)
+  if (adoptError) {
+    console.error('moving an old activation failed:', adoptError)
+    return NextResponse.json({ error: 'Validation is temporarily unavailable' }, { status: 500 })
+  }
+
   const { data: activation, error: activationError } = await supabaseAdmin
     .from('activations')
     .select('id, is_active')
     .eq('license_key', key)
-    .eq('machine_id', machineId)
+    .eq('machine_id', storedId)
     .maybeSingle()
 
   // A failed lookup is not a verdict: answering `valid: false` here would

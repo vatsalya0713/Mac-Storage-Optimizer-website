@@ -3,6 +3,7 @@ import { supabaseAdmin } from '@/lib/supabase'
 import { rateLimit, clientIp } from '@/lib/rateLimit'
 import { boundedString, LIMITS } from '@/lib/validate'
 import { issueLicenseToken } from '@/lib/licenseToken'
+import { adoptLegacyActivation, canonicalMachineId } from '@/lib/machineId'
 
 /** Times a key may move to a different Mac after its seats are used. */
 const MAX_MOVES = 2
@@ -41,6 +42,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'key and machine_id are required' }, { status: 400 })
   }
 
+  // `machineId` is what the app sent (its token must carry the same value);
+  // `storedId` is how this Mac is stored, whichever app version is asking.
+  const storedId = canonicalMachineId(machineId)
+  const adoptError = await adoptLegacyActivation(supabaseAdmin, key, storedId)
+  if (adoptError) {
+    console.error('moving an old activation failed:', adoptError)
+    return NextResponse.json({ error: 'Activation is temporarily unavailable' }, { status: 500 })
+  }
+
   // A key belongs to the Macs it was first activated on. Moving it to a new
   // Mac (deactivate the old one, activate here) is allowed a couple of times
   // for a replaced or repaired Mac, but not as a way to pass one key around.
@@ -54,8 +64,8 @@ export async function POST(request: NextRequest) {
     console.error('activation history lookup failed:', historyError.message)
     return NextResponse.json({ error: 'Activation is temporarily unavailable' }, { status: 500 })
   }
-  const machines = new Set((history ?? []).map((row) => row.machine_id))
-  if (!machines.has(machineId) && machines.size > 0) {
+  const machines = new Set((history ?? []).map((row) => canonicalMachineId(row.machine_id)))
+  if (!machines.has(storedId) && machines.size > 0) {
     const { data: license } = await supabaseAdmin
       .from('license_keys')
       .select('max_activations')
@@ -72,7 +82,7 @@ export async function POST(request: NextRequest) {
 
   const { data, error } = await supabaseAdmin.rpc('activate_license', {
     p_key: key,
-    p_machine_id: machineId,
+    p_machine_id: storedId,
     p_machine_name: machineName,
   })
 
