@@ -17,7 +17,8 @@ import {
   MessageCircle,
   Rocket,
   Download,
-  Users
+  Users,
+  PlugZap
 } from 'lucide-react'
 
 const navItems = [
@@ -29,6 +30,7 @@ const navItems = [
   { name: 'Support Messages', href: '/support', icon: MessageCircle },
   { name: 'App Releases', href: '/releases', icon: Rocket },
   { name: 'Downloads', href: '/downloads', icon: Download },
+  { name: 'Connection Test', href: '/connections', icon: PlugZap },
   { name: 'Settings', href: '/settings', icon: Settings },
 ]
 

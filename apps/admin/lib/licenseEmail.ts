@@ -15,20 +15,24 @@ function viaWebsiteSecret(): string | null {
 // Without its own Resend key, the admin panel asks the website to send the
 // email (the website already has Resend set up). The request is signed with a
 // secret derived from the Supabase service key that both projects hold.
-export async function postToWebsite(path: string, payload: Record<string, unknown>) {
+export async function signedWebsiteRequest(path: string, payload: Record<string, unknown>, timeoutMs = 15_000): Promise<Response> {
   const secret = viaWebsiteSecret()
   if (!secret) throw new Error('SUPABASE_SERVICE_ROLE_KEY is not set in the admin project')
   const site = process.env.WEBSITE_URL || 'https://www.macdiskcleaner.com'
   const body = JSON.stringify(payload)
   const ts = String(Date.now())
   const sig = createHmac('sha256', secret).update(`${ts}.${body}`).digest('hex')
-  const res = await fetch(`${site}${path}`, {
+  return fetch(`${site}${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-mdc-ts': ts, 'x-mdc-sig': sig },
     body,
     cache: 'no-store',
-    signal: AbortSignal.timeout(15_000),
+    signal: AbortSignal.timeout(timeoutMs),
   })
+}
+
+export async function postToWebsite(path: string, payload: Record<string, unknown>) {
+  const res = await signedWebsiteRequest(path, payload)
   if (!res.ok) {
     const data = (await res.json().catch(() => null)) as { error?: string } | null
     throw new Error(`Website could not send the email (${res.status}): ${data?.error ?? 'unknown error'}`)

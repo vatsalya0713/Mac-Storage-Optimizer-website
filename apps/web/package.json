@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "indexnow": "node scripts/indexnow.mjs",
-    "test:license": "node --no-warnings scripts/test-license.mjs"
+    "test:license": "node --no-warnings scripts/test-license.mjs",
+    "test:health": "node --no-warnings scripts/test-health.mjs"
   },
   "keywords": [],
   "author": "",
